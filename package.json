@@ -1,0 +1,46 @@
+{
+  "name": "flowtrip",
+  "version": "1.0.0",
+  "private": true,
+  "description": "",
+  "homepage": "https://github.com/Krasnevych/FlowTrip#readme",
+  "bugs": {
+    "url": "https://github.com/Krasnevych/FlowTrip/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Krasnevych/FlowTrip.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": ".eslintrc.js",
+  "workspaces": [
+    "shared",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "npm run build -w shared && concurrently \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w shared && npm run build -w backend && npm run build -w frontend",
+    "lint": "npm run lint -w shared && npm run lint -w backend && npm run lint -w frontend",
+    "typecheck": "npm run typecheck -w shared && npm run typecheck -w backend && npm run typecheck -w frontend",
+    "test": "npm run test -w backend",
+    "db:migrate": "prisma migrate dev --schema prisma/schema.prisma",
+    "db:seed": "ts-node prisma/seed.ts"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^7.7.0",
+    "@typescript-eslint/parser": "^7.7.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^4.6.2",
+    "prettier": "^3.2.5"
+  },
+  "dependencies": {
+    "@nestjs/typeorm": "^11.0.1",
+    "lucide-react": "^1.14.0"
+  }
+}

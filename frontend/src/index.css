@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light;
+  color: rgb(var(--color-app-foreground));
+  background: rgb(var(--color-app-background));
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --color-app-background: 255 255 255;
+  --color-app-border: 226 232 240;
+  --color-app-foreground: 15 23 42;
+  --color-app-muted: 100 116 139;
+  --color-app-subtle: 148 163 184;
+  --color-app-surface: 255 255 255;
+  --color-app-surface-muted: 248 250 252;
+  --color-chart-axis: 100 116 139;
+  --color-chart-confidence: 245 158 11;
+  --color-chart-cursor: 203 213 225;
+  --color-chart-forecast: 245 158 11;
+  --color-chart-grid: 232 238 246;
+  --color-chart-historical: 37 99 235;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-app-background: 8 13 24;
+  --color-app-border: 51 65 85;
+  --color-app-foreground: 226 232 240;
+  --color-app-muted: 148 163 184;
+  --color-app-subtle: 100 116 139;
+  --color-app-surface: 15 23 42;
+  --color-app-surface-muted: 30 41 59;
+  --color-chart-axis: 148 163 184;
+  --color-chart-confidence: 251 191 36;
+  --color-chart-cursor: 100 116 139;
+  --color-chart-forecast: 251 191 36;
+  --color-chart-grid: 51 65 85;
+  --color-chart-historical: 96 165 250;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: rgb(var(--color-app-background));
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: rgb(var(--color-app-foreground));
+  background: rgb(var(--color-app-background));
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  color: white;
+  background: #2563eb;
+}
