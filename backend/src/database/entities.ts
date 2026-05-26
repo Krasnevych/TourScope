@@ -198,6 +198,9 @@ export class TouristRecordEntity {
   @Column({ type: 'integer', nullable: true })
   nights!: number | null
 
+  @Column({ type: 'integer', nullable: true })
+  foreigners!: number | null
+
   @Column({ type: 'double precision', nullable: true })
   revenue!: number | null
 

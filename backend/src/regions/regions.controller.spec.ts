@@ -8,7 +8,20 @@ describe('RegionsController', () => {
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [RegionsController],
-      providers: [RegionsService],
+      providers: [
+        {
+          provide: RegionsService,
+          useValue: {
+            findAll: jest.fn().mockReturnValue([]),
+            findOne: jest.fn(),
+            getMetric: jest.fn(),
+            getWeather: jest.fn(),
+            getMacro: jest.fn(),
+            getTrends: jest.fn(),
+            compare: jest.fn(),
+          },
+        },
+      ],
     }).compile();
 
     controller = module.get<RegionsController>(RegionsController);

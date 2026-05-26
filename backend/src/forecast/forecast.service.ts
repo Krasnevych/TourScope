@@ -3,6 +3,11 @@ import { addMonths, overlapsMartialLawGap } from '../common/date-range'
 import { GAP_NOTE } from '../common/tourcast.constants'
 import { RegionsService } from '../regions/regions.service'
 import { DecompositionService } from '../timeseries/decomposition.service'
+import {
+  DetectedBreakPoint,
+  DeterministicForecastService,
+  ForecastDecomposition,
+} from '../timeseries/deterministic-forecast.service'
 import { FeatureService } from '../timeseries/feature.service'
 import { HoltWintersService } from '../timeseries/holt-winters.service'
 import { InterpolationService } from '../timeseries/interpolation.service'
@@ -25,6 +30,18 @@ export interface ForecastResponse {
   dataGapWarning: boolean
   gapNote: string | null
   points: ForecastPoint[]
+  decomposition?: ForecastDecomposition
+  modelForecasts?: {
+    olsFourier: number[]
+    dampedHW: number[]
+    robustSTL: number[]
+  }
+  breakPoints?: DetectedBreakPoint[]
+  engineVersion?: string
+  useLogTransform?: boolean
+  cvMASE?: number
+  cvsMAPE?: number
+  intervalCoverage?: number
 }
 
 export interface ScenarioRequest {
@@ -73,6 +90,7 @@ export class ForecastService {
     private readonly regionsService: RegionsService,
     private readonly interpolationService: InterpolationService,
     private readonly decompositionService: DecompositionService,
+    private readonly deterministicForecastService: DeterministicForecastService,
     private readonly holtWintersService: HoltWintersService,
     private readonly featureService: FeatureService,
     private readonly mlrService: MLRService,
@@ -102,10 +120,24 @@ export class ForecastService {
 
     const trainingSeries = this.regionsService.getRawTrainingSeries(regionId)
     const filled = this.filledSeries(trainingSeries)
-    const points =
-      model === 'HOLT_WINTERS'
-        ? this.holtWintersForecast(filled, safeHorizon)
-        : this.mlrForecast(regionId, trainingSeries, filled, safeHorizon)
+    if (model === 'HOLT_WINTERS') {
+      const deterministic = this.deterministicForecastService.forecast(filled, safeHorizon)
+      const response = {
+        ...this.withMetadata(regionId, model, this.dateForecastPoints(deterministic.points)),
+        decomposition: deterministic.decomposition,
+        modelForecasts: deterministic.modelForecasts,
+        breakPoints: deterministic.breakPoints,
+        engineVersion: deterministic.engineVersion,
+        useLogTransform: deterministic.useLogTransform,
+        cvMASE: deterministic.cvMASE,
+        cvsMAPE: deterministic.cvsMAPE,
+        intervalCoverage: deterministic.intervalCoverage,
+      }
+      this.cache.set(cacheKey, { response, expiresAt: Date.now() + 24 * 60 * 60 * 1000 })
+      return response
+    }
+
+    const points = this.mlrForecast(regionId, trainingSeries, filled, safeHorizon)
     const response = this.withMetadata(regionId, model, this.dateForecastPoints(points))
     this.cache.set(cacheKey, { response, expiresAt: Date.now() + 24 * 60 * 60 * 1000 })
     return response
@@ -263,7 +295,7 @@ export class ForecastService {
         regionId,
         modelType: 'HOLT_WINTERS',
         trainedAt,
-        windowDesc: '2015-01..2025-12, last 12 months holdout',
+        windowDesc: '2015-01..2025-12, deterministic ensemble v2 holdout',
         ...this.holtWintersMetrics(regionId),
       },
       {
@@ -279,8 +311,7 @@ export class ForecastService {
   private holtWintersMetrics(regionId: string): ModelMetrics {
     const series = this.filledSeries(this.regionsService.getRawTrainingSeries(regionId))
     return this.metricsService.evaluate(series, (train) => {
-      const params = this.holtWintersService.optimizeParams(train)
-      return this.holtWintersService.forecast(train, params, 12).map((point) => point.point)
+      return this.deterministicForecastService.forecast(train, 12).points.map((point) => point.point)
     })
   }
 

@@ -4,6 +4,9 @@ import { Repository } from 'typeorm'
 import {
   HolidaySnapshotEntity,
   MacroSnapshotEntity,
+  RegionEntity,
+  TouristRecordEntity,
+  TrendsSnapshotEntity,
   WeatherSnapshotEntity,
 } from '../database/entities'
 import {
@@ -72,14 +75,34 @@ interface CacheEntry<T> {
   value: T
 }
 
+interface TourismDbPoint {
+  arrivals: number
+  nights: number | null
+  foreigners: number | null
+}
+
+interface TourismProfile {
+  base: number
+  seasonal: number[]
+  trendRate: number
+  postWarBase: number
+  postWarRecovery: number
+  trendInterestBase: number
+}
+
 @Injectable()
 export class RegionsService implements OnModuleInit {
   private readonly logger = new Logger(RegionsService.name)
   private readonly cache = new Map<string, CacheEntry<unknown>>()
   private readonly defaultFrom: YearMonth = { year: 2015, month: 1 }
   private readonly defaultTo: YearMonth = { year: 2025, month: 12 }
+  private readonly seedSource = 'seed:v2'
 
   // In-memory lookup tables populated from DB; keys: 'regionCode:year:month'
+  private dbTourism = new Map<string, TourismDbPoint>()
+  // keys: 'regionCode:year:month'
+  private dbTrends = new Map<string, TrendsPoint[]>()
+  // keys: 'regionCode:year:month'
   private dbWeather = new Map<string, WeatherPoint>()
   // key: 'year:month'
   private dbMacroUahUsd = new Map<string, number>()
@@ -87,6 +110,12 @@ export class RegionsService implements OnModuleInit {
   private dbHolidayMonths = new Set<string>()
 
   constructor(
+    @InjectRepository(RegionEntity)
+    private readonly regionRepo: Repository<RegionEntity>,
+    @InjectRepository(TouristRecordEntity)
+    private readonly touristRepo: Repository<TouristRecordEntity>,
+    @InjectRepository(TrendsSnapshotEntity)
+    private readonly trendsRepo: Repository<TrendsSnapshotEntity>,
     @InjectRepository(WeatherSnapshotEntity)
     private readonly weatherRepo: Repository<WeatherSnapshotEntity>,
     @InjectRepository(MacroSnapshotEntity)
@@ -96,14 +125,51 @@ export class RegionsService implements OnModuleInit {
   ) {}
 
   async onModuleInit(): Promise<void> {
+    await this.ensureSeedData()
     await Promise.all([
+      this.reloadTourismFromDb(),
+      this.reloadTrendsFromDb(),
       this.reloadWeatherFromDb(),
       this.reloadMacroFromDb(),
       this.reloadHolidaysFromDb(),
     ])
     this.logger.log(
-      `DB data loaded — weather=${this.dbWeather.size} macro=${this.dbMacroUahUsd.size} holidays=${this.dbHolidayMonths.size}`,
+      `DB data loaded — tourism=${this.dbTourism.size} trends=${this.dbTrends.size} weather=${this.dbWeather.size} macro=${this.dbMacroUahUsd.size} holidays=${this.dbHolidayMonths.size}`,
     )
+  }
+
+  async reloadTourismFromDb(): Promise<void> {
+    const rows = await this.touristRepo.find()
+    const next = new Map<string, TourismDbPoint>()
+    for (const row of rows) {
+      const d = new Date(row.date)
+      const year = d.getUTCFullYear()
+      const month = d.getUTCMonth() + 1
+      next.set(`${row.regionCode}:${year}:${month}`, {
+        arrivals: row.arrivals,
+        nights: row.nights,
+        foreigners: row.foreigners,
+      })
+    }
+    this.dbTourism = next
+  }
+
+  async reloadTrendsFromDb(): Promise<void> {
+    const rows = await this.trendsRepo.find({ where: { metric: 'tourism-demand' } })
+    const next = new Map<string, TrendsPoint[]>()
+    for (const row of rows) {
+      const d = new Date(row.snapshotDate)
+      const year = d.getUTCFullYear()
+      const month = d.getUTCMonth() + 1
+      const rawPoints = Array.isArray(row.jsonData.points) ? row.jsonData.points : []
+      const points = rawPoints
+        .map((point) => this.toTrendsPoint(point, year, month))
+        .filter((point): point is TrendsPoint => point !== null)
+      if (points.length > 0) {
+        next.set(`${row.regionCode}:${year}:${month}`, points)
+      }
+    }
+    this.dbTrends = next
   }
 
   async reloadWeatherFromDb(): Promise<void> {
@@ -274,16 +340,21 @@ export class RegionsService implements OnModuleInit {
       return { year, month, value: null, isMartialLawGap: true }
     }
 
-    const base = this.regionBase(regionId)
-    const yearsSince2015 = year - 2015
-    const trend = base + yearsSince2015 * base * 0.055
-    const seasonal = [0.74, 0.78, 0.88, 0.96, 1.1, 1.27, 1.45, 1.42, 1.16, 1.02, 0.9, 0.82][
-      month - 1
-    ]
-    const postWarAdjustment = year >= 2023 ? 0.78 + Math.min(0.24, (year - 2023) * 0.08) : 1
+    const dbPoint = this.dbTourism.get(`${regionId}:${year}:${month}`)
+    if (dbPoint) {
+      const value =
+        metric === 'nights'
+          ? dbPoint.nights
+          : metric === 'foreigners'
+            ? dbPoint.foreigners
+            : dbPoint.arrivals
+      return { year, month, value: value ?? null, isMartialLawGap: false }
+    }
+
+    const regionIndex = OBLASTS.findIndex((region) => region.id === regionId)
+    const value = this.syntheticTourismValue(regionIndex, regionId, year, month)
     const metricMultiplier = metric === 'nights' ? 2.55 : metric === 'foreigners' ? 0.18 : 1
-    const value = Math.round(trend * seasonal * postWarAdjustment * metricMultiplier)
-    return { year, month, value, isMartialLawGap: false }
+    return { year, month, value: Math.round(value * metricMultiplier), isMartialLawGap: false }
   }
 
   private weatherPoint(region: OblastMeta, year: number, month: number): WeatherPoint {
@@ -319,16 +390,10 @@ export class RegionsService implements OnModuleInit {
   }
 
   private trendsPoints(regionId: string, year: number, month: number): TrendsPoint[] {
-    const base = 35 + (this.regionBase(regionId) % 30)
-    const seasonal = [0.72, 0.75, 0.84, 0.92, 1.05, 1.24, 1.38, 1.34, 1.08, 0.98, 0.86, 0.8][
-      month - 1
-    ]
-    return [0, 1, 2, 3].map((week) => ({
-      year,
-      month,
-      weekStart: new Date(Date.UTC(year, month - 1, 1 + week * 7)).toISOString(),
-      value: Math.max(0, Math.min(100, Math.round(base * seasonal + week))),
-    }))
+    const dbPoints = this.dbTrends.get(`${regionId}:${year}:${month}`)
+    if (dbPoints) return dbPoints
+
+    return this.syntheticTrendPoints(regionId, year, month)
   }
 
   private range(from?: string, to?: string): { from: YearMonth; to: YearMonth } {
@@ -356,5 +421,211 @@ export class RegionsService implements OnModuleInit {
 
   private setCached(key: string, value: unknown): void {
     this.cache.set(key, { value, expiresAt: Date.now() + 24 * 60 * 60 * 1000 })
+  }
+
+  private async ensureSeedData(): Promise<void> {
+    await this.ensureRegionRows()
+
+    const [tourismCount, currentSeedCount, trendsCount, currentTrendSeed] = await Promise.all([
+      this.touristRepo.count(),
+      this.touristRepo.count({ where: { source: this.seedSource } }),
+      this.trendsRepo.count({ where: { metric: 'tourism-demand' } }),
+      this.trendsRepo.findOne({ where: { metric: 'tourism-demand' } }),
+    ])
+
+    if (tourismCount === 0) {
+      await this.seedTourismRows()
+    } else if (currentSeedCount === 0) {
+      await this.touristRepo.delete({ source: 'seed' })
+      if ((await this.touristRepo.count()) === 0) {
+        await this.seedTourismRows()
+      }
+    }
+    if (trendsCount === 0) {
+      await this.seedTrendRows()
+    } else if (currentTrendSeed?.jsonData.source !== this.seedSource) {
+      await this.trendsRepo.delete({ metric: 'tourism-demand' })
+      await this.seedTrendRows()
+    }
+  }
+
+  private async ensureRegionRows(): Promise<void> {
+    for (const [index, region] of OBLASTS.entries()) {
+      await this.regionRepo.upsert(
+        {
+          id: region.id,
+          code: region.id,
+          name: region.nameEn,
+          nameUk: region.nameUk,
+          area: this.syntheticArea(index),
+          population: this.syntheticPopulation(index),
+        },
+        { conflictPaths: ['id'], skipUpdateIfNoValuesChanged: true },
+      )
+    }
+  }
+
+  private async seedTourismRows(): Promise<void> {
+    const rows: TouristRecordEntity[] = []
+    for (const [regionIndex, region] of OBLASTS.entries()) {
+      for (const date of monthsBetween(this.defaultFrom, this.defaultTo)) {
+        if (isMartialLawGapMonth(date.year, date.month)) continue
+        const arrivals = this.syntheticTourismValue(regionIndex, region.id, date.year, date.month)
+        rows.push(
+          this.touristRepo.create({
+            regionCode: region.id,
+            date: new Date(Date.UTC(date.year, date.month - 1, 1)),
+            arrivals,
+            nights: Math.round(arrivals * 2.55),
+            foreigners: Math.round(arrivals * 0.18),
+            revenue: null,
+            source: this.seedSource,
+          }),
+        )
+      }
+    }
+    await this.touristRepo.save(rows, { chunk: 500 })
+    this.logger.log(`Seeded ${rows.length} tourism rows into tourist_records`)
+  }
+
+  private async seedTrendRows(): Promise<void> {
+    const rows: TrendsSnapshotEntity[] = []
+    for (const region of OBLASTS) {
+      for (const date of monthsBetween(this.defaultFrom, this.defaultTo)) {
+        rows.push(
+          this.trendsRepo.create({
+            regionCode: region.id,
+            metric: 'tourism-demand',
+            snapshotDate: new Date(Date.UTC(date.year, date.month - 1, 1)),
+            jsonData: {
+              points: this.syntheticTrendPoints(region.id, date.year, date.month),
+              source: this.seedSource,
+            },
+          }),
+        )
+      }
+    }
+    await this.trendsRepo.save(rows, { chunk: 500 })
+    this.logger.log(`Seeded ${rows.length} tourism trend rows into trends_snapshots`)
+  }
+
+  private syntheticTourismValue(
+    regionIndex: number,
+    regionId: string,
+    year: number,
+    month: number,
+  ): number {
+    const profile = this.tourismProfile(regionIndex, regionId)
+    const yearsSince2015 = year - 2015
+    const longRunTrend = 1 + yearsSince2015 * profile.trendRate
+    const postWarAdjustment =
+      year >= 2023
+        ? profile.postWarBase + Math.min(0.28, (year - 2023) * profile.postWarRecovery)
+        : 1
+    const localCycle = 1 + Math.sin((year - 2015) * 0.87 + regionIndex * 0.61) * 0.025
+    return Math.round(
+      profile.base * profile.seasonal[month - 1] * longRunTrend * postWarAdjustment * localCycle,
+    )
+  }
+
+  private syntheticTrendPoints(regionId: string, year: number, month: number): TrendsPoint[] {
+    const regionIndex = OBLASTS.findIndex((region) => region.id === regionId)
+    const profile = this.tourismProfile(regionIndex, regionId)
+    const seasonal = profile.seasonal[month - 1]
+    const base = profile.trendInterestBase + (year - 2015) * 0.45
+    return [0, 1, 2, 3].map((week) => ({
+      year,
+      month,
+      weekStart: new Date(Date.UTC(year, month - 1, 1 + week * 7)).toISOString(),
+      value: Math.max(
+        0,
+        Math.min(100, Math.round(base * (0.72 + seasonal * 0.36) + week * 1.5)),
+      ),
+    }))
+  }
+
+  private tourismProfile(regionIndex: number, regionId: string): TourismProfile {
+    const safeIndex = Math.max(0, regionIndex)
+    const base =
+      7800 +
+      (safeIndex + 1) * 570 +
+      (regionId === 'lviv' ? 8000 : 0) +
+      (regionId === 'kyiv-city' ? 10000 : 0)
+    const coastal = new Set(['odesa', 'mykolaiv', 'kherson'])
+    const carpathian = new Set(['zakarpattia', 'ivano-frankivsk', 'lviv', 'chernivtsi'])
+    const urbanBusiness = new Set(['kyiv-city', 'kyiv-oblast', 'dnipro', 'kharkiv'])
+    const frontLine = new Set(['donetsk', 'luhansk', 'kharkiv', 'kherson', 'zaporizhzhia'])
+    const westernRecovery = new Set([
+      'lviv',
+      'zakarpattia',
+      'ivano-frankivsk',
+      'chernivtsi',
+      'ternopil',
+      'rivne',
+      'volyn',
+    ])
+    const baseSeasonal = [0.74, 0.78, 0.88, 0.96, 1.1, 1.27, 1.45, 1.42, 1.16, 1.02, 0.9, 0.82]
+    const rawSeasonal = baseSeasonal.map((value, index) => {
+      const month = index + 1
+      let shaped = value
+      if (coastal.has(regionId)) {
+        shaped *= [6, 7, 8, 9].includes(month) ? 1.16 : [1, 2, 11, 12].includes(month) ? 0.9 : 0.98
+      }
+      if (carpathian.has(regionId)) {
+        shaped *= [1, 2, 12].includes(month) ? 1.18 : [7, 8].includes(month) ? 1.08 : 0.98
+      }
+      if (urbanBusiness.has(regionId)) {
+        shaped = 1 + (shaped - 1) * 0.62
+        shaped *= [3, 4, 10, 11].includes(month) ? 1.06 : 1
+      }
+      if (frontLine.has(regionId)) {
+        shaped *= [6, 7, 8].includes(month) ? 0.92 : [4, 5, 9].includes(month) ? 1.04 : 1
+      }
+      const localTexture = 1 + Math.sin((safeIndex + 2) * (month + 1) * 1.137) * 0.045
+      return shaped * localTexture
+    })
+    const seasonal = this.normalizeSeasonality(rawSeasonal)
+    const trendRate =
+      0.038 +
+      (safeIndex % 5) * 0.004 +
+      (westernRecovery.has(regionId) ? 0.01 : 0) -
+      (frontLine.has(regionId) ? 0.012 : 0)
+
+    return {
+      base,
+      seasonal,
+      trendRate,
+      postWarBase: frontLine.has(regionId) ? 0.58 : westernRecovery.has(regionId) ? 0.88 : 0.76,
+      postWarRecovery: frontLine.has(regionId) ? 0.045 : westernRecovery.has(regionId) ? 0.075 : 0.06,
+      trendInterestBase: 34 + (safeIndex % 7) * 4 + (westernRecovery.has(regionId) ? 8 : 0),
+    }
+  }
+
+  private normalizeSeasonality(values: number[]): number[] {
+    const mean = values.reduce((sum, value) => sum + value, 0) / values.length
+    return values.map((value) => value / mean)
+  }
+
+  private toTrendsPoint(value: unknown, fallbackYear: number, fallbackMonth: number): TrendsPoint | null {
+    if (typeof value !== 'object' || value === null) return null
+    const point = value as Partial<TrendsPoint>
+    if (!Number.isFinite(point.value)) return null
+    return {
+      year: Number.isFinite(point.year) ? Number(point.year) : fallbackYear,
+      month: Number.isFinite(point.month) ? Number(point.month) : fallbackMonth,
+      weekStart:
+        typeof point.weekStart === 'string'
+          ? point.weekStart
+          : new Date(Date.UTC(fallbackYear, fallbackMonth - 1, 1)).toISOString(),
+      value: Number(point.value),
+    }
+  }
+
+  private syntheticArea(index: number): number {
+    return 8000 + index * 650
+  }
+
+  private syntheticPopulation(index: number): number {
+    return 900_000 + index * 45_000
   }
 }

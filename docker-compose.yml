@@ -1,12 +1,12 @@
 services:
   postgres:
     image: postgres:16-alpine
+    # Host networking avoids Docker bridge/veth creation on systems where that kernel path is unavailable.
+    network_mode: host
     environment:
       POSTGRES_DB: flowtrip
       POSTGRES_USER: flowtrip
       POSTGRES_PASSWORD: flowtrip
-    ports:
-      - '5432:5432'
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -17,8 +17,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    ports:
-      - '6379:6379'
+    network_mode: host
     volumes:
       - redis_data:/data
     healthcheck:
@@ -31,6 +30,7 @@ services:
     build:
       context: .
       dockerfile: backend/Dockerfile
+      network: host
     depends_on:
       postgres:
         condition: service_healthy
@@ -39,14 +39,12 @@ services:
     env_file:
       - backend/.env
     environment:
-      DATABASE_URL: postgresql://flowtrip:flowtrip@postgres:5432/flowtrip
-      REDIS_URL: redis://redis:6379
-      ML_SERVICE_URL: http://host.docker.internal:8001
+      DATABASE_URL: postgresql://flowtrip:flowtrip@localhost:5432/flowtrip
+      REDIS_URL: redis://localhost:6379
+      ML_SERVICE_URL: http://localhost:8001
+      CORS_ORIGIN: http://localhost:5174
       TYPEORM_SYNCHRONIZE: 'true'
-    extra_hosts:
-      - 'host.docker.internal:host-gateway'
-    ports:
-      - '3001:3001'
+    network_mode: host
     volumes:
       - ./backend:/workspace/backend
       - ./shared:/workspace/shared
@@ -56,12 +54,13 @@ services:
     build:
       context: .
       dockerfile: frontend/Dockerfile
+      network: host
     depends_on:
       - backend
     environment:
-      VITE_API_PROXY_TARGET: http://backend:3001
-    ports:
-      - '5174:5173'
+      VITE_API_PROXY_TARGET: http://localhost:3001
+    network_mode: host
+    command: sh -c "npm run build -w shared && npm run dev -w frontend -- --host 0.0.0.0 --port 5174"
     volumes:
       - ./frontend:/workspace/frontend
       - ./shared:/workspace/shared
