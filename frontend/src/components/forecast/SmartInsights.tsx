@@ -32,7 +32,7 @@ export function SmartInsights({ insights, onExport }: SmartInsightsProps) {
         <div className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-50 text-amber-500 dark:bg-amber-500/15 dark:text-amber-300">
           <Lightbulb className="h-4 w-4" />
         </div>
-        <CardTitle>Smart Insights</CardTitle>
+        <CardTitle>Розумні висновки</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         {insights.map((insight) => (
@@ -54,7 +54,7 @@ export function SmartInsights({ insights, onExport }: SmartInsightsProps) {
 
         <Button className="mt-2 w-full" variant="outline" onClick={onExport}>
           <FileDown className="h-4 w-4" />
-          Export Summary Report
+          Експортувати підсумковий звіт
         </Button>
       </CardContent>
     </Card>

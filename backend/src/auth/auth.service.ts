@@ -29,14 +29,20 @@ export class AuthService {
     if (!user) return null
     if (!user.isActive) return null
     if (user.lockedUntil && user.lockedUntil.getTime() > Date.now()) {
-      throw new HttpException('Account locked. Try again later.', HttpStatus.TOO_MANY_REQUESTS)
+      throw new HttpException(
+        'Акаунт заблоковано. Спробуйте пізніше.',
+        HttpStatus.TOO_MANY_REQUESTS,
+      )
     }
 
     const isMatch = await bcrypt.compare(password, user.passwordHash)
     if (!isMatch) {
       const updated = await this.usersService.recordFailedLogin(user)
       if (updated.lockedUntil && updated.lockedUntil.getTime() > Date.now()) {
-        throw new HttpException('Account locked. Try again later.', HttpStatus.TOO_MANY_REQUESTS)
+        throw new HttpException(
+          'Акаунт заблоковано. Спробуйте пізніше.',
+          HttpStatus.TOO_MANY_REQUESTS,
+        )
       }
       return null
     }
@@ -49,7 +55,7 @@ export class AuthService {
     const email = dto.email.trim().toLowerCase()
     const existing = await this.usersService.findByEmail(email)
     if (existing) {
-      throw new ConflictException('Email already in use')
+      throw new ConflictException('Цей email уже використовується')
     }
     const passwordHash = await bcrypt.hash(dto.password, 12)
     const firstName = dto.firstName?.trim()
@@ -60,7 +66,7 @@ export class AuthService {
       email,
       firstName: firstName || null,
       lastName: lastName || null,
-      name: name || 'FlowTrip User',
+      name: name || 'Користувач FlowTrip',
       passwordHash,
       role: Role.VIEWER,
     })
@@ -76,14 +82,14 @@ export class AuthService {
     const tokenUserId = userId ?? payload.sub
     const user = await this.usersService.findById(tokenUserId)
     if (!user || !user.refreshToken) {
-      throw new UnauthorizedException('Access denied')
+      throw new UnauthorizedException('Доступ заборонено')
     }
     const tokenMatches = await bcrypt.compare(refreshToken, user.refreshToken)
     if (!tokenMatches) {
-      throw new UnauthorizedException('Access denied')
+      throw new UnauthorizedException('Доступ заборонено')
     }
     if (user.id !== tokenUserId) {
-      throw new UnauthorizedException('Access denied')
+      throw new UnauthorizedException('Доступ заборонено')
     }
     return this.issueTokens(user)
   }
@@ -107,7 +113,7 @@ export class AuthService {
     if (email && email !== user.email) {
       const existing = await this.usersService.findByEmail(email)
       if (existing && existing.id !== user.id) {
-        throw new ConflictException('Email already in use')
+        throw new ConflictException('Цей email уже використовується')
       }
     }
 
@@ -223,7 +229,7 @@ export class AuthService {
         ),
       })
     } catch {
-      throw new UnauthorizedException('Access denied')
+      throw new UnauthorizedException('Доступ заборонено')
     }
   }
 
@@ -238,16 +244,28 @@ export class AuthService {
       'test@tourcast.ua': {
         password: 'Valid1234!',
         role: Role.ANALYST,
-        name: 'TourCast Test Analyst',
+        name: 'Тестовий аналітик TourCast',
       },
-      'lockme@tourcast.ua': { password: 'Correct1!', role: Role.VIEWER, name: 'Lock Test User' },
-      'viewer@tourcast.ua': { password: 'Viewer123!', role: Role.VIEWER, name: 'TourCast Viewer' },
+      'lockme@tourcast.ua': {
+        password: 'Correct1!',
+        role: Role.VIEWER,
+        name: 'Тестовий користувач блокування',
+      },
+      'viewer@tourcast.ua': {
+        password: 'Viewer123!',
+        role: Role.VIEWER,
+        name: 'Переглядач TourCast',
+      },
       'analyst@tourcast.ua': {
         password: 'Analyst123!',
         role: Role.ANALYST,
-        name: 'TourCast Analyst',
+        name: 'Аналітик TourCast',
       },
-      'admin@tourcast.ua': { password: 'Admin123!', role: Role.ADMIN, name: 'TourCast Admin' },
+      'admin@tourcast.ua': {
+        password: 'Admin123!',
+        role: Role.ADMIN,
+        name: 'Адміністратор TourCast',
+      },
     }
     const known = knownUsers[email]
     if (!known) return null

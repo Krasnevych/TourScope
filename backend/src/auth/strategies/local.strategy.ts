@@ -13,7 +13,7 @@ export class LocalStrategy extends PassportStrategy(Strategy, 'local') {
   async validate(email: string, password: string): Promise<UserEntity> {
     const user = await this.authService.validateUser(email, password)
     if (!user) {
-      throw new UnauthorizedException('Invalid credentials')
+      throw new UnauthorizedException('Неправильний email або пароль')
     }
     return user
   }

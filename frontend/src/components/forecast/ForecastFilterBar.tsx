@@ -8,9 +8,9 @@ interface FilterOption {
 }
 
 const horizons = [
-  { label: '3 Months', value: '3' },
-  { label: '6 Months', value: '6' },
-  { label: '12 Months', value: '12' },
+  { label: '3 місяці', value: '3' },
+  { label: '6 місяців', value: '6' },
+  { label: '12 місяців', value: '12' },
 ] satisfies FilterOption[]
 
 interface FilterSelectProps {
@@ -71,14 +71,14 @@ export function FilterBar({
         <div className="grid gap-4 sm:grid-cols-2">
           <FilterSelect
             id="forecast-horizon"
-            label="Forecast Horizon"
+            label="Горизонт прогнозу"
             options={horizons}
             value={String(horizon)}
             onValueChange={(value) => onHorizonChange(Number(value))}
           />
           <FilterSelect
             id="target-region"
-            label="Target Region"
+            label="Цільовий регіон"
             disabled={disabled}
             options={regionOptions}
             value={regionId}
@@ -88,9 +88,9 @@ export function FilterBar({
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="flex h-10 w-full items-center justify-between gap-4 rounded-lg border border-app-border bg-app-surface-muted px-4 py-2 sm:w-auto">
-            <span className="text-sm font-medium text-app-foreground">Apply Seasonality</span>
+            <span className="text-sm font-medium text-app-foreground">Враховувати сезонність</span>
             <Switch
-              aria-label="Apply seasonality"
+              aria-label="Враховувати сезонність"
               checked={applySeasonality}
               onCheckedChange={onSeasonalityChange}
             />

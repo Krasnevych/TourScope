@@ -15,7 +15,13 @@ import {
 import { AppBrandLink, AppSidebar } from '../components/layout/AppSidebar'
 import { Card } from '../components/ui/card'
 import { FeedbackState, ReportsSkeleton } from '../components/ui/feedback'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../components/ui/select'
 import { cn } from '../lib/cn'
 import { useAppStore } from '../store/useAppStore'
 import { useAuthStore } from '../store/useAuthStore'
@@ -32,7 +38,7 @@ function normalizeText(value: string): string {
 }
 
 function getInitials(name?: string, email?: string): string {
-  const source = name?.trim() || email?.split('@')[0] || 'FlowTrip User'
+  const source = name?.trim() || email?.split('@')[0] || 'Користувач Tourscope'
   const parts = source.split(/\s+/).filter(Boolean)
 
   if (parts.length === 1) {
@@ -103,7 +109,7 @@ function reportTextContent(report: SavedReport): string {
   const rows = reportRowsForDownload(report)
 
   return [
-    'FlowTrip forecast report',
+    'Звіт прогнозу Tourscope',
     `Назва: ${report.title}`,
     `Регіон: ${report.regionName}`,
     `Період: ${report.period}`,
@@ -138,7 +144,7 @@ function reportCsvContent(report: SavedReport): string {
   const rows = reportRowsForDownload(report)
 
   return rowsToCsv([
-    ['FlowTrip forecast report'],
+    ['Звіт прогнозу Tourscope'],
     ['Назва', report.title],
     ['Регіон', report.regionName],
     ['Період', report.period],
@@ -183,7 +189,7 @@ function ThemeIconButton() {
 
   return (
     <button
-      aria-label="Toggle theme"
+      aria-label="Перемкнути тему"
       className="flex h-9 w-9 items-center justify-center rounded-lg text-app-muted transition-colors hover:bg-app-surface-muted hover:text-app-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
       type="button"
       onClick={() => setTheme(theme === 'dark' ? 'white' : 'dark')}
@@ -204,7 +210,7 @@ function ReportsHeader() {
             <AppBrandLink compact />
           </div>
           <nav
-            aria-label="Breadcrumb"
+            aria-label="Навігаційний шлях"
             className="flex min-w-0 items-center gap-2 text-sm font-medium text-app-muted"
           >
             <span className="truncate">Дашборд</span>
@@ -218,7 +224,7 @@ function ReportsHeader() {
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <ThemeIconButton />
           <button
-            aria-label="Notifications"
+            aria-label="Сповіщення"
             className="relative flex h-9 w-9 items-center justify-center rounded-lg text-app-muted transition-colors hover:bg-app-surface-muted hover:text-app-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
             type="button"
           >
@@ -311,8 +317,7 @@ export default function ReportsPage() {
     [reports],
   )
   const periodOptions = useMemo(
-    () =>
-      Array.from(new Set(reports.flatMap(reportYears))).sort((a, b) => Number(b) - Number(a)),
+    () => Array.from(new Set(reports.flatMap(reportYears))).sort((a, b) => Number(b) - Number(a)),
     [reports],
   )
   const filteredReports = useMemo(() => {
@@ -476,64 +481,67 @@ export default function ReportsPage() {
                 ) : (
                   <Card className="overflow-hidden rounded-[10px] shadow-none">
                     <div className="overflow-x-auto">
-                <table className="w-full min-w-[1040px] border-collapse text-left">
-                  <thead>
-                    <tr className="border-b border-app-border bg-app-surface-muted/50 text-xs font-extrabold uppercase tracking-normal text-app-muted">
-                      <th className="px-6 py-4">Назва звіту</th>
-                      <th className="px-6 py-4">Регіон</th>
-                      <th className="px-6 py-4">Період</th>
-                      <th className="px-6 py-4">Дата створення</th>
-                      <th className="px-6 py-4">Формат</th>
-                      <th className="px-6 py-4 text-right">Дії</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-app-border">
-                    {filteredReports.map((report) => (
-                      <tr key={report.id} className="bg-app-surface transition-colors hover:bg-app-surface-muted/55">
-                        <td className="px-6 py-4">
-                          <div className="flex min-w-0 items-center gap-3">
-                            <ReportIcon format={report.format} />
-                            <span className="min-w-0 truncate text-sm font-extrabold text-[#102145] dark:text-app-foreground">
-                              {report.title}
-                            </span>
-                          </div>
-                        </td>
-                        <td className="px-6 py-4">
-                          <RegionPill name={report.regionName} />
-                        </td>
-                        <td className="px-6 py-4 text-sm font-medium text-[#102145] dark:text-app-foreground">
-                          {report.period}
-                        </td>
-                        <td className="px-6 py-4 text-sm font-medium text-app-muted">
-                          {formatCreatedAt(report.createdAt)}
-                        </td>
-                        <td className="px-6 py-4">
-                          <FormatBadge format={report.format} />
-                        </td>
-                        <td className="px-6 py-4">
-                          <div className="flex justify-end gap-2">
-                            <button
-                              aria-label={`Завантажити ${report.title}`}
-                              className="flex h-9 w-9 items-center justify-center rounded-[7px] text-app-muted transition-colors hover:bg-app-surface-muted hover:text-app-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-                              type="button"
-                              onClick={() => handleDownload(report)}
+                      <table className="w-full min-w-[1040px] border-collapse text-left">
+                        <thead>
+                          <tr className="border-b border-app-border bg-app-surface-muted/50 text-xs font-extrabold uppercase tracking-normal text-app-muted">
+                            <th className="px-6 py-4">Назва звіту</th>
+                            <th className="px-6 py-4">Регіон</th>
+                            <th className="px-6 py-4">Період</th>
+                            <th className="px-6 py-4">Дата створення</th>
+                            <th className="px-6 py-4">Формат</th>
+                            <th className="px-6 py-4 text-right">Дії</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-app-border">
+                          {filteredReports.map((report) => (
+                            <tr
+                              key={report.id}
+                              className="bg-app-surface transition-colors hover:bg-app-surface-muted/55"
                             >
-                              <Download className="h-4 w-4" strokeWidth={2.25} />
-                            </button>
-                            <button
-                              aria-label={`Видалити ${report.title}`}
-                              className="flex h-9 w-9 items-center justify-center rounded-[7px] text-app-muted transition-colors hover:bg-red-50 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 dark:hover:bg-red-500/10"
-                              type="button"
-                              onClick={() => void confirmDelete(report)}
-                            >
-                              <Trash2 className="h-4 w-4" strokeWidth={2.25} />
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                              <td className="px-6 py-4">
+                                <div className="flex min-w-0 items-center gap-3">
+                                  <ReportIcon format={report.format} />
+                                  <span className="min-w-0 truncate text-sm font-extrabold text-[#102145] dark:text-app-foreground">
+                                    {report.title}
+                                  </span>
+                                </div>
+                              </td>
+                              <td className="px-6 py-4">
+                                <RegionPill name={report.regionName} />
+                              </td>
+                              <td className="px-6 py-4 text-sm font-medium text-[#102145] dark:text-app-foreground">
+                                {report.period}
+                              </td>
+                              <td className="px-6 py-4 text-sm font-medium text-app-muted">
+                                {formatCreatedAt(report.createdAt)}
+                              </td>
+                              <td className="px-6 py-4">
+                                <FormatBadge format={report.format} />
+                              </td>
+                              <td className="px-6 py-4">
+                                <div className="flex justify-end gap-2">
+                                  <button
+                                    aria-label={`Завантажити ${report.title}`}
+                                    className="flex h-9 w-9 items-center justify-center rounded-[7px] text-app-muted transition-colors hover:bg-app-surface-muted hover:text-app-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                                    type="button"
+                                    onClick={() => handleDownload(report)}
+                                  >
+                                    <Download className="h-4 w-4" strokeWidth={2.25} />
+                                  </button>
+                                  <button
+                                    aria-label={`Видалити ${report.title}`}
+                                    className="flex h-9 w-9 items-center justify-center rounded-[7px] text-app-muted transition-colors hover:bg-red-50 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 dark:hover:bg-red-500/10"
+                                    type="button"
+                                    onClick={() => void confirmDelete(report)}
+                                  >
+                                    <Trash2 className="h-4 w-4" strokeWidth={2.25} />
+                                  </button>
+                                </div>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
                     </div>
                   </Card>
                 )}

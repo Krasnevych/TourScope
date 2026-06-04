@@ -1,11 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
-import {
-  Bell,
-  ChevronDown,
-  ImageUp,
-  ShieldAlert,
-  UserRoundCog,
-} from 'lucide-react'
+import { Bell, ChevronDown, ImageUp, ShieldAlert, UserRoundCog } from 'lucide-react'
 import { AppBrandLink, AppSidebar } from '../components/layout/AppSidebar'
 import { Button } from '../components/ui/button'
 import { Card } from '../components/ui/card'
@@ -31,17 +25,23 @@ function splitName(name?: string) {
   const parts = name?.trim().split(/\s+/).filter(Boolean) ?? []
 
   return {
-    firstName: parts[0] ?? 'Ivan',
-    lastName: parts.length > 1 ? parts.slice(1).join(' ') : 'Franko',
+    firstName: parts[0] ?? 'Іван',
+    lastName: parts.length > 1 ? parts.slice(1).join(' ') : 'Франко',
   }
 }
 
 function formatRole(role?: string): string {
-  return (role ?? 'VIEWER').toLowerCase().replace(/^\w/, (letter) => letter.toUpperCase())
+  const roles: Record<string, string> = {
+    ADMIN: 'Адміністратор',
+    ANALYST: 'Аналітик',
+    VIEWER: 'Переглядач',
+  }
+
+  return roles[role ?? 'VIEWER'] ?? 'Користувач'
 }
 
 function getInitials(name?: string, email?: string): string {
-  const source = name?.trim() || email?.split('@')[0] || 'FlowTrip User'
+  const source = name?.trim() || email?.split('@')[0] || 'Користувач Tourscope'
   const parts = source.split(/\s+/).filter(Boolean)
 
   if (parts.length === 1) {
@@ -63,7 +63,7 @@ function resizeAvatar(file: File): Promise<string> {
 
       if (!context) {
         URL.revokeObjectURL(objectUrl)
-        reject(new Error('Canvas is unavailable.'))
+        reject(new Error('Полотно недоступне.'))
         return
       }
 
@@ -80,7 +80,7 @@ function resizeAvatar(file: File): Promise<string> {
 
     image.onerror = () => {
       URL.revokeObjectURL(objectUrl)
-      reject(new Error('Image could not be loaded.'))
+      reject(new Error('Зображення не вдалося завантажити.'))
     }
 
     image.src = objectUrl
@@ -90,14 +90,14 @@ function resizeAvatar(file: File): Promise<string> {
 function HeaderProfile() {
   const user = useAuthStore((state) => state.user)
   const initials = useMemo(() => getInitials(user?.name, user?.email), [user?.email, user?.name])
-  const displayName = user?.name ?? 'FlowTrip User'
+  const displayName = user?.name ?? 'Користувач Tourscope'
   const displayRole = formatRole(user?.role)
   const avatarSrc = user?.avatarUrl
 
   return (
     <div className="hidden items-center gap-4 sm:flex">
       <button
-        aria-label="Notifications"
+        aria-label="Сповіщення"
         className="relative flex h-10 w-10 items-center justify-center rounded-lg text-app-muted transition-colors hover:bg-app-surface-muted hover:text-app-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
         type="button"
       >
@@ -132,10 +132,10 @@ function SettingsHeader() {
             <AppBrandLink />
           </div>
           <h1 className="truncate text-xl font-bold tracking-normal text-app-foreground">
-            Settings
+            Налаштування
           </h1>
           <p className="mt-1 hidden text-sm text-app-muted sm:block">
-            Manage your profile and workspace preferences
+            Керуйте профілем і налаштуваннями робочого простору
           </p>
         </div>
 
@@ -170,7 +170,7 @@ function SettingsContent() {
       firstName: user?.firstName ?? firstName,
       lastName: user?.lastName ?? lastName,
       email: user?.email ?? 'ivan.franko@flowtrip.local',
-      title: user?.title ?? 'Hotel Manager',
+      title: user?.title ?? 'Менеджер готелю',
     }
   }, [user?.email, user?.firstName, user?.lastName, user?.name, user?.title])
   const [profile, setProfile] = useState<ProfileFormState>(initialProfile)
@@ -197,27 +197,27 @@ function SettingsContent() {
     const nextErrors: ProfileFieldErrors = {}
 
     if (profile.firstName.trim().length < 2) {
-      nextErrors.firstName = 'First name should contain at least 2 characters.'
+      nextErrors.firstName = 'Ім’я має містити щонайменше 2 символи.'
     }
 
     if (profile.lastName.trim().length < 2) {
-      nextErrors.lastName = 'Last name should contain at least 2 characters.'
+      nextErrors.lastName = 'Прізвище має містити щонайменше 2 символи.'
     }
 
     if (!isValidEmail(profile.email.trim())) {
-      nextErrors.email = 'Enter a valid email address.'
+      nextErrors.email = 'Введіть коректну адресу електронної пошти.'
     }
 
     if (profile.title.trim().length < 2) {
-      nextErrors.title = 'Job title should contain at least 2 characters.'
+      nextErrors.title = 'Посада має містити щонайменше 2 символи.'
     }
 
     setFieldErrors(nextErrors)
 
     if (Object.keys(nextErrors).length > 0) {
       showToast({
-        message: 'Please fix the highlighted fields before saving.',
-        title: 'Validation error',
+        message: 'Виправте виділені поля перед збереженням.',
+        title: 'Помилка перевірки',
         tone: 'error',
       })
       return false
@@ -242,14 +242,14 @@ function SettingsContent() {
         title: profile.title.trim(),
       })
       showToast({
-        message: 'Profile settings were saved.',
-        title: 'Success',
+        message: 'Налаштування профілю збережено.',
+        title: 'Успіх',
         tone: 'success',
       })
     } catch {
       showToast({
-        message: 'Profile settings could not be saved. Please try again.',
-        title: 'Something went wrong',
+        message: 'Не вдалося зберегти налаштування профілю. Спробуйте ще раз.',
+        title: 'Щось пішло не так',
         tone: 'error',
       })
     } finally {
@@ -262,8 +262,8 @@ function SettingsContent() {
 
     if (!file.type.startsWith('image/')) {
       showToast({
-        message: 'Please choose an image file.',
-        title: 'Invalid file',
+        message: 'Виберіть файл зображення.',
+        title: 'Некоректний файл',
         tone: 'error',
       })
       return
@@ -271,8 +271,8 @@ function SettingsContent() {
 
     if (file.size > 2 * 1024 * 1024) {
       showToast({
-        message: 'Maximum file size is 2MB.',
-        title: 'File is too large',
+        message: 'Максимальний розмір файлу - 2 МБ.',
+        title: 'Файл завеликий',
         tone: 'error',
       })
       return
@@ -285,14 +285,14 @@ function SettingsContent() {
       setAvatarPreview(avatarDataUrl)
       await updateProfile({ avatarUrl: avatarDataUrl })
       showToast({
-        message: 'Account photo was updated.',
-        title: 'Success',
+        message: 'Фото акаунта оновлено.',
+        title: 'Успіх',
         tone: 'success',
       })
     } catch {
       showToast({
-        message: 'Account photo could not be updated. Please try another image.',
-        title: 'Something went wrong',
+        message: 'Не вдалося оновити фото акаунта. Спробуйте інше зображення.',
+        title: 'Щось пішло не так',
         tone: 'error',
       })
     } finally {
@@ -312,7 +312,7 @@ function SettingsContent() {
               <div className="relative">
                 {avatarPreview ? (
                   <img
-                    alt="Profile"
+                    alt="Профіль"
                     className="h-24 w-24 rounded-full border border-app-border object-cover shadow-[0_14px_30px_rgba(15,23,42,0.14)]"
                     src={avatarPreview}
                   />
@@ -341,10 +341,10 @@ function SettingsContent() {
                 type="button"
                 onClick={() => photoInputRef.current?.click()}
               >
-                {isPhotoSaving ? 'Uploading...' : 'Change photo'}
+                {isPhotoSaving ? 'Завантаження...' : 'Змінити фото'}
               </Button>
               <p className="mt-4 max-w-[210px] text-xs leading-5 text-app-muted">
-                Recommended size: 400x400px. Maximum file size: 2MB.
+                Рекомендований розмір: 400x400 px. Максимальний розмір файлу: 2 МБ.
               </p>
             </div>
 
@@ -354,7 +354,7 @@ function SettingsContent() {
                   <UserRoundCog className="h-5 w-5" strokeWidth={2.25} />
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-app-foreground">Account role</p>
+                  <p className="truncate text-sm font-semibold text-app-foreground">Роль акаунта</p>
                   <p className="truncate text-xs font-medium text-app-muted">
                     {formatRole(user?.role)}
                   </p>
@@ -370,17 +370,17 @@ function SettingsContent() {
             <div className="flex flex-col gap-4 border-b border-app-border pb-6 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <h2 className="text-xl font-bold tracking-normal text-app-foreground">
-                  Personal information
+                  Особиста інформація
                 </h2>
                 <p className="mt-2 text-sm text-app-muted">
-                  Keep your account details aligned with your hotel analytics workspace.
+                  Оновлюйте дані акаунта для роботи з аналітичним простором готелю.
                 </p>
               </div>
             </div>
 
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
               <FieldLabel htmlFor={firstNameId}>
-                First name
+                Ім’я
                 <input
                   aria-invalid={Boolean(fieldErrors.firstName)}
                   className={cn(
@@ -401,7 +401,7 @@ function SettingsContent() {
               </FieldLabel>
 
               <FieldLabel htmlFor={lastNameId}>
-                Last name
+                Прізвище
                 <input
                   aria-invalid={Boolean(fieldErrors.lastName)}
                   className={cn(
@@ -424,10 +424,10 @@ function SettingsContent() {
 
             <FieldLabel htmlFor={emailId}>
               <span className="mt-5 flex items-center justify-between gap-3">
-                Email
+                Електронна пошта
                 <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
                   <ShieldAlert className="h-3.5 w-3.5" strokeWidth={2.2} />
-                  Verify email
+                  Підтвердити email
                 </span>
               </span>
               <input
@@ -451,7 +451,7 @@ function SettingsContent() {
             </FieldLabel>
 
             <FieldLabel htmlFor={titleId}>
-              <span className="mt-5">Job title</span>
+              <span className="mt-5">Посада</span>
               <input
                 aria-invalid={Boolean(fieldErrors.title)}
                 className={cn(
@@ -477,7 +477,7 @@ function SettingsContent() {
                 disabled={isSaving}
                 type="submit"
               >
-                {isSaving ? 'Saving...' : 'Save changes'}
+                {isSaving ? 'Збереження...' : 'Зберегти зміни'}
               </Button>
             </div>
           </form>

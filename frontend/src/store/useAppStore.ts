@@ -48,7 +48,7 @@ function getInitialTheme(): ThemeMode {
 
 function readStoredDateRange(): DateRange {
   if (typeof window === 'undefined') {
-    return { start: '2025-01', end: '2025-12' }
+    return { start: '2015-01', end: '2024-12' }
   }
 
   try {
@@ -61,7 +61,7 @@ function readStoredDateRange(): DateRange {
     // Ignore malformed local preference data.
   }
 
-  return { start: '2025-01', end: '2025-12' }
+  return { start: '2015-01', end: '2024-12' }
 }
 
 function persistLocalPreferences(preferences: UserPreferences): void {

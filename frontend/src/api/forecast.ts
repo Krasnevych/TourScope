@@ -40,6 +40,20 @@ export async function getArrivals(
   return data
 }
 
+export async function getNights(
+  regionId: string,
+  from: string,
+  to: string,
+): Promise<DateRangeEnvelope<TimeSeriesPoint[]>> {
+  const { data } = await apiClient.get<DateRangeEnvelope<TimeSeriesPoint[]>>(
+    `/regions/${regionId}/nights`,
+    {
+      params: { from, to },
+    },
+  )
+  return data
+}
+
 export async function getForecast(
   regionId: string,
   horizon: number,

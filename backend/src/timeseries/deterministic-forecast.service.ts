@@ -138,11 +138,11 @@ export class DeterministicForecastService {
   private readonly tcDelta = 0.7
 
   forecast(history: number[], horizon: number): DeterministicForecastResult {
-    const safeHorizon = Math.max(1, Math.min(12, Math.floor(horizon)))
+    const safeHorizon = Math.max(1, Math.min(60, Math.floor(horizon)))
     const cleanHistory = history.map((value) => (Number.isFinite(value) ? Math.max(0, value) : NaN))
     const core = this.fitCore(cleanHistory, safeHorizon)
     const cv = this.rollingOriginResiduals(cleanHistory, safeHorizon)
-    const intervals = this.empiricalIntervals(core.final, cv.residuals)
+    const intervals = this.empiricalIntervals(core.final, cv.residuals, cleanHistory)
     const coverage = this.coverage(cv.actuals, cv.forecasts, cv.lowers, cv.uppers)
 
     return {
@@ -263,7 +263,10 @@ export class DeterministicForecastService {
           .map((seasonalIndex) => values[seasonalIndex])
         const seasonalMedian = seasonal.length > 0 ? this.median(seasonal) : linear
         values[index] = linear + 0.5 * (seasonalMedian - linear)
-      } else if (index + this.period < values.length && Number.isFinite(values[index + this.period])) {
+      } else if (
+        index + this.period < values.length &&
+        Number.isFinite(values[index + this.period])
+      ) {
         values[index] = values[index + this.period]
       } else if (index - this.period >= 0 && Number.isFinite(values[index - this.period])) {
         values[index] = values[index - this.period]
@@ -290,7 +293,9 @@ export class DeterministicForecastService {
     const firstBreak = breakIndices[0] ?? z.length
     const baselineEnd = Math.max(this.period, firstBreak)
     const baselines = Array.from({ length: this.period }, (_, monthIndex) => {
-      const values = z.filter((_, index) => index < baselineEnd && index % this.period === monthIndex)
+      const values = z.filter(
+        (_, index) => index < baselineEnd && index % this.period === monthIndex,
+      )
       return values.length > 0 ? this.mean(values) : this.mean(z)
     })
     const residuals = z.map((value, index) => value - baselines[index % this.period])
@@ -455,7 +460,12 @@ export class DeterministicForecastService {
       if (Math.max(...values.map(Math.abs)) < 1e-10) continue
       let collinear = false
       for (const keptColumn of kept) {
-        const correlation = Math.abs(this.correlation(values, rows.map((row) => row[keptColumn])))
+        const correlation = Math.abs(
+          this.correlation(
+            values,
+            rows.map((row) => row[keptColumn]),
+          ),
+        )
         if (correlation > 0.999) {
           collinear = true
           break
@@ -523,7 +533,10 @@ export class DeterministicForecastService {
     )
   }
 
-  private runDampedHW(z: number[], params: HWParams): { state: Omit<HWState, 'params'>; errors: number[] } {
+  private runDampedHW(
+    z: number[],
+    params: HWParams,
+  ): { state: Omit<HWState, 'params'>; errors: number[] } {
     const m = this.period
     const firstMean = this.mean(z.slice(0, m))
     const secondMean = this.mean(z.slice(m, 2 * m))
@@ -539,7 +552,8 @@ export class DeterministicForecastService {
       const predicted = level + params.phi * trend + seasonal
       errors[index] = z[index] - predicted
       const previousLevel = level
-      level = params.alpha * (z[index] - seasonal) + (1 - params.alpha) * (level + params.phi * trend)
+      level =
+        params.alpha * (z[index] - seasonal) + (1 - params.alpha) * (level + params.phi * trend)
       trend = params.beta * (level - previousLevel) + (1 - params.beta) * params.phi * trend
       seasonals[index] =
         params.gamma * (z[index] - previousLevel - params.phi * trend) +
@@ -561,7 +575,11 @@ export class DeterministicForecastService {
     })
   }
 
-  private imputeShocksForHW(z: number[], breakIndices: number[], outlierFlags: boolean[]): number[] {
+  private imputeShocksForHW(
+    z: number[],
+    breakIndices: number[],
+    outlierFlags: boolean[],
+  ): number[] {
     return z.map((value, index) => {
       if (!this.isHwImputedIndex(index, breakIndices, outlierFlags)) return value
       const previous = index - this.period >= 0 ? z[index - this.period] : NaN
@@ -573,12 +591,24 @@ export class DeterministicForecastService {
     })
   }
 
-  private hwImputedMask(length: number, breakIndices: number[], outlierFlags: boolean[]): boolean[] {
-    return Array.from({ length }, (_, index) => this.isHwImputedIndex(index, breakIndices, outlierFlags))
+  private hwImputedMask(
+    length: number,
+    breakIndices: number[],
+    outlierFlags: boolean[],
+  ): boolean[] {
+    return Array.from({ length }, (_, index) =>
+      this.isHwImputedIndex(index, breakIndices, outlierFlags),
+    )
   }
 
-  private isHwImputedIndex(index: number, breakIndices: number[], outlierFlags: boolean[]): boolean {
-    return outlierFlags[index] || breakIndices.some((breakIndex) => Math.abs(index - breakIndex) <= 2)
+  private isHwImputedIndex(
+    index: number,
+    breakIndices: number[],
+    outlierFlags: boolean[],
+  ): boolean {
+    return (
+      outlierFlags[index] || breakIndices.some((breakIndex) => Math.abs(index - breakIndex) <= 2)
+    )
   }
 
   private robustSTL(z: number[]): STLResult {
@@ -645,11 +675,17 @@ export class DeterministicForecastService {
     }
   }
 
-  private forecastSTL(stl: STLResult, horizon: number): { forecast: number[]; trend: number[]; seasonal: number[] } {
+  private forecastSTL(
+    stl: STLResult,
+    horizon: number,
+  ): { forecast: number[]; trend: number[]; seasonal: number[] } {
     const last = stl.trend.slice(-24)
     const x = last.map((_, index) => stl.trend.length - last.length + index)
     const line = this.theilSen(x, last)
-    const trend = Array.from({ length: horizon }, (_, index) => line.intercept + line.slope * (stl.trend.length + index))
+    const trend = Array.from(
+      { length: horizon },
+      (_, index) => line.intercept + line.slope * (stl.trend.length + index),
+    )
     const seasonal = Array.from({ length: horizon }, (_, index) => {
       const seasonalIndex = stl.seasonal.length - this.period + (index % this.period)
       return stl.seasonal[seasonalIndex] ?? 0
@@ -657,7 +693,11 @@ export class DeterministicForecastService {
     return { forecast: trend.map((value, index) => value + seasonal[index]), trend, seasonal }
   }
 
-  private combineForecasts(a: number[], b: number[], c: number[]): { forecast: number[]; methods: CombinationMethod[] } {
+  private combineForecasts(
+    a: number[],
+    b: number[],
+    c: number[],
+  ): { forecast: number[]; methods: CombinationMethod[] } {
     const forecast: number[] = []
     const methods: CombinationMethod[] = []
     for (let index = 0; index < a.length; index += 1) {
@@ -714,9 +754,18 @@ export class DeterministicForecastService {
   private empiricalIntervals(
     forecast: number[],
     residualsByHorizon: Record<number, number[]>,
+    history: number[],
   ): { lower80: number[]; upper80: number[]; lower95: number[]; upper95: number[] } {
     const all = Object.values(residualsByHorizon).flat()
-    const fallbackSigma = Math.max(1, this.stdev(all))
+    const finiteHistory = history.filter(Number.isFinite)
+    const naiveResiduals = finiteHistory
+      .slice(1)
+      .map((value, index) => value - finiteHistory[index])
+    const shortSeriesSigma = Math.min(
+      this.stdev(naiveResiduals),
+      this.median(finiteHistory.map((value) => Math.abs(value))) * 0.05,
+    )
+    const fallbackSigma = Math.max(1, all.length > 0 ? this.stdev(all) : shortSeriesSigma)
     const lower80: number[] = []
     const upper80: number[] = []
     const lower95: number[] = []
@@ -728,10 +777,18 @@ export class DeterministicForecastService {
       const h = index + 1
       const residuals = residualsByHorizon[h] ?? []
       const enough = residuals.length >= 6
-      const lo80 = enough ? point + this.quantile(residuals, 0.1) : point - 1.645 * fallbackSigma * Math.sqrt(h)
-      const hi80 = enough ? point + this.quantile(residuals, 0.9) : point + 1.645 * fallbackSigma * Math.sqrt(h)
-      const lo95 = enough ? point + this.quantile(residuals, 0.025) : point - 1.96 * fallbackSigma * Math.sqrt(h)
-      const hi95 = enough ? point + this.quantile(residuals, 0.975) : point + 1.96 * fallbackSigma * Math.sqrt(h)
+      const lo80 = enough
+        ? point + this.quantile(residuals, 0.1)
+        : point - 1.645 * fallbackSigma * Math.sqrt(h)
+      const hi80 = enough
+        ? point + this.quantile(residuals, 0.9)
+        : point + 1.645 * fallbackSigma * Math.sqrt(h)
+      const lo95 = enough
+        ? point + this.quantile(residuals, 0.025)
+        : point - 1.96 * fallbackSigma * Math.sqrt(h)
+      const hi95 = enough
+        ? point + this.quantile(residuals, 0.975)
+        : point + 1.96 * fallbackSigma * Math.sqrt(h)
       minHalf80 = Math.max(minHalf80, (hi80 - lo80) / 2)
       minHalf95 = Math.max(minHalf95, (hi95 - lo95) / 2, minHalf80)
       lower80.push(point - minHalf80)
@@ -773,8 +830,12 @@ export class DeterministicForecastService {
 
     return {
       trend: input.stl.trend.map((value) => this.backTransform(value, input.useLogTransform)),
-      seasonal: input.stl.seasonal.map((value) => this.backTransformComponent(value, input.useLogTransform)),
-      remainder: input.stl.remainder.map((value) => this.backTransformComponent(value, input.useLogTransform)),
+      seasonal: input.stl.seasonal.map((value) =>
+        this.backTransformComponent(value, input.useLogTransform),
+      ),
+      remainder: input.stl.remainder.map((value) =>
+        this.backTransformComponent(value, input.useLogTransform),
+      ),
       seasonalIndices,
       trendSlope,
       trendSlopeOriginalUnits,
@@ -791,10 +852,19 @@ export class DeterministicForecastService {
       exogenousFx: {},
       forecastAttribution: input.zEnsemble.map((value, index) => ({
         h: index + 1,
-        trendComponent: this.backTransform(input.zTrendForecast[index] ?? value, input.useLogTransform),
-        seasonalComponent: this.backTransformComponent(input.zSeasonalForecast[index] ?? 0, input.useLogTransform),
+        trendComponent: this.backTransform(
+          input.zTrendForecast[index] ?? value,
+          input.useLogTransform,
+        ),
+        seasonalComponent: this.backTransformComponent(
+          input.zSeasonalForecast[index] ?? 0,
+          input.useLogTransform,
+        ),
         exogenousTotal: 0,
-        breakAdjustmentTotal: this.backTransformComponent(input.breakAdjustments[index] ?? 0, input.useLogTransform),
+        breakAdjustmentTotal: this.backTransformComponent(
+          input.breakAdjustments[index] ?? 0,
+          input.useLogTransform,
+        ),
         ensembleMean: this.backTransform(value, input.useLogTransform),
         modelA: this.backTransform(input.zModelA[index], input.useLogTransform),
         modelB: this.backTransform(input.zModelB[index], input.useLogTransform),
@@ -827,7 +897,11 @@ export class DeterministicForecastService {
     )
     const seasonalMean = this.mean(seasonalByMonth)
     const seasonal = z.map((_, index) => seasonalByMonth[index % this.period] - seasonalMean)
-    return { trend, seasonal, remainder: z.map((value, index) => value - trend[index] - seasonal[index]) }
+    return {
+      trend,
+      seasonal,
+      remainder: z.map((value, index) => value - trend[index] - seasonal[index]),
+    }
   }
 
   private seasonalNaiveCore(z: number[], horizon: number, useLogTransform: boolean): CoreForecast {
@@ -904,7 +978,13 @@ export class DeterministicForecastService {
     return x.map((x0) => this.loessPoint(x, y, weights, x0, safeQ))
   }
 
-  private loessPoint(x: number[], y: number[], robustWeights: number[], x0: number, q: number): number {
+  private loessPoint(
+    x: number[],
+    y: number[],
+    robustWeights: number[],
+    x0: number,
+    q: number,
+  ): number {
     const neighbors = x
       .map((xi, index) => ({ index, distance: Math.abs(xi - x0) }))
       .sort((a, b) => a.distance - b.distance)
@@ -947,7 +1027,11 @@ export class DeterministicForecastService {
     return { slope, intercept: this.median(y) - slope * this.median(x) }
   }
 
-  private goldenSection(lower: number, upper: number, fn: (value: number) => number): { x: number; fx: number } {
+  private goldenSection(
+    lower: number,
+    upper: number,
+    fn: (value: number) => number,
+  ): { x: number; fx: number } {
     const gr = (Math.sqrt(5) - 1) / 2
     let a = lower
     let b = upper
@@ -1011,7 +1095,10 @@ export class DeterministicForecastService {
   }
 
   private aicc(residuals: number[], p: number, n: number): number {
-    const rss = Math.max(1e-12, residuals.reduce((sum, value) => sum + value ** 2, 0))
+    const rss = Math.max(
+      1e-12,
+      residuals.reduce((sum, value) => sum + value ** 2, 0),
+    )
     const denominator = n - p - 2
     const correction = denominator > 0 ? (2 * (p + 1) * (p + 2)) / denominator : 0
     return n * Math.log(rss / n) + 2 * (p + 1) + correction
@@ -1027,7 +1114,9 @@ export class DeterministicForecastService {
 
   private maseFromResiduals(actual: number[], predicted: number[], history: number[]): number {
     if (actual.length === 0) return 0
-    const mae = actual.reduce((sum, value, index) => sum + Math.abs(value - predicted[index]), 0) / actual.length
+    const mae =
+      actual.reduce((sum, value, index) => sum + Math.abs(value - predicted[index]), 0) /
+      actual.length
     const seasonalErrors = history
       .slice(this.period)
       .map((value, index) => Math.abs(value - history[index]))
@@ -1039,23 +1128,35 @@ export class DeterministicForecastService {
   private smape(actual: number[], predicted: number[]): number {
     if (actual.length === 0) return 0
     return (
-      (actual.reduce((sum, value, index) => {
+      actual.reduce((sum, value, index) => {
         const denominator = Math.abs(value) + Math.abs(predicted[index])
-        return denominator <= 1e-9 ? sum : sum + (200 * Math.abs(value - predicted[index])) / denominator
-      }, 0) /
-        actual.length)
+        return denominator <= 1e-9
+          ? sum
+          : sum + (200 * Math.abs(value - predicted[index])) / denominator
+      }, 0) / actual.length
     )
   }
 
-  private coverage(actual: number[], _predicted: number[], lower: number[], upper: number[]): number {
+  private coverage(
+    actual: number[],
+    _predicted: number[],
+    lower: number[],
+    upper: number[],
+  ): number {
     if (actual.length === 0 || _predicted.length === 0) return 0
-    const covered = actual.filter((value, index) => value >= lower[index] && value <= upper[index]).length
+    const covered = actual.filter(
+      (value, index) => value >= lower[index] && value <= upper[index],
+    ).length
     return (covered / actual.length) * 100
   }
 
   private monthLabel(index: number): string {
     const date = new Date(Date.UTC(2015, index, 1))
-    return new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(date)
+    return new Intl.DateTimeFormat('en-US', {
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(date)
   }
 
   private robustSigma(values: number[]): number {
@@ -1086,7 +1187,9 @@ export class DeterministicForecastService {
   private stdev(values: number[]): number {
     if (values.length < 2) return 0
     const mean = this.mean(values)
-    return Math.sqrt(values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / (values.length - 1))
+    return Math.sqrt(
+      values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / (values.length - 1),
+    )
   }
 
   private correlation(a: number[], b: number[]): number {

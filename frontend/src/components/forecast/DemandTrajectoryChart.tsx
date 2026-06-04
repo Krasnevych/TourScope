@@ -224,7 +224,7 @@ export function DemandTrajectoryChart({
                 {forecastStartMonth ? (
                   <ReferenceLine
                     label={{
-                      value: 'Сьогодні',
+                      value: 'Початок прогнозу',
                       position: 'top',
                       fill: chartColor('--color-chart-axis'),
                       fontSize: 12,

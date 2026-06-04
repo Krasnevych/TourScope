@@ -107,7 +107,7 @@ export class ForecastService {
       throw new NotFoundException(`Model ${model} not found`)
     }
     this.regionsService.findOne(regionId)
-    const safeHorizon = Math.max(1, Math.min(12, horizon))
+    const safeHorizon = Math.max(1, Math.min(60, horizon))
     const cacheKey = `${regionId}:${model}:${safeHorizon}`
     const cached = this.cache.get(cacheKey)
     if (cached && cached.expiresAt > Date.now()) return cached.response
@@ -191,7 +191,7 @@ export class ForecastService {
   }
 
   scenario(request: ScenarioRequest): ForecastResponse {
-    const safeHorizon = Math.max(1, Math.min(12, request.horizonMonths))
+    const safeHorizon = Math.max(1, Math.min(60, request.horizonMonths))
     const { X, y } = this.trainingMatrix(request.regionId)
     const { beta } = this.mlrService.fit(X, y)
     const base = X[X.length - 1] ?? Array(beta.length - 1).fill(0)
@@ -276,7 +276,7 @@ export class ForecastService {
   ): ForecastResponse {
     const dataGapWarning = overlapsMartialLawGap(
       { year: 2015, month: 1 },
-      { year: 2025, month: 12 },
+      { year: 2024, month: 12 },
     )
     return {
       regionId,
@@ -295,14 +295,14 @@ export class ForecastService {
         regionId,
         modelType: 'HOLT_WINTERS',
         trainedAt,
-        windowDesc: '2015-01..2025-12, deterministic ensemble v2 holdout',
+        windowDesc: '2015-01..2024-12, deterministic ensemble v2 holdout',
         ...this.holtWintersMetrics(regionId),
       },
       {
         regionId,
         modelType: 'MLR',
         trainedAt,
-        windowDesc: '2016-01..2025-12, in-sample normalized feature fit',
+        windowDesc: '2016-01..2024-12, in-sample normalized feature fit',
         ...this.mlrMetrics(regionId),
       },
     ]
@@ -311,7 +311,9 @@ export class ForecastService {
   private holtWintersMetrics(regionId: string): ModelMetrics {
     const series = this.filledSeries(this.regionsService.getRawTrainingSeries(regionId))
     return this.metricsService.evaluate(series, (train) => {
-      return this.deterministicForecastService.forecast(train, 12).points.map((point) => point.point)
+      return this.deterministicForecastService
+        .forecast(train, 12)
+        .points.map((point) => point.point)
     })
   }
 

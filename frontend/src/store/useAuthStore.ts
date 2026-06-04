@@ -31,7 +31,7 @@ function readErrorMessage(error: unknown): string {
     }
   }
 
-  return 'Unable to complete the request. Please try again.'
+  return 'Не вдалося виконати запит. Спробуйте ще раз.'
 }
 
 export const useAuthStore = create<AuthState>((set, get) => ({

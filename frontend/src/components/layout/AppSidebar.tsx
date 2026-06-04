@@ -1,16 +1,10 @@
 import { Link, NavLink } from 'react-router-dom'
-import {
-  ChartBar,
-  ChartPie,
-  LogOut,
-  Settings,
-  type LucideIcon,
-} from 'lucide-react'
+import { ChartBar, ChartPie, LogOut, Settings, type LucideIcon } from 'lucide-react'
 import { cn } from '../../lib/cn'
 import { useAuthStore } from '../../store/useAuthStore'
 
 function getInitials(name?: string, email?: string): string {
-  const source = name?.trim() || email?.split('@')[0] || 'FlowTrip User'
+  const source = name?.trim() || email?.split('@')[0] || 'Користувач Tourscope'
   const parts = source.split(/\s+/).filter(Boolean)
 
   if (parts.length === 1) {
@@ -43,15 +37,13 @@ export function AppBrandLink({ compact = false }: AppBrandLinkProps) {
       className="flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
       to="/dashboard"
     >
-      <span
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-[#102145] text-white"
-      >
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-[#102145] text-white">
         <ChartBar className="h-4 w-4" strokeWidth={2.5} />
       </span>
       <p
         className={cn(
           'truncate font-extrabold uppercase tracking-[0.04em] text-[#102145] dark:text-app-foreground',
-          compact ? 'text-base' : 'text-2xl',
+          compact ? 'text-base' : 'text-xl',
         )}
       >
         Tourscope
@@ -74,7 +66,7 @@ export function AppSidebar() {
         <AppBrandLink />
       </div>
 
-      <nav aria-label="Primary" className="flex-1 px-4 py-6">
+      <nav aria-label="Основна навігація" className="flex-1 px-4 py-6">
         <div className="grid gap-1.5">
           {sidebarItems.map((item) => {
             const Icon = item.icon
@@ -126,10 +118,10 @@ export function AppSidebar() {
           <p className="truncate text-xs font-medium text-app-muted">{displayEmail}</p>
         </div>
         <button
-          aria-label="Log out"
+          aria-label="Вийти"
           className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-app-muted transition-colors hover:bg-app-surface-muted hover:text-app-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 disabled:pointer-events-none disabled:opacity-50"
           disabled={status === 'loading'}
-          title="Log out"
+          title="Вийти"
           type="button"
           onClick={() => {
             void signOut()

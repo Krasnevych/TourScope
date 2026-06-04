@@ -13,8 +13,8 @@ interface ThemeToggleProps {
 }
 
 const themeOptions: ThemeOption[] = [
-  { value: 'white', label: 'White', icon: Sun },
-  { value: 'dark', label: 'Dark', icon: Moon },
+  { value: 'white', label: 'Світла', icon: Sun },
+  { value: 'dark', label: 'Темна', icon: Moon },
 ]
 
 export function ThemeToggle({ className }: ThemeToggleProps) {
@@ -23,7 +23,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
 
   return (
     <div
-      aria-label="Theme"
+      aria-label="Тема"
       className={cn(
         'inline-grid h-10 grid-cols-2 rounded-lg border border-app-border bg-app-surface-muted p-1',
         className,

@@ -1,14 +1,6 @@
 import { useEffect, useId, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  Eye,
-  EyeOff,
-  LoaderCircle,
-  LockKeyhole,
-  Mail,
-  PieChart,
-  UserRound,
-} from 'lucide-react'
+import { Eye, EyeOff, LoaderCircle, LockKeyhole, Mail, PieChart, UserRound } from 'lucide-react'
 import { Button } from '../components/ui/button'
 import { cn } from '../lib/cn'
 import { useAuthStore } from '../store/useAuthStore'
@@ -75,25 +67,25 @@ export default function AuthPage({ mode = 'login' }: AuthPageProps) {
     const nextErrors: AuthFieldErrors = {}
 
     if (isRegistering && firstName.trim().length < 2) {
-      nextErrors.firstName = 'First name should contain at least 2 characters.'
+      nextErrors.firstName = 'Ім’я має містити щонайменше 2 символи.'
     }
 
     if (isRegistering && lastName.trim().length < 2) {
-      nextErrors.lastName = 'Last name should contain at least 2 characters.'
+      nextErrors.lastName = 'Прізвище має містити щонайменше 2 символи.'
     }
 
     if (!isValidEmail(email.trim())) {
-      nextErrors.email = 'Enter a valid email address.'
+      nextErrors.email = 'Введіть коректну адресу електронної пошти.'
     }
 
     if (password.length < 8) {
-      nextErrors.password = 'Password should contain at least 8 characters.'
+      nextErrors.password = 'Пароль має містити щонайменше 8 символів.'
     }
 
     setFieldErrors(nextErrors)
 
     if (Object.keys(nextErrors).length > 0) {
-      setLocalError('Please fix the highlighted fields.')
+      setLocalError('Виправте виділені поля.')
       return false
     }
 
@@ -128,7 +120,7 @@ export default function AuthPage({ mode = 'login' }: AuthPageProps) {
   }
 
   function handleForgotPassword(): void {
-    setLocalError('Password reset is not configured for this backend yet.')
+    setLocalError('Скидання пароля для цього сервера ще не налаштовано.')
   }
 
   return (
@@ -146,16 +138,15 @@ export default function AuthPage({ mode = 'login' }: AuthPageProps) {
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur">
                 <PieChart className="h-6 w-6" strokeWidth={2.4} />
               </span>
-              <span className="text-sm font-semibold uppercase tracking-[0.16em]">FlowTrip</span>
+              <span className="text-sm font-semibold uppercase tracking-[0.16em]">Tourscope</span>
             </div>
 
             <div className="max-w-[430px] pb-4">
               <h1 className="text-5xl font-bold leading-[1.08] tracking-normal">
-                Tourism demand forecasting made simple.
+                Прогнозування туристичного попиту без зайвої складності.
               </h1>
               <p className="mt-7 text-lg leading-8 text-white/80">
-                Access powerful analytics, predict trends, and optimize tourism strategy with
-                data-driven insights.
+                Аналізуйте попит, прогнозуйте тренди й ухвалюйте туристичні рішення на основі даних.
               </p>
             </div>
           </div>
@@ -168,18 +159,18 @@ export default function AuthPage({ mode = 'login' }: AuthPageProps) {
                 <PieChart className="h-6 w-6" strokeWidth={2.4} />
               </span>
               <span className="text-sm font-semibold uppercase tracking-[0.16em] text-app-muted">
-                FlowTrip
+                Tourscope
               </span>
             </div>
 
             <header className="mb-10 text-center">
               <h2 className="text-3xl font-bold tracking-normal text-app-foreground">
-                {isRegistering ? 'Create Account' : 'Welcome Back'}
+                {isRegistering ? 'Створити акаунт' : 'З поверненням'}
               </h2>
               <p className="mt-3 text-sm font-medium text-app-muted">
                 {isRegistering
-                  ? 'Create your account to start forecasting demand'
-                  : 'Enter your email and password to access your account'}
+                  ? 'Створіть акаунт, щоб почати прогнозувати попит'
+                  : 'Введіть email і пароль, щоб увійти в акаунт'}
               </p>
             </header>
 
@@ -191,7 +182,7 @@ export default function AuthPage({ mode = 'login' }: AuthPageProps) {
                       className="text-sm font-semibold text-app-foreground"
                       htmlFor={firstNameId}
                     >
-                      First name
+                      Ім’я
                     </label>
                     <div className="relative">
                       <UserRound className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-app-muted" />
@@ -206,7 +197,7 @@ export default function AuthPage({ mode = 'login' }: AuthPageProps) {
                         )}
                         id={firstNameId}
                         minLength={2}
-                        placeholder="First name"
+                        placeholder="Ім’я"
                         required
                         type="text"
                         value={firstName}
@@ -214,9 +205,7 @@ export default function AuthPage({ mode = 'login' }: AuthPageProps) {
                       />
                     </div>
                     {fieldErrors.firstName ? (
-                      <p className="text-xs font-semibold text-red-600">
-                        {fieldErrors.firstName}
-                      </p>
+                      <p className="text-xs font-semibold text-red-600">{fieldErrors.firstName}</p>
                     ) : null}
                   </div>
 
@@ -225,7 +214,7 @@ export default function AuthPage({ mode = 'login' }: AuthPageProps) {
                       className="text-sm font-semibold text-app-foreground"
                       htmlFor={lastNameId}
                     >
-                      Last name
+                      Прізвище
                     </label>
                     <div className="relative">
                       <UserRound className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-app-muted" />
@@ -240,7 +229,7 @@ export default function AuthPage({ mode = 'login' }: AuthPageProps) {
                         )}
                         id={lastNameId}
                         minLength={2}
-                        placeholder="Last name"
+                        placeholder="Прізвище"
                         required
                         type="text"
                         value={lastName}
@@ -248,9 +237,7 @@ export default function AuthPage({ mode = 'login' }: AuthPageProps) {
                       />
                     </div>
                     {fieldErrors.lastName ? (
-                      <p className="text-xs font-semibold text-red-600">
-                        {fieldErrors.lastName}
-                      </p>
+                      <p className="text-xs font-semibold text-red-600">{fieldErrors.lastName}</p>
                     ) : null}
                   </div>
                 </div>
@@ -258,7 +245,7 @@ export default function AuthPage({ mode = 'login' }: AuthPageProps) {
 
               <div className="grid gap-2">
                 <label className="text-sm font-semibold text-app-foreground" htmlFor={emailId}>
-                  Email
+                  Електронна пошта
                 </label>
                 <div className="relative">
                   <Mail className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-app-muted" />
@@ -272,7 +259,7 @@ export default function AuthPage({ mode = 'login' }: AuthPageProps) {
                         : 'border-transparent focus:border-primary-500 focus:ring-primary-100',
                     )}
                     id={emailId}
-                    placeholder="Enter your email"
+                    placeholder="Введіть email"
                     required
                     type="email"
                     value={email}
@@ -286,7 +273,7 @@ export default function AuthPage({ mode = 'login' }: AuthPageProps) {
 
               <div className="grid gap-2">
                 <label className="text-sm font-semibold text-app-foreground" htmlFor={passwordId}>
-                  Password
+                  Пароль
                 </label>
                 <div className="relative">
                   <LockKeyhole className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-app-muted" />
@@ -301,16 +288,16 @@ export default function AuthPage({ mode = 'login' }: AuthPageProps) {
                     )}
                     id={passwordId}
                     minLength={8}
-                    placeholder="Enter your password"
+                    placeholder="Введіть пароль"
                     required
                     type={showPassword ? 'text' : 'password'}
                     value={password}
                     onChange={(event) => updateField('password', event.target.value)}
                   />
                   <button
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    aria-label={showPassword ? 'Приховати пароль' : 'Показати пароль'}
                     className="absolute right-4 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-app-muted transition hover:bg-app-surface hover:text-app-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
-                    title={showPassword ? 'Hide password' : 'Show password'}
+                    title={showPassword ? 'Приховати пароль' : 'Показати пароль'}
                     type="button"
                     onClick={() => setShowPassword((current) => !current)}
                   >
@@ -338,7 +325,7 @@ export default function AuthPage({ mode = 'login' }: AuthPageProps) {
                     type="checkbox"
                     onChange={(event) => setRemember(event.target.checked)}
                   />
-                  Remember me
+                  Запам’ятати мене
                 </label>
 
                 {!isRegistering ? (
@@ -347,7 +334,7 @@ export default function AuthPage({ mode = 'login' }: AuthPageProps) {
                     type="button"
                     onClick={handleForgotPassword}
                   >
-                    Forgot Password?
+                    Забули пароль?
                   </button>
                 ) : null}
               </div>
@@ -365,19 +352,19 @@ export default function AuthPage({ mode = 'login' }: AuthPageProps) {
                 {isSubmitting ? (
                   <LoaderCircle className="h-5 w-5 animate-spin" strokeWidth={2.4} />
                 ) : null}
-                {isRegistering ? 'Sign Up' : 'Log In'}
+                {isRegistering ? 'Зареєструватися' : 'Увійти'}
               </Button>
             </form>
 
             <p className="mt-10 text-center text-sm font-medium text-app-muted">
-              {isRegistering ? 'Already have an account?' : "Don't have an account?"}{' '}
+              {isRegistering ? 'Уже маєте акаунт?' : 'Ще не маєте акаунта?'}{' '}
               <Link
                 className={cn(
                   'font-bold text-app-foreground transition hover:text-primary-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
                 )}
                 to={isRegistering ? '/login' : '/signup'}
               >
-                {isRegistering ? 'Log In' : 'Sign Up'}
+                {isRegistering ? 'Увійти' : 'Зареєструватися'}
               </Link>
             </p>
           </div>

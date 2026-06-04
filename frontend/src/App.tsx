@@ -39,7 +39,7 @@ function RegionsPage() {
                   Джерела даних
                 </h1>
                 <p className="mt-1 hidden text-sm text-app-muted sm:block">
-                  Регіони, доступні для прогнозування з backend API
+                  Регіони, доступні для прогнозування з API
                 </p>
               </div>
             </div>
@@ -50,13 +50,13 @@ function RegionsPage() {
               <Card className="p-6">
                 <div className="flex items-center gap-3 text-sm font-semibold text-app-muted">
                   <LoaderCircle className="h-5 w-5 animate-spin" strokeWidth={2.4} />
-                  Loading regions...
+                  Завантаження регіонів...
                 </div>
               </Card>
             ) : regionsQuery.isError ? (
               <Card className="p-6">
                 <p className="text-sm font-medium text-red-600">
-                  Could not load regions from the backend.
+                  Не вдалося завантажити регіони з сервера.
                 </p>
               </Card>
             ) : (
@@ -95,7 +95,7 @@ function AuthLoading() {
     <main className="flex min-h-screen items-center justify-center bg-app-background text-app-foreground">
       <div className="flex items-center gap-3 text-sm font-semibold text-app-muted">
         <LoaderCircle className="h-5 w-5 animate-spin" strokeWidth={2.4} />
-        Loading session...
+        Завантаження сесії...
       </div>
     </main>
   )

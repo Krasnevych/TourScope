@@ -52,6 +52,7 @@ interface ReportsState {
 }
 
 const REPORTS_STORAGE_KEY = 'flowtrip-saved-reports'
+const CURRENT_YEAR = new Date().getFullYear()
 
 function createReportId(): string {
   if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) {
@@ -99,7 +100,7 @@ function sampleMetrics(regionName: string): SavedReportMetric[] {
     {
       detail: 'Період найвищого навантаження',
       title: 'Очікуваний пік сезону',
-      value: 'Лип 2025',
+      value: `Лип ${CURRENT_YEAR}`,
     },
   ]
 }
@@ -126,7 +127,7 @@ function buildSeedReports(): SavedReport[] {
     {
       days: 3,
       format: 'pdf',
-      period: '2025 рік',
+      period: `${CURRENT_YEAR} рік`,
       regionId: 'lviv',
       regionName: 'Львівська обл.',
       title: 'Прогноз попиту - Львівська область',
@@ -134,7 +135,7 @@ function buildSeedReports(): SavedReport[] {
     {
       days: 7,
       format: 'xlsx',
-      period: 'Квартал 1, 2025',
+      period: `Квартал 1, ${CURRENT_YEAR}`,
       regionId: 'zakarpattia',
       regionName: 'Закарпатська обл.',
       title: 'Аналіз сезонності - Закарпаття',
@@ -150,7 +151,7 @@ function buildSeedReports(): SavedReport[] {
     {
       days: 21,
       format: 'pdf',
-      period: 'Червень-Серпень 2025',
+      period: `Червень-Серпень ${CURRENT_YEAR}`,
       regionId: 'ivano-frankivsk',
       regionName: 'Івано-Франківська обл.',
       title: 'Прогноз літнього сезону - Івано-Франківськ',
@@ -174,7 +175,7 @@ function buildSeedReports(): SavedReport[] {
     {
       days: 62,
       format: 'xlsx',
-      period: 'Грудень 2024 - Лютий 2025',
+      period: `Грудень ${CURRENT_YEAR - 1} - Лютий ${CURRENT_YEAR}`,
       regionId: 'zakarpattia',
       regionName: 'Закарпатська обл.',
       title: 'Зимовий сезон - Карпати',
@@ -182,7 +183,7 @@ function buildSeedReports(): SavedReport[] {
     {
       days: 72,
       format: 'pdf',
-      period: 'Березень-Травень 2025',
+      period: `Березень-Травень ${CURRENT_YEAR}`,
       regionId: 'lviv',
       regionName: 'Львівська обл.',
       title: 'Прогноз весняного попиту - Львів',
@@ -262,7 +263,7 @@ function readErrorMessage(error: unknown): string {
     }
   }
 
-  return 'Unable to sync reports. Local data is still available.'
+  return 'Не вдалося синхронізувати звіти. Локальні дані залишаються доступними.'
 }
 
 export const useReportsStore = create<ReportsState>((set, get) => ({

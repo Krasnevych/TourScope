@@ -95,7 +95,7 @@ export class RegionsService implements OnModuleInit {
   private readonly logger = new Logger(RegionsService.name)
   private readonly cache = new Map<string, CacheEntry<unknown>>()
   private readonly defaultFrom: YearMonth = { year: 2015, month: 1 }
-  private readonly defaultTo: YearMonth = { year: 2025, month: 12 }
+  private readonly defaultTo: YearMonth = { year: 2024, month: 12 }
   private readonly seedSource = 'seed:v2'
 
   // In-memory lookup tables populated from DB; keys: 'regionCode:year:month'
@@ -183,7 +183,7 @@ export class RegionsService implements OnModuleInit {
       next.set(`${row.regionCode}:${year}:${month}`, {
         year,
         month,
-        avgTempC: row.tempAvg ?? (((row.tempMin ?? 0) + (row.tempMax ?? 0)) / 2),
+        avgTempC: row.tempAvg ?? ((row.tempMin ?? 0) + (row.tempMax ?? 0)) / 2,
         precipMm: row.precipitation ?? 0,
       })
     }
@@ -281,11 +281,18 @@ export class RegionsService implements OnModuleInit {
   }
 
   summary(): DashboardSummary {
-    const latest = this.getMetric('lviv', 'arrivals', '2025-01', '2025-12').data
+    const currentYear = new Date().getFullYear()
+    const latestTrainingYear = this.defaultTo.year
+    const latest = this.getMetric(
+      'lviv',
+      'arrivals',
+      `${latestTrainingYear}-01`,
+      `${latestTrainingYear}-12`,
+    ).data
     const totalArrivals = latest.reduce((sum, point) => sum + (point.value ?? 0), 0)
     return {
       regions: OBLASTS.length,
-      latestYear: 2025,
+      latestYear: currentYear,
       totalArrivals,
       dataGapStart: '2021-01',
       dataGapEnd: '2022-12',
@@ -383,8 +390,7 @@ export class RegionsService implements OnModuleInit {
     const cpiIndex = Number((100 + monthsSince2015 * 0.35 + (year >= 2022 ? 12 : 0)).toFixed(2))
 
     const uahUsd =
-      realUahUsd ??
-      Number((22 + monthsSince2015 * 0.13 + (year >= 2022 ? 8 : 0)).toFixed(2))
+      realUahUsd ?? Number((22 + monthsSince2015 * 0.13 + (year >= 2022 ? 8 : 0)).toFixed(2))
 
     return { year, month, uahUsd, cpiIndex }
   }
@@ -537,10 +543,7 @@ export class RegionsService implements OnModuleInit {
       year,
       month,
       weekStart: new Date(Date.UTC(year, month - 1, 1 + week * 7)).toISOString(),
-      value: Math.max(
-        0,
-        Math.min(100, Math.round(base * (0.72 + seasonal * 0.36) + week * 1.5)),
-      ),
+      value: Math.max(0, Math.min(100, Math.round(base * (0.72 + seasonal * 0.36) + week * 1.5))),
     }))
   }
 
@@ -596,7 +599,11 @@ export class RegionsService implements OnModuleInit {
       seasonal,
       trendRate,
       postWarBase: frontLine.has(regionId) ? 0.58 : westernRecovery.has(regionId) ? 0.88 : 0.76,
-      postWarRecovery: frontLine.has(regionId) ? 0.045 : westernRecovery.has(regionId) ? 0.075 : 0.06,
+      postWarRecovery: frontLine.has(regionId)
+        ? 0.045
+        : westernRecovery.has(regionId)
+          ? 0.075
+          : 0.06,
       trendInterestBase: 34 + (safeIndex % 7) * 4 + (westernRecovery.has(regionId) ? 8 : 0),
     }
   }
@@ -606,7 +613,11 @@ export class RegionsService implements OnModuleInit {
     return values.map((value) => value / mean)
   }
 
-  private toTrendsPoint(value: unknown, fallbackYear: number, fallbackMonth: number): TrendsPoint | null {
+  private toTrendsPoint(
+    value: unknown,
+    fallbackYear: number,
+    fallbackMonth: number,
+  ): TrendsPoint | null {
     if (typeof value !== 'object' || value === null) return null
     const point = value as Partial<TrendsPoint>
     if (!Number.isFinite(point.value)) return null

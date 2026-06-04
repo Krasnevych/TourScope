@@ -24,12 +24,7 @@ import {
   Users,
   type LucideIcon,
 } from 'lucide-react'
-import {
-  getArrivals,
-  getForecast,
-  getRegions,
-  type ForecastModel,
-} from '../../api/forecast'
+import { getForecast, getNights, getRegions, type ForecastModel } from '../../api/forecast'
 import { updatePreferences } from '../../api/auth'
 import type { ForecastResponse, TimeSeriesPoint, TourCastRegionMeta } from '@flowtrip/shared'
 import { AppBrandLink, AppSidebar } from '../layout/AppSidebar'
@@ -51,12 +46,12 @@ import type { ForecastPoint } from './forecast-data'
 
 const DEFAULT_REGION_ID = 'lviv'
 const DEFAULT_HORIZON = 12
-const TRAINING_END_YEAR = 2025
+const TRAINING_END_YEAR = 2024
 const TRAINING_END_MONTH = 12
 const MIN_DATA_MONTH = '2015-01'
 const MAX_DATA_MONTH = monthKey(TRAINING_END_YEAR, TRAINING_END_MONTH)
 const DEFAULT_CUSTOM_RANGE = {
-  start: monthKey(TRAINING_END_YEAR, 1),
+  start: MIN_DATA_MONTH,
   end: MAX_DATA_MONTH,
 }
 type PeriodValue = 'month' | 'quarter' | 'year' | 'custom'
@@ -235,7 +230,7 @@ function formatShortRegionName(region: TourCastRegionMeta): string {
 }
 
 function getInitials(name?: string, email?: string): string {
-  const source = name?.trim() || email?.split('@')[0] || 'FlowTrip User'
+  const source = name?.trim() || email?.split('@')[0] || 'Користувач Tourscope'
   const parts = source.split(/\s+/).filter(Boolean)
 
   if (parts.length === 1) {
@@ -264,6 +259,27 @@ function formatSignedPercent(value: number): string {
   }).format(value)}%`
 }
 
+const FIRST_FORECAST_MONTH_KEY = monthKey(
+  TRAINING_END_MONTH === 12 ? TRAINING_END_YEAR + 1 : TRAINING_END_YEAR,
+  TRAINING_END_MONTH === 12 ? 1 : TRAINING_END_MONTH + 1,
+)
+
+const TODAY_MONTH_KEY = (() => {
+  const now = new Date()
+  return monthKey(now.getFullYear(), now.getMonth() + 1)
+})()
+
+function monthsBetween(laterKey: string, earlierKey: string): number {
+  const [yearA, monthA] = laterKey.split('-').map(Number)
+  const [yearB, monthB] = earlierKey.split('-').map(Number)
+  return (yearA - yearB) * 12 + (monthA - monthB)
+}
+
+const ELAPSED_FORECAST_MONTHS = Math.max(
+  0,
+  monthsBetween(TODAY_MONTH_KEY, FIRST_FORECAST_MONTH_KEY),
+)
+
 function historicalFrom(horizon: number): string {
   return monthKey(TRAINING_END_YEAR, TRAINING_END_MONTH - horizon + 1)
 }
@@ -286,7 +302,37 @@ function averageSeries(points: Array<{ value?: number | null; point?: number }>)
   return values.reduce((sum, value) => sum + value, 0) / values.length
 }
 
-function buildTrajectory(
+function forecastLevelScale(
+  historical: TimeSeriesPoint[],
+  forecastPoints: ForecastResponse['points'],
+): number {
+  const lastHistorical = [...historical]
+    .reverse()
+    .find((point) => typeof point.value === 'number' && Number.isFinite(point.value))
+  const firstForecast = forecastPoints.find(
+    (point) => typeof point.point === 'number' && Number.isFinite(point.point) && point.point > 0,
+  )
+
+  if (!lastHistorical?.value || !firstForecast) return 1
+
+  return lastHistorical.value / firstForecast.point
+}
+
+function scaleForecastPoint(
+  point: ForecastResponse['points'][number],
+  scale: number,
+): ForecastResponse['points'][number] {
+  return {
+    ...point,
+    ci80Hi: point.ci80Hi * scale,
+    ci80Lo: point.ci80Lo * scale,
+    ci95Hi: point.ci95Hi * scale,
+    ci95Lo: point.ci95Lo * scale,
+    point: point.point * scale,
+  }
+}
+
+export function buildTrajectory(
   historical: TimeSeriesPoint[],
   forecast?: ForecastResponse,
 ): ForecastPoint[] {
@@ -295,26 +341,25 @@ function buildTrajectory(
     month: monthAxisLabel(point.year, point.month),
     historical: toThousands(point.value),
   }))
-  const lastHistorical = historicalRows[historicalRows.length - 1]
+  const forecastPoints = forecast?.points ?? []
+  const scale = forecastLevelScale(historical, forecastPoints)
+  const forecastRows: ForecastPoint[] = forecastPoints.map((point) => ({
+    key: monthKey(point.year, point.month),
+    month: monthAxisLabel(point.year, point.month),
+    forecast: toThousands(point.point * scale),
+    confidenceRange: [
+      toThousands(point.ci80Lo * scale) ?? 0,
+      toThousands(point.ci80Hi * scale) ?? 0,
+    ] as [number, number],
+  }))
 
-  if (lastHistorical?.historical !== undefined && forecast?.points.length) {
+  const lastHistorical = historicalRows[historicalRows.length - 1]
+  if (lastHistorical?.historical !== undefined && forecastRows.length > 0) {
     historicalRows[historicalRows.length - 1] = {
       ...lastHistorical,
       forecast: lastHistorical.historical,
-      confidenceRange: [lastHistorical.historical, lastHistorical.historical],
     }
   }
-
-  const forecastRows =
-    forecast?.points.map((point) => ({
-      key: monthKey(point.year, point.month),
-      month: monthAxisLabel(point.year, point.month),
-      forecast: toThousands(point.point),
-      confidenceRange: [toThousands(point.ci80Lo) ?? 0, toThousands(point.ci80Hi) ?? 0] as [
-        number,
-        number,
-      ],
-    })) ?? []
 
   return [...historicalRows, ...forecastRows]
 }
@@ -357,8 +402,19 @@ interface DemandStats {
   weakest: ForecastResponse['points'][number] | null
 }
 
-function buildDemandStats(forecast: ForecastResponse | undefined, historical: TimeSeriesPoint[]): DemandStats {
-  const forecastPoints = forecast?.points ?? []
+export function buildDemandStats(
+  forecast: ForecastResponse | undefined,
+  historical: TimeSeriesPoint[],
+  todayKey?: string,
+): DemandStats {
+  const scale = forecastLevelScale(historical, forecast?.points ?? [])
+  const forecastPoints = (forecast?.points ?? [])
+    .filter(
+      (point) =>
+        todayKey === undefined ||
+        compareMonthKeys(monthKey(point.year, point.month), todayKey) >= 0,
+    )
+    .map((point) => scaleForecastPoint(point, scale))
   const forecastAverage = averageSeries(forecastPoints)
   const forecastTotal = sumSeries(forecastPoints)
   const historicalAverage = averageSeries(historical)
@@ -434,7 +490,7 @@ function ThemeIconButton() {
 
   return (
     <button
-      aria-label="Toggle theme"
+      aria-label="Перемкнути тему"
       className="flex h-9 w-9 items-center justify-center rounded-lg text-app-muted transition-colors hover:bg-app-surface-muted hover:text-app-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
       type="button"
       onClick={() => setTheme(nextTheme)}
@@ -444,13 +500,7 @@ function ThemeIconButton() {
   )
 }
 
-function DashboardTopBar({
-  regionName,
-  period,
-}: {
-  regionName: string
-  period: string
-}) {
+function DashboardTopBar({ regionName, period }: { regionName: string; period: string }) {
   const user = useAuthStore((state) => state.user)
 
   return (
@@ -461,7 +511,7 @@ function DashboardTopBar({
             <AppBrandLink compact />
           </div>
           <nav
-            aria-label="Breadcrumb"
+            aria-label="Навігаційний шлях"
             className="flex min-w-0 items-center gap-2 text-sm font-medium text-app-muted"
           >
             <span className="truncate">Дашборд</span>
@@ -477,7 +527,7 @@ function DashboardTopBar({
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <ThemeIconButton />
           <button
-            aria-label="Notifications"
+            aria-label="Сповіщення"
             className="relative flex h-9 w-9 items-center justify-center rounded-lg text-app-muted transition-colors hover:bg-app-surface-muted hover:text-app-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
             type="button"
           >
@@ -562,7 +612,7 @@ function DashboardFilterPanel({
 
   function commitDraftRange(field: keyof MonthRange): void {
     if (!isMonthKey(draftRange.start) || !isMonthKey(draftRange.end)) {
-      setRangeError('Введіть період у форматі YYYY-MM, наприклад 2025-01.')
+      setRangeError(`Введіть період у форматі YYYY-MM, наприклад ${MIN_DATA_MONTH}.`)
       return
     }
 
@@ -605,7 +655,9 @@ function DashboardFilterPanel({
                 aria-pressed={isActive}
                 className={cn(
                   'min-w-[72px] rounded-md px-3 py-2 text-sm font-semibold text-app-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
-                  isActive ? 'bg-app-surface text-[#102145] shadow-sm' : 'hover:text-app-foreground',
+                  isActive
+                    ? 'bg-app-surface text-[#102145] shadow-sm'
+                    : 'hover:text-app-foreground',
                 )}
                 type="button"
                 onClick={() => onPeriodChange(option)}
@@ -624,7 +676,7 @@ function DashboardFilterPanel({
                 className="h-10 rounded-[7px] border border-app-border bg-app-surface px-3 text-sm font-semibold normal-case text-[#102145] outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-100 dark:text-app-foreground dark:focus:ring-amber-500/20"
                 inputMode="numeric"
                 pattern="[0-9]{4}-(0[1-9]|1[0-2])"
-                placeholder="2025-01"
+                placeholder={MIN_DATA_MONTH}
                 type="text"
                 value={draftRange.start}
                 onBlur={() => commitDraftRange('start')}
@@ -642,7 +694,7 @@ function DashboardFilterPanel({
                 className="h-10 rounded-[7px] border border-app-border bg-app-surface px-3 text-sm font-semibold normal-case text-[#102145] outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-100 dark:text-app-foreground dark:focus:ring-amber-500/20"
                 inputMode="numeric"
                 pattern="[0-9]{4}-(0[1-9]|1[0-2])"
-                placeholder="2025-12"
+                placeholder={MAX_DATA_MONTH}
                 type="text"
                 value={draftRange.end}
                 onBlur={() => commitDraftRange('end')}
@@ -766,7 +818,9 @@ function buildInsightCards(options: {
   const peak = options.stats.peak
   const weakest = options.stats.weakest
   const peakMonth = peak ? `${monthLabel(peak.year, peak.month)} ${peak.year}` : undefined
-  const weakestMonth = weakest ? `${monthLabel(weakest.year, weakest.month)} ${weakest.year}` : undefined
+  const weakestMonth = weakest
+    ? `${monthLabel(weakest.year, weakest.month)} ${weakest.year}`
+    : undefined
   const valuedHistorical = options.historical.filter(
     (point): point is TimeSeriesPoint & { value: number } =>
       typeof point.value === 'number' && Number.isFinite(point.value),
@@ -784,9 +838,7 @@ function buildInsightCards(options: {
 
   return [
     {
-      title: peakMonth
-        ? `Очікується пік попиту: ${peakMonth}`
-        : 'Очікується пік попиту в сезоні',
+      title: peakMonth ? `Очікується пік попиту: ${peakMonth}` : 'Очікується пік попиту в сезоні',
       description: peak
         ? `Попит може сягнути ${formatCount(peak.point)} туристів, ${formatSignedPercent(
             options.stats.changePct,
@@ -1030,7 +1082,9 @@ function ReportBuilderPanel({
         Зберегти параметри
       </Button>
       <p className="mt-4 text-center text-xs text-app-muted">
-        {isSaved ? 'Параметри збережено для поточного браузера' : 'Звіт генерується протягом кількох секунд'}
+        {isSaved
+          ? 'Параметри збережено для поточного браузера'
+          : 'Звіт генерується протягом кількох секунд'}
       </p>
     </Card>
   )
@@ -1060,7 +1114,7 @@ export function ForecastDashboard() {
   const storedDateRange = useAppStore((state) => state.dateRange)
   const setDateRange = useAppStore((state) => state.setDateRange)
   const [regionId, setRegionId] = useState(storedSelectedRegion ?? DEFAULT_REGION_ID)
-  const [activePeriod, setActivePeriod] = useState<PeriodValue>('year')
+  const [activePeriod, setActivePeriod] = useState<PeriodValue>('custom')
   const [reportFormat, setReportFormat] = useState<ReportFormat>('pdf')
   const [reportSections, setReportSections] =
     useState<Record<ReportSectionKey, boolean>>(defaultReportSections)
@@ -1068,12 +1122,6 @@ export function ForecastDashboard() {
   const addReport = useReportsStore((state) => state.addReport)
   const showToast = useToastStore((state) => state.showToast)
   const model: ForecastModel = 'HOLT_WINTERS'
-
-  useEffect(() => {
-    if (storedSelectedRegion && storedSelectedRegion !== regionId) {
-      setRegionId(storedSelectedRegion)
-    }
-  }, [regionId, storedSelectedRegion])
 
   const customRange = useMemo(
     () =>
@@ -1097,25 +1145,50 @@ export function ForecastDashboard() {
     queryKey: ['regions'],
     queryFn: getRegions,
   })
+  const regions = regionsQuery.data ?? DEFAULT_REGIONS
+  const selectedRegion = regions.find((region) => region.id === regionId)
+  const effectiveRegion = selectedRegion ?? DEFAULT_REGIONS[0]
+  const effectiveRegionId = effectiveRegion.id
+
+  useEffect(() => {
+    if (!storedSelectedRegion || storedSelectedRegion === regionId) {
+      return
+    }
+
+    if (regions.some((region) => region.id === storedSelectedRegion)) {
+      setRegionId(storedSelectedRegion)
+    }
+  }, [regionId, regions, storedSelectedRegion])
+
+  useEffect(() => {
+    if (!regionsQuery.data || selectedRegion) {
+      return
+    }
+
+    setRegionId(DEFAULT_REGION_ID)
+    if (storedSelectedRegion) {
+      setStoredSelectedRegion(DEFAULT_REGION_ID)
+    }
+  }, [regionsQuery.data, selectedRegion, setStoredSelectedRegion, storedSelectedRegion])
+
   const historicalQuery = useQuery({
-    queryKey: ['regions', regionId, 'arrivals', from, to],
-    queryFn: () => getArrivals(regionId, from, to),
-    enabled: Boolean(regionId),
+    queryKey: ['regions', effectiveRegionId, 'nights', from, to],
+    queryFn: () => getNights(effectiveRegionId, from, to),
+    enabled: Boolean(effectiveRegionId),
   })
+  const adjustedHorizon = horizon + ELAPSED_FORECAST_MONTHS
   const forecastQuery = useQuery({
-    queryKey: ['forecasts', regionId, horizon, model],
-    queryFn: () => getForecast(regionId, horizon, model),
-    enabled: Boolean(regionId),
+    queryKey: ['forecasts', effectiveRegionId, adjustedHorizon, model],
+    queryFn: () => getForecast(effectiveRegionId, adjustedHorizon, model),
+    enabled: Boolean(effectiveRegionId),
   })
 
-  const regions = regionsQuery.data ?? DEFAULT_REGIONS
   const regionOptions = regions.map((region) => ({
     label: formatShortRegionName(region),
     value: region.id,
   }))
-  const selectedRegion = regions.find((region) => region.id === regionId) ?? DEFAULT_REGIONS[0]
-  const selectedRegionName = formatRegionName(selectedRegion)
-  const selectedShortRegionName = formatShortRegionName(selectedRegion)
+  const selectedRegionName = formatRegionName(effectiveRegion)
+  const selectedShortRegionName = formatShortRegionName(effectiveRegion)
   const currentFilenamePeriod =
     activePeriod === 'custom' ? `${customRange.start}_${customRange.end}` : `${horizon}m`
   const currentDashboardSnapshot = useMemo<DashboardDataSnapshot | null>(() => {
@@ -1130,17 +1203,17 @@ export function ForecastDashboard() {
       historicalGapNote: historicalQuery.data.gapNote,
       horizon,
       periodText,
-      regionId,
+      regionId: effectiveRegionId,
       regionName: selectedRegionName,
       shortRegionName: selectedShortRegionName,
     }
   }, [
     currentFilenamePeriod,
+    effectiveRegionId,
     forecastQuery.data,
     historicalQuery.data,
     horizon,
     periodText,
-    regionId,
     selectedRegionName,
     selectedShortRegionName,
   ])
@@ -1158,10 +1231,9 @@ export function ForecastDashboard() {
   const displayedHistorical = displayedDashboard?.historical ?? []
   const displayedForecast = displayedDashboard?.forecast
   const displayedHorizon = displayedDashboard?.horizon ?? horizon
-  const displayedRegionId = displayedDashboard?.regionId ?? regionId
+  const displayedRegionId = displayedDashboard?.regionId ?? effectiveRegionId
   const displayedRegionName = displayedDashboard?.regionName ?? selectedRegionName
-  const displayedShortRegionName =
-    displayedDashboard?.shortRegionName ?? selectedShortRegionName
+  const displayedShortRegionName = displayedDashboard?.shortRegionName ?? selectedShortRegionName
   const displayedPeriodText = displayedDashboard?.periodText ?? periodText
   const displayedFilenamePeriod = displayedDashboard?.filenamePeriod ?? currentFilenamePeriod
   const trajectory = useMemo(
@@ -1170,16 +1242,17 @@ export function ForecastDashboard() {
   )
   const yDomain = useMemo(() => chartDomain(trajectory), [trajectory])
   const demandStats = useMemo(
-    () => buildDemandStats(displayedForecast, displayedHistorical),
+    () => buildDemandStats(displayedForecast, displayedHistorical, TODAY_MONTH_KEY),
     [displayedForecast, displayedHistorical],
   )
   const summaryCards = useMemo(
     () => buildSummaryCards({ horizon: displayedHorizon, stats: demandStats }),
     [demandStats, displayedHorizon],
   )
-  const forecastStartMonth =
-    trajectory.find((point) => point.forecast !== undefined && point.historical !== undefined)
-      ?.key ?? trajectory.find((point) => point.forecast !== undefined)?.key
+  const firstForecastPoint = displayedForecast?.points[0]
+  const forecastStartMonth = firstForecastPoint
+    ? monthKey(firstForecastPoint.year, firstForecastPoint.month)
+    : undefined
   const peakMonth = demandStats.peak
     ? monthKey(demandStats.peak.year, demandStats.peak.month)
     : undefined
@@ -1217,7 +1290,7 @@ export function ForecastDashboard() {
 
   function resetFilters(): void {
     updateRegion(DEFAULT_REGION_ID)
-    setActivePeriod('year')
+    setActivePeriod('custom')
     setDateRange(DEFAULT_CUSTOM_RANGE)
     setReportSettingsSaved(false)
   }
@@ -1327,7 +1400,7 @@ export function ForecastDashboard() {
     const content =
       reportFormat === 'xlsx'
         ? [
-            ['FlowTrip forecast report'],
+            ['Звіт прогнозу Tourscope'],
             ['Регіон', displayedRegionName],
             ['Період', displayedPeriodText],
             ['Оновлення', generatedAtLabel],
@@ -1348,11 +1421,7 @@ export function ForecastDashboard() {
             ...(reportSections.insights
               ? [
                   ['Висновок', 'Коментар', 'Мітка'],
-                  ...insights.map((insight) => [
-                    insight.title,
-                    insight.description,
-                    insight.label,
-                  ]),
+                  ...insights.map((insight) => [insight.title, insight.description, insight.label]),
                   [],
                 ]
               : []),
@@ -1366,7 +1435,7 @@ export function ForecastDashboard() {
             .map((row) => row.map(csvCell).join(','))
             .join('\n')
         : [
-            'FlowTrip forecast report',
+            'Звіт прогнозу Tourscope',
             `Регіон: ${displayedRegionName}`,
             `Період: ${displayedPeriodText}`,
             generatedAtLabel,
@@ -1439,7 +1508,7 @@ export function ForecastDashboard() {
     }
 
     const rows = [
-      ['Місяць', 'Історичні дані, тис.', 'Прогноз, тис.', 'CI80 min, тис.', 'CI80 max, тис.'],
+      ['Місяць', 'Історичні дані, тис.', 'Прогноз, тис.', 'CI80 мін., тис.', 'CI80 макс., тис.'],
       ...trajectory.map((point) => [
         point.month,
         point.historical ?? '',
@@ -1474,7 +1543,7 @@ export function ForecastDashboard() {
       const reportSettings = {
         activePeriod,
         customRange,
-        regionId,
+        regionId: effectiveRegionId,
         reportFormat,
         reportSections,
       }
@@ -1509,7 +1578,7 @@ export function ForecastDashboard() {
                 customRange={customRange}
                 disabled={regionsQuery.isLoading}
                 isRefreshing={isRefreshing}
-                regionId={regionId}
+                regionId={effectiveRegionId}
                 regionOptions={regionOptions}
                 onCustomRangeChange={updateCustomRange}
                 onPeriodChange={(option) => {
