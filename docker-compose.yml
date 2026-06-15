@@ -1,4 +1,18 @@
 services:
+  ml-service:
+    build:
+      context: ml-service
+      dockerfile: Dockerfile
+    ports:
+      - '8001:8001'
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'python', '-c', 'import urllib.request; urllib.request.urlopen("http://localhost:8001/health")']
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+
   postgres:
     image: postgres:16-alpine
     environment:
@@ -32,12 +46,14 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+      ml-service:
+        condition: service_healthy
     env_file:
       - backend/.env
     environment:
       DATABASE_URL: postgresql://flowtrip:flowtrip@postgres:5432/flowtrip
       REDIS_URL: redis://redis:6379
-      ML_SERVICE_URL: http://host.docker.internal:8001
+      ML_SERVICE_URL: http://ml-service:8001
       CORS_ORIGIN: http://localhost:5174
       TYPEORM_SYNCHRONIZE: 'true'
     ports:
