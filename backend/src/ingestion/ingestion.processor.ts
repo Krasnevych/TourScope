@@ -6,6 +6,7 @@ import { Repository } from 'typeorm'
 import {
   HolidaySnapshotEntity,
   MacroSnapshotEntity,
+  TrendsSnapshotEntity,
   WeatherSnapshotEntity,
 } from '../database/entities'
 import { OBLASTS } from '../common/tourcast.constants'
@@ -13,6 +14,7 @@ import { RegionsService } from '../regions/regions.service'
 import { OpenMeteoFetcher } from './fetchers/open-meteo.fetcher'
 import { NbuFetcher } from './fetchers/nbu.fetcher'
 import { NagerDateFetcher } from './fetchers/nager-date.fetcher'
+import { GoogleTrendsFetcher, WeeklyTrendsPoint } from './fetchers/google-trends.fetcher'
 
 @Processor('ingestion')
 export class IngestionProcessor extends WorkerHost {
@@ -22,12 +24,15 @@ export class IngestionProcessor extends WorkerHost {
     private readonly openMeteoFetcher: OpenMeteoFetcher,
     private readonly nbuFetcher: NbuFetcher,
     private readonly nagerDateFetcher: NagerDateFetcher,
+    private readonly googleTrendsFetcher: GoogleTrendsFetcher,
     @InjectRepository(WeatherSnapshotEntity)
     private readonly weatherRepo: Repository<WeatherSnapshotEntity>,
     @InjectRepository(MacroSnapshotEntity)
     private readonly macroRepo: Repository<MacroSnapshotEntity>,
     @InjectRepository(HolidaySnapshotEntity)
     private readonly holidayRepo: Repository<HolidaySnapshotEntity>,
+    @InjectRepository(TrendsSnapshotEntity)
+    private readonly trendsRepo: Repository<TrendsSnapshotEntity>,
     private readonly regionsService: RegionsService,
   ) {
     super()
@@ -49,7 +54,7 @@ export class IngestionProcessor extends WorkerHost {
         this.logger.log('Derzhstat ingestion skipped — no public API available')
         break
       case 'google-trends':
-        this.logger.log('Google Trends ingestion skipped — no public API available')
+        await this.handleGoogleTrends(job.data?.regionId as string | undefined)
         break
       case 'retrain':
         this.regionsService.invalidateCache()
@@ -144,6 +149,69 @@ export class IngestionProcessor extends WorkerHost {
       await this.regionsService.reloadHolidaysFromDb()
     } catch (err) {
       this.logger.error(`Nager.Date ingestion failed: ${(err as Error).message}`)
+    }
+  }
+
+  private async handleGoogleTrends(regionId?: string): Promise<void> {
+    const regions = regionId
+      ? [OBLASTS.find((r) => r.id === regionId)].filter(Boolean)
+      : OBLASTS
+
+    let totalSaved = 0
+    for (const region of regions) {
+      if (!region) continue
+      try {
+        const keyword = `${region.nameEn} tourism`
+        const points = await this.googleTrendsFetcher.fetchForKeyword(keyword)
+
+        if (points.length === 0) {
+          this.logger.warn(`Google Trends: no data returned for ${region.id}`)
+          continue
+        }
+
+        // Group weekly points by year-month
+        const byMonth = new Map<string, WeeklyTrendsPoint[]>()
+        for (const point of points) {
+          const key = `${point.year}:${point.month}`
+          byMonth.set(key, [...(byMonth.get(key) ?? []), point])
+        }
+
+        let regionSaved = 0
+        for (const [key, monthPoints] of byMonth) {
+          const [year, month] = key.split(':').map(Number)
+          const snapshotDate = new Date(Date.UTC(year, month - 1, 1))
+
+          const existing = await this.trendsRepo.findOne({
+            where: { regionCode: region.id, metric: 'tourism-demand', snapshotDate },
+          })
+
+          const jsonData = { points: monthPoints, source: 'google-trends-api' }
+
+          if (existing) {
+            await this.trendsRepo.update(existing.id, { jsonData })
+          } else {
+            await this.trendsRepo.save(
+              this.trendsRepo.create({
+                regionCode: region.id,
+                metric: 'tourism-demand',
+                snapshotDate,
+                jsonData,
+              }),
+            )
+          }
+          regionSaved++
+        }
+
+        totalSaved += regionSaved
+        this.logger.log(`Google Trends: upserted ${regionSaved} month records for ${region.id}`)
+      } catch (err) {
+        this.logger.error(`Google Trends failed for ${region.id}: ${(err as Error).message}`)
+      }
+    }
+
+    if (totalSaved > 0) {
+      await this.regionsService.reloadTrendsFromDb()
+      this.logger.log(`Google Trends: reloaded in-memory cache (${totalSaved} total records saved)`)
     }
   }
 }

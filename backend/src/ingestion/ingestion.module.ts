@@ -4,6 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm'
 import {
   HolidaySnapshotEntity,
   MacroSnapshotEntity,
+  TrendsSnapshotEntity,
   WeatherSnapshotEntity,
 } from '../database/entities'
 import { RegionsModule } from '../regions/regions.module'
@@ -12,11 +13,17 @@ import { IngestionProcessor } from './ingestion.processor'
 import { OpenMeteoFetcher } from './fetchers/open-meteo.fetcher'
 import { NbuFetcher } from './fetchers/nbu.fetcher'
 import { NagerDateFetcher } from './fetchers/nager-date.fetcher'
+import { GoogleTrendsFetcher } from './fetchers/google-trends.fetcher'
 
 @Module({
   imports: [
     BullModule.registerQueue({ name: 'ingestion' }),
-    TypeOrmModule.forFeature([WeatherSnapshotEntity, MacroSnapshotEntity, HolidaySnapshotEntity]),
+    TypeOrmModule.forFeature([
+      WeatherSnapshotEntity,
+      MacroSnapshotEntity,
+      HolidaySnapshotEntity,
+      TrendsSnapshotEntity,
+    ]),
     RegionsModule,
   ],
   providers: [
@@ -25,6 +32,7 @@ import { NagerDateFetcher } from './fetchers/nager-date.fetcher'
     OpenMeteoFetcher,
     NbuFetcher,
     NagerDateFetcher,
+    GoogleTrendsFetcher,
   ],
   exports: [IngestionService],
 })
