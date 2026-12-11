@@ -1,0 +1,11 @@
+{
+  "passed": [
+    "idempotent reimport",
+    "immutable source revisions",
+    "concurrent import serialization",
+    "invalid counts rejected",
+    "atomic rollback",
+    "repeat migrations no-op"
+  ],
+  "isolatedDatabase": "flowtrip_analytics_tests"
+}

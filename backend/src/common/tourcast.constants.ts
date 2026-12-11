@@ -1,11 +1,3 @@
-export const MARTIAL_LAW_GAP = {
-  start: new Date('2021-01-01T00:00:00.000Z'),
-  end: new Date('2022-12-31T23:59:59.999Z'),
-} as const
-
-export const GAP_NOTE =
-  'Дані туристичної статистики за 2021-2022 роки не оприлюднювалися через воєнний стан.'
-
 export interface OblastMeta {
   id: string
   nameUk: string
@@ -219,7 +211,3 @@ export const OBLASTS: OblastMeta[] = [
 ]
 
 export const OBLAST_IDS = new Set(OBLASTS.map((oblast) => oblast.id))
-
-export function isMartialLawGapMonth(year: number, month: number): boolean {
-  return year >= 2021 && year <= 2022 && month >= 1 && month <= 12
-}

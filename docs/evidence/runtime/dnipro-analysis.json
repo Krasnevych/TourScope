@@ -1,0 +1,1022 @@
+{
+  "runId": "104d9302-f24d-4631-ba23-b1abd831c3bf",
+  "datasetVersion": "f7c284e326794d75faf0ff35a7c6ba0a6de0ac042f88c431b900b152f909e023",
+  "region": {
+    "id": "dnipro",
+    "code": "UA12000000000090473",
+    "name": "Дніпропетровська область"
+  },
+  "metric": "overnight_stays",
+  "unit": "count",
+  "granularity": "annual",
+  "mode": "forecast",
+  "observations": [
+    {
+      "id": "7e6868ad0e834d20ccff220abbb2d73119c6878c829b4aa9c53821719878a925",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 1616499,
+      "metric": "overnight_stays",
+      "rawRow": 1047,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_crimea_sevastopol_and_occupied_parts_donetsk_luhansk",
+      "regionId": "dnipro",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2015-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2015-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:pre-2018"
+    },
+    {
+      "id": "45b1fcfc81f384f6072524d6dc185c264c5c13006eaa589efbab973fc223e246",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 1503549,
+      "metric": "overnight_stays",
+      "rawRow": 1048,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_crimea_sevastopol_and_occupied_parts_donetsk_luhansk",
+      "regionId": "dnipro",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2016-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2016-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:pre-2018"
+    },
+    {
+      "id": "fa3996df92b60271b71f9bff063db6c7bc354de5e5cdcd081f89c0d5a33e929b",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 1439784,
+      "metric": "overnight_stays",
+      "rawRow": 1049,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_crimea_sevastopol_and_occupied_parts_donetsk_luhansk",
+      "regionId": "dnipro",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2017-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2017-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:pre-2018"
+    },
+    {
+      "id": "11977795622f27ce52661ae04c6b1d82c54e6ffaf393e51c1fc788a61c135ceb",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 954349,
+      "metric": "overnight_stays",
+      "rawRow": 1050,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_crimea_sevastopol_and_occupied_parts_donetsk_luhansk",
+      "regionId": "dnipro",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2018-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2018-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:2018-onward"
+    },
+    {
+      "id": "80507a1df82215bae934fff8ef2e9c112b7f3194fb8921debacd5d3d743ee1e3",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 830161,
+      "metric": "overnight_stays",
+      "rawRow": 1051,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_crimea_sevastopol_and_occupied_parts_donetsk_luhansk",
+      "regionId": "dnipro",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2019-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2019-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:2018-onward"
+    },
+    {
+      "id": "239c1625a418e58f07ac31cec760188a0e85f2841ec94d4eab5f0ef62270d5f1",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 365549,
+      "metric": "overnight_stays",
+      "rawRow": 1052,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_crimea_sevastopol_and_occupied_parts_donetsk_luhansk",
+      "regionId": "dnipro",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2020-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2020-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:2018-onward"
+    },
+    {
+      "id": "c47bd9251d28bdc8042b81213dd9ed9050a5e99c5c5e08608db6ed3268895e22",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 418873,
+      "metric": "overnight_stays",
+      "rawRow": 1053,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_crimea_sevastopol_and_occupied_parts_donetsk_luhansk",
+      "regionId": "dnipro",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2021-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2021-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:2018-onward"
+    },
+    {
+      "id": "03da5240e265bf1b1732ae60ce337ef82bc6ed1bb5dfafd1bb4b6f485e7b2517",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 215042,
+      "metric": "overnight_stays",
+      "rawRow": 1054,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_occupied_territories_and_some_combat_areas",
+      "regionId": "dnipro",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2022-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2022-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:2018-onward"
+    },
+    {
+      "id": "29841d7136c399946d419dffb83fdd09eb4821e3c41d7b9fdc2991351d5a93b8",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 295216,
+      "metric": "overnight_stays",
+      "rawRow": 1055,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_occupied_territories_and_some_combat_areas",
+      "regionId": "dnipro",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2023-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2023-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:2018-onward"
+    },
+    {
+      "id": "4dfcc14bcf6990a3efc12a0982a7000887446cedbf9b774b94a673bf7abf6e0a",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 299487,
+      "metric": "overnight_stays",
+      "rawRow": 1056,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_occupied_territories_and_some_combat_areas",
+      "regionId": "dnipro",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2024-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2024-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:2018-onward"
+    },
+    {
+      "id": "19df7bd32ae85a27beebf13c935ea5a265914b973e305bc567c88129ca380519",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 311829,
+      "metric": "overnight_stays",
+      "rawRow": 1057,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_occupied_territories_and_some_combat_areas",
+      "regionId": "dnipro",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2025-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2025-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:2018-onward"
+    }
+  ],
+  "sources": [
+    {
+      "id": "sssu-accommodation",
+      "url": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "name": "Держстат — колективні засоби розміщення",
+      "license": "Public access; retain attribution. Dataset-specific reuse license not confirmed.",
+      "rawFiles": [
+        {
+          "url": "https://stat.gov.ua/sdmx/workspaces/default:integration/registry/sdmx/2.1/data/DF_COLLECTIVE_ACCOM_FACILITIES/*.*._T._T.A/SSSU",
+          "path": "data/raw/accommodation.csv",
+          "sha256": "c9acb40c7dc4e39f6f0952bf66b5dbdabf08578e3f14578303b1aba4bf15fa03"
+        },
+        {
+          "url": "https://stat.gov.ua/sdmx/workspaces/default:integration/registry/sdmx/2.1/data/DF_COLLECTIVE_ACCOM_FACILITIES/*.*._T._T.M/SSSU",
+          "path": "data/raw/accommodation-monthly.csv",
+          "sha256": "c1f268bb8b404729ac3f7c424abbd0237865436cf50b6558ea8b5bd204feaea1"
+        }
+      ],
+      "datasetId": "SSSU:DF_COLLECTIVE_ACCOM_FACILITIES(8.0.0)",
+      "limitations": [
+        "Legal entities and separate units only; individual entrepreneurs excluded.",
+        "Territorial coverage changes from 2022; unavailable/occupied areas are not zero demand.",
+        "Methodological break in 2018; annual and monthly series are independent.",
+        "Monthly regional totals unavailable in retrieved release; only national monthly observations.",
+        "Publication dates are dataset update dates, not original historical publication vintages.",
+        "Accommodation activity includes purposes other than recreational tourism."
+      ],
+      "methodology": "Legal-entity totals (_T/_T); SDMX unit 1750, count, source scale applied; no imputation; missing and confidential values retained.",
+      "retrievedAt": "2026-12-11T19:29:29.982774+00:00",
+      "publicationDate": "2026-11-25"
+    }
+  ],
+  "latestObservedPeriod": "2025-12-31",
+  "latestPublicationDate": "2026-11-25",
+  "forecast": {
+    "status": "INSUFFICIENT_DATA",
+    "reasons": [
+      "Only 4 contiguous observed periods in the latest comparable regime; at least 6 required for model fitting and validation."
+    ],
+    "modelId": null,
+    "modelVersion": "3.0.0",
+    "generatedAt": "2026-12-11T20:05:43.616754+00:00",
+    "origin": "2025-12-31",
+    "horizon": 1,
+    "trainingPeriod": null,
+    "points": [],
+    "evaluations": [
+      {
+        "modelId": "last_value",
+        "horizon": 1,
+        "folds": 6,
+        "metrics": {
+          "mae": 205709.33333333334,
+          "rmse": 287893.2290392858,
+          "mase": 2.3279680965336866,
+          "wape": 34.418355623473246,
+          "smape": 32.063477622329515,
+          "bias": 200171.66666666666,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 205709.33333333334,
+        "beatsBaseline": false,
+        "periods": [
+          "2017-01-01",
+          "2018-01-01",
+          "2020-01-01",
+          "2022-01-01",
+          "2024-01-01",
+          "2025-01-01"
+        ],
+        "disruptionMetrics": {
+          "2014-01-01": {
+            "mae": 63765,
+            "rmse": 63765,
+            "mase": 0.5645418326693227,
+            "wape": 4.42878931839776,
+            "smape": 4.33284307280216,
+            "bias": 63765,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
+          "2018-01-01": {
+            "mae": 485435,
+            "rmse": 485435,
+            "mase": 5.493987493987494,
+            "wape": 50.86556385557066,
+            "smape": 40.552049531082865,
+            "bias": 485435,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
+          "2020-01-01": {
+            "mae": 464612,
+            "rmse": 464612,
+            "mase": 3.7411988275839856,
+            "wape": 127.09978689587442,
+            "smape": 77.71315787272833,
+            "bias": 464612,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
+          "2022-01-01": {
+            "mae": 73481.33333333333,
+            "rmse": 117923.19953540382,
+            "mase": 1.3893601416537722,
+            "wape": 26.67657359159105,
+            "smape": 23.260938419121242,
+            "bias": 62406,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": []
+      },
+      {
+        "modelId": "historical_mean",
+        "horizon": 1,
+        "folds": 6,
+        "metrics": {
+          "mae": 245997,
+          "rmse": 328351.3976880054,
+          "mase": 2.762569490091658,
+          "wape": 41.159105866080694,
+          "smape": 37.70683082829933,
+          "bias": 217239.66666666666,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 205709.33333333334,
+        "beatsBaseline": false,
+        "periods": [
+          "2017-01-01",
+          "2018-01-01",
+          "2020-01-01",
+          "2022-01-01",
+          "2024-01-01",
+          "2025-01-01"
+        ],
+        "disruptionMetrics": {
+          "2014-01-01": {
+            "mae": 120240,
+            "rmse": 120240,
+            "mase": 1.0645418326693228,
+            "wape": 8.351252687903186,
+            "smape": 8.016513056835638,
+            "bias": 120240,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
+          "2018-01-01": {
+            "mae": 565595,
+            "rmse": 565595,
+            "mase": 6.401210989446284,
+            "wape": 59.26500682664309,
+            "smape": 45.71770602753999,
+            "bias": 565595,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
+          "2020-01-01": {
+            "mae": 526706,
+            "rmse": 526706,
+            "mase": 4.241198827583985,
+            "wape": 144.08629212499557,
+            "smape": 83.75009142918928,
+            "bias": 526706,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
+          "2022-01-01": {
+            "mae": 87813.66666666667,
+            "rmse": 108186.98338370779,
+            "mase": 1.6228217636167854,
+            "wape": 31.87976639664649,
+            "smape": 29.58555815207703,
+            "bias": 30299,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": []
+      },
+      {
+        "modelId": "drift",
+        "horizon": 1,
+        "folds": 6,
+        "metrics": {
+          "mae": 191604.16666666666,
+          "rmse": 241095.07416560105,
+          "mase": 2.3579274065010796,
+          "wape": 32.05834290749685,
+          "smape": 34.65550008740376,
+          "bias": 175209.16666666666,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 205709.33333333334,
+        "beatsBaseline": true,
+        "periods": [
+          "2017-01-01",
+          "2018-01-01",
+          "2020-01-01",
+          "2022-01-01",
+          "2024-01-01",
+          "2025-01-01"
+        ],
+        "disruptionMetrics": {
+          "2014-01-01": {
+            "mae": 49185,
+            "rmse": 49185,
+            "mase": 0.43545816733067727,
+            "wape": 3.416137420613092,
+            "smape": 3.4755013720757932,
+            "bias": -49185,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
+          "2018-01-01": {
+            "mae": 397077.5,
+            "rmse": 397077.5,
+            "mase": 4.493987493987494,
+            "wape": 41.607158387550044,
+            "smape": 34.4419914254445,
+            "bias": 397077.5,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
+          "2020-01-01": {
+            "mae": 340424,
+            "rmse": 340424,
+            "mase": 2.7411988275839856,
+            "wape": 93.12677643763216,
+            "smape": 63.54027262156073,
+            "bias": 340424,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
+          "2022-01-01": {
+            "mae": 120979.5,
+            "rmse": 155759.21986006692,
+            "mase": 2.15897331670144,
+            "wape": 43.920250061111524,
+            "smape": 35.491745035113844,
+            "bias": 120979.5,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": []
+      },
+      {
+        "modelId": "damped_trend",
+        "horizon": 1,
+        "folds": 6,
+        "metrics": {
+          "mae": 189066.66666666666,
+          "rmse": 248643.3810446332,
+          "mase": 2.2912607398344127,
+          "wape": 31.63377987975594,
+          "smape": 33.64684702017588,
+          "bias": 180201.66666666666,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 205709.33333333334,
+        "beatsBaseline": true,
+        "periods": [
+          "2017-01-01",
+          "2018-01-01",
+          "2020-01-01",
+          "2022-01-01",
+          "2024-01-01",
+          "2025-01-01"
+        ],
+        "disruptionMetrics": {
+          "2014-01-01": {
+            "mae": 26595,
+            "rmse": 26595,
+            "mase": 0.2354581673306773,
+            "wape": 1.8471520728109216,
+            "smape": 1.8643709561920143,
+            "bias": -26595,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
+          "2018-01-01": {
+            "mae": 414749,
+            "rmse": 414749,
+            "mase": 4.693987493987494,
+            "wape": 43.45883948115417,
+            "smape": 35.70118018616306,
+            "bias": 414749,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
+          "2020-01-01": {
+            "mae": 365261.6,
+            "rmse": 365261.6,
+            "mase": 2.9411988275839853,
+            "wape": 99.92137852928062,
+            "smape": 66.63171463085651,
+            "bias": 365261.6,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
+          "2022-01-01": {
+            "mae": 109264.8,
+            "rmse": 146970.65712048332,
+            "mase": 1.95897331670144,
+            "wape": 39.66735966735967,
+            "smape": 32.561272115947915,
+            "bias": 109264.8,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": []
+      },
+      {
+        "modelId": "ets",
+        "horizon": 1,
+        "folds": 0,
+        "metrics": {
+          "mae": 0,
+          "rmse": 0,
+          "mase": null,
+          "wape": null,
+          "smape": null,
+          "bias": 0,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 0,
+        "beatsBaseline": false,
+        "periods": [],
+        "disruptionMetrics": {},
+        "errors": [
+          "Insufficient observations for ETS/Holt-Winters"
+        ]
+      },
+      {
+        "modelId": "sarima",
+        "horizon": 1,
+        "folds": 0,
+        "metrics": {
+          "mae": 0,
+          "rmse": 0,
+          "mase": null,
+          "wape": null,
+          "smape": null,
+          "bias": 0,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 0,
+        "beatsBaseline": false,
+        "periods": [],
+        "disruptionMetrics": {},
+        "errors": [
+          "Insufficient observations for SARIMA"
+        ]
+      },
+      {
+        "modelId": "ridge_lags",
+        "horizon": 1,
+        "folds": 0,
+        "metrics": {
+          "mae": 0,
+          "rmse": 0,
+          "mase": null,
+          "wape": null,
+          "smape": null,
+          "bias": 0,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 0,
+        "beatsBaseline": false,
+        "periods": [],
+        "disruptionMetrics": {},
+        "errors": [
+          "At least 30 comparable observations for regularized lag regression"
+        ]
+      },
+      {
+        "modelId": "last_value",
+        "horizon": 2,
+        "folds": 5,
+        "metrics": {
+          "mae": 342076.2,
+          "rmse": 414242.8530442016,
+          "mase": 3.5199674536273062,
+          "wape": 60.858381712678636,
+          "smape": 40.87300854770709,
+          "bias": 335431,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 342076.2,
+        "beatsBaseline": false,
+        "periods": [
+          "2018-01-01",
+          "2019-01-01",
+          "2021-01-01",
+          "2023-01-01",
+          "2025-01-01"
+        ],
+        "disruptionMetrics": {
+          "2018-01-01": {
+            "mae": 579411.5,
+            "rmse": 580198.6048453581,
+            "mase": 5.880916658184059,
+            "wape": 64.93788210769343,
+            "smape": 49.200585286563495,
+            "bias": 579411.5,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
+          "2020-01-01": {
+            "mae": 411288,
+            "rmse": 411288,
+            "mase": 3.311817566914678,
+            "wape": 98.18918860848036,
+            "smape": 65.85697426971564,
+            "bias": 411288,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
+          "2022-01-01": {
+            "mae": 70135,
+            "rmse": 88224.27505511168,
+            "mase": 1.2630931924268678,
+            "wape": 23.10701842532267,
+            "smape": 20.053448947846398,
+            "bias": 53522,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": []
+      },
+      {
+        "modelId": "historical_mean",
+        "horizon": 2,
+        "folds": 5,
+        "metrics": {
+          "mae": 384507,
+          "rmse": 464619.46379009995,
+          "mase": 3.901412152719064,
+          "wape": 68.40719634162483,
+          "smape": 45.46208453145643,
+          "bias": 361827,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 342076.2,
+        "beatsBaseline": false,
+        "periods": [
+          "2018-01-01",
+          "2019-01-01",
+          "2021-01-01",
+          "2023-01-01",
+          "2025-01-01"
+        ],
+        "disruptionMetrics": {
+          "2018-01-01": {
+            "mae": 647729,
+            "rmse": 649092.7486553829,
+            "mase": 6.584528405913455,
+            "wape": 72.59460580215297,
+            "smape": 53.439666986821656,
+            "bias": 647729,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
+          "2020-01-01": {
+            "mae": 473382,
+            "rmse": 473382,
+            "mase": 3.811817566914678,
+            "wape": 113.0132522268086,
+            "smape": 72.20988339811217,
+            "bias": 473382,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
+          "2022-01-01": {
+            "mae": 76847.5,
+            "rmse": 79444.69782496501,
+            "mase": 1.2630931924268676,
+            "wape": 25.31855134298116,
+            "smape": 24.11060264276335,
+            "bias": 20147.5,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": []
+      },
+      {
+        "modelId": "drift",
+        "horizon": 2,
+        "folds": 5,
+        "metrics": {
+          "mae": 258632,
+          "rmse": 280061.66801545693,
+          "mase": 3.0370827279057506,
+          "wape": 46.01292045197386,
+          "smape": 39.29506420634435,
+          "bias": 258632,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 342076.2,
+        "beatsBaseline": true,
+        "periods": [
+          "2018-01-01",
+          "2019-01-01",
+          "2021-01-01",
+          "2023-01-01",
+          "2025-01-01"
+        ],
+        "disruptionMetrics": {
+          "2018-01-01": {
+            "mae": 378104,
+            "rmse": 382055.11805497383,
+            "mase": 3.8809166581840593,
+            "wape": 42.376226527169926,
+            "smape": 35.16611936976139,
+            "bias": 378104,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
+          "2020-01-01": {
+            "mae": 162912,
+            "rmse": 162912,
+            "mase": 1.3118175669146777,
+            "wape": 38.892934135167465,
+            "smape": 32.560974878529926,
+            "bias": 162912,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
+          "2022-01-01": {
+            "mae": 187020,
+            "rmse": 191963.7247633,
+            "mase": 3.0558813781229786,
+            "wape": 61.616519368415844,
+            "smape": 46.791053706834525,
+            "bias": 187020,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": []
+      },
+      {
+        "modelId": "damped_trend",
+        "horizon": 2,
+        "folds": 5,
+        "metrics": {
+          "mae": 280135.72000000003,
+          "rmse": 311802.4038523326,
+          "mase": 3.1490827279057507,
+          "wape": 49.83862244469526,
+          "smape": 40.03990884577503,
+          "bias": 280135.72,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 342076.2,
+        "beatsBaseline": true,
+        "periods": [
+          "2018-01-01",
+          "2019-01-01",
+          "2021-01-01",
+          "2023-01-01",
+          "2025-01-01"
+        ],
+        "disruptionMetrics": {
+          "2018-01-01": {
+            "mae": 434470.1,
+            "rmse": 437104.5779920636,
+            "mase": 4.440916658184059,
+            "wape": 48.6934900897165,
+            "smape": 39.35438295113142,
+            "bias": 434470.1,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
+          "2020-01-01": {
+            "mae": 232457.28000000003,
+            "rmse": 232457.28000000003,
+            "mase": 1.871817566914678,
+            "wape": 55.49588538769509,
+            "smape": 43.44170576640356,
+            "bias": 232457.28000000003,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
+          "2022-01-01": {
+            "mae": 149640.56,
+            "rmse": 158029.2441483968,
+            "mase": 2.4958813781229785,
+            "wape": 49.301307151858595,
+            "smape": 39.02453628010437,
+            "bias": 149640.56,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": []
+      },
+      {
+        "modelId": "ets",
+        "horizon": 2,
+        "folds": 0,
+        "metrics": {
+          "mae": 0,
+          "rmse": 0,
+          "mase": null,
+          "wape": null,
+          "smape": null,
+          "bias": 0,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 0,
+        "beatsBaseline": false,
+        "periods": [],
+        "disruptionMetrics": {},
+        "errors": [
+          "Insufficient observations for ETS/Holt-Winters"
+        ]
+      },
+      {
+        "modelId": "sarima",
+        "horizon": 2,
+        "folds": 0,
+        "metrics": {
+          "mae": 0,
+          "rmse": 0,
+          "mase": null,
+          "wape": null,
+          "smape": null,
+          "bias": 0,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 0,
+        "beatsBaseline": false,
+        "periods": [],
+        "disruptionMetrics": {},
+        "errors": [
+          "Insufficient observations for SARIMA"
+        ]
+      },
+      {
+        "modelId": "ridge_lags",
+        "horizon": 2,
+        "folds": 0,
+        "metrics": {
+          "mae": 0,
+          "rmse": 0,
+          "mase": null,
+          "wape": null,
+          "smape": null,
+          "bias": 0,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 0,
+        "beatsBaseline": false,
+        "periods": [],
+        "disruptionMetrics": {},
+        "errors": [
+          "At least 30 comparable observations for regularized lag regression"
+        ]
+      }
+    ],
+    "limitations": [
+      "Revised-data hindcasts: historical publication vintages unavailable; not real-time accuracy.",
+      "No forecast of military developments or the end of war.",
+      "Prediction intervals are empirical; coverage can change under structural breaks."
+    ],
+    "intervalMethod": null,
+    "selectedModelReason": null,
+    "scenarioAssumptions": null
+  },
+  "summary": {
+    "latestValuePeriod": "2025-12-31",
+    "latestValue": 311829,
+    "yoyChangePct": 4.121046990353505,
+    "forecastTotal": null,
+    "forecastAverage": null
+  },
+  "activityIndex": {
+    "baseline": "2019",
+    "limitation": null,
+    "points": [
+      {
+        "periodStart": "2015-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2016-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2017-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2018-01-01",
+        "value": 114.95950785450052,
+        "reason": null
+      },
+      {
+        "periodStart": "2019-01-01",
+        "value": 100,
+        "reason": null
+      },
+      {
+        "periodStart": "2020-01-01",
+        "value": 44.03350675350926,
+        "reason": null
+      },
+      {
+        "periodStart": "2021-01-01",
+        "value": 50.456839095067096,
+        "reason": null
+      },
+      {
+        "periodStart": "2022-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2023-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2024-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2025-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      }
+    ]
+  },
+  "events": [
+    {
+      "date": "2014-01-01",
+      "label": "Окупація і війна від 2014 року: неповне територіальне охоплення",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya"
+    },
+    {
+      "date": "2018-01-01",
+      "label": "Методологічна зміна спостереження",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya"
+    },
+    {
+      "date": "2020-03-01",
+      "label": "COVID-19: структурна зміна попиту",
+      "sourceUrl": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019"
+    },
+    {
+      "date": "2022-02-24",
+      "label": "Повномасштабне вторгнення; зміна територіального охоплення",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya"
+    }
+  ],
+  "limitations": [
+    "Legal entities and separate units only; individual entrepreneurs excluded.",
+    "Territorial coverage changes from 2022; unavailable/occupied areas are not zero demand.",
+    "Methodological break in 2018; annual and monthly series are independent.",
+    "Monthly regional totals unavailable in retrieved release; only national monthly observations.",
+    "Publication dates are dataset update dates, not original historical publication vintages.",
+    "Accommodation activity includes purposes other than recreational tourism."
+  ]
+}

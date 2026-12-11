@@ -1,0 +1,182 @@
+M	.dockerignore
+M	.github/workflows/ci.yml
+M	.gitignore
+M	CLAUDE.md
+A	IMPLEMENTATION_REPORT.md
+M	README.md
+M	backend/.env.example
+M	backend/Dockerfile
+A	backend/assets/DejaVuSans.ttf
+A	backend/assets/FONT-LICENSE.txt
+M	backend/package.json
+A	backend/src/analytics/analysis.dto.ts
+A	backend/src/analytics/analytics.controller.ts
+A	backend/src/analytics/analytics.module.ts
+A	backend/src/analytics/analytics.service.ts
+A	backend/src/analytics/analytics.spec.ts
+A	backend/src/analytics/analytics.store.ts
+A	backend/src/analytics/dataset.ts
+A	backend/src/analytics/report.ts
+M	backend/src/app.module.ts
+M	backend/src/auth/auth.module.ts
+M	backend/src/auth/auth.service.ts
+M	backend/src/auth/strategies/jwt.strategy.ts
+A	backend/src/common/auth-secret.ts
+M	backend/src/common/tourcast.constants.ts
+M	backend/src/database/entities.ts
+A	backend/src/database/migrations/1700000000000-VerifiedAnalytics.ts
+M	backend/tsconfig.build.tsbuildinfo
+M	backend/tsconfig.json
+M	backend/tsconfig.tsbuildinfo
+A	data/raw/accommodation-monthly.csv
+A	data/raw/accommodation-monthly.csv.metadata.json
+A	data/raw/accommodation.csv
+A	data/raw/accommodation.csv.metadata.json
+A	data/raw/flow.xml.gz
+A	data/raw/flow.xml.metadata.json
+A	data/raw/nights.csv
+A	data/raw/nights.csv.metadata.json
+A	data/raw/quality.docx
+A	data/raw/quality.docx.metadata.json
+A	data/verified-dataset.json
+M	docker-compose.yml
+A	docs/ARCHITECTURE.md
+A	docs/IMPLEMENTATION_CHECKLIST.md
+A	docs/METHODOLOGY.md
+A	docs/SOURCE_REGISTRY.md
+A	docs/data-coverage.csv
+A	docs/evidence/database-tests.json
+A	docs/evidence/historical-correlations.json
+A	docs/evidence/npm-audit.json
+A	docs/evidence/original-input-sha256.txt
+A	docs/evidence/original-reproduction.json
+A	docs/evidence/runtime/checks.json
+A	docs/evidence/runtime/dnipro-analysis.json
+A	docs/evidence/runtime/donetsk-analysis.json
+A	docs/evidence/runtime/lviv-analysis.json
+A	docs/evidence/runtime/odesa-analysis.json
+A	docs/evidence/runtime/tourscope-dnipro-overnight_stays-annual.csv
+A	docs/evidence/runtime/tourscope-dnipro-overnight_stays-annual.pdf
+A	docs/evidence/runtime/tourscope-donetsk-overnight_stays-annual.csv
+A	docs/evidence/runtime/tourscope-donetsk-overnight_stays-annual.pdf
+A	docs/evidence/runtime/tourscope-lviv-overnight_stays-annual.csv
+A	docs/evidence/runtime/tourscope-lviv-overnight_stays-annual.pdf
+A	docs/evidence/runtime/tourscope-odesa-overnight_stays-annual.csv
+A	docs/evidence/runtime/tourscope-odesa-overnight_stays-annual.pdf
+A	docs/evidence/runtime/tourscope-vinnytsia-overnight_stays-annual.csv
+A	docs/evidence/runtime/tourscope-vinnytsia-overnight_stays-annual.pdf
+A	docs/evidence/runtime/tourscope-volyn-overnight_stays-annual.csv
+A	docs/evidence/runtime/tourscope-volyn-overnight_stays-annual.pdf
+A	docs/evidence/runtime/vinnytsia-analysis.json
+A	docs/evidence/runtime/volyn-analysis.json
+A	docs/evidence/ui/zen-donetsk-missing.png
+A	docs/evidence/ui/zen-historical.png
+A	docs/model-evaluations.csv
+A	docs/regional-results.json
+M	frontend/Dockerfile
+M	frontend/package.json
+M	frontend/src/App.tsx
+A	frontend/src/api/analytics.ts
+A	frontend/src/components/AnalyticsDashboard.spec.tsx
+A	frontend/src/components/AnalyticsDashboard.tsx
+M	frontend/src/components/layout/AppSidebar.tsx
+A	frontend/src/pages/ComparisonPage.tsx
+M	frontend/src/pages/DashboardPage.tsx
+M	frontend/src/pages/ReportsPage.tsx
+A	frontend/src/pages/SourcesPage.tsx
+M	frontend/src/store/useAppStore.ts
+M	frontend/tsconfig.node.json
+A	legacy/CLAUDE.md
+R100	FORECAST_GUIDE.md	legacy/FORECAST_GUIDE.md
+A	legacy/README.md
+R100	backend/src/admin/admin.controller.ts	legacy/demo-backend/admin/admin.controller.ts
+R100	backend/src/admin/admin.module.ts	legacy/demo-backend/admin/admin.module.ts
+R100	backend/src/common/date-range.ts	legacy/demo-backend/date-range.ts
+R100	backend/src/forecast/forecast.controller.ts	legacy/demo-backend/forecast/forecast.controller.ts
+R100	backend/src/forecast/forecast.module.ts	legacy/demo-backend/forecast/forecast.module.ts
+R100	backend/src/forecast/forecast.service.ts	legacy/demo-backend/forecast/forecast.service.ts
+R100	backend/src/forecast/ml-forecast.client.ts	legacy/demo-backend/forecast/ml-forecast.client.ts
+R100	backend/src/forecast/scenarios.controller.ts	legacy/demo-backend/forecast/scenarios.controller.ts
+R100	backend/src/ingestion/fetchers/google-trends.fetcher.ts	legacy/demo-backend/ingestion/fetchers/google-trends.fetcher.ts
+R100	backend/src/ingestion/fetchers/nager-date.fetcher.ts	legacy/demo-backend/ingestion/fetchers/nager-date.fetcher.ts
+R100	backend/src/ingestion/fetchers/nbu.fetcher.ts	legacy/demo-backend/ingestion/fetchers/nbu.fetcher.ts
+R100	backend/src/ingestion/fetchers/open-meteo.fetcher.ts	legacy/demo-backend/ingestion/fetchers/open-meteo.fetcher.ts
+R100	backend/src/ingestion/ingestion.module.ts	legacy/demo-backend/ingestion/ingestion.module.ts
+R100	backend/src/ingestion/ingestion.processor.ts	legacy/demo-backend/ingestion/ingestion.processor.ts
+R100	backend/src/ingestion/ingestion.service.ts	legacy/demo-backend/ingestion/ingestion.service.ts
+R100	prisma/schema.prisma	legacy/demo-backend/prisma-schema/schema.prisma
+R100	prisma/seed.ts	legacy/demo-backend/prisma-schema/seed.ts
+R100	backend/src/prisma/prisma.module.ts	legacy/demo-backend/prisma/prisma.module.ts
+R100	backend/src/prisma/prisma.service.ts	legacy/demo-backend/prisma/prisma.service.ts
+R100	backend/src/regions/dashboard.controller.ts	legacy/demo-backend/regions/dashboard.controller.ts
+R100	backend/src/regions/dto/create-region.dto.ts	legacy/demo-backend/regions/dto/create-region.dto.ts
+R100	backend/src/regions/dto/update-region.dto.ts	legacy/demo-backend/regions/dto/update-region.dto.ts
+R100	backend/src/regions/entities/region.entity.ts	legacy/demo-backend/regions/entities/region.entity.ts
+R100	backend/src/regions/regions.controller.spec.ts	legacy/demo-backend/regions/regions.controller.spec.ts
+R100	backend/src/regions/regions.controller.ts	legacy/demo-backend/regions/regions.controller.ts
+R100	backend/src/regions/regions.module.ts	legacy/demo-backend/regions/regions.module.ts
+R100	backend/src/regions/regions.service.spec.ts	legacy/demo-backend/regions/regions.service.spec.ts
+R100	backend/src/regions/regions.service.ts	legacy/demo-backend/regions/regions.service.ts
+R100	backend/src/reports/dto/create-saved-report.dto.ts	legacy/demo-backend/reports/dto/create-saved-report.dto.ts
+R100	backend/src/reports/reports.controller.ts	legacy/demo-backend/reports/reports.controller.ts
+R100	backend/src/reports/reports.module.ts	legacy/demo-backend/reports/reports.module.ts
+R100	backend/src/reports/reports.service.ts	legacy/demo-backend/reports/reports.service.ts
+R100	backend/src/timeseries/decomposition.service.spec.ts	legacy/demo-backend/timeseries/decomposition.service.spec.ts
+R100	backend/src/timeseries/decomposition.service.ts	legacy/demo-backend/timeseries/decomposition.service.ts
+R100	backend/src/timeseries/deterministic-forecast.service.spec.ts	legacy/demo-backend/timeseries/deterministic-forecast.service.spec.ts
+R100	backend/src/timeseries/deterministic-forecast.service.ts	legacy/demo-backend/timeseries/deterministic-forecast.service.ts
+R100	backend/src/timeseries/feature.service.ts	legacy/demo-backend/timeseries/feature.service.ts
+R100	backend/src/timeseries/holt-winters.service.spec.ts	legacy/demo-backend/timeseries/holt-winters.service.spec.ts
+R100	backend/src/timeseries/holt-winters.service.ts	legacy/demo-backend/timeseries/holt-winters.service.ts
+R100	backend/src/timeseries/interpolation.service.spec.ts	legacy/demo-backend/timeseries/interpolation.service.spec.ts
+R100	backend/src/timeseries/interpolation.service.ts	legacy/demo-backend/timeseries/interpolation.service.ts
+R100	backend/src/timeseries/metrics.service.spec.ts	legacy/demo-backend/timeseries/metrics.service.spec.ts
+R100	backend/src/timeseries/metrics.service.ts	legacy/demo-backend/timeseries/metrics.service.ts
+R100	backend/src/timeseries/mlr.service.spec.ts	legacy/demo-backend/timeseries/mlr.service.spec.ts
+R100	backend/src/timeseries/mlr.service.ts	legacy/demo-backend/timeseries/mlr.service.ts
+R100	backend/src/timeseries/test-helpers.ts	legacy/demo-backend/timeseries/test-helpers.ts
+R100	backend/src/timeseries/timeseries.module.ts	legacy/demo-backend/timeseries/timeseries.module.ts
+R100	backend/src/timeseries/timeseries.types.ts	legacy/demo-backend/timeseries/timeseries.types.ts
+R100	frontend/src/api/forecast.ts	legacy/demo-frontend/api/forecast.ts
+R100	frontend/src/api/reports.ts	legacy/demo-frontend/api/reports.ts
+R100	frontend/src/components/forecast/DemandTrajectoryChart.tsx	legacy/demo-frontend/forecast/DemandTrajectoryChart.tsx
+R100	frontend/src/components/forecast/ForecastDashboard.spec.ts	legacy/demo-frontend/forecast/ForecastDashboard.spec.ts
+R100	frontend/src/components/forecast/ForecastDashboard.tsx	legacy/demo-frontend/forecast/ForecastDashboard.tsx
+R100	frontend/src/components/forecast/ForecastFilterBar.tsx	legacy/demo-frontend/forecast/ForecastFilterBar.tsx
+R100	frontend/src/components/forecast/MetricCard.tsx	legacy/demo-frontend/forecast/MetricCard.tsx
+R100	frontend/src/components/forecast/SmartInsights.tsx	legacy/demo-frontend/forecast/SmartInsights.tsx
+R100	frontend/src/components/forecast/forecast-data.tsx	legacy/demo-frontend/forecast/forecast-data.tsx
+R100	frontend/playwright.config.ts	legacy/demo-frontend/playwright.config.ts
+R100	frontend/src/store/useReportsStore.ts	legacy/demo-frontend/store/useReportsStore.ts
+R100	ml-service/app/__init__.py	legacy/demo-ml/app/__init__.py
+R100	ml-service/app/config.py	legacy/demo-ml/app/config.py
+R100	ml-service/app/data.py	legacy/demo-ml/app/data.py
+R100	ml-service/app/model.py	legacy/demo-ml/app/model.py
+R100	ml-service/app/store.py	legacy/demo-ml/app/store.py
+A	legacy/demo-ml/main.py
+R100	shared/src/types/api.ts	legacy/demo-shared/api.ts
+R100	shared/src/constants.ts	legacy/demo-shared/constants.ts
+R100	shared/src/types/datapoint.ts	legacy/demo-shared/datapoint.ts
+R100	shared/src/types/region.ts	legacy/demo-shared/region.ts
+R100	shared/src/types/tourist.ts	legacy/demo-shared/tourist.ts
+R100	shared/src/types.ts	legacy/demo-shared/types.ts
+A	ml-service/.dockerignore
+M	ml-service/Dockerfile
+D	ml-service/app/__pycache__/data.cpython-314.pyc
+D	ml-service/app/__pycache__/model.cpython-314.pyc
+A	ml-service/engine.py
+M	ml-service/main.py
+A	ml-service/requirements.lock.txt
+M	ml-service/requirements.txt
+A	ml-service/tests/test_engine.py
+M	package-lock.json
+M	package.json
+A	scripts/fetch_sources.py
+A	scripts/import_table.py
+A	scripts/migrate.cjs
+A	scripts/prepare_data.py
+A	scripts/summarize_experiment.py
+A	scripts/verify_database.cjs
+A	scripts/verify_runtime.py
+A	shared/src/analytics.ts
+M	shared/src/index.ts

@@ -1,0 +1,9 @@
+{
+  "url": "https://stat.gov.ua/sdmx/workspaces/default:integration/registry/sdmx/2.1/data/DF_COLLECTIVE_ACCOM_FACILITIES/NIGHTS_NUM_TOT.*._T._T.A/SSSU",
+  "httpStatus": 200,
+  "contentType": "text/csv; charset=UTF-8",
+  "lastModified": null,
+  "bytes": 16495,
+  "sha256": "64f5c1ec885699c9bd53454c50e1063225336080e08d68be44abb199f795f8d1",
+  "retrievedAt": "2026-12-11T19:29:29.983185+00:00"
+}

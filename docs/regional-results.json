@@ -1,0 +1,896 @@
+[
+  {
+    "region": {
+      "id": "dnipro",
+      "code": "UA12000000000090473",
+      "name": "Дніпропетровська область"
+    },
+    "latestObserved": "2025-12-31",
+    "latestValue": 311829,
+    "observed": 11,
+    "missing": [],
+    "suppressed": [],
+    "forecastStatus": "INSUFFICIENT_DATA",
+    "reasons": [
+      "Only 4 contiguous observed periods in the latest comparable regime; at least 6 required for model fitting and validation."
+    ],
+    "baseline": {
+      "modelId": "last_value",
+      "horizon": 1,
+      "folds": 6,
+      "metrics": {
+        "mae": 205709.33333333334,
+        "rmse": 287893.2290392858,
+        "mase": 2.3279680965336866,
+        "wape": 34.418355623473246,
+        "smape": 32.063477622329515,
+        "bias": 200171.66666666666,
+        "intervalCoverage": null,
+        "intervalWidth": null
+      },
+      "baselineMAE": 205709.33333333334,
+      "beatsBaseline": false,
+      "periods": [
+        "2017-01-01",
+        "2018-01-01",
+        "2020-01-01",
+        "2022-01-01",
+        "2024-01-01",
+        "2025-01-01"
+      ],
+      "disruptionMetrics": {
+        "2014-01-01": {
+          "mae": 63765,
+          "rmse": 63765,
+          "mase": 0.5645418326693227,
+          "wape": 4.42878931839776,
+          "smape": 4.33284307280216,
+          "bias": 63765,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2018-01-01": {
+          "mae": 485435,
+          "rmse": 485435,
+          "mase": 5.493987493987494,
+          "wape": 50.86556385557066,
+          "smape": 40.552049531082865,
+          "bias": 485435,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2020-01-01": {
+          "mae": 464612,
+          "rmse": 464612,
+          "mase": 3.7411988275839856,
+          "wape": 127.09978689587442,
+          "smape": 77.71315787272833,
+          "bias": 464612,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2022-01-01": {
+          "mae": 73481.33333333333,
+          "rmse": 117923.19953540382,
+          "mase": 1.3893601416537722,
+          "wape": 26.67657359159105,
+          "smape": 23.260938419121242,
+          "bias": 62406,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        }
+      },
+      "errors": []
+    },
+    "lowestHindcastMAE": {
+      "modelId": "damped_trend",
+      "horizon": 1,
+      "folds": 6,
+      "metrics": {
+        "mae": 189066.66666666666,
+        "rmse": 248643.3810446332,
+        "mase": 2.2912607398344127,
+        "wape": 31.63377987975594,
+        "smape": 33.64684702017588,
+        "bias": 180201.66666666666,
+        "intervalCoverage": null,
+        "intervalWidth": null
+      },
+      "baselineMAE": 205709.33333333334,
+      "beatsBaseline": true,
+      "periods": [
+        "2017-01-01",
+        "2018-01-01",
+        "2020-01-01",
+        "2022-01-01",
+        "2024-01-01",
+        "2025-01-01"
+      ],
+      "disruptionMetrics": {
+        "2014-01-01": {
+          "mae": 26595,
+          "rmse": 26595,
+          "mase": 0.2354581673306773,
+          "wape": 1.8471520728109216,
+          "smape": 1.8643709561920143,
+          "bias": -26595,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2018-01-01": {
+          "mae": 414749,
+          "rmse": 414749,
+          "mase": 4.693987493987494,
+          "wape": 43.45883948115417,
+          "smape": 35.70118018616306,
+          "bias": 414749,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2020-01-01": {
+          "mae": 365261.6,
+          "rmse": 365261.6,
+          "mase": 2.9411988275839853,
+          "wape": 99.92137852928062,
+          "smape": 66.63171463085651,
+          "bias": 365261.6,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2022-01-01": {
+          "mae": 109264.8,
+          "rmse": 146970.65712048332,
+          "mase": 1.95897331670144,
+          "wape": 39.66735966735967,
+          "smape": 32.561272115947915,
+          "bias": 109264.8,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        }
+      },
+      "errors": []
+    }
+  },
+  {
+    "region": {
+      "id": "donetsk",
+      "code": "UA14000000000091971",
+      "name": "Донецька область"
+    },
+    "latestObserved": "2021-12-31",
+    "latestValue": 306081,
+    "observed": 7,
+    "missing": [
+      "2024-01-01",
+      "2025-01-01"
+    ],
+    "suppressed": [
+      "2022-01-01",
+      "2023-01-01"
+    ],
+    "forecastStatus": "INSUFFICIENT_DATA",
+    "reasons": [
+      "Only 0 contiguous observed periods in the latest comparable regime; at least 6 required for model fitting and validation.",
+      "Latest source periods are missing or suppressed; do not bridge them with invented history.",
+      "Fewer than six identical chronological validation origins for the requested horizon; reliable model selection/interval calibration unavailable."
+    ],
+    "baseline": {
+      "modelId": "last_value",
+      "horizon": 1,
+      "folds": 3,
+      "metrics": {
+        "mae": 201813.33333333334,
+        "rmse": 244399.075770211,
+        "mase": 4.702366644740543,
+        "wape": 32.68893838158872,
+        "smape": 31.966601883862,
+        "bias": 196009.33333333334,
+        "intervalCoverage": null,
+        "intervalWidth": null
+      },
+      "baselineMAE": 201813.33333333334,
+      "beatsBaseline": false,
+      "periods": [
+        "2017-01-01",
+        "2018-01-01",
+        "2020-01-01"
+      ],
+      "disruptionMetrics": {
+        "2014-01-01": {
+          "mae": 8706,
+          "rmse": 8706,
+          "mase": 0.22443928847641145,
+          "wape": 1.010802325797403,
+          "smape": 1.0159368826164634,
+          "bias": -8706,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2018-01-01": {
+          "mae": 275224,
+          "rmse": 275224,
+          "mase": 11.589354893043625,
+          "wape": 46.960782975470586,
+          "smape": 38.03096379082583,
+          "bias": 275224,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2020-01-01": {
+          "mae": 321510,
+          "rmse": 321510,
+          "mase": 2.293305752701594,
+          "wape": 79.43284489212046,
+          "smape": 56.852904978143705,
+          "bias": 321510,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        }
+      },
+      "errors": []
+    },
+    "lowestHindcastMAE": {
+      "modelId": "historical_mean",
+      "horizon": 1,
+      "folds": 3,
+      "metrics": {
+        "mae": 181483.83333333334,
+        "rmse": 218360.57517880067,
+        "mase": 4.652762910454489,
+        "wape": 29.39604508335021,
+        "smape": 29.150925580994485,
+        "bias": 181483.83333333334,
+        "intervalCoverage": null,
+        "intervalWidth": null
+      },
+      "baselineMAE": 201813.33333333334,
+      "beatsBaseline": true,
+      "periods": [
+        "2017-01-01",
+        "2018-01-01",
+        "2020-01-01"
+      ],
+      "disruptionMetrics": {
+        "2014-01-01": {
+          "mae": 10689,
+          "rmse": 10689,
+          "mase": 0.2755607115235886,
+          "wape": 1.2410367632033588,
+          "smape": 1.2333833925370439,
+          "bias": 10689,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2018-01-01": {
+          "mae": 282350,
+          "rmse": 282350,
+          "mase": 11.889422267138285,
+          "wape": 48.176674538281986,
+          "smape": 38.824498416631485,
+          "bias": 282350,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2020-01-01": {
+          "mae": 251412.5,
+          "rmse": 251412.5,
+          "mase": 1.7933057527015943,
+          "wape": 62.11442915131795,
+          "smape": 47.394894933814925,
+          "bias": 251412.5,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        }
+      },
+      "errors": []
+    }
+  },
+  {
+    "region": {
+      "id": "lviv",
+      "code": "UA46000000000026241",
+      "name": "Львівська область"
+    },
+    "latestObserved": "2025-12-31",
+    "latestValue": 1408108,
+    "observed": 11,
+    "missing": [],
+    "suppressed": [],
+    "forecastStatus": "INSUFFICIENT_DATA",
+    "reasons": [
+      "Only 4 contiguous observed periods in the latest comparable regime; at least 6 required for model fitting and validation."
+    ],
+    "baseline": {
+      "modelId": "last_value",
+      "horizon": 1,
+      "folds": 6,
+      "metrics": {
+        "mae": 559641,
+        "rmse": 801470.6988622021,
+        "mase": 5.959454170793468,
+        "wape": 37.239542755517625,
+        "smape": 38.20224559795161,
+        "bias": 292738.3333333333,
+        "intervalCoverage": null,
+        "intervalWidth": null
+      },
+      "baselineMAE": 559641,
+      "beatsBaseline": false,
+      "periods": [
+        "2017-01-01",
+        "2018-01-01",
+        "2020-01-01",
+        "2022-01-01",
+        "2024-01-01",
+        "2025-01-01"
+      ],
+      "disruptionMetrics": {
+        "2014-01-01": {
+          "mae": 159791,
+          "rmse": 159791,
+          "mase": 3.5811519497982967,
+          "wape": 5.130764809576255,
+          "smape": 5.265854104227931,
+          "bias": -159791,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2018-01-01": {
+          "mae": 1712809,
+          "rmse": 1712809,
+          "mase": 16.75848168640631,
+          "wape": 122.20723892859462,
+          "smape": 75.8562962985927,
+          "bias": 1712809,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2020-01-01": {
+          "mae": 844329,
+          "rmse": 844329,
+          "mase": 12.54034665597291,
+          "wape": 172.34615832113704,
+          "smape": 92.5730825843482,
+          "bias": 844329,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2022-01-01": {
+          "mae": 213639,
+          "rmse": 246300.89484544442,
+          "mase": 0.9589149108610976,
+          "wape": 15.97878759396856,
+          "smape": 18.506080200180282,
+          "bias": -213639,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        }
+      },
+      "errors": []
+    },
+    "lowestHindcastMAE": {
+      "modelId": "damped_trend",
+      "horizon": 1,
+      "folds": 6,
+      "metrics": {
+        "mae": 522992.3333333333,
+        "rmse": 801026.4644531873,
+        "mase": 6.007827900155071,
+        "wape": 34.80087298460011,
+        "smape": 34.21488354192429,
+        "bias": 326788.73333333334,
+        "intervalCoverage": null,
+        "intervalWidth": null
+      },
+      "baselineMAE": 559641,
+      "beatsBaseline": true,
+      "periods": [
+        "2017-01-01",
+        "2018-01-01",
+        "2020-01-01",
+        "2022-01-01",
+        "2024-01-01",
+        "2025-01-01"
+      ],
+      "disruptionMetrics": {
+        "2014-01-01": {
+          "mae": 195487,
+          "rmse": 195487,
+          "mase": 4.381151949798297,
+          "wape": 6.276935624219345,
+          "smape": 6.480318329100404,
+          "bias": -195487,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2018-01-01": {
+          "mae": 1758877.4,
+          "rmse": 1758877.4,
+          "mase": 17.209224552494728,
+          "wape": 125.49417399599446,
+          "smape": 77.1099356128806,
+          "bias": 1758877.4,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2020-01-01": {
+          "mae": 790465.8,
+          "rmse": 790465.8,
+          "mase": 11.74034665597291,
+          "wape": 161.35149203005494,
+          "smape": 89.30445595981364,
+          "bias": 790465.8,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2022-01-01": {
+          "mae": 131041.26666666665,
+          "rmse": 176218.9208123804,
+          "mase": 0.9054147475548308,
+          "wape": 9.801022126630713,
+          "smape": 10.798197116583689,
+          "bias": -131041.26666666665,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        }
+      },
+      "errors": []
+    }
+  },
+  {
+    "region": {
+      "id": "odesa",
+      "code": "UA51000000000030770",
+      "name": "Одеська область"
+    },
+    "latestObserved": "2025-12-31",
+    "latestValue": 201211,
+    "observed": 11,
+    "missing": [],
+    "suppressed": [],
+    "forecastStatus": "INSUFFICIENT_DATA",
+    "reasons": [
+      "Only 4 contiguous observed periods in the latest comparable regime; at least 6 required for model fitting and validation."
+    ],
+    "baseline": {
+      "modelId": "last_value",
+      "horizon": 1,
+      "folds": 6,
+      "metrics": {
+        "mae": 504379.3333333333,
+        "rmse": 773274.6794615309,
+        "mase": 6.113980525448446,
+        "wape": 61.72274371529687,
+        "smape": 61.067836345077545,
+        "bias": 478354.3333333333,
+        "intervalCoverage": null,
+        "intervalWidth": null
+      },
+      "baselineMAE": 504379.3333333333,
+      "beatsBaseline": false,
+      "periods": [
+        "2017-01-01",
+        "2018-01-01",
+        "2020-01-01",
+        "2022-01-01",
+        "2024-01-01",
+        "2025-01-01"
+      ],
+      "disruptionMetrics": {
+        "2014-01-01": {
+          "mae": 8004,
+          "rmse": 8004,
+          "mase": 0.059948320413436694,
+          "wape": 0.28677841852665975,
+          "smape": 0.28719021830977576,
+          "bias": -8004,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2018-01-01": {
+          "mae": 1656988,
+          "rmse": 1656988,
+          "mase": 23.417180731915856,
+          "wape": 146.11668079049963,
+          "smape": 84.43203630450988,
+          "bias": 1656988,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2020-01-01": {
+          "mae": 699406,
+          "rmse": 699406,
+          "mase": 7.74733320779379,
+          "wape": 133.24861684778466,
+          "smape": 79.96949431219849,
+          "bias": 699406,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2022-01-01": {
+          "mae": 220626,
+          "rmse": 342967.6031260096,
+          "mase": 1.8198069641891976,
+          "wape": 146.0757526936302,
+          "smape": 67.2394324118157,
+          "bias": 173912,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        }
+      },
+      "errors": []
+    },
+    "lowestHindcastMAE": {
+      "modelId": "historical_mean",
+      "horizon": 1,
+      "folds": 6,
+      "metrics": {
+        "mae": 500404.52777777775,
+        "rmse": 741394.3127913177,
+        "mase": 6.157479033167329,
+        "wape": 61.23633222218052,
+        "smape": 68.95754021973819,
+        "bias": 426853.30555555556,
+        "intervalCoverage": null,
+        "intervalWidth": null
+      },
+      "baselineMAE": 504379.3333333333,
+      "beatsBaseline": true,
+      "periods": [
+        "2017-01-01",
+        "2018-01-01",
+        "2020-01-01",
+        "2022-01-01",
+        "2024-01-01",
+        "2025-01-01"
+      ],
+      "disruptionMetrics": {
+        "2014-01-01": {
+          "mae": 74761.5,
+          "rmse": 74761.5,
+          "mase": 0.5599483204134367,
+          "wape": 2.678658762703757,
+          "smape": 2.7150218480244717,
+          "bias": -74761.5,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2018-01-01": {
+          "mae": 1607147,
+          "rmse": 1607147,
+          "mase": 22.712808880786326,
+          "wape": 141.72159676618605,
+          "smape": 82.94564821617364,
+          "bias": 1607147,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2020-01-01": {
+          "mae": 654267.5,
+          "rmse": 654267.5,
+          "mase": 7.24733320779379,
+          "wape": 124.6489727332307,
+          "smape": 76.78999978580359,
+          "bias": 654267.5,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2022-01-01": {
+          "mae": 222083.72222222222,
+          "rmse": 306276.80246707174,
+          "mase": 2.1415945966701395,
+          "wape": 147.04090580717684,
+          "smape": 83.76485715614248,
+          "bias": 124822.27777777778,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        }
+      },
+      "errors": []
+    }
+  },
+  {
+    "region": {
+      "id": "vinnytsia",
+      "code": "UA05000000000010236",
+      "name": "Вінницька область"
+    },
+    "latestObserved": "2025-12-31",
+    "latestValue": 69114,
+    "observed": 11,
+    "missing": [],
+    "suppressed": [],
+    "forecastStatus": "INSUFFICIENT_DATA",
+    "reasons": [
+      "Only 4 contiguous observed periods in the latest comparable regime; at least 6 required for model fitting and validation."
+    ],
+    "baseline": {
+      "modelId": "last_value",
+      "horizon": 1,
+      "folds": 6,
+      "metrics": {
+        "mae": 179085.16666666666,
+        "rmse": 339158.2247046846,
+        "mase": 17.269155619470833,
+        "wape": 76.40206486109827,
+        "smape": 57.82388140601792,
+        "bias": 157591.5,
+        "intervalCoverage": null,
+        "intervalWidth": null
+      },
+      "baselineMAE": 179085.16666666666,
+      "beatsBaseline": false,
+      "periods": [
+        "2017-01-01",
+        "2018-01-01",
+        "2020-01-01",
+        "2022-01-01",
+        "2024-01-01",
+        "2025-01-01"
+      ],
+      "disruptionMetrics": {
+        "2014-01-01": {
+          "mae": 52804,
+          "rmse": 52804,
+          "mase": 44.261525565800504,
+          "wape": 5.460921688248428,
+          "smape": 5.614215648227988,
+          "bias": -52804,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2018-01-01": {
+          "mae": 818378,
+          "rmse": 818378,
+          "mase": 30.311980295201586,
+          "wape": 550.8551812338034,
+          "smape": 146.72741029199253,
+          "bias": 818378,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2020-01-01": {
+          "mae": 83718,
+          "rmse": 83718,
+          "mase": 27.11953352769679,
+          "wape": 123.2343156593164,
+          "smape": 76.25076279908555,
+          "bias": 83718,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2022-01-01": {
+          "mae": 39870.333333333336,
+          "rmse": 59526.72084870793,
+          "mase": 0.6406314427087042,
+          "wape": 53.649729981879176,
+          "smape": 39.450299898933814,
+          "bias": 32085.666666666668,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        }
+      },
+      "errors": []
+    },
+    "lowestHindcastMAE": {
+      "modelId": "historical_mean",
+      "horizon": 1,
+      "folds": 6,
+      "metrics": {
+        "mae": 172630.91666666666,
+        "rmse": 323706.70346978167,
+        "mase": 17.041937622559285,
+        "wape": 73.64852565789006,
+        "smape": 59.25452039327644,
+        "bias": 151028.5833333333,
+        "intervalCoverage": null,
+        "intervalWidth": null
+      },
+      "baselineMAE": 179085.16666666666,
+      "beatsBaseline": true,
+      "periods": [
+        "2017-01-01",
+        "2018-01-01",
+        "2020-01-01",
+        "2022-01-01",
+        "2024-01-01",
+        "2025-01-01"
+      ],
+      "disruptionMetrics": {
+        "2014-01-01": {
+          "mae": 53400.5,
+          "rmse": 53400.5,
+          "mase": 44.761525565800504,
+          "wape": 5.522610950180104,
+          "smape": 5.679437570776271,
+          "bias": -53400.5,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2018-01-01": {
+          "mae": 782777.6666666666,
+          "rmse": 782777.6666666666,
+          "mase": 28.99337617521961,
+          "wape": 526.8923815613816,
+          "smape": 144.97122130503132,
+          "bias": 782777.6666666666,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2020-01-01": {
+          "mae": 82174.5,
+          "rmse": 82174.5,
+          "mase": 26.61953352769679,
+          "wape": 120.96225748520624,
+          "smape": 75.37475492163225,
+          "bias": 82174.5,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2022-01-01": {
+          "mae": 39144.277777777774,
+          "rmse": 46083.409686595376,
+          "mase": 0.6257301555462678,
+          "wape": 52.672745812177425,
+          "smape": 43.16723618740626,
+          "bias": 31539.94444444444,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        }
+      },
+      "errors": []
+    }
+  },
+  {
+    "region": {
+      "id": "volyn",
+      "code": "UA07000000000024379",
+      "name": "Волинська область"
+    },
+    "latestObserved": "2025-12-31",
+    "latestValue": 134847,
+    "observed": 11,
+    "missing": [],
+    "suppressed": [],
+    "forecastStatus": "INSUFFICIENT_DATA",
+    "reasons": [
+      "Only 4 contiguous observed periods in the latest comparable regime; at least 6 required for model fitting and validation."
+    ],
+    "baseline": {
+      "modelId": "last_value",
+      "horizon": 1,
+      "folds": 6,
+      "metrics": {
+        "mae": 66775.16666666667,
+        "rmse": 96528.06054458983,
+        "mase": 3.9033528359698297,
+        "wape": 42.054752390339345,
+        "smape": 42.759189280794224,
+        "bias": 36415.5,
+        "intervalCoverage": null,
+        "intervalWidth": null
+      },
+      "baselineMAE": 66775.16666666667,
+      "beatsBaseline": false,
+      "periods": [
+        "2017-01-01",
+        "2018-01-01",
+        "2020-01-01",
+        "2022-01-01",
+        "2024-01-01",
+        "2025-01-01"
+      ],
+      "disruptionMetrics": {
+        "2014-01-01": {
+          "mae": 26237,
+          "rmse": 26237,
+          "mase": 1.5196640602374747,
+          "wape": 6.50272506239513,
+          "smape": 6.721257510724117,
+          "bias": -26237,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2018-01-01": {
+          "mae": 216178,
+          "rmse": 216178,
+          "mase": 9.938761436255804,
+          "wape": 115.41866213914649,
+          "smape": 73.18442184516636,
+          "bias": 216178,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2020-01-01": {
+          "mae": 72317,
+          "rmse": 72317,
+          "mase": 1.3695363987576699,
+          "wape": 116.30641062755316,
+          "smape": 73.54034361605304,
+          "bias": 72317,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2022-01-01": {
+          "mae": 28639.666666666668,
+          "rmse": 32939.04720844245,
+          "mase": 3.530718373522676,
+          "wape": 28.664987405541563,
+          "smape": 34.36970423760728,
+          "bias": -14588.333333333334,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        }
+      },
+      "errors": []
+    },
+    "lowestHindcastMAE": {
+      "modelId": "drift",
+      "horizon": 1,
+      "folds": 6,
+      "metrics": {
+        "mae": 59562.833333333336,
+        "rmse": 93788.45953438693,
+        "mase": 3.9875639463873287,
+        "wape": 37.51245159753078,
+        "smape": 32.5351846896841,
+        "bias": 36769.5,
+        "intervalCoverage": null,
+        "intervalWidth": null
+      },
+      "baselineMAE": 66775.16666666667,
+      "beatsBaseline": true,
+      "periods": [
+        "2017-01-01",
+        "2018-01-01",
+        "2020-01-01",
+        "2022-01-01",
+        "2024-01-01",
+        "2025-01-01"
+      ],
+      "disruptionMetrics": {
+        "2014-01-01": {
+          "mae": 43502,
+          "rmse": 43502,
+          "mase": 2.5196640602374747,
+          "wape": 10.781779382715744,
+          "smape": 11.396132304322997,
+          "bias": -43502,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2018-01-01": {
+          "mae": 220664,
+          "rmse": 220664,
+          "mase": 10.145004827364259,
+          "wape": 117.81376302062479,
+          "smape": 74.14012653251845,
+          "bias": 220664,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2020-01-01": {
+          "mae": 19513,
+          "rmse": 19513,
+          "mase": 0.36953639875766986,
+          "wape": 31.382482550098107,
+          "smape": 27.126066073997873,
+          "bias": 19513,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "2022-01-01": {
+          "mae": 24566,
+          "rmse": 24575.52157466178,
+          "mase": 3.630392797321523,
+          "wape": 24.58771915191753,
+          "smape": 27.51626107575509,
+          "bias": 7980.666666666667,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        }
+      },
+      "errors": []
+    }
+  }
+]

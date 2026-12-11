@@ -1,3 +1,4 @@
+import { authSecret } from '../common/auth-secret'
 import { Module } from '@nestjs/common'
 import { PassportModule } from '@nestjs/passport'
 import { JwtModule } from '@nestjs/jwt'
@@ -17,7 +18,7 @@ import { RolesGuard } from './guards/roles.guard'
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({
-        secret: configService.get<string>('JWT_ACCESS_SECRET', 'tourcast-access-secret-change-me-32chars'),
+        secret: authSecret(configService, 'JWT_ACCESS_SECRET'),
         signOptions: {
           expiresIn: configService.get<string>('JWT_ACCESS_EXPIRY', '15m'),
         },

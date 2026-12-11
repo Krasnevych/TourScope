@@ -1,5 +1,2 @@
-import { ForecastDashboard } from '../components/forecast/ForecastDashboard'
-
-export default function DashboardPage() {
-  return <ForecastDashboard />
-}
+import { AnalyticsDashboard } from '../components/AnalyticsDashboard'
+export default AnalyticsDashboard

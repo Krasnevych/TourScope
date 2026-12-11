@@ -1,0 +1,9 @@
+{
+  "url": "https://stat.gov.ua/sdmx/workspaces/default:integration/registry/sdmx/2.1/dataflow/SSSU/DF_COLLECTIVE_ACCOM_FACILITIES/latest?references=all",
+  "httpStatus": 200,
+  "contentType": "application/vnd.sdmx.structure+xml;version=2.1",
+  "lastModified": null,
+  "bytes": 12459843,
+  "sha256": "26802527cf88d25debdeca46d0db11214c1d2506cd5219b8e4d12760e91494ca",
+  "retrievedAt": "2026-12-11T19:29:29.982995+00:00"
+}

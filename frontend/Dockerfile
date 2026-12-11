@@ -1,4 +1,4 @@
-FROM node:20-alpine
+FROM node:24-alpine
 
 WORKDIR /workspace
 
@@ -7,7 +7,7 @@ COPY backend/package.json ./backend/package.json
 COPY frontend/package.json ./frontend/package.json
 COPY shared/package.json ./shared/package.json
 
-RUN npm ci
+RUN npm ci --ignore-scripts
 
 COPY frontend ./frontend
 COPY shared ./shared

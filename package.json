@@ -25,9 +25,13 @@
     "build": "npm run build -w shared && npm run build -w backend && npm run build -w frontend",
     "lint": "npm run lint -w shared && npm run lint -w backend && npm run lint -w frontend",
     "typecheck": "npm run typecheck -w shared && npm run typecheck -w backend && npm run typecheck -w frontend",
-    "test": "npm run test -w backend",
-    "db:migrate": "prisma migrate dev --schema prisma/schema.prisma",
-    "db:seed": "ts-node prisma/seed.ts"
+    "test": "npm run test:backend && npm run test:frontend && npm run test:python",
+    "db:migrate": "npm run build -w shared && npm run build -w backend && node scripts/migrate.cjs",
+    "test:backend": "npm run test -w backend -- --runInBand",
+    "test:frontend": "npm run test -w frontend",
+    "test:python": ".venv/bin/python -m unittest discover -s ml-service/tests -v",
+    "data:prepare": "python3 scripts/prepare_data.py",
+    "data:refresh": "python3 scripts/fetch_sources.py && python3 scripts/prepare_data.py"
   },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^7.7.0",

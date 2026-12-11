@@ -1,19 +1,13 @@
-FROM node:20-alpine
-
+FROM node:24-alpine
 WORKDIR /workspace
-
-RUN apk add --no-cache openssl
-
 COPY package.json package-lock.json ./
 COPY backend/package.json ./backend/package.json
 COPY frontend/package.json ./frontend/package.json
 COPY shared/package.json ./shared/package.json
-COPY prisma ./prisma
-
-RUN npm ci && npx prisma generate --schema prisma/schema.prisma
-
+RUN npm ci --ignore-scripts
 COPY backend ./backend
 COPY shared ./shared
-COPY prisma ./prisma
-
-CMD ["sh", "-c", "npm run build -w shared && npm run dev -w backend"]
+COPY data ./data
+RUN npm run build -w shared && npm run build -w backend
+ENV FLOWTRIP_ROOT=/workspace
+CMD ["node","backend/dist/main.js"]

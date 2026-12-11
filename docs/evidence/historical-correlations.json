@@ -1,0 +1,212 @@
+[
+  {
+    "regions": [
+      "dnipro",
+      "donetsk"
+    ],
+    "periods": [
+      "2018-01-01",
+      "2019-01-01",
+      "2020-01-01",
+      "2021-01-01"
+    ],
+    "r": 0.8423298854772171,
+    "limitation": "Only four comparable annual points; shared COVID disruption; not evidence of model duplication or stable correlation."
+  },
+  {
+    "regions": [
+      "dnipro",
+      "lviv"
+    ],
+    "periods": [
+      "2018-01-01",
+      "2019-01-01",
+      "2020-01-01",
+      "2021-01-01"
+    ],
+    "r": 0.9418520724869829,
+    "limitation": "Only four comparable annual points; shared COVID disruption; not evidence of model duplication or stable correlation."
+  },
+  {
+    "regions": [
+      "dnipro",
+      "odesa"
+    ],
+    "periods": [
+      "2018-01-01",
+      "2019-01-01",
+      "2020-01-01",
+      "2021-01-01"
+    ],
+    "r": 0.9562702937011722,
+    "limitation": "Only four comparable annual points; shared COVID disruption; not evidence of model duplication or stable correlation."
+  },
+  {
+    "regions": [
+      "dnipro",
+      "vinnytsia"
+    ],
+    "periods": [
+      "2018-01-01",
+      "2019-01-01",
+      "2020-01-01",
+      "2021-01-01"
+    ],
+    "r": 0.940901110499811,
+    "limitation": "Only four comparable annual points; shared COVID disruption; not evidence of model duplication or stable correlation."
+  },
+  {
+    "regions": [
+      "dnipro",
+      "volyn"
+    ],
+    "periods": [
+      "2018-01-01",
+      "2019-01-01",
+      "2020-01-01",
+      "2021-01-01"
+    ],
+    "r": 0.9800464902971865,
+    "limitation": "Only four comparable annual points; shared COVID disruption; not evidence of model duplication or stable correlation."
+  },
+  {
+    "regions": [
+      "donetsk",
+      "lviv"
+    ],
+    "periods": [
+      "2018-01-01",
+      "2019-01-01",
+      "2020-01-01",
+      "2021-01-01"
+    ],
+    "r": 0.747476436970615,
+    "limitation": "Only four comparable annual points; shared COVID disruption; not evidence of model duplication or stable correlation."
+  },
+  {
+    "regions": [
+      "donetsk",
+      "odesa"
+    ],
+    "periods": [
+      "2018-01-01",
+      "2019-01-01",
+      "2020-01-01",
+      "2021-01-01"
+    ],
+    "r": 0.9048384645574097,
+    "limitation": "Only four comparable annual points; shared COVID disruption; not evidence of model duplication or stable correlation."
+  },
+  {
+    "regions": [
+      "donetsk",
+      "vinnytsia"
+    ],
+    "periods": [
+      "2018-01-01",
+      "2019-01-01",
+      "2020-01-01",
+      "2021-01-01"
+    ],
+    "r": 0.8042029024766851,
+    "limitation": "Only four comparable annual points; shared COVID disruption; not evidence of model duplication or stable correlation."
+  },
+  {
+    "regions": [
+      "donetsk",
+      "volyn"
+    ],
+    "periods": [
+      "2018-01-01",
+      "2019-01-01",
+      "2020-01-01",
+      "2021-01-01"
+    ],
+    "r": 0.7528929646029392,
+    "limitation": "Only four comparable annual points; shared COVID disruption; not evidence of model duplication or stable correlation."
+  },
+  {
+    "regions": [
+      "lviv",
+      "odesa"
+    ],
+    "periods": [
+      "2018-01-01",
+      "2019-01-01",
+      "2020-01-01",
+      "2021-01-01"
+    ],
+    "r": 0.9587980078083016,
+    "limitation": "Only four comparable annual points; shared COVID disruption; not evidence of model duplication or stable correlation."
+  },
+  {
+    "regions": [
+      "lviv",
+      "vinnytsia"
+    ],
+    "periods": [
+      "2018-01-01",
+      "2019-01-01",
+      "2020-01-01",
+      "2021-01-01"
+    ],
+    "r": 0.9942196240088945,
+    "limitation": "Only four comparable annual points; shared COVID disruption; not evidence of model duplication or stable correlation."
+  },
+  {
+    "regions": [
+      "lviv",
+      "volyn"
+    ],
+    "periods": [
+      "2018-01-01",
+      "2019-01-01",
+      "2020-01-01",
+      "2021-01-01"
+    ],
+    "r": 0.8870316946850545,
+    "limitation": "Only four comparable annual points; shared COVID disruption; not evidence of model duplication or stable correlation."
+  },
+  {
+    "regions": [
+      "odesa",
+      "vinnytsia"
+    ],
+    "periods": [
+      "2018-01-01",
+      "2019-01-01",
+      "2020-01-01",
+      "2021-01-01"
+    ],
+    "r": 0.9804971623714828,
+    "limitation": "Only four comparable annual points; shared COVID disruption; not evidence of model duplication or stable correlation."
+  },
+  {
+    "regions": [
+      "odesa",
+      "volyn"
+    ],
+    "periods": [
+      "2018-01-01",
+      "2019-01-01",
+      "2020-01-01",
+      "2021-01-01"
+    ],
+    "r": 0.8791686845435928,
+    "limitation": "Only four comparable annual points; shared COVID disruption; not evidence of model duplication or stable correlation."
+  },
+  {
+    "regions": [
+      "vinnytsia",
+      "volyn"
+    ],
+    "periods": [
+      "2018-01-01",
+      "2019-01-01",
+      "2020-01-01",
+      "2021-01-01"
+    ],
+    "r": 0.8698280350545702,
+    "limitation": "Only four comparable annual points; shared COVID disruption; not evidence of model duplication or stable correlation."
+  }
+]

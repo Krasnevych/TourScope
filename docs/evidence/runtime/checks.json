@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "/analytics/registry: HTTP 401",
+    "/analytics/analysis?regionId=not-a-region: HTTP 404",
+    "/analytics/analysis?horizon=NaN: HTTP 400",
+    "/analytics/analysis?horizon=0: HTTP 400",
+    "/analytics/analysis?metric=tourists: HTTP 400",
+    "/analytics/analysis?model=synthetic: HTTP 400",
+    "/analytics/analysis?regionId=lviv&from=2025-01-01&to=2020-01-01: HTTP 400",
+    "lviv: real history, insufficient forecast, CSV numeric roundtrip, genuine PDF verified",
+    "odesa: real history, insufficient forecast, CSV numeric roundtrip, genuine PDF verified",
+    "donetsk: real history, insufficient forecast, CSV numeric roundtrip, genuine PDF verified",
+    "dnipro: real history, insufficient forecast, CSV numeric roundtrip, genuine PDF verified",
+    "vinnytsia: real history, insufficient forecast, CSV numeric roundtrip, genuine PDF verified",
+    "volyn: real history, insufficient forecast, CSV numeric roundtrip, genuine PDF verified",
+    "/analytics/runs/06fba656-4986-4333-8076-fff23d9f677a: HTTP 404",
+    "/regions/lviv/nights: HTTP 404",
+    "/forecasts/lviv: HTTP 404",
+    "nowcast: explicit unsupported input state, no fabricated values",
+    "scenarios: explicit unsupported input state, no fabricated values"
+  ],
+  "regionCount": 6,
+  "datasetVersion": "f7c284e326794d75faf0ff35a7c6ba0a6de0ac042f88c431b900b152f909e023",
+  "status": "passed"
+}

@@ -1,0 +1,5 @@
+const {DataSource}=require('typeorm');
+const {VerifiedAnalytics1700000000000}=require('../backend/dist/database/migrations/1700000000000-VerifiedAnalytics');
+const {UserEntity,SavedReportEntity}=require('../backend/dist/database/entities');
+if(!process.env.DATABASE_URL)throw new Error('DATABASE_URL required');
+(async()=>{const db=new DataSource({type:'postgres',url:process.env.DATABASE_URL,entities:[UserEntity,SavedReportEntity],synchronize:false,migrations:[VerifiedAnalytics1700000000000]});await db.initialize();try{const applied=await db.runMigrations();console.log(JSON.stringify({applied:applied.map(x=>x.name)}));}finally{await db.destroy();}})().catch(error=>{console.error(error.message);process.exit(1)});

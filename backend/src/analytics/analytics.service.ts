@@ -1,0 +1,314 @@
+import {
+  Injectable,
+  OnModuleInit,
+  NotFoundException,
+  BadGatewayException,
+  ServiceUnavailableException,
+  BadRequestException,
+  Logger,
+} from '@nestjs/common'
+import { randomUUID, createHash } from 'crypto'
+import { resolve } from 'path'
+import axios from 'axios'
+import type { AnalysisResponse, DatasetBundle, ForecastResult, Observation } from '@flowtrip/shared'
+import { AnalyticsStore } from './analytics.store'
+import { AnalysisQueryDto } from './analysis.dto'
+import { activityIndex, loadVerifiedBundle } from './dataset'
+const eventSource = 'https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya'
+const events = [
+  {
+    date: '2014-01-01',
+    label: 'Окупація і війна від 2014 року: неповне територіальне охоплення',
+    sourceUrl: eventSource,
+  },
+  { date: '2018-01-01', label: 'Методологічна зміна спостереження', sourceUrl: eventSource },
+  {
+    date: '2020-03-01',
+    label: 'COVID-19: структурна зміна попиту',
+    sourceUrl: 'https://www.who.int/emergencies/diseases/novel-coronavirus-2019',
+  },
+  {
+    date: '2022-02-24',
+    label: 'Повномасштабне вторгнення; зміна територіального охоплення',
+    sourceUrl: eventSource,
+  },
+]
+export function summarize(
+  observations: Observation[],
+  forecast: ForecastResult,
+): AnalysisResponse['summary'] {
+  const observed = observations.filter((o) => o.status === 'OBSERVED' && o.value !== null)
+  const latest = observed.at(-1)
+  const prior = latest
+    ? observed.find(
+        (o) =>
+          o.periodStart ===
+            `${Number(latest.periodStart.slice(0, 4)) - 1}${latest.periodStart.slice(4)}` &&
+          o.coverage === latest.coverage &&
+          o.methodologicalVersion === latest.methodologicalVersion,
+      )
+    : undefined
+  const additive = !['establishments', 'bed_places', 'rooms'].includes(
+    observations[0]?.metric ?? '',
+  )
+  const total =
+    forecast.points.length && additive ? forecast.points.reduce((s, p) => s + p.value, 0) : null
+  return {
+    latestValuePeriod: latest?.periodEnd ?? null,
+    latestValue: latest?.value ?? null,
+    yoyChangePct:
+      latest?.value !== null && latest?.value !== undefined && prior?.value
+        ? ((latest.value - prior.value) / prior.value) * 100
+        : null,
+    forecastTotal: total,
+    forecastAverage: total === null ? null : total / forecast.points.length,
+  }
+}
+export function validateForecast(
+  f: ForecastResult,
+  q: AnalysisQueryDto,
+  observations: Observation[],
+): void {
+  if (
+    !f ||
+    !['OK', 'INSUFFICIENT_DATA', 'UNSUPPORTED'].includes(f.status) ||
+    !Array.isArray(f.points) ||
+    !Array.isArray(f.reasons) ||
+    !Array.isArray(f.evaluations)
+  )
+    throw new BadGatewayException('Invalid forecasting response')
+  if (f.status !== 'OK' && f.points.length)
+    throw new BadGatewayException('Unsupported result must not contain forecasts')
+  if (f.status === 'OK' && (f.points.length !== q.horizon || !f.modelId || !f.trainingPeriod))
+    throw new BadGatewayException('Invalid forecast horizon or metadata')
+  const last = observations.filter((o) => o.status === 'OBSERVED').at(-1)
+  let previous = last?.periodEnd ?? ''
+  for (const p of f.points) {
+    if (
+      !Number.isFinite(p.value) ||
+      p.value < 0 ||
+      p.periodStart <= previous ||
+      p.periodEnd < p.periodStart ||
+      p.status !== 'FORECAST'
+    )
+      throw new BadGatewayException('Invalid forecast point')
+    if (
+      (p.lowerBound === null) !== (p.upperBound === null) ||
+      (p.lowerBound === null) !== (p.intervalLevel === null)
+    )
+      throw new BadGatewayException('Incomplete prediction interval')
+    const start = new Date(previous + 'T00:00:00Z')
+    start.setUTCDate(1)
+    start.setUTCMonth(start.getUTCMonth() + 1)
+    if (p.periodStart !== start.toISOString().slice(0, 10))
+      throw new BadGatewayException('Forecast dates are not contiguous with the last observation')
+    const periodDate = new Date(p.periodStart + 'T00:00:00Z')
+    const span = { annual: 12, quarterly: 3, monthly: 1 }[q.granularity]
+    const expectedEnd = new Date(
+      Date.UTC(periodDate.getUTCFullYear(), periodDate.getUTCMonth() + span, 0),
+    )
+      .toISOString()
+      .slice(0, 10)
+    if (p.periodEnd !== expectedEnd) throw new BadGatewayException('Invalid target period end')
+    if (
+      p.lowerBound !== null &&
+      (!Number.isFinite(p.lowerBound) ||
+        p.lowerBound < 0 ||
+        p.lowerBound > p.value ||
+        p.upperBound === null ||
+        !Number.isFinite(p.upperBound) ||
+        p.upperBound < p.value ||
+        p.intervalLevel === null ||
+        p.intervalLevel <= 0 ||
+        p.intervalLevel >= 1)
+    )
+      throw new BadGatewayException('Invalid prediction interval')
+    previous = p.periodEnd
+  }
+}
+@Injectable()
+export class AnalyticsService implements OnModuleInit {
+  private bundle!: DatasetBundle
+  private readonly cache = new Map<string, { expires: number; result: ForecastResult }>()
+  private readonly logger = new Logger(AnalyticsService.name)
+  constructor(private readonly store: AnalyticsStore) {}
+  async onModuleInit(): Promise<void> {
+    const root = process.env.FLOWTRIP_ROOT ?? resolve(__dirname, '../../..')
+    const verified = loadVerifiedBundle(root)
+    const imported = await this.store.importBundle(verified)
+    this.bundle = await this.store.loadBundle()
+    this.logger.log(
+      `Verified dataset ${this.bundle.version}: ${this.bundle.observations.length} records; imported=${imported}`,
+    )
+  }
+  registry(): Pick<DatasetBundle, 'regions' | 'sources'> & {
+    datasetVersion: string
+    metrics: string[]
+    granularities: string[]
+  } {
+    return {
+      regions: this.bundle.regions,
+      sources: this.bundle.sources,
+      datasetVersion: this.bundle.version,
+      metrics: ['overnight_stays', 'arrivals', 'establishments', 'bed_places', 'rooms'],
+      granularities: ['annual', 'monthly', 'quarterly'],
+    }
+  }
+  coverage(): Array<{
+    region: DatasetBundle['regions'][number]
+    series: Array<{
+      metric: string
+      granularity: string
+      periods: Array<{ period: string; status: string }>
+      observed: number
+      missing: number
+      suppressed: number
+    }>
+  }> {
+    return this.bundle.regions.map((region) => ({
+      region,
+      series: ['annual', 'monthly', 'quarterly'].flatMap((granularity) =>
+        ['overnight_stays', 'arrivals', 'establishments', 'bed_places', 'rooms'].map((metric) => {
+          const o = this.bundle.observations.filter(
+            (r) => r.regionId === region.id && r.granularity === granularity && r.metric === metric,
+          )
+          return {
+            metric,
+            granularity,
+            periods: o.map((r) => ({ period: r.periodStart, status: r.status })),
+            observed: o.filter((r) => r.status === 'OBSERVED').length,
+            missing: o.filter((r) => r.status === 'MISSING').length,
+            suppressed: o.filter((r) => r.status === 'SUPPRESSED').length,
+          }
+        }),
+      ),
+    }))
+  }
+  async health(): Promise<Record<string, unknown>> {
+    try {
+      const response = await axios.get(
+        `${process.env.ML_SERVICE_URL ?? 'http://127.0.0.1:8001'}/health`,
+        { timeout: 2500 },
+      )
+      return { status: 'ok', datasetVersion: this.bundle.version, forecasting: response.data }
+    } catch {
+      return {
+        status: 'degraded',
+        datasetVersion: this.bundle.version,
+        forecasting: { status: 'unavailable' },
+      }
+    }
+  }
+  async analyze(userId: string, q: AnalysisQueryDto): Promise<AnalysisResponse> {
+    const region = this.bundle.regions.find((r) => r.id === q.regionId)
+    if (!region) throw new NotFoundException('Unknown administrative region')
+    if (q.from && q.to && q.from > q.to) throw new BadRequestException('from must not exceed to')
+    const all = this.bundle.observations
+      .filter(
+        (o) =>
+          o.regionId === q.regionId && o.metric === q.metric && o.granularity === q.granularity,
+      )
+      .sort((a, b) => a.periodStart.localeCompare(b.periodStart))
+    // Visible range changes only presentation; model always receives the same complete available series.
+    const observations = all.filter(
+      (o) => (!q.from || o.periodStart >= q.from) && (!q.to || o.periodStart <= q.to),
+    )
+    const asOf = new Date().toISOString().slice(0, 10)
+    const key = createHash('sha256')
+      .update(
+        JSON.stringify([
+          this.bundle.version,
+          q.regionId,
+          q.metric,
+          q.granularity,
+          q.horizon,
+          q.mode,
+          q.scenario,
+          asOf,
+        ]),
+      )
+      .digest('hex')
+    let forecast: ForecastResult
+    const cached = this.cache.get(key)
+    if (cached && cached.expires > Date.now()) forecast = cached.result
+    else if (q.mode === 'historical')
+      forecast = {
+        status: 'UNSUPPORTED',
+        reasons: ['Historical mode displays verified observations only.'],
+        modelId: null,
+        modelVersion: '3.0.0',
+        generatedAt: new Date().toISOString(),
+        origin: null,
+        horizon: q.horizon,
+        trainingPeriod: null,
+        points: [],
+        evaluations: [],
+        limitations: [],
+        intervalMethod: null,
+        selectedModelReason: null,
+        scenarioAssumptions: null,
+      }
+    else {
+      try {
+        const { data } = await axios.post<ForecastResult>(
+          `${process.env.ML_SERVICE_URL ?? 'http://127.0.0.1:8001'}/forecast`,
+          {
+            metric: q.metric,
+            granularity: q.granularity,
+            horizon: q.horizon,
+            mode: q.mode,
+            asOf,
+            observations: all,
+            scenarioAssumptions:
+              q.mode === 'scenarios'
+                ? {
+                    type: q.scenario ?? 'baseline',
+                    limitation:
+                      'No validated regional factor sensitivity; no output multipliers or scenario probabilities.',
+                  }
+                : null,
+          },
+          {
+            timeout: Number(process.env.ML_SERVICE_TIMEOUT_MS ?? 60000),
+            maxBodyLength: 8 * 1024 * 1024,
+          },
+        )
+        validateForecast(data, q, all)
+        forecast = data
+      } catch (e) {
+        if (e instanceof BadGatewayException) throw e
+        throw new ServiceUnavailableException(
+          'Forecasting service unavailable or rejected the dataset. Verified history remains available in historical mode.',
+        )
+      }
+      if (this.cache.size > 500) this.cache.clear()
+      this.cache.set(key, { expires: Date.now() + 3600_000, result: forecast })
+    }
+    const latest = all.filter((o) => o.status === 'OBSERVED').at(-1)
+    const result: AnalysisResponse = {
+      runId: randomUUID(),
+      datasetVersion: this.bundle.version,
+      region,
+      metric: q.metric,
+      unit: 'count',
+      granularity: q.granularity,
+      mode: q.mode,
+      observations,
+      sources: this.bundle.sources,
+      latestObservedPeriod: latest?.periodEnd ?? null,
+      latestPublicationDate: latest?.publicationDate ?? null,
+      forecast,
+      summary: summarize(observations, forecast),
+      activityIndex: activityIndex(observations),
+      events,
+      limitations: this.bundle.sources.flatMap((s) => s.limitations),
+    }
+    await this.store.saveRun(userId, q, result)
+    return result
+  }
+  async getRun(userId: string, id: string): Promise<AnalysisResponse> {
+    const r = await this.store.run(userId, id)
+    if (!r) throw new NotFoundException('Analysis run not found')
+    return r
+  }
+}

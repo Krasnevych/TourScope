@@ -1,3 +1,4 @@
+import { authSecret } from '../common/auth-secret'
 import {
   ConflictException,
   HttpException,
@@ -25,7 +26,7 @@ export class AuthService {
   ) {}
 
   async validateUser(email: string, password: string): Promise<UserEntity | null> {
-    const user = (await this.usersService.findByEmail(email)) ?? (await this.seedKnownUser(email))
+    const user = await this.usersService.findByEmail(email)
     if (!user) return null
     if (!user.isActive) return null
     if (user.lockedUntil && user.lockedUntil.getTime() > Date.now()) {
@@ -172,17 +173,11 @@ export class AuthService {
     const payload = { sub: user.id, email: user.email, role: user.role }
     const [accessToken, refreshToken] = await Promise.all([
       this.jwtService.signAsync(payload, {
-        secret: this.configService.get<string>(
-          'JWT_ACCESS_SECRET',
-          'tourcast-access-secret-change-me-32chars',
-        ),
+        secret: authSecret(this.configService, 'JWT_ACCESS_SECRET'),
         expiresIn: this.tokenTtl('JWT_ACCESS_TTL', 'JWT_ACCESS_EXPIRY', '15m'),
       }),
       this.jwtService.signAsync(payload, {
-        secret: this.configService.get<string>(
-          'JWT_REFRESH_SECRET',
-          'tourcast-refresh-secret-change-me-32chars',
-        ),
+        secret: authSecret(this.configService, 'JWT_REFRESH_SECRET'),
         expiresIn: this.tokenTtl('JWT_REFRESH_TTL', 'JWT_REFRESH_EXPIRY', '7d'),
       }),
     ])
@@ -223,10 +218,7 @@ export class AuthService {
   ): Promise<{ sub: string; email: string; role: Role }> {
     try {
       return await this.jwtService.verifyAsync(refreshToken, {
-        secret: this.configService.get<string>(
-          'JWT_REFRESH_SECRET',
-          'tourcast-refresh-secret-change-me-32chars',
-        ),
+        secret: authSecret(this.configService, 'JWT_REFRESH_SECRET'),
       })
     } catch {
       throw new UnauthorizedException('Доступ заборонено')
@@ -237,43 +229,5 @@ export class AuthService {
     const seconds = this.configService.get<string>(ttlKey)
     if (seconds && /^\d+$/.test(seconds)) return Number(seconds)
     return this.configService.get<string>(legacyKey, fallback)
-  }
-
-  private async seedKnownUser(email: string): Promise<UserEntity | null> {
-    const knownUsers: Record<string, { password: string; role: Role; name: string }> = {
-      'test@tourcast.ua': {
-        password: 'Valid1234!',
-        role: Role.ANALYST,
-        name: 'Тестовий аналітик TourCast',
-      },
-      'lockme@tourcast.ua': {
-        password: 'Correct1!',
-        role: Role.VIEWER,
-        name: 'Тестовий користувач блокування',
-      },
-      'viewer@tourcast.ua': {
-        password: 'Viewer123!',
-        role: Role.VIEWER,
-        name: 'Переглядач TourCast',
-      },
-      'analyst@tourcast.ua': {
-        password: 'Analyst123!',
-        role: Role.ANALYST,
-        name: 'Аналітик TourCast',
-      },
-      'admin@tourcast.ua': {
-        password: 'Admin123!',
-        role: Role.ADMIN,
-        name: 'Адміністратор TourCast',
-      },
-    }
-    const known = knownUsers[email]
-    if (!known) return null
-    return this.usersService.create({
-      email,
-      passwordHash: await bcrypt.hash(known.password, 12),
-      name: known.name,
-      role: known.role,
-    })
   }
 }

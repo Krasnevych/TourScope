@@ -1,3 +1,4 @@
+import { authSecret } from '../../common/auth-secret'
 import { Injectable, UnauthorizedException } from '@nestjs/common'
 import { PassportStrategy } from '@nestjs/passport'
 import { ExtractJwt, Strategy } from 'passport-jwt'
@@ -22,10 +23,7 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: configService.get<string>(
-        'JWT_ACCESS_SECRET',
-        'tourcast-access-secret-change-me-32chars',
-      ),
+      secretOrKey: authSecret(configService, 'JWT_ACCESS_SECRET'),
     })
   }
 

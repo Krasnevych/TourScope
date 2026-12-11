@@ -23,6 +23,8 @@ interface SidebarItem {
 
 const sidebarItems: SidebarItem[] = [
   { label: 'Дашборд', icon: ChartBar, to: '/dashboard', end: true },
+  { label: 'Порівняння регіонів', icon: ChartBar, to: '/compare' },
+  { label: 'Джерела даних', icon: ChartPie, to: '/regions' },
   { label: 'Мої звіти', icon: ChartPie, to: '/reports' },
   { label: 'Налаштування', icon: Settings, to: '/settings' },
 ]
@@ -56,8 +58,8 @@ export function AppSidebar() {
   const user = useAuthStore((state) => state.user)
   const status = useAuthStore((state) => state.status)
   const signOut = useAuthStore((state) => state.signOut)
-  const displayName = user?.name ?? 'Олександр М.'
-  const displayEmail = user?.email ?? 'admin@hotel.ua'
+  const displayName = user?.name ?? 'Користувач'
+  const displayEmail = user?.email ?? ''
   const avatarSrc = user?.avatarUrl
 
   return (

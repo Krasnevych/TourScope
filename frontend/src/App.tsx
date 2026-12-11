@@ -1,93 +1,18 @@
+import SourcesPage from './pages/SourcesPage'
+import ComparisonPage from './pages/ComparisonPage'
 import { useEffect, type ReactNode } from 'react'
-import { Routes, Route, Navigate, useLocation, type Location } from 'react-router-dom'
-import { LoaderCircle, MapPin } from 'lucide-react'
-import { useQuery } from '@tanstack/react-query'
+import { Routes, Route, Navigate, useLocation, Link, type Location } from 'react-router-dom'
+import { LoaderCircle } from 'lucide-react'
 import DashboardPage from './pages/DashboardPage'
 import AuthPage from './pages/AuthPage'
 import SettingsPage from './pages/SettingsPage'
 import ReportsPage from './pages/ReportsPage'
-import { AppBrandLink, AppSidebar } from './components/layout/AppSidebar'
-import { Card } from './components/ui/card'
 import { ToastViewport } from './components/ui/toast'
-import { getRegions } from './api/forecast'
 import { useAppStore } from './store/useAppStore'
 import { useAuthStore } from './store/useAuthStore'
 
 function HomePage() {
   return <DashboardPage />
-}
-
-function RegionsPage() {
-  const regionsQuery = useQuery({
-    queryKey: ['regions'],
-    queryFn: getRegions,
-  })
-
-  return (
-    <main className="min-h-screen bg-app-surface-muted text-app-foreground">
-      <div className="min-h-screen lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
-        <AppSidebar />
-
-        <div className="min-w-0">
-          <header className="sticky top-0 z-20 border-b border-app-border bg-app-surface/95 px-4 backdrop-blur sm:px-6 lg:px-8">
-            <div className="flex min-h-[64px] items-center">
-              <div className="min-w-0">
-                <div className="mb-2 lg:hidden">
-                  <AppBrandLink />
-                </div>
-                <h1 className="truncate text-xl font-bold tracking-normal text-app-foreground">
-                  Джерела даних
-                </h1>
-                <p className="mt-1 hidden text-sm text-app-muted sm:block">
-                  Регіони, доступні для прогнозування з API
-                </p>
-              </div>
-            </div>
-          </header>
-
-          <div className="mx-auto grid w-full max-w-[1280px] gap-6 px-4 py-8 sm:px-6 lg:px-8">
-            {regionsQuery.isLoading ? (
-              <Card className="p-6">
-                <div className="flex items-center gap-3 text-sm font-semibold text-app-muted">
-                  <LoaderCircle className="h-5 w-5 animate-spin" strokeWidth={2.4} />
-                  Завантаження регіонів...
-                </div>
-              </Card>
-            ) : regionsQuery.isError ? (
-              <Card className="p-6">
-                <p className="text-sm font-medium text-red-600">
-                  Не вдалося завантажити регіони з сервера.
-                </p>
-              </Card>
-            ) : (
-              <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                {(regionsQuery.data ?? []).map((region) => (
-                  <Card key={region.id} className="rounded-[10px] p-5 shadow-none">
-                    <div className="flex items-start gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-300">
-                        <MapPin className="h-5 w-5" strokeWidth={2.3} />
-                      </span>
-                      <div className="min-w-0">
-                        <h2 className="truncate text-lg font-extrabold text-[#102145] dark:text-app-foreground">
-                          {region.nameUk || region.nameEn}
-                        </h2>
-                        <p className="mt-1 text-sm font-medium text-app-muted">
-                          {region.capitalCity}
-                        </p>
-                        <p className="mt-4 text-xs font-semibold uppercase tracking-normal text-app-muted">
-                          {region.latitude.toFixed(3)}, {region.longitude.toFixed(3)}
-                        </p>
-                      </div>
-                    </div>
-                  </Card>
-                ))}
-              </section>
-            )}
-          </div>
-        </div>
-      </div>
-    </main>
-  )
 }
 
 function AuthLoading() {
@@ -198,7 +123,7 @@ export default function App() {
           path="/regions"
           element={
             <RequireAuth>
-              <RegionsPage />
+              <SourcesPage />
             </RequireAuth>
           }
         />
@@ -207,6 +132,14 @@ export default function App() {
           element={
             <RequireAuth>
               <ReportsPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/compare"
+          element={
+            <RequireAuth>
+              <ComparisonPage />
             </RequireAuth>
           }
         />
@@ -221,6 +154,18 @@ export default function App() {
         />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      {status === 'authenticated' && (
+        <nav
+          className="fixed bottom-0 left-0 right-0 z-40 flex justify-around border-t border-app-border bg-app-surface p-3 text-xs lg:hidden"
+          aria-label="Мобільна навігація"
+        >
+          <Link to="/dashboard">Аналітика</Link>
+          <Link to="/compare">Порівняння</Link>
+          <Link to="/regions">Джерела</Link>
+          <Link to="/reports">Звіти</Link>
+          <Link to="/settings">Налаштування</Link>
+        </nav>
+      )}
       <ToastViewport />
     </>
   )

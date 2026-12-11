@@ -1,68 +1,38 @@
-name: CI
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
+name: Verified analytics CI
+on: [push, pull_request]
 jobs:
-  lint-typecheck:
-    name: Lint & Typecheck
+  checks:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: flowtrip
+          POSTGRES_USER: flowtrip
+          POSTGRES_PASSWORD: validation-only
+        ports: ['55483:5432']
+        options: --health-cmd "pg_isready -U flowtrip" --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Lint
-        run: npm run lint
-
-      - name: Typecheck
-        run: npm run typecheck
-
-  test-backend:
-    name: Backend Tests
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run backend tests
-        run: npm run test -w backend
-
-  test-frontend:
-    name: Frontend Tests
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run frontend tests
-        run: npm run test -w frontend
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '24', cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: npm ci --ignore-scripts
+      - run: python -m venv .venv && .venv/bin/pip install -r ml-service/requirements.lock.txt
+      - run: npm run build -w shared
+      - run: npm test
+      - run: npm run lint && npm run typecheck && npm run build
+      - name: Actual data runtime verification
+        env:
+          DATABASE_URL: postgresql://flowtrip:validation-only@127.0.0.1:55483/flowtrip
+          JWT_ACCESS_SECRET: ci-only-access-secret-over-32-characters
+          JWT_REFRESH_SECRET: ci-only-refresh-secret-over-32-characters
+          ML_SERVICE_URL: http://127.0.0.1:18001
+          PORT: '13001'
+        run: |
+          .venv/bin/python -m uvicorn main:app --app-dir ml-service --port 18001 > /tmp/python.log 2>&1 &
+          node backend/dist/main.js > /tmp/nest.log 2>&1 &
+          for attempt in $(seq 1 30); do curl -s http://127.0.0.1:13001/api/docs >/dev/null && break; sleep 1; done
+          .venv/bin/python scripts/verify_runtime.py
+          node scripts/verify_database.cjs

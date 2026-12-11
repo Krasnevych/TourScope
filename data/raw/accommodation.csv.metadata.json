@@ -1,0 +1,9 @@
+{
+  "url": "https://stat.gov.ua/sdmx/workspaces/default:integration/registry/sdmx/2.1/data/DF_COLLECTIVE_ACCOM_FACILITIES/*.*._T._T.A/SSSU",
+  "httpStatus": 200,
+  "contentType": "text/csv; charset=UTF-8",
+  "lastModified": null,
+  "bytes": 2408434,
+  "sha256": "c9acb40c7dc4e39f6f0952bf66b5dbdabf08578e3f14578303b1aba4bf15fa03",
+  "retrievedAt": "2026-12-11T19:29:29.982774+00:00"
+}
