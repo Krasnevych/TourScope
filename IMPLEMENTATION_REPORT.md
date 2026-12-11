@@ -147,7 +147,7 @@ The columns are different periods/definitions and must not be compared as percen
 
 Major additions: `backend/src/analytics/`, additive migration, `shared/src/analytics.ts`, rewritten `ml-service/engine.py`/`main.py`, verified data/raw metadata, source/import/verification scripts, new analytics/comparison/source/report UI, source/methodology/architecture docs and evidence. Original synthetic modules, obsolete shared contracts, Prisma seed/schema, old chart and report code are quarantined in `legacy/`. Original branches/stashes remain intact. The demo's pre-existing auth/Compose edits remain untouched; audit-generated TypeScript build metadata was restored.
 
-The branch is based on `aa352cb`; final local commits and complete changed-file inventory can be reproduced with `git log --oneline aa352cb..HEAD` and `git diff --stat aa352cb..HEAD`. Nothing was pushed or merged into main. This report is committed with the implementation/evidence; its own commit ID is available from Git rather than embedded recursively.
+Implementation commit: `41b142d` (verified-data pipeline, tests, reports and evidence). A follow-up documentation/CSV-attributes commit records final delivery metadata. The branch is based on `aa352cb`; final local commits and complete changed-file inventory can be reproduced with `git log --oneline aa352cb..HEAD` and `git diff --stat aa352cb..HEAD`. Nothing was pushed or merged into main. This report is committed with the implementation/evidence; its own commit ID is available from Git rather than embedded recursively.
 
 ## 17. Running and reproducing
 

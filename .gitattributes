@@ -1,0 +1,2 @@
+# Preserve official raw CSV bytes and standard CRLF exports without normalization.
+*.csv -text whitespace=cr-at-eol

@@ -1,4 +1,5 @@
 M	.dockerignore
+A	.gitattributes
 M	.github/workflows/ci.yml
 M	.gitignore
 M	CLAUDE.md
@@ -41,6 +42,7 @@ A	data/raw/quality.docx.metadata.json
 A	data/verified-dataset.json
 M	docker-compose.yml
 A	docs/ARCHITECTURE.md
+A	docs/CHANGED_FILES.txt
 A	docs/IMPLEMENTATION_CHECKLIST.md
 A	docs/METHODOLOGY.md
 A	docs/SOURCE_REGISTRY.md
