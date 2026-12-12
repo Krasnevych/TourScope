@@ -147,7 +147,7 @@ Hover, touch/click, focus/Enter/Space; missing hatching; синхронні drop
 
 ## 16. Файли та Git
 
-Попередні коміти модернізації: `41b142d`, `1340bf3`. V2 implementation commit: `99a8ebd`. Повний список змін — `docs/v2/CHANGED_FILES.txt`. Основні групи: analytics source adapters/contracts/store/report/controller; FastAPI engine/tests; React dashboard/map/comparison/sources/styles; raw/normalized releases; source/coverage/model docs; task prompts та reproduction scripts. Зміни збережені локально; push і публікація в remote не виконувались; локальний Git history не переписувався.
+Попередні коміти модернізації: `41b142d`, `1340bf3`. V2 implementation commit: `99a8ebd`. Багатофакторний follow-up: `e737f87`. Початковий список змін — `docs/v2/CHANGED_FILES.txt`; follow-up — `docs/v2/MULTIFACTOR_CHANGED_FILES.txt`. Основні групи: analytics source adapters/contracts/store/report/controller; FastAPI engine/tests; React dashboard/map/comparison/sources/styles; raw/normalized releases; source/coverage/model docs; task prompts та reproduction scripts. Зміни збережені локально; push і публікація в remote не виконувались; локальний Git history не переписувався.
 
 ## 17. Запуск і відтворення
 
