@@ -90,6 +90,7 @@ export interface ForecastResult {
     leadFromLastObservation: number
     comparablePeriods: number
     selectionPeriods: string[]
+    selectionHorizon?: number
     inputMetric: Metric
   }
   crossMetricExperiment?: {

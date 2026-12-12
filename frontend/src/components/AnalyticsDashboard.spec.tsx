@@ -272,14 +272,17 @@ describe('No browser-side numerical distortions', () => {
     fireEvent.click(screen.getByRole('tab', { name: 'Прогноз із перевіркою' }))
     await waitFor(() =>
       expect(analyze).toHaveBeenLastCalledWith(
-        expect.objectContaining({ regionId: 'odesa', metric: 'arrivals', mode: 'forecast' }),
+        expect.objectContaining({ regionId: 'odesa', metric: 'arrivals', mode: 'projection' }),
         expect.anything(),
       ),
     )
     expect(
-      await screen.findByText(
+      screen.queryByText(
         'Для цієї області недостатньо актуальних спостережень для надійного прогнозу.',
       ),
+    ).toBeNull()
+    expect(
+      await screen.findByText('Низька надійність · доступна історія та модельні обмеження нижче'),
     ).toBeTruthy()
     expect(screen.getByText('Insufficient verified inputs')).toBeTruthy()
   })

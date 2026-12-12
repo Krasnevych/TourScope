@@ -44,12 +44,12 @@
       "Найбільше значення серед порівнянних опублікованих періодів: 2025-07-01 — 332 066.",
       "Останнє опубліковане спостереження: 2026-06-30.",
       "Усі записи вибраного ряду опубліковані.",
-      "Прогноз пройшов перевірку придатності моделі."
+      "Орієнтовна екстраполяція за коротким рядом; довгий горизонт має підвищену невизначеність."
     ],
     "seasonalityLimitation": null
   },
-  "runId": "94c0684d-4cff-4cd9-98ca-50d34f6ea397",
-  "datasetVersion": "a0ca4a11d6f7babe11f7a9be958abd66dd0e1a36b749bd565f737299ae79ed8d",
+  "runId": "b3b42001-7248-4b82-8f38-a28aceecc1bf",
+  "datasetVersion": "e637f7cbf58b22a6ed49a6d571b87371b6497765704c89f04ff6a4f138dfe505",
   "region": {
     "id": "odesa",
     "code": "UA51000000000030770",
@@ -372,8 +372,8 @@
     "kind": "EXPLORATORY",
     "reasons": [],
     "modelId": "seasonal_naive",
-    "modelVersion": "3.2.0",
-    "generatedAt": "2026-12-12T12:36:03.528476+00:00",
+    "modelVersion": "3.3.0",
+    "generatedAt": "2026-12-12T13:25:59.068229+00:00",
     "origin": "2026-06-30",
     "horizon": 2,
     "trainingPeriod": [
@@ -841,6 +841,7 @@
         "2026-01-01",
         "2026-04-01"
       ],
+      "selectionHorizon": 3,
       "inputMetric": "taxable_accommodation_nights"
     },
     "crossMetricExperiment": {

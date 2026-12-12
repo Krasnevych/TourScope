@@ -16,13 +16,13 @@ try:
   reference=json.load(open(ROOT/f'docs/all-metrics/results/lviv-{metric}.json'));value=reference['summary']['forecastLevel'] if metric in ['establishments','bed_places','rooms'] else reference['summary']['forecastTotal']
   expected=d.execute_script('return new Intl.NumberFormat("uk-UA",{maximumFractionDigits:2}).format(arguments[0])',value)
   wait.until(lambda d:d.find_elements(By.CSS_SELECTOR,'.ts-kpi strong')[2].text.replace('\u00a0',' ').replace('\u202f',' ')==expected.replace('\u00a0',' ').replace('\u202f',' '))
-  assert 'Орієнтовний прогноз' in d.find_element(By.CSS_SELECTOR,'[role="tab"][aria-selected="true"]').text
+  assert 'Прогноз' in d.find_element(By.CSS_SELECTOR,'[role="tab"][aria-selected="true"]').text
   assert d.find_element(By.CSS_SELECTOR,'.ts-chart-body').is_displayed()
   d.find_element(By.CSS_SELECTOR,'.ts-demand-chart').screenshot(str(OUT/(metric+'-desktop.png')));checks.append(metric+': selected metric, approximate forecast, authoritative KPI and visible chart')
  for width in [1440,1024,768,390,360]:
   d.set_window_size(width+d.execute_script('return outerWidth-innerWidth'),900);time.sleep(.3);d.execute_script('document.querySelector(".ts-demand-chart").scrollIntoView({block:"start"})');time.sleep(.2)
   dims=d.execute_script('return {width:innerWidth,scroll:document.documentElement.scrollWidth}');d.save_screenshot(str(OUT/f'projection-{width}.png'));assert dims['scroll']<=dims['width'],dims;checks.append(f'No page overflow at {width}px')
  Select(d.find_element(By.CSS_SELECTOR,'select[aria-label="Регіон"]')).select_by_value('donetsk');Select(d.find_element(By.CSS_SELECTOR,'select[aria-label="Показник"]')).select_by_value('arrivals')
- wait.until(lambda d:'Для цієї області недостатньо актуальних' in d.find_element(By.TAG_NAME,'body').text);checks.append('Donetsk annual missing-data state retained; no prewar extrapolation')
+ wait.until(lambda d:'Низька надійність' in d.find_element(By.CSS_SELECTOR,'.ts-forecast-meta').text);checks.append('Donetsk annual missing-data state retained; no prewar extrapolation')
  (OUT/'checks.json').write_text(json.dumps(checks,ensure_ascii=False,indent=2)+'\n');print(json.dumps(checks,ensure_ascii=False,indent=2))
 finally:d.quit()

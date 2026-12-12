@@ -23,12 +23,12 @@
       "Найбільше значення серед порівнянних опублікованих періодів: 2025-01-01 — 311 829.",
       "Останнє опубліковане спостереження: 2025-12-31.",
       "Охоплення або методологія змінювалися: загальний історичний підсумок не обчислюється.",
-      "Прогноз пройшов перевірку придатності моделі."
+      "Орієнтовна екстраполяція за коротким рядом; довгий горизонт має підвищену невизначеність."
     ],
     "seasonalityLimitation": "Для сезонного аналізу потрібні щонайменше два повні порівнянні спостережені цикли. Річні значення не розподіляються на місяці."
   },
-  "runId": "f73c642e-cb0d-44da-b244-857180469d5a",
-  "datasetVersion": "a0ca4a11d6f7babe11f7a9be958abd66dd0e1a36b749bd565f737299ae79ed8d",
+  "runId": "7a2bc4ee-cc0f-4be1-a854-e007de02a2fb",
+  "datasetVersion": "e637f7cbf58b22a6ed49a6d571b87371b6497765704c89f04ff6a4f138dfe505",
   "region": {
     "id": "dnipro",
     "code": "UA12000000000090473",
@@ -299,8 +299,8 @@
     "kind": "EXPLORATORY",
     "reasons": [],
     "modelId": "last_value",
-    "modelVersion": "3.2.0",
-    "generatedAt": "2026-12-12T12:36:05.351526+00:00",
+    "modelVersion": "3.3.0",
+    "generatedAt": "2026-12-12T13:26:01.382586+00:00",
     "origin": "2025-12-31",
     "horizon": 2,
     "trainingPeriod": [
@@ -496,6 +496,219 @@
           "damped_trend: 1 comparable observations; 3 required. At least two observed changes are needed for a robust median slope.",
           "damped_trend: 2 comparable observations; 3 required. At least two observed changes are needed for a robust median slope."
         ]
+      },
+      {
+        "modelId": "last_value",
+        "horizon": 1,
+        "folds": 3,
+        "metrics": {
+          "mae": 32262.333333333332,
+          "rmse": 46898.60225706803,
+          "mase": null,
+          "wape": 10.676622557173934,
+          "smape": 12.29969348564036,
+          "bias": -32262.333333333332,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 32262.333333333332,
+        "beatsBaseline": false,
+        "periods": [
+          "2023-01-01",
+          "2024-01-01",
+          "2025-01-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 32262.333333333332,
+            "rmse": 46898.60225706803,
+            "mase": null,
+            "wape": 10.676622557173934,
+            "smape": 12.29969348564036,
+            "bias": -32262.333333333332,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [],
+        "validationPoints": [
+          {
+            "period": "2023-01-01",
+            "actual": 295216,
+            "predicted": 215042,
+            "baseline": 215042,
+            "scale": null
+          },
+          {
+            "period": "2024-01-01",
+            "actual": 299487,
+            "predicted": 295216,
+            "baseline": 295216,
+            "scale": 80174
+          },
+          {
+            "period": "2025-01-01",
+            "actual": 311829,
+            "predicted": 299487,
+            "baseline": 299487,
+            "scale": 42222.5
+          }
+        ]
+      },
+      {
+        "modelId": "historical_mean",
+        "horizon": 1,
+        "folds": 3,
+        "metrics": {
+          "mae": 55482,
+          "rmse": 58172.9772202409,
+          "mase": null,
+          "wape": 18.360741816063854,
+          "smape": 20.610198028320312,
+          "bias": -55482,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 32262.333333333332,
+        "beatsBaseline": false,
+        "periods": [
+          "2023-01-01",
+          "2024-01-01",
+          "2025-01-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 55482,
+            "rmse": 58172.9772202409,
+            "mase": null,
+            "wape": 18.360741816063854,
+            "smape": 20.610198028320312,
+            "bias": -55482,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [],
+        "validationPoints": [
+          {
+            "period": "2023-01-01",
+            "actual": 295216,
+            "predicted": 215042,
+            "baseline": 215042,
+            "scale": null
+          },
+          {
+            "period": "2024-01-01",
+            "actual": 299487,
+            "predicted": 255129,
+            "baseline": 295216,
+            "scale": 80174
+          },
+          {
+            "period": "2025-01-01",
+            "actual": 311829,
+            "predicted": 269915,
+            "baseline": 299487,
+            "scale": 42222.5
+          }
+        ]
+      },
+      {
+        "modelId": "drift",
+        "horizon": 1,
+        "folds": 2,
+        "metrics": {
+          "mae": 52891.75,
+          "rmse": 57680.62798396876,
+          "mase": 0.827209881285751,
+          "wape": 17.304225637804343,
+          "smape": 15.819048466806901,
+          "bias": 52891.75,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 8306.5,
+        "beatsBaseline": false,
+        "periods": [
+          "2024-01-01",
+          "2025-01-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 52891.75,
+            "rmse": 57680.62798396876,
+            "mase": 0.827209881285751,
+            "wape": 17.304225637804343,
+            "smape": 15.819048466806901,
+            "bias": 52891.75,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [
+          "drift: 1 comparable observations; 2 required. An observed difference requires two values."
+        ],
+        "validationPoints": [
+          {
+            "period": "2024-01-01",
+            "actual": 299487,
+            "predicted": 375390,
+            "baseline": 295216,
+            "scale": 80174
+          },
+          {
+            "period": "2025-01-01",
+            "actual": 311829,
+            "predicted": 341709.5,
+            "baseline": 299487,
+            "scale": 42222.5
+          }
+        ]
+      },
+      {
+        "modelId": "damped_trend",
+        "horizon": 1,
+        "folds": 1,
+        "metrics": {
+          "mae": 21436,
+          "rmse": 21436,
+          "mase": 0.5076913967671265,
+          "wape": 6.87428045499296,
+          "smape": 6.645853162484847,
+          "bias": 21436,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 12342,
+        "beatsBaseline": false,
+        "periods": [
+          "2025-01-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 21436,
+            "rmse": 21436,
+            "mase": 0.5076913967671265,
+            "wape": 6.87428045499296,
+            "smape": 6.645853162484847,
+            "bias": 21436,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [
+          "damped_trend: 1 comparable observations; 3 required. At least two observed changes are needed for a robust median slope.",
+          "damped_trend: 2 comparable observations; 3 required. At least two observed changes are needed for a robust median slope."
+        ],
+        "validationPoints": [
+          {
+            "period": "2025-01-01",
+            "actual": 311829,
+            "predicted": 333265,
+            "baseline": 299487,
+            "scale": 42222.5
+          }
+        ]
       }
     ],
     "limitations": [
@@ -505,6 +718,7 @@
       "За браку контрольних похибок числовий прогноз може бути доступний без каліброваного інтервалу.",
       "Повні майбутні періоди відокремлені від поточного незавершеного періоду й затримок публікацій.",
       "Модель не передбачає військові події або дату завершення війни.",
+      "Модель обрана за коротшими однокроковими перевірками; довший прогнозний горизонт має нижчу перевіреність.",
       "Для частини або всіх періодів недостатньо похибок для 80% інтервалу. Відсутність інтервалу не означає високу точність."
     ],
     "intervalMethod": "80% empirical absolute-error interval only with finite chronological quantile; otherwise bounds and level are null.",
@@ -518,6 +732,7 @@
         "2024-01-01",
         "2025-01-01"
       ],
+      "selectionHorizon": 1,
       "inputMetric": "overnight_stays"
     },
     "crossMetricExperiment": {

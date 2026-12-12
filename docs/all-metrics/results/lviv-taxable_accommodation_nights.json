@@ -44,12 +44,12 @@
       "Найбільше значення серед порівнянних опублікованих періодів: 2025-07-01 — 770 696.",
       "Останнє опубліковане спостереження: 2026-06-30.",
       "Усі записи вибраного ряду опубліковані.",
-      "Прогноз пройшов перевірку придатності моделі."
+      "Орієнтовна екстраполяція за коротким рядом; довгий горизонт має підвищену невизначеність."
     ],
     "seasonalityLimitation": null
   },
-  "runId": "f1d5bf1f-7e20-4df3-b215-bbfa221fb420",
-  "datasetVersion": "a0ca4a11d6f7babe11f7a9be958abd66dd0e1a36b749bd565f737299ae79ed8d",
+  "runId": "c8fff3c2-4b57-4263-9dec-adadf0077bf0",
+  "datasetVersion": "e637f7cbf58b22a6ed49a6d571b87371b6497765704c89f04ff6a4f138dfe505",
   "region": {
     "id": "lviv",
     "code": "UA46000000000026241",
@@ -372,8 +372,8 @@
     "kind": "EXPLORATORY",
     "reasons": [],
     "modelId": "seasonal_naive",
-    "modelVersion": "3.2.0",
-    "generatedAt": "2026-12-12T12:36:02.806484+00:00",
+    "modelVersion": "3.3.0",
+    "generatedAt": "2026-12-12T13:25:57.873730+00:00",
     "origin": "2026-06-30",
     "horizon": 2,
     "trainingPeriod": [
@@ -841,6 +841,7 @@
         "2026-01-01",
         "2026-04-01"
       ],
+      "selectionHorizon": 3,
       "inputMetric": "taxable_accommodation_nights"
     },
     "crossMetricExperiment": {

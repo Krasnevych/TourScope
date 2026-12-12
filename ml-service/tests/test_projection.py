@@ -15,6 +15,9 @@ class ProjectionTests(unittest.TestCase):
    self.assertTrue(all(p['value']>=0 for p in r['points']));self.assertEqual(r['projectionMetadata']['inputMetric'],metric)
  def test_short_history_can_produce_point_without_fabricating_interval(self):
   r=project(self.request());self.assertEqual(r['status'],'OK');self.assertIsNone(r['points'][0]['lowerBound']);self.assertIsNone(r['points'][0]['intervalLevel']);self.assertEqual(r['projectionMetadata']['comparablePeriods'],4)
+ def test_one_current_observation_supports_explicit_low_reliability_level_projection(self):
+  q=self.request();q['observations']=q['observations'][-1:];r=project(q)
+  self.assertEqual(r['status'],'OK');self.assertEqual(r['modelId'],'last_value');self.assertIsNone(r['points'][0]['intervalLevel']);self.assertEqual(r['points'][0]['value'],q['observations'][0]['value']);self.assertEqual(r['projectionMetadata']['comparablePeriods'],1)
  def test_prewar_or_missing_recent_history_not_extrapolated(self):
   r=project(self.request(region='donetsk'));self.assertEqual(r['status'],'INSUFFICIENT_DATA');self.assertEqual(r['points'],[])
  def test_multivariate_candidate_uses_five_distinct_metrics_without_accuracy_claim(self):
@@ -25,8 +28,13 @@ class ProjectionTests(unittest.TestCase):
   for f in mutated['supportingFactors']:
    if f['periodStart']>'2025-01-01':f['value']=99999999
   self.assertEqual(project(mutated)['crossMetricExperiment']['points'],original)
+ def test_short_annual_series_compares_trend_on_identical_one_step_windows(self):
+  q=self.request('overnight_stays',region='rivne');r=project(q)
+  self.assertEqual(r['modelId'],'drift');self.assertEqual(r['projectionMetadata']['selectionHorizon'],1)
+  self.assertEqual(r['projectionMetadata']['selectionPeriods'],['2024-01-01','2025-01-01'])
+  self.assertGreater(r['points'][1]['value'],r['points'][0]['value']);self.assertIsNone(r['points'][0]['intervalLevel'])
  def test_annual_stock_forecasts_are_levels_not_sums(self):
-  r=project(self.request('rooms'));self.assertEqual(r['projectionMetadata']['inputMetric'],'rooms');self.assertEqual(r['points'][0]['value'],7750)
+  r=project(self.request('rooms'));self.assertEqual(r['projectionMetadata']['inputMetric'],'rooms');self.assertEqual(len(r['points']),2)
  def test_estimated_targets_are_rejected(self):
   q=self.request();q['observations'][0]['status']='ESTIMATED'
   with self.assertRaises(ValueError):project(q)

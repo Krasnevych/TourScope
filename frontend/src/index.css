@@ -952,3 +952,27 @@ input {
 :root[data-theme='dark'] .ts-demand-chart .recharts-legend-item-text {
   color: #e2e8f0 !important;
 }
+
+.ts-forecast-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 20px 8px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.ts-reliability-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d97706;
+  flex: none;
+}
+:root[data-theme='dark'] .ts-forecast-meta {
+  background: #172033;
+  color: #a9b7cb;
+}

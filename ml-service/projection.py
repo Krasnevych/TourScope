@@ -16,8 +16,9 @@ def project(payload):
   'Повні майбутні періоди відокремлені від поточного незавершеного періоду й затримок публікацій.',
   'Модель не передбачає військові події або дату завершення війни.'],intervalMethod=None,selectedModelReason=None,scenarioAssumptions=None)
  tail=comparable_tail(observations)
- if len(tail)<2:
-  result['reasons']=['Потрібні принаймні два порівнянні спостереження; відсутні та конфіденційні періоди не заповнюються.'];return result
+ if not tail:
+  result['reasons']=['Немає актуального спостереження цільового показника; відсутні та конфіденційні значення не заповнюються.'];return result
+ if len(tail)==1:result['limitations'].append('Є лише одне актуальне спостереження: прогноз зберігає його рівень; тренд і сезонність не перевірені.')
  if tail[-1]['periodStart']<regime_start(asof.isoformat()):
   result['reasons']=['Після останніх спостережень змінилися воєнні або методологічні умови. Поточне значення з довоєнної історії не екстраполюється.'];return result
  first_current=f'{asof.year}-01-01' if gran=='annual' else f'{asof.year}-{(asof.month-1)//3*3+1:02}-01' if gran=='quarterly' else f'{asof.year}-{asof.month:02}-01'
@@ -27,8 +28,17 @@ def project(payload):
  if lead<1:raise ValueError('Future target must follow the last observed period')
  models=['last_value','historical_mean','drift','damped_trend']+(['seasonal_naive'] if season>1 else [])
  evaluations=evaluate(tail,[lead],models)
+ selection_horizon=lead
+ # A long publication lead can exclude every trend model in a short annual series.
+ # Use common one-step windows to compare identifiable dynamics, without claiming long-lead accuracy.
+ if lead>1 and not any(e['modelId'] in ('drift','damped_trend','seasonal_naive') and e['folds']>=2 for e in evaluations):
+  selection_horizon=1
+  selection_evaluations=evaluate(tail,[1],models)
+  evaluations+=selection_evaluations
+  result['limitations'].append('Модель обрана за коротшими однокроковими перевірками; довший прогнозний горизонт має нижчу перевіреність.')
+ else:selection_evaluations=evaluations
  # At least two common held-out errors for model selection; otherwise retain the identifiable level baseline.
- pool=[e for e in evaluations if e['folds']>=2]
+ pool=[e for e in selection_evaluations if e['folds']>=2]
  while len(pool)>1 and len(set.intersection(*(set(e['periods']) for e in pool)))<2:
   pool.remove(min((e for e in pool if e['modelId']!='last_value'),key=lambda e:e['folds']))
  common=set.intersection(*(set(e['periods']) for e in pool)) if pool else set()
@@ -39,7 +49,7 @@ def project(payload):
  result.update(status='OK',modelId=winner,origin=tail[-1]['periodEnd'],trainingPeriod=[tail[0]['periodStart'],tail[-1]['periodEnd']],evaluations=evaluations,
   selectedModelReason='Найнижча MAE на однакових доступних періодах; без двох спільних перевірок збережено останнє відоме значення.',
   intervalMethod='80% empirical absolute-error interval only with finite chronological quantile; otherwise bounds and level are null.',
-  projectionMetadata={'firstFuturePeriod':first_future,'leadFromLastObservation':lead,'comparablePeriods':len(tail),'selectionPeriods':sorted(common),'inputMetric':payload['metric']})
+  projectionMetadata={'firstFuturePeriod':first_future,'leadFromLastObservation':lead,'comparablePeriods':len(tail),'selectionPeriods':sorted(common),'selectionHorizon':selection_horizon,'inputMetric':payload['metric']})
  for i in range(horizon):
   h=lead+i;value=raw[h-1];residuals=[]
   for origin in range(1,len(tail)-h+1):

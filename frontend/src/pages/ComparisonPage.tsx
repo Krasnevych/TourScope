@@ -71,6 +71,7 @@ export default function ComparisonPage() {
     ?.filter(
       (c) =>
         !c.sourceId.includes('hotels-2000') &&
+        !c.sourceId.startsWith('archive-') &&
         c.metrics.includes(metric) &&
         c.granularities.includes(granularity),
     )

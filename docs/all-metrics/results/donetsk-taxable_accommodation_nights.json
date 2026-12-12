@@ -44,12 +44,12 @@
       "Найбільше значення серед порівнянних опублікованих періодів: 2024-07-01 — 2 383.",
       "Останнє опубліковане спостереження: 2026-06-30.",
       "Усі записи вибраного ряду опубліковані.",
-      "Прогноз пройшов перевірку придатності моделі."
+      "Орієнтовна екстраполяція за коротким рядом; довгий горизонт має підвищену невизначеність."
     ],
     "seasonalityLimitation": null
   },
-  "runId": "d38f6d1b-b7bb-46cc-a708-e09aed956b0c",
-  "datasetVersion": "a0ca4a11d6f7babe11f7a9be958abd66dd0e1a36b749bd565f737299ae79ed8d",
+  "runId": "0ed7225d-cc6d-4487-b777-0e2b2b88faa0",
+  "datasetVersion": "e637f7cbf58b22a6ed49a6d571b87371b6497765704c89f04ff6a4f138dfe505",
   "region": {
     "id": "donetsk",
     "code": "UA14000000000091971",
@@ -372,8 +372,8 @@
     "kind": "EXPLORATORY",
     "reasons": [],
     "modelId": "damped_trend",
-    "modelVersion": "3.2.0",
-    "generatedAt": "2026-12-12T12:36:04.456055+00:00",
+    "modelVersion": "3.3.0",
+    "generatedAt": "2026-12-12T13:26:00.371251+00:00",
     "origin": "2026-06-30",
     "horizon": 2,
     "trainingPeriod": [
@@ -844,6 +844,7 @@
         "2026-01-01",
         "2026-04-01"
       ],
+      "selectionHorizon": 3,
       "inputMetric": "taxable_accommodation_nights"
     },
     "crossMetricExperiment": {

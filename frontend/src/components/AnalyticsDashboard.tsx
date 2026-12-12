@@ -83,10 +83,17 @@ export function chartRows(a: AnalysisResponse) {
   }
   return rows.sort((a, b) => a.period.localeCompare(b.period))
 }
+const modelNames: Record<string, string> = {
+  last_value: 'стабільний рівень',
+  historical_mean: 'середній рівень',
+  drift: 'тренд',
+  damped_trend: 'згасаючий тренд',
+  seasonal_naive: 'сезонний профіль',
+}
 const modes: Array<[AnalysisMode, string]> = [
   ['historical', 'Історія'],
   ['nowcast', 'Оцінка неопублікованих періодів'],
-  ['projection', 'Орієнтовний прогноз'],
+  ['projection', 'Прогноз'],
   ['forecast', 'Прогноз із перевіркою'],
   ['scenarios', 'Сценарії'],
 ]
@@ -173,7 +180,7 @@ export function DataPanel({ a }: { a: AnalysisResponse }) {
           Dataset: {a.datasetVersion}; run: {a.runId}
         </p>
         <ul className="list-disc space-y-2 pl-5">
-          {[...a.limitations, ...a.forecast.limitations].map((x, i) => (
+          {[...a.limitations, ...a.forecast.limitations, ...a.forecast.reasons].map((x, i) => (
             <li key={i}>{x}</li>
           ))}
         </ul>
@@ -220,7 +227,7 @@ export function AnalyticsDashboard() {
     (params.get('resolution') ?? 'annual') as Granularity,
   )
   const [mode, setMode] = useState<AnalysisMode>(
-    (params.get('mode') ?? 'historical') as AnalysisMode,
+    (params.get('mode') ?? 'projection') as AnalysisMode,
   )
   const [horizon, setHorizon] = useState(Number(params.get('horizon') ?? 1))
   const [includeArchive, setIncludeArchive] = useState(params.get('archive') === '1')
@@ -236,6 +243,7 @@ export function AnalyticsDashboard() {
     ?.filter(
       (c) =>
         !c.sourceId.includes('hotels-2000') &&
+        !c.sourceId.startsWith('archive-') &&
         c.metrics.includes(metric) &&
         c.granularities.includes(granularity),
     )
@@ -292,6 +300,14 @@ export function AnalyticsDashboard() {
     retry: false,
     staleTime: 300000,
   })
+  useEffect(() => {
+    if (
+      mode === 'forecast' &&
+      !query.isFetching &&
+      query.data?.forecast.status === 'INSUFFICIENT_DATA'
+    )
+      setMode('projection')
+  }, [mode, query.isFetching, query.data])
   const a = query.data
   const chartData = a ? chartRows(a) : []
   const presentation = demandPresentation(chartData)
@@ -723,7 +739,7 @@ export function AnalyticsDashboard() {
                 </div>
                 {a?.observations.some((o) => o.qualityFlags?.includes('ARCHIVAL_SCOPE_CHANGE')) && (
                   <p className="px-5 pb-2 text-xs text-app-muted">
-                    До 2011 року показано архів готелів; від 2015 — колективні засоби розміщення.
+                    Архівні роки мають інше охоплення; сучасний ряд юросіб починається з 2015 року.
                     Охоплення відрізняється; відсутні роки залишено прогалинами.
                   </p>
                 )}
@@ -737,29 +753,14 @@ export function AnalyticsDashboard() {
                     </select>
                   </label>
                 )}
-                {a?.forecast.kind === 'EXPLORATORY' && a.forecast.status === 'OK' && (
-                  <div className="ts-forecast-limitation" role="status">
-                    <strong>Орієнтовне продовження тенденції</strong>
-                    <p>
-                      Кожний показник прогнозується у власних одиницях. За короткої історії інтервал
-                      невизначеності може бути недоступний; це не гарантія точності.
-                    </p>
-                  </div>
-                )}
-                {a && mode !== 'historical' && a.forecast.status !== 'OK' && (
-                  <div className="ts-forecast-limitation" role="status">
-                    <strong>
-                      Для цієї області недостатньо актуальних спостережень для надійного прогнозу.
-                    </strong>
+                {a && mode !== 'historical' && (
+                  <div className="ts-forecast-meta" role="status">
+                    <span className="ts-reliability-dot" />
                     <span>
-                      Перегляньте доступну історію або оберіть інший підтверджений показник.
+                      {a.forecast.status === 'OK'
+                        ? `Орієнтовно · ${modelNames[a.forecast.modelId ?? ''] ?? a.forecast.modelId ?? 'модель'} · дані ${a.forecast.trainingPeriod?.[0].slice(0, 4) ?? ''}–${a.forecast.trainingPeriod?.[1].slice(0, 4) ?? ''} · ${a.forecast.points.every((p) => p.intervalLevel === null) ? 'низька надійність' : 'з емпіричним діапазоном'}`
+                        : 'Низька надійність · доступна історія та модельні обмеження нижче'}
                     </span>
-                    <details>
-                      <summary>Чому прогноз недоступний?</summary>
-                      {a.forecast.reasons.map((r) => (
-                        <p key={r}>{r}</p>
-                      ))}
-                    </details>
                   </div>
                 )}
                 {query.isFetching ? (
@@ -777,7 +778,13 @@ export function AnalyticsDashboard() {
                         data={chartData}
                         margin={{ top: 15, right: 12, bottom: 10, left: 0 }}
                       >
-                        <CartesianGrid vertical={false} stroke="#e8edf4" />
+                        <defs>
+                          <linearGradient id="demand-observed-fill" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor="#2563eb" stopOpacity={0.14} />
+                            <stop offset="100%" stopColor="#2563eb" stopOpacity={0.01} />
+                          </linearGradient>
+                        </defs>
+                        <CartesianGrid vertical={false} stroke="#edf1f7" />
                         <XAxis
                           dataKey="period"
                           axisLine={false}
@@ -837,12 +844,23 @@ export function AnalyticsDashboard() {
                             isAnimationActive={false}
                           />
                         )}
+                        <Area
+                          dataKey="observed"
+                          name="Історичне тло"
+                          tooltipType="none"
+                          legendType="none"
+                          fill="url(#demand-observed-fill)"
+                          stroke="none"
+                          connectNulls={false}
+                          isAnimationActive={false}
+                        />
                         <Line
                           dataKey="observed"
                           name="Спостереження"
                           stroke="#2563eb"
-                          strokeWidth={2.5}
-                          dot={{ r: 3, strokeWidth: 2, fill: '#fff' }}
+                          strokeWidth={2.7}
+                          dot={{ r: 2.7, strokeWidth: 1.8, fill: '#fff' }}
+                          activeDot={{ r: 5, strokeWidth: 3, stroke: '#fff' }}
                           connectNulls={false}
                           isAnimationActive={false}
                         />
@@ -861,7 +879,9 @@ export function AnalyticsDashboard() {
                             dataKey="forecast"
                             name="Прогноз"
                             stroke="#d97706"
-                            strokeDasharray="7 4"
+                            strokeDasharray="6 5"
+                            strokeWidth={2.2}
+                            dot={{ r: 3.5, fill: '#fff', strokeWidth: 2 }}
                             connectNulls={false}
                             isAnimationActive={false}
                           >
@@ -904,7 +924,7 @@ export function AnalyticsDashboard() {
                 )}
                 {a && presentation.gaps.length > 0 && (
                   <p className="px-5 pb-2 text-xs text-app-muted">
-                    Сірі ділянки — без спостережень:{' '}
+                    Без спостережень:{' '}
                     {presentation.gaps
                       .map((g) =>
                         g.start === g.end

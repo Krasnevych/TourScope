@@ -3,14 +3,14 @@
     "region": "lviv",
     "metric": "arrivals",
     "status": "OK",
-    "model": "historical_mean",
-    "historicalPeriods": 17,
+    "model": "last_value",
+    "historicalPeriods": 21,
     "firstObservedPeriod": "2000-01-01",
     "forecasts": [
       {
         "periodStart": "2027-01-01",
         "periodEnd": "2027-12-31",
-        "value": 528856.5,
+        "value": 594947,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -20,7 +20,7 @@
       {
         "periodStart": "2028-01-01",
         "periodEnd": "2028-12-31",
-        "value": 528856.5,
+        "value": 594947,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -34,14 +34,14 @@
     "region": "lviv",
     "metric": "overnight_stays",
     "status": "OK",
-    "model": "historical_mean",
-    "historicalPeriods": 11,
-    "firstObservedPeriod": "2015-01-01",
+    "model": "last_value",
+    "historicalPeriods": 15,
+    "firstObservedPeriod": "2011-01-01",
     "forecasts": [
       {
         "periodStart": "2027-01-01",
         "periodEnd": "2027-12-31",
-        "value": 1287689.5,
+        "value": 1408108,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -51,7 +51,7 @@
       {
         "periodStart": "2028-01-01",
         "periodEnd": "2028-12-31",
-        "value": 1287689.5,
+        "value": 1408108,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -100,14 +100,14 @@
     "region": "lviv",
     "metric": "establishments",
     "status": "OK",
-    "model": "last_value",
-    "historicalPeriods": 17,
+    "model": "drift",
+    "historicalPeriods": 21,
     "firstObservedPeriod": "2000-01-01",
     "forecasts": [
       {
         "periodStart": "2027-01-01",
         "periodEnd": "2027-12-31",
-        "value": 134,
+        "value": 152,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -117,7 +117,7 @@
       {
         "periodStart": "2028-01-01",
         "periodEnd": "2028-12-31",
-        "value": 134,
+        "value": 161,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -131,14 +131,14 @@
     "region": "lviv",
     "metric": "bed_places",
     "status": "OK",
-    "model": "last_value",
-    "historicalPeriods": 17,
+    "model": "drift",
+    "historicalPeriods": 21,
     "firstObservedPeriod": "2000-01-01",
     "forecasts": [
       {
         "periodStart": "2027-01-01",
         "periodEnd": "2027-12-31",
-        "value": 18382,
+        "value": 21892.666666666668,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -148,7 +148,7 @@
       {
         "periodStart": "2028-01-01",
         "periodEnd": "2028-12-31",
-        "value": 18382,
+        "value": 23648,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -193,14 +193,14 @@
     "region": "odesa",
     "metric": "arrivals",
     "status": "OK",
-    "model": "last_value",
+    "model": "drift",
     "historicalPeriods": 11,
     "firstObservedPeriod": "2015-01-01",
     "forecasts": [
       {
         "periodStart": "2027-01-01",
         "periodEnd": "2027-12-31",
-        "value": 90365,
+        "value": 120522.33333333333,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -210,7 +210,7 @@
       {
         "periodStart": "2028-01-01",
         "periodEnd": "2028-12-31",
-        "value": 90365,
+        "value": 135601,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -224,14 +224,14 @@
     "region": "odesa",
     "metric": "overnight_stays",
     "status": "OK",
-    "model": "last_value",
+    "model": "drift",
     "historicalPeriods": 11,
     "firstObservedPeriod": "2015-01-01",
     "forecasts": [
       {
         "periodStart": "2027-01-01",
         "periodEnd": "2027-12-31",
-        "value": 201211,
+        "value": 284700.3333333333,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -241,7 +241,7 @@
       {
         "periodStart": "2028-01-01",
         "periodEnd": "2028-12-31",
-        "value": 201211,
+        "value": 326445,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -321,14 +321,14 @@
     "region": "odesa",
     "metric": "bed_places",
     "status": "OK",
-    "model": "last_value",
+    "model": "drift",
     "historicalPeriods": 11,
     "firstObservedPeriod": "2015-01-01",
     "forecasts": [
       {
         "periodStart": "2027-01-01",
         "periodEnd": "2027-12-31",
-        "value": 5947,
+        "value": 7027.666666666667,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -338,7 +338,7 @@
       {
         "periodStart": "2028-01-01",
         "periodEnd": "2028-12-31",
-        "value": 5947,
+        "value": 7568,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -600,14 +600,14 @@
     "region": "dnipro",
     "metric": "bed_places",
     "status": "OK",
-    "model": "last_value",
+    "model": "historical_mean",
     "historicalPeriods": 22,
     "firstObservedPeriod": "2000-01-01",
     "forecasts": [
       {
         "periodStart": "2027-01-01",
         "periodEnd": "2027-12-31",
-        "value": 4611,
+        "value": 5406.5,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -617,7 +617,7 @@
       {
         "periodStart": "2028-01-01",
         "periodEnd": "2028-12-31",
-        "value": 4611,
+        "value": 5406.5,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -631,14 +631,14 @@
     "region": "dnipro",
     "metric": "rooms",
     "status": "OK",
-    "model": "last_value",
+    "model": "drift",
     "historicalPeriods": 22,
     "firstObservedPeriod": "2000-01-01",
     "forecasts": [
       {
         "periodStart": "2027-01-01",
         "periodEnd": "2027-12-31",
-        "value": 1890,
+        "value": 1544,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -648,7 +648,7 @@
       {
         "periodStart": "2028-01-01",
         "periodEnd": "2028-12-31",
-        "value": 1890,
+        "value": 1371,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -852,14 +852,14 @@
     "region": "volyn",
     "metric": "arrivals",
     "status": "OK",
-    "model": "last_value",
+    "model": "drift",
     "historicalPeriods": 11,
     "firstObservedPeriod": "2015-01-01",
     "forecasts": [
       {
         "periodStart": "2027-01-01",
         "periodEnd": "2027-12-31",
-        "value": 50799,
+        "value": 74180.33333333333,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -869,7 +869,7 @@
       {
         "periodStart": "2028-01-01",
         "periodEnd": "2028-12-31",
-        "value": 50799,
+        "value": 85871,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -883,14 +883,14 @@
     "region": "volyn",
     "metric": "overnight_stays",
     "status": "OK",
-    "model": "last_value",
+    "model": "drift",
     "historicalPeriods": 11,
     "firstObservedPeriod": "2015-01-01",
     "forecasts": [
       {
         "periodStart": "2027-01-01",
         "periodEnd": "2027-12-31",
-        "value": 134847,
+        "value": 195651,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -900,7 +900,7 @@
       {
         "periodStart": "2028-01-01",
         "periodEnd": "2028-12-31",
-        "value": 134847,
+        "value": 226053,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -980,14 +980,14 @@
     "region": "volyn",
     "metric": "bed_places",
     "status": "OK",
-    "model": "last_value",
+    "model": "drift",
     "historicalPeriods": 11,
     "firstObservedPeriod": "2015-01-01",
     "forecasts": [
       {
         "periodStart": "2027-01-01",
         "periodEnd": "2027-12-31",
-        "value": 1866,
+        "value": 2687.3333333333335,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -997,7 +997,7 @@
       {
         "periodStart": "2028-01-01",
         "periodEnd": "2028-12-31",
-        "value": 1866,
+        "value": 3098,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -1011,14 +1011,14 @@
     "region": "volyn",
     "metric": "rooms",
     "status": "OK",
-    "model": "last_value",
+    "model": "historical_mean",
     "historicalPeriods": 11,
     "firstObservedPeriod": "2015-01-01",
     "forecasts": [
       {
         "periodStart": "2027-01-01",
         "periodEnd": "2027-12-31",
-        "value": 390,
+        "value": 354.5,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -1028,7 +1028,197 @@
       {
         "periodStart": "2028-01-01",
         "periodEnd": "2028-12-31",
-        "value": 390,
+        "value": 354.5,
+        "status": "FORECAST",
+        "lowerBound": null,
+        "upperBound": null,
+        "intervalLevel": null,
+        "scenarioId": null
+      }
+    ],
+    "crossMetricCandidate": "OK"
+  },
+  {
+    "region": "rivne",
+    "metric": "arrivals",
+    "status": "OK",
+    "model": "last_value",
+    "historicalPeriods": 11,
+    "firstObservedPeriod": "2015-01-01",
+    "forecasts": [
+      {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-12-31",
+        "value": 72670,
+        "status": "FORECAST",
+        "lowerBound": null,
+        "upperBound": null,
+        "intervalLevel": null,
+        "scenarioId": null
+      },
+      {
+        "periodStart": "2028-01-01",
+        "periodEnd": "2028-12-31",
+        "value": 72670,
+        "status": "FORECAST",
+        "lowerBound": null,
+        "upperBound": null,
+        "intervalLevel": null,
+        "scenarioId": null
+      }
+    ],
+    "crossMetricCandidate": "OK"
+  },
+  {
+    "region": "rivne",
+    "metric": "overnight_stays",
+    "status": "OK",
+    "model": "drift",
+    "historicalPeriods": 11,
+    "firstObservedPeriod": "2015-01-01",
+    "forecasts": [
+      {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-12-31",
+        "value": 292607.3333333333,
+        "status": "FORECAST",
+        "lowerBound": null,
+        "upperBound": null,
+        "intervalLevel": null,
+        "scenarioId": null
+      },
+      {
+        "periodStart": "2028-01-01",
+        "periodEnd": "2028-12-31",
+        "value": 337913,
+        "status": "FORECAST",
+        "lowerBound": null,
+        "upperBound": null,
+        "intervalLevel": null,
+        "scenarioId": null
+      }
+    ],
+    "crossMetricCandidate": "OK"
+  },
+  {
+    "region": "rivne",
+    "metric": "taxable_accommodation_nights",
+    "status": "OK",
+    "model": "seasonal_naive",
+    "historicalPeriods": 10,
+    "firstObservedPeriod": "2024-01-01",
+    "forecasts": [
+      {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 37558,
+        "status": "FORECAST",
+        "lowerBound": 20091,
+        "upperBound": 55025,
+        "intervalLevel": 0.8,
+        "scenarioId": null,
+        "intervalOffsets": [
+          17467,
+          17467
+        ]
+      },
+      {
+        "periodStart": "2027-04-01",
+        "periodEnd": "2027-06-30",
+        "value": 44395,
+        "status": "FORECAST",
+        "lowerBound": null,
+        "upperBound": null,
+        "intervalLevel": null,
+        "scenarioId": null
+      }
+    ],
+    "crossMetricCandidate": "INSUFFICIENT_DATA"
+  },
+  {
+    "region": "rivne",
+    "metric": "establishments",
+    "status": "OK",
+    "model": "historical_mean",
+    "historicalPeriods": 11,
+    "firstObservedPeriod": "2015-01-01",
+    "forecasts": [
+      {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-12-31",
+        "value": 13.5,
+        "status": "FORECAST",
+        "lowerBound": null,
+        "upperBound": null,
+        "intervalLevel": null,
+        "scenarioId": null
+      },
+      {
+        "periodStart": "2028-01-01",
+        "periodEnd": "2028-12-31",
+        "value": 13.5,
+        "status": "FORECAST",
+        "lowerBound": null,
+        "upperBound": null,
+        "intervalLevel": null,
+        "scenarioId": null
+      }
+    ],
+    "crossMetricCandidate": "OK"
+  },
+  {
+    "region": "rivne",
+    "metric": "bed_places",
+    "status": "OK",
+    "model": "historical_mean",
+    "historicalPeriods": 11,
+    "firstObservedPeriod": "2015-01-01",
+    "forecasts": [
+      {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-12-31",
+        "value": 1018.75,
+        "status": "FORECAST",
+        "lowerBound": null,
+        "upperBound": null,
+        "intervalLevel": null,
+        "scenarioId": null
+      },
+      {
+        "periodStart": "2028-01-01",
+        "periodEnd": "2028-12-31",
+        "value": 1018.75,
+        "status": "FORECAST",
+        "lowerBound": null,
+        "upperBound": null,
+        "intervalLevel": null,
+        "scenarioId": null
+      }
+    ],
+    "crossMetricCandidate": "OK"
+  },
+  {
+    "region": "rivne",
+    "metric": "rooms",
+    "status": "OK",
+    "model": "historical_mean",
+    "historicalPeriods": 11,
+    "firstObservedPeriod": "2015-01-01",
+    "forecasts": [
+      {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-12-31",
+        "value": 530.5,
+        "status": "FORECAST",
+        "lowerBound": null,
+        "upperBound": null,
+        "intervalLevel": null,
+        "scenarioId": null
+      },
+      {
+        "periodStart": "2028-01-01",
+        "periodEnd": "2028-12-31",
+        "value": 530.5,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,

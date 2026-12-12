@@ -6,9 +6,9 @@ def api(path,body=None,raw=False):
  req=urllib.request.Request(BASE+path,data=json.dumps(body).encode() if body else None,headers={'Content-Type':'application/json',**({'Authorization':'Bearer '+token} if token else {})})
  with urllib.request.urlopen(req,timeout=90) as r:data=r.read();return data if raw else json.loads(data)
 auth=api('/auth/register',dict(email='all-metrics-'+uuid.uuid4().hex[:10]+'@example.org',password=uuid.uuid4().hex,name='All metrics QA'));token=auth['accessToken']
-registry=api('/analytics/registry');assert sum(c['records'] for c in registry['sourceCoverage'])==1904;assert sum(c['records'] for c in registry['sourceCoverage'] if 'hotels-2000' in c['sourceId'])==68
+registry=api('/analytics/registry');assert sum(c['records'] for c in registry['sourceCoverage'])==1920;assert sum(c['records'] for c in registry['sourceCoverage'] if 'hotels-2000' in c['sourceId'] or c['sourceId'].startswith('archive-'))==84
 summary=[]
-for region in ['lviv','odesa','donetsk','dnipro','vinnytsia','volyn']:
+for region in ['lviv','odesa','donetsk','dnipro','vinnytsia','volyn','rivne']:
  for metric in ['arrivals','overnight_stays','taxable_accommodation_nights','establishments','bed_places','rooms']:
   gran='quarterly' if metric=='taxable_accommodation_nights' else 'annual';params=dict(regionId=region,metric=metric,granularity=gran,mode='projection',horizon=2)
   a=api('/analytics/analysis?'+urllib.parse.urlencode(params));f=a['forecast']
@@ -26,4 +26,4 @@ for region in ['lviv','odesa','donetsk','dnipro','vinnytsia','volyn']:
   prefix=OUT/f'{region}-{metric}';prefix.with_suffix('.json').write_text(json.dumps(a,ensure_ascii=False,indent=2)+'\n');prefix.with_suffix('.csv').write_bytes(raw);prefix.with_suffix('.pdf').write_bytes(pdf)
   summary.append(dict(region=region,metric=metric,status=f['status'],model=f['modelId'],historicalPeriods=len(a['observations']),firstObservedPeriod=a['observations'][0]['periodStart'] if a['observations'] else None,forecasts=f['points'],crossMetricCandidate=f.get('crossMetricExperiment',{}).get('status')))
   print(region,metric,f['status'],'CSV/PDF reconciled',flush=True)
-(OUT/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n');print(json.dumps({'datasetVersion':registry['datasetVersion'],'records':1904,'archiveRecords':68,'verifiedWorkflows':len(summary),'numericalProjections':sum(r['status']=='OK' for r in summary),'honestInsufficientStates':sum(r['status']!='OK' for r in summary)}))
+(OUT/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n');print(json.dumps({'datasetVersion':registry['datasetVersion'],'records':1920,'archiveRecords':84,'verifiedWorkflows':len(summary),'numericalProjections':sum(r['status']=='OK' for r in summary),'honestInsufficientStates':sum(r['status']!='OK' for r in summary)}))

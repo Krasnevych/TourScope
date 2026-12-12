@@ -21,8 +21,8 @@
     ],
     "seasonalityLimitation": "Для сезонного аналізу потрібні щонайменше два повні порівнянні спостережені цикли. Річні значення не розподіляються на місяці."
   },
-  "runId": "ccf4eb27-b3dd-4186-b247-1ec2daa43752",
-  "datasetVersion": "a0ca4a11d6f7babe11f7a9be958abd66dd0e1a36b749bd565f737299ae79ed8d",
+  "runId": "455f71e3-a7d6-4ede-af01-3d8e529e434e",
+  "datasetVersion": "e637f7cbf58b22a6ed49a6d571b87371b6497765704c89f04ff6a4f138dfe505",
   "region": {
     "id": "donetsk",
     "code": "UA14000000000091971",
@@ -292,11 +292,11 @@
     "status": "INSUFFICIENT_DATA",
     "kind": "EXPLORATORY",
     "reasons": [
-      "Потрібні принаймні два порівнянні спостереження; відсутні та конфіденційні періоди не заповнюються."
+      "Немає актуального спостереження цільового показника; відсутні та конфіденційні значення не заповнюються."
     ],
     "modelId": null,
-    "modelVersion": "3.2.0",
-    "generatedAt": "2026-12-12T12:36:03.993634+00:00",
+    "modelVersion": "3.3.0",
+    "generatedAt": "2026-12-12T13:25:59.929725+00:00",
     "origin": null,
     "horizon": 2,
     "trainingPeriod": null,

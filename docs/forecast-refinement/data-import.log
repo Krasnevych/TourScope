@@ -1,0 +1,12 @@
+{
+  "records": 16,
+  "version": "df64a7fe5cd2a05a683b67e07be4789095dcd1c3cc186622c109f2eb1f3963a7",
+  "firstYear": 2011,
+  "lastYear": 2014,
+  "metrics": [
+    "arrivals",
+    "bed_places",
+    "establishments",
+    "overnight_stays"
+  ]
+}

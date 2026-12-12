@@ -1,3 +1,4 @@
+import { mergeCollectiveArchive } from './collective-archive'
 import { mergeHistorical } from './historical-source'
 import { loadFactors } from './factors'
 import type { FactorBundle, MultifactorResult } from '@flowtrip/shared'
@@ -166,10 +167,11 @@ export class AnalyticsService implements OnModuleInit {
   constructor(private readonly store: AnalyticsStore) {}
   async onModuleInit(): Promise<void> {
     const root = process.env.FLOWTRIP_ROOT ?? resolve(__dirname, '../../..')
-    const verified = mergeHistorical(
+    const historical = mergeHistorical(
       root,
       mergeTaxDashboard(root, mergeAdditional(root, loadVerifiedBundle(root))),
     )
+    const verified = mergeCollectiveArchive(root, historical)
     const imported = await this.store.importBundle(verified)
     this.bundle = await this.store.loadBundle(verified.version)
     try {
@@ -372,7 +374,7 @@ export class AnalyticsService implements OnModuleInit {
         })),
       ),
       datasetVersion: this.bundle.version,
-      modelVersion: process.env.ML_MODEL_VERSION ?? '3.2.0',
+      modelVersion: process.env.ML_MODEL_VERSION ?? '3.3.0',
       metrics: [
         'arrivals',
         'overnight_stays',
@@ -462,7 +464,7 @@ export class AnalyticsService implements OnModuleInit {
       .update(
         JSON.stringify([
           this.bundle.version,
-          process.env.ML_MODEL_VERSION ?? '3.2.0',
+          process.env.ML_MODEL_VERSION ?? '3.3.0',
           q.regionId,
           q.metric,
           q.granularity,

@@ -12,10 +12,10 @@ try:
  d.set_window_size(1440,1050);d.get(UI+'/login');d.execute_script('localStorage.setItem("accessToken",arguments[0]);localStorage.setItem("refreshToken",arguments[1]);',auth['accessToken'],auth['refreshToken']);d.get(UI+'/dashboard?region=lviv&metric=arrivals&resolution=annual&mode=projection&horizon=2')
  wait.until(lambda d:d.find_elements(By.CSS_SELECTOR,'.ts-demand-chart .recharts-reference-line line[stroke="#d97706"]'))
  assert Select(d.find_element(By.CSS_SELECTOR,'select[aria-label="Швидкий період"]')).first_selected_option.get_attribute('value')=='modern'
- chart=d.find_element(By.CSS_SELECTOR,'.ts-demand-chart');assert 'До 2011 року показано' not in chart.text;assert 'Сірі ділянки — без спостережень: 2026' in chart.text
+ chart=d.find_element(By.CSS_SELECTOR,'.ts-demand-chart');assert 'Архівні роки мають інше охоплення' not in chart.text;assert 'Без спостережень: 2026' in chart.text
  chart.screenshot(str(OUT/'modern-forecast-desktop.png'));checks.append('Default modern series excludes sparse archive; publication gap shaded and prediction endpoints visually linked')
  Select(d.find_element(By.CSS_SELECTOR,'select[aria-label="Швидкий період"]')).select_by_value('all')
- wait.until(lambda d:'До 2011 року показано' in d.find_element(By.CSS_SELECTOR,'.ts-demand-chart').text)
+ wait.until(lambda d:'Архівні роки мають інше охоплення' in d.find_element(By.CSS_SELECTOR,'.ts-demand-chart').text)
  assert 'archive=1' in d.current_url;d.find_element(By.CSS_SELECTOR,'.ts-demand-chart').screenshot(str(OUT/'archive-explicit.png'));checks.append('Entire archive is explicit opt-in with source-coverage warning and actual gaps preserved')
  Select(d.find_element(By.CSS_SELECTOR,'select[aria-label="Швидкий період"]')).select_by_value('modern')
  for metric in ['arrivals','overnight_stays','establishments','bed_places','rooms','taxable_accommodation_nights']:

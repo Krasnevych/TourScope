@@ -2,20 +2,20 @@
   "intelligence": {
     "historicalTotal": null,
     "historicalPeriod": [
-      "2015-01-01",
+      "2011-01-01",
       "2025-12-31"
     ],
-    "observedCount": 11,
+    "observedCount": 15,
     "missingCount": 0,
     "historicalTotalIsPartial": true,
     "forecastChangePct": null,
     "forecastPeak": {
       "periodStart": "2027-01-01",
-      "value": 1287689.5
+      "value": 1408108
     },
     "forecastLowest": {
       "periodStart": "2027-01-01",
-      "value": 1287689.5
+      "value": 1408108
     },
     "seasonality": [],
     "insights": [
@@ -23,12 +23,12 @@
       "Найбільше значення серед порівнянних опублікованих періодів: 2025-01-01 — 1 408 108.",
       "Останнє опубліковане спостереження: 2025-12-31.",
       "Охоплення або методологія змінювалися: загальний історичний підсумок не обчислюється.",
-      "Прогноз пройшов перевірку придатності моделі."
+      "Орієнтовна екстраполяція за коротким рядом; довгий горизонт має підвищену невизначеність."
     ],
     "seasonalityLimitation": "Для сезонного аналізу потрібні щонайменше два повні порівнянні спостережені цикли. Річні значення не розподіляються на місяці."
   },
-  "runId": "b48882e9-0ba9-431c-bbe6-fd845a39566d",
-  "datasetVersion": "a0ca4a11d6f7babe11f7a9be958abd66dd0e1a36b749bd565f737299ae79ed8d",
+  "runId": "12a3cfd6-0bdf-4e7c-b685-0f38c67cc159",
+  "datasetVersion": "e637f7cbf58b22a6ed49a6d571b87371b6497765704c89f04ff6a4f138dfe505",
   "region": {
     "id": "lviv",
     "code": "UA46000000000026241",
@@ -39,6 +39,102 @@
   "granularity": "annual",
   "mode": "projection",
   "observations": [
+    {
+      "id": "15fa7d58c1866a3f8c9b839544700b40de0ac33ab26b224f9b4bec78249e29de",
+      "unit": "count",
+      "notes": "Official table 2.7; regional collective accommodation including FOP, not modern legal-only coverage. Published thousand bed-days, precision 100 bed-days.",
+      "value": 4246100,
+      "metric": "overnight_stays",
+      "rawRow": 704,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.txt",
+      "coverage": "collective_accommodation;legal_entities_and_individual_entrepreneurs;pre2018_archive",
+      "regionId": "lviv",
+      "sourceId": "archive-lviv-collective-2011-2014",
+      "periodEnd": "2011-12-31",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf",
+      "ingestedAt": "2026-12-12T13:07:12.133456+00:00",
+      "granularity": "annual",
+      "periodStart": "2011-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE",
+        "ROUNDED_SOURCE_HUNDREDS"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "published_2018_legal_and_fop"
+    },
+    {
+      "id": "76dba8ceed2b1ea0c2a3215087b2ce0bcaac58624d9f008a9918b4c9ecd89e76",
+      "unit": "count",
+      "notes": "Official table 2.7; regional collective accommodation including FOP, not modern legal-only coverage. Published thousand bed-days, precision 100 bed-days.",
+      "value": 4658300,
+      "metric": "overnight_stays",
+      "rawRow": 704,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.txt",
+      "coverage": "collective_accommodation;legal_entities_and_individual_entrepreneurs;pre2018_archive",
+      "regionId": "lviv",
+      "sourceId": "archive-lviv-collective-2011-2014",
+      "periodEnd": "2012-12-31",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf",
+      "ingestedAt": "2026-12-12T13:07:12.133456+00:00",
+      "granularity": "annual",
+      "periodStart": "2012-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE",
+        "ROUNDED_SOURCE_HUNDREDS"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "published_2018_legal_and_fop"
+    },
+    {
+      "id": "646f6e154df1227f4b2d31423642bd5cd87dc91a631c290bf53c18b238406400",
+      "unit": "count",
+      "notes": "Official table 2.7; regional collective accommodation including FOP, not modern legal-only coverage. Published thousand bed-days, precision 100 bed-days.",
+      "value": 4999000,
+      "metric": "overnight_stays",
+      "rawRow": 704,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.txt",
+      "coverage": "collective_accommodation;legal_entities_and_individual_entrepreneurs;pre2018_archive",
+      "regionId": "lviv",
+      "sourceId": "archive-lviv-collective-2011-2014",
+      "periodEnd": "2013-12-31",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf",
+      "ingestedAt": "2026-12-12T13:07:12.133456+00:00",
+      "granularity": "annual",
+      "periodStart": "2013-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE",
+        "ROUNDED_SOURCE_HUNDREDS"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "published_2018_legal_and_fop"
+    },
+    {
+      "id": "4143a815fea85a668c313fa751ca7b626c0de452e1ae66ac2216aafc58c27ddc",
+      "unit": "count",
+      "notes": "Official table 2.7; regional collective accommodation including FOP, not modern legal-only coverage. Published thousand bed-days, precision 100 bed-days.",
+      "value": 4265500,
+      "metric": "overnight_stays",
+      "rawRow": 704,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.txt",
+      "coverage": "collective_accommodation;legal_entities_and_individual_entrepreneurs;pre2018_archive",
+      "regionId": "lviv",
+      "sourceId": "archive-lviv-collective-2011-2014",
+      "periodEnd": "2014-12-31",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf",
+      "ingestedAt": "2026-12-12T13:07:12.133456+00:00",
+      "granularity": "annual",
+      "periodStart": "2014-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE",
+        "ROUNDED_SOURCE_HUNDREDS"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "published_2018_legal_and_fop"
+    },
     {
       "id": "5b40b6306a3d72c062ecdc277da94564814e9d10f5e6303bf6de937c66f7406e",
       "unit": "count",
@@ -290,6 +386,38 @@
       "methodology": "Legal-entity totals (_T/_T); SDMX unit 1750, count, source scale applied; no imputation; missing and confidential values retained.",
       "retrievedAt": "2026-12-11T19:29:29.982774+00:00",
       "publicationDate": "2026-11-25"
+    },
+    {
+      "id": "archive-lviv-collective-2011-2014",
+      "url": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf",
+      "name": "Львівстат — колективні засоби розміщування, 2011–2014",
+      "license": "Public official publication; retain attribution; dataset-specific reuse licensing not independently confirmed.",
+      "rawFiles": [
+        {
+          "url": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf",
+          "path": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.pdf",
+          "sha256": "a68bf4160c8409517defb06db8aee9f3e44062e6e9951498aabde15b72668f6b"
+        },
+        {
+          "url": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf",
+          "path": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.txt",
+          "sha256": "df20ea07f61e8546d24e8c8d60579c5b5f24140d2ab344fe71267de79f537cb7"
+        },
+        {
+          "url": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf",
+          "path": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.pdf.metadata.json",
+          "sha256": "4c0fe0a5adfcf0d88c73f6d248d2d3f01eb4d8bfadfc13abb10097135d3f0709"
+        }
+      ],
+      "datasetId": "Tables 2.1, 2.3, 2.4, 2.7; 2018 publication",
+      "limitations": [
+        "Архів охоплює юросіб і ФОП; сучасний ряд юросіб має інше охоплення.",
+        "Опубліковані ночівлі округлені до 0,1 тисячі ліжко-днів; це не унікальні туристи.",
+        "Роки 2015–2017 з цього ширшого джерела не підмінюють сучасний ряд."
+      ],
+      "methodology": "Published regional collective accommodation including legal entities and individual entrepreneurs; annual values 2011–2014 only. Thousand bed-days scaled by the official factor 1000 with rounded-source flag.",
+      "retrievedAt": "2026-12-12T13:07:12.133456+00:00",
+      "publicationDate": null
     }
   ],
   "latestObservedPeriod": "2025-12-31",
@@ -298,9 +426,9 @@
     "status": "OK",
     "kind": "EXPLORATORY",
     "reasons": [],
-    "modelId": "historical_mean",
-    "modelVersion": "3.2.0",
-    "generatedAt": "2026-12-12T12:36:02.674068+00:00",
+    "modelId": "last_value",
+    "modelVersion": "3.3.0",
+    "generatedAt": "2026-12-12T13:25:57.682273+00:00",
     "origin": "2025-12-31",
     "horizon": 2,
     "trainingPeriod": [
@@ -311,7 +439,7 @@
       {
         "periodStart": "2027-01-01",
         "periodEnd": "2027-12-31",
-        "value": 1287689.5,
+        "value": 1408108,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -321,7 +449,7 @@
       {
         "periodStart": "2028-01-01",
         "periodEnd": "2028-12-31",
-        "value": 1287689.5,
+        "value": 1408108,
         "status": "FORECAST",
         "lowerBound": null,
         "upperBound": null,
@@ -496,6 +624,219 @@
           "damped_trend: 1 comparable observations; 3 required. At least two observed changes are needed for a robust median slope.",
           "damped_trend: 2 comparable observations; 3 required. At least two observed changes are needed for a robust median slope."
         ]
+      },
+      {
+        "modelId": "last_value",
+        "horizon": 1,
+        "folds": 3,
+        "metrics": {
+          "mae": 132569,
+          "rmse": 141354.5081759569,
+          "mase": null,
+          "wape": 10.245583103045773,
+          "smape": 10.616774094980459,
+          "bias": -46363.666666666664,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 132569,
+        "beatsBaseline": false,
+        "periods": [
+          "2023-01-01",
+          "2024-01-01",
+          "2025-01-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 132569,
+            "rmse": 141354.5081759569,
+            "mase": null,
+            "wape": 10.245583103045773,
+            "smape": 10.616774094980459,
+            "bias": -46363.666666666664,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [],
+        "validationPoints": [
+          {
+            "period": "2023-01-01",
+            "actual": 1139709,
+            "predicted": 1269017,
+            "baseline": 1269017,
+            "scale": null
+          },
+          {
+            "period": "2024-01-01",
+            "actual": 1333924,
+            "predicted": 1139709,
+            "baseline": 1139709,
+            "scale": 129308
+          },
+          {
+            "period": "2025-01-01",
+            "actual": 1408108,
+            "predicted": 1333924,
+            "baseline": 1333924,
+            "scale": 161761.5
+          }
+        ]
+      },
+      {
+        "modelId": "historical_mean",
+        "horizon": 1,
+        "folds": 3,
+        "metrics": {
+          "mae": 139809,
+          "rmse": 140576.76781626,
+          "mase": null,
+          "wape": 10.805125844305428,
+          "smape": 11.012312062580596,
+          "bias": -53603.666666666664,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 132569,
+        "beatsBaseline": false,
+        "periods": [
+          "2023-01-01",
+          "2024-01-01",
+          "2025-01-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 139809,
+            "rmse": 140576.76781626,
+            "mase": null,
+            "wape": 10.805125844305428,
+            "smape": 11.012312062580596,
+            "bias": -53603.666666666664,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [],
+        "validationPoints": [
+          {
+            "period": "2023-01-01",
+            "actual": 1139709,
+            "predicted": 1269017,
+            "baseline": 1269017,
+            "scale": null
+          },
+          {
+            "period": "2024-01-01",
+            "actual": 1333924,
+            "predicted": 1204363,
+            "baseline": 1139709,
+            "scale": 129308
+          },
+          {
+            "period": "2025-01-01",
+            "actual": 1408108,
+            "predicted": 1247550,
+            "baseline": 1333924,
+            "scale": 161761.5
+          }
+        ]
+      },
+      {
+        "modelId": "drift",
+        "horizon": 1,
+        "folds": 2,
+        "metrics": {
+          "mae": 182626.75,
+          "rmse": 230660.53645915462,
+          "mase": 1.379966022526852,
+          "wape": 13.320541116952683,
+          "smape": 15.304343002127856,
+          "bias": -182626.75,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 134199.5,
+        "beatsBaseline": false,
+        "periods": [
+          "2024-01-01",
+          "2025-01-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 182626.75,
+            "rmse": 230660.53645915462,
+            "mase": 1.379966022526852,
+            "wape": 13.320541116952683,
+            "smape": 15.304343002127856,
+            "bias": -182626.75,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [
+          "drift: 1 comparable observations; 2 required. An observed difference requires two values."
+        ],
+        "validationPoints": [
+          {
+            "period": "2024-01-01",
+            "actual": 1333924,
+            "predicted": 1010401,
+            "baseline": 1139709,
+            "scale": 129308
+          },
+          {
+            "period": "2025-01-01",
+            "actual": 1408108,
+            "predicted": 1366377.5,
+            "baseline": 1333924,
+            "scale": 161761.5
+          }
+        ]
+      },
+      {
+        "modelId": "damped_trend",
+        "horizon": 1,
+        "folds": 1,
+        "metrics": {
+          "mae": 48221.19999999995,
+          "rmse": 48221.19999999995,
+          "mase": 0.2981005987209562,
+          "wape": 3.424538458697767,
+          "smape": 3.4841972969024333,
+          "bias": -48221.19999999995,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 74184,
+        "beatsBaseline": true,
+        "periods": [
+          "2025-01-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 48221.19999999995,
+            "rmse": 48221.19999999995,
+            "mase": 0.2981005987209562,
+            "wape": 3.424538458697767,
+            "smape": 3.4841972969024333,
+            "bias": -48221.19999999995,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [
+          "damped_trend: 1 comparable observations; 3 required. At least two observed changes are needed for a robust median slope.",
+          "damped_trend: 2 comparable observations; 3 required. At least two observed changes are needed for a robust median slope."
+        ],
+        "validationPoints": [
+          {
+            "period": "2025-01-01",
+            "actual": 1408108,
+            "predicted": 1359886.8,
+            "baseline": 1333924,
+            "scale": 161761.5
+          }
+        ]
       }
     ],
     "limitations": [
@@ -505,6 +846,7 @@
       "За браку контрольних похибок числовий прогноз може бути доступний без каліброваного інтервалу.",
       "Повні майбутні періоди відокремлені від поточного незавершеного періоду й затримок публікацій.",
       "Модель не передбачає військові події або дату завершення війни.",
+      "Модель обрана за коротшими однокроковими перевірками; довший прогнозний горизонт має нижчу перевіреність.",
       "Для частини або всіх періодів недостатньо похибок для 80% інтервалу. Відсутність інтервалу не означає високу точність."
     ],
     "intervalMethod": "80% empirical absolute-error interval only with finite chronological quantile; otherwise bounds and level are null.",
@@ -518,6 +860,7 @@
         "2024-01-01",
         "2025-01-01"
       ],
+      "selectionHorizon": 1,
       "inputMetric": "overnight_stays"
     },
     "crossMetricExperiment": {
@@ -564,29 +907,29 @@
     "relatedMetrics": [
       {
         "metric": "arrivals",
-        "observations": 17,
+        "observations": 21,
         "firstPeriod": "2000-01-01",
         "lastPeriod": "2025-12-31",
         "usedByModel": false
       },
       {
         "metric": "bed_places",
-        "observations": 17,
+        "observations": 21,
         "firstPeriod": "2000-01-01",
         "lastPeriod": "2025-12-31",
         "usedByModel": false
       },
       {
         "metric": "establishments",
-        "observations": 17,
+        "observations": 21,
         "firstPeriod": "2000-01-01",
         "lastPeriod": "2025-12-31",
         "usedByModel": false
       },
       {
         "metric": "overnight_stays",
-        "observations": 11,
-        "firstPeriod": "2015-01-01",
+        "observations": 15,
+        "firstPeriod": "2011-01-01",
         "lastPeriod": "2025-12-31",
         "usedByModel": true
       },
@@ -603,15 +946,35 @@
     "latestValuePeriod": "2025-12-31",
     "latestValue": 1408108,
     "yoyChangePct": 5.561336328006693,
-    "forecastTotal": 2575379,
-    "forecastAverage": 1287689.5,
-    "forecastLevel": 1287689.5,
+    "forecastTotal": 2816216,
+    "forecastAverage": 1408108,
+    "forecastLevel": 1408108,
     "forecastLevelPeriod": "2028-01-01"
   },
   "activityIndex": {
     "baseline": "2019",
     "limitation": null,
     "points": [
+      {
+        "periodStart": "2011-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2012-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2013-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2014-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
       {
         "periodStart": "2015-01-01",
         "value": null,
@@ -697,6 +1060,9 @@
     "Methodological break in 2018; annual and monthly series are independent.",
     "Monthly regional totals unavailable in retrieved release; only national monthly observations.",
     "Publication dates are dataset update dates, not original historical publication vintages.",
-    "Accommodation activity includes purposes other than recreational tourism."
+    "Accommodation activity includes purposes other than recreational tourism.",
+    "Архів охоплює юросіб і ФОП; сучасний ряд юросіб має інше охоплення.",
+    "Опубліковані ночівлі округлені до 0,1 тисячі ліжко-днів; це не унікальні туристи.",
+    "Роки 2015–2017 з цього ширшого джерела не підмінюють сучасний ряд."
   ]
 }

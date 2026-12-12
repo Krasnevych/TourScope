@@ -1,0 +1,525 @@
+{
+  "sources": [
+    {
+      "id": "archive-lviv-collective-2011-2014",
+      "name": "Львівстат — колективні засоби розміщування, 2011–2014",
+      "url": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf",
+      "datasetId": "Tables 2.1, 2.3, 2.4, 2.7; 2018 publication",
+      "retrievedAt": "2026-12-12T13:07:12.133456+00:00",
+      "publicationDate": null,
+      "license": "Public official publication; retain attribution; dataset-specific reuse licensing not independently confirmed.",
+      "methodology": "Published regional collective accommodation including legal entities and individual entrepreneurs; annual values 2011–2014 only. Thousand bed-days scaled by the official factor 1000 with rounded-source flag.",
+      "limitations": [
+        "Архів охоплює юросіб і ФОП; сучасний ряд юросіб має інше охоплення.",
+        "Опубліковані ночівлі округлені до 0,1 тисячі ліжко-днів; це не унікальні туристи.",
+        "Роки 2015–2017 з цього ширшого джерела не підмінюють сучасний ряд."
+      ],
+      "rawFiles": [
+        {
+          "path": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.pdf",
+          "sha256": "a68bf4160c8409517defb06db8aee9f3e44062e6e9951498aabde15b72668f6b",
+          "url": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf"
+        },
+        {
+          "path": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.txt",
+          "sha256": "df20ea07f61e8546d24e8c8d60579c5b5f24140d2ab344fe71267de79f537cb7",
+          "url": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf"
+        },
+        {
+          "path": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.pdf.metadata.json",
+          "sha256": "4c0fe0a5adfcf0d88c73f6d248d2d3f01eb4d8bfadfc13abb10097135d3f0709",
+          "url": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf"
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "id": "e7492e99a610e3c33927a9b3046fa0f825e15e75016a219011f9974ae08fe50e",
+      "regionId": "lviv",
+      "metric": "establishments",
+      "unit": "count",
+      "periodStart": "2011-01-01",
+      "periodEnd": "2011-12-31",
+      "granularity": "annual",
+      "value": 317,
+      "status": "OBSERVED",
+      "sourceId": "archive-lviv-collective-2011-2014",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf",
+      "publicationDate": null,
+      "ingestedAt": "2026-12-12T13:07:12.133456+00:00",
+      "coverage": "collective_accommodation;legal_entities_and_individual_entrepreneurs;pre2018_archive",
+      "methodologicalVersion": "published_2018_legal_and_fop",
+      "notes": "Official table 2.1; regional collective accommodation including FOP, not modern legal-only coverage.",
+      "rawFile": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.txt",
+      "rawRow": 548,
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ]
+    },
+    {
+      "id": "d01d6a5dd7b117e654d704075ee33d0fb8724510e304389eed50ed1371658f6f",
+      "regionId": "lviv",
+      "metric": "establishments",
+      "unit": "count",
+      "periodStart": "2012-01-01",
+      "periodEnd": "2012-12-31",
+      "granularity": "annual",
+      "value": 328,
+      "status": "OBSERVED",
+      "sourceId": "archive-lviv-collective-2011-2014",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf",
+      "publicationDate": null,
+      "ingestedAt": "2026-12-12T13:07:12.133456+00:00",
+      "coverage": "collective_accommodation;legal_entities_and_individual_entrepreneurs;pre2018_archive",
+      "methodologicalVersion": "published_2018_legal_and_fop",
+      "notes": "Official table 2.1; regional collective accommodation including FOP, not modern legal-only coverage.",
+      "rawFile": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.txt",
+      "rawRow": 548,
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ]
+    },
+    {
+      "id": "bbacda87fa737b9d05409bed484a257fbf391117b527c02b552044b750c09ee5",
+      "regionId": "lviv",
+      "metric": "establishments",
+      "unit": "count",
+      "periodStart": "2013-01-01",
+      "periodEnd": "2013-12-31",
+      "granularity": "annual",
+      "value": 342,
+      "status": "OBSERVED",
+      "sourceId": "archive-lviv-collective-2011-2014",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf",
+      "publicationDate": null,
+      "ingestedAt": "2026-12-12T13:07:12.133456+00:00",
+      "coverage": "collective_accommodation;legal_entities_and_individual_entrepreneurs;pre2018_archive",
+      "methodologicalVersion": "published_2018_legal_and_fop",
+      "notes": "Official table 2.1; regional collective accommodation including FOP, not modern legal-only coverage.",
+      "rawFile": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.txt",
+      "rawRow": 548,
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ]
+    },
+    {
+      "id": "2d9bb9a78833fa9ed32015d0506215a1dec6631832fb9674fabfa8b5d31a7faa",
+      "regionId": "lviv",
+      "metric": "establishments",
+      "unit": "count",
+      "periodStart": "2014-01-01",
+      "periodEnd": "2014-12-31",
+      "granularity": "annual",
+      "value": 340,
+      "status": "OBSERVED",
+      "sourceId": "archive-lviv-collective-2011-2014",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf",
+      "publicationDate": null,
+      "ingestedAt": "2026-12-12T13:07:12.133456+00:00",
+      "coverage": "collective_accommodation;legal_entities_and_individual_entrepreneurs;pre2018_archive",
+      "methodologicalVersion": "published_2018_legal_and_fop",
+      "notes": "Official table 2.1; regional collective accommodation including FOP, not modern legal-only coverage.",
+      "rawFile": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.txt",
+      "rawRow": 548,
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ]
+    },
+    {
+      "id": "194108a994c15dfefd6a5bdd3f3c019e753366d68352909ca042b29ac89fe917",
+      "regionId": "lviv",
+      "metric": "bed_places",
+      "unit": "count",
+      "periodStart": "2011-01-01",
+      "periodEnd": "2011-12-31",
+      "granularity": "annual",
+      "value": 30295,
+      "status": "OBSERVED",
+      "sourceId": "archive-lviv-collective-2011-2014",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf",
+      "publicationDate": null,
+      "ingestedAt": "2026-12-12T13:07:12.133456+00:00",
+      "coverage": "collective_accommodation;legal_entities_and_individual_entrepreneurs;pre2018_archive",
+      "methodologicalVersion": "published_2018_legal_and_fop",
+      "notes": "Official table 2.3; regional collective accommodation including FOP, not modern legal-only coverage.",
+      "rawFile": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.txt",
+      "rawRow": 595,
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ]
+    },
+    {
+      "id": "6bcd28e2f65fa92eaa93b24b248201744ef7812300ddcd85dcb98f255b4daf5b",
+      "regionId": "lviv",
+      "metric": "bed_places",
+      "unit": "count",
+      "periodStart": "2012-01-01",
+      "periodEnd": "2012-12-31",
+      "granularity": "annual",
+      "value": 31579,
+      "status": "OBSERVED",
+      "sourceId": "archive-lviv-collective-2011-2014",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf",
+      "publicationDate": null,
+      "ingestedAt": "2026-12-12T13:07:12.133456+00:00",
+      "coverage": "collective_accommodation;legal_entities_and_individual_entrepreneurs;pre2018_archive",
+      "methodologicalVersion": "published_2018_legal_and_fop",
+      "notes": "Official table 2.3; regional collective accommodation including FOP, not modern legal-only coverage.",
+      "rawFile": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.txt",
+      "rawRow": 595,
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ]
+    },
+    {
+      "id": "bd7b6ff8ab273b48ab91b87a84b1693217ebf0e26fe11bf2132fff3d15e34fdc",
+      "regionId": "lviv",
+      "metric": "bed_places",
+      "unit": "count",
+      "periodStart": "2013-01-01",
+      "periodEnd": "2013-12-31",
+      "granularity": "annual",
+      "value": 32003,
+      "status": "OBSERVED",
+      "sourceId": "archive-lviv-collective-2011-2014",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf",
+      "publicationDate": null,
+      "ingestedAt": "2026-12-12T13:07:12.133456+00:00",
+      "coverage": "collective_accommodation;legal_entities_and_individual_entrepreneurs;pre2018_archive",
+      "methodologicalVersion": "published_2018_legal_and_fop",
+      "notes": "Official table 2.3; regional collective accommodation including FOP, not modern legal-only coverage.",
+      "rawFile": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.txt",
+      "rawRow": 595,
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ]
+    },
+    {
+      "id": "0c2ad9bf7c517f8e8e30d3cd2a670877225f8956fbada02f55cfbccd439cbcc9",
+      "regionId": "lviv",
+      "metric": "bed_places",
+      "unit": "count",
+      "periodStart": "2014-01-01",
+      "periodEnd": "2014-12-31",
+      "granularity": "annual",
+      "value": 32746,
+      "status": "OBSERVED",
+      "sourceId": "archive-lviv-collective-2011-2014",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf",
+      "publicationDate": null,
+      "ingestedAt": "2026-12-12T13:07:12.133456+00:00",
+      "coverage": "collective_accommodation;legal_entities_and_individual_entrepreneurs;pre2018_archive",
+      "methodologicalVersion": "published_2018_legal_and_fop",
+      "notes": "Official table 2.3; regional collective accommodation including FOP, not modern legal-only coverage.",
+      "rawFile": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.txt",
+      "rawRow": 595,
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ]
+    },
+    {
+      "id": "8ebc228e23d0a0e377a64a180db5966b5775f7d1d06b743512eb4896cc7623ce",
+      "regionId": "lviv",
+      "metric": "arrivals",
+      "unit": "count",
+      "periodStart": "2011-01-01",
+      "periodEnd": "2011-12-31",
+      "granularity": "annual",
+      "value": 627246,
+      "status": "OBSERVED",
+      "sourceId": "archive-lviv-collective-2011-2014",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf",
+      "publicationDate": null,
+      "ingestedAt": "2026-12-12T13:07:12.133456+00:00",
+      "coverage": "collective_accommodation;legal_entities_and_individual_entrepreneurs;pre2018_archive",
+      "methodologicalVersion": "published_2018_legal_and_fop",
+      "notes": "Official table 2.4; regional collective accommodation including FOP, not modern legal-only coverage.",
+      "rawFile": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.txt",
+      "rawRow": 620,
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ]
+    },
+    {
+      "id": "f717df256b98a3675801f95f4345a97dff44ace93148d02a4956522aaf73ee69",
+      "regionId": "lviv",
+      "metric": "arrivals",
+      "unit": "count",
+      "periodStart": "2012-01-01",
+      "periodEnd": "2012-12-31",
+      "granularity": "annual",
+      "value": 680955,
+      "status": "OBSERVED",
+      "sourceId": "archive-lviv-collective-2011-2014",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf",
+      "publicationDate": null,
+      "ingestedAt": "2026-12-12T13:07:12.133456+00:00",
+      "coverage": "collective_accommodation;legal_entities_and_individual_entrepreneurs;pre2018_archive",
+      "methodologicalVersion": "published_2018_legal_and_fop",
+      "notes": "Official table 2.4; regional collective accommodation including FOP, not modern legal-only coverage.",
+      "rawFile": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.txt",
+      "rawRow": 620,
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ]
+    },
+    {
+      "id": "3ff7fff7a2173d7843ffe9e35a924a1b9f5009776629c9762b39affbbb73f54f",
+      "regionId": "lviv",
+      "metric": "arrivals",
+      "unit": "count",
+      "periodStart": "2013-01-01",
+      "periodEnd": "2013-12-31",
+      "granularity": "annual",
+      "value": 717829,
+      "status": "OBSERVED",
+      "sourceId": "archive-lviv-collective-2011-2014",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf",
+      "publicationDate": null,
+      "ingestedAt": "2026-12-12T13:07:12.133456+00:00",
+      "coverage": "collective_accommodation;legal_entities_and_individual_entrepreneurs;pre2018_archive",
+      "methodologicalVersion": "published_2018_legal_and_fop",
+      "notes": "Official table 2.4; regional collective accommodation including FOP, not modern legal-only coverage.",
+      "rawFile": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.txt",
+      "rawRow": 620,
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ]
+    },
+    {
+      "id": "86b148b786caaa18ca2e43a6226bd205ac7bebf056f82489112b325decbf1da4",
+      "regionId": "lviv",
+      "metric": "arrivals",
+      "unit": "count",
+      "periodStart": "2014-01-01",
+      "periodEnd": "2014-12-31",
+      "granularity": "annual",
+      "value": 620007,
+      "status": "OBSERVED",
+      "sourceId": "archive-lviv-collective-2011-2014",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf",
+      "publicationDate": null,
+      "ingestedAt": "2026-12-12T13:07:12.133456+00:00",
+      "coverage": "collective_accommodation;legal_entities_and_individual_entrepreneurs;pre2018_archive",
+      "methodologicalVersion": "published_2018_legal_and_fop",
+      "notes": "Official table 2.4; regional collective accommodation including FOP, not modern legal-only coverage.",
+      "rawFile": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.txt",
+      "rawRow": 620,
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ]
+    },
+    {
+      "id": "15fa7d58c1866a3f8c9b839544700b40de0ac33ab26b224f9b4bec78249e29de",
+      "regionId": "lviv",
+      "metric": "overnight_stays",
+      "unit": "count",
+      "periodStart": "2011-01-01",
+      "periodEnd": "2011-12-31",
+      "granularity": "annual",
+      "value": 4246100,
+      "status": "OBSERVED",
+      "sourceId": "archive-lviv-collective-2011-2014",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf",
+      "publicationDate": null,
+      "ingestedAt": "2026-12-12T13:07:12.133456+00:00",
+      "coverage": "collective_accommodation;legal_entities_and_individual_entrepreneurs;pre2018_archive",
+      "methodologicalVersion": "published_2018_legal_and_fop",
+      "notes": "Official table 2.7; regional collective accommodation including FOP, not modern legal-only coverage. Published thousand bed-days, precision 100 bed-days.",
+      "rawFile": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.txt",
+      "rawRow": 704,
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE",
+        "ROUNDED_SOURCE_HUNDREDS"
+      ]
+    },
+    {
+      "id": "76dba8ceed2b1ea0c2a3215087b2ce0bcaac58624d9f008a9918b4c9ecd89e76",
+      "regionId": "lviv",
+      "metric": "overnight_stays",
+      "unit": "count",
+      "periodStart": "2012-01-01",
+      "periodEnd": "2012-12-31",
+      "granularity": "annual",
+      "value": 4658300,
+      "status": "OBSERVED",
+      "sourceId": "archive-lviv-collective-2011-2014",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf",
+      "publicationDate": null,
+      "ingestedAt": "2026-12-12T13:07:12.133456+00:00",
+      "coverage": "collective_accommodation;legal_entities_and_individual_entrepreneurs;pre2018_archive",
+      "methodologicalVersion": "published_2018_legal_and_fop",
+      "notes": "Official table 2.7; regional collective accommodation including FOP, not modern legal-only coverage. Published thousand bed-days, precision 100 bed-days.",
+      "rawFile": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.txt",
+      "rawRow": 704,
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE",
+        "ROUNDED_SOURCE_HUNDREDS"
+      ]
+    },
+    {
+      "id": "646f6e154df1227f4b2d31423642bd5cd87dc91a631c290bf53c18b238406400",
+      "regionId": "lviv",
+      "metric": "overnight_stays",
+      "unit": "count",
+      "periodStart": "2013-01-01",
+      "periodEnd": "2013-12-31",
+      "granularity": "annual",
+      "value": 4999000,
+      "status": "OBSERVED",
+      "sourceId": "archive-lviv-collective-2011-2014",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf",
+      "publicationDate": null,
+      "ingestedAt": "2026-12-12T13:07:12.133456+00:00",
+      "coverage": "collective_accommodation;legal_entities_and_individual_entrepreneurs;pre2018_archive",
+      "methodologicalVersion": "published_2018_legal_and_fop",
+      "notes": "Official table 2.7; regional collective accommodation including FOP, not modern legal-only coverage. Published thousand bed-days, precision 100 bed-days.",
+      "rawFile": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.txt",
+      "rawRow": 704,
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE",
+        "ROUNDED_SOURCE_HUNDREDS"
+      ]
+    },
+    {
+      "id": "4143a815fea85a668c313fa751ca7b626c0de452e1ae66ac2216aafc58c27ddc",
+      "regionId": "lviv",
+      "metric": "overnight_stays",
+      "unit": "count",
+      "periodStart": "2014-01-01",
+      "periodEnd": "2014-12-31",
+      "granularity": "annual",
+      "value": 4265500,
+      "status": "OBSERVED",
+      "sourceId": "archive-lviv-collective-2011-2014",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2018/ZB2120180101.pdf",
+      "publicationDate": null,
+      "ingestedAt": "2026-12-12T13:07:12.133456+00:00",
+      "coverage": "collective_accommodation;legal_entities_and_individual_entrepreneurs;pre2018_archive",
+      "methodologicalVersion": "published_2018_legal_and_fop",
+      "notes": "Official table 2.7; regional collective accommodation including FOP, not modern legal-only coverage. Published thousand bed-days, precision 100 bed-days.",
+      "rawFile": "data/raw/history-expansion/2026-12-12-more/lviv-accommodation-2017.txt",
+      "rawRow": 704,
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE",
+        "ROUNDED_SOURCE_HUNDREDS"
+      ]
+    }
+  ],
+  "extractionProofs": [
+    {
+      "id": "e7492e99a610e3c33927a9b3046fa0f825e15e75016a219011f9974ae08fe50e",
+      "table": "2.1",
+      "column": 0,
+      "sourceText": "317",
+      "scale": 1
+    },
+    {
+      "id": "d01d6a5dd7b117e654d704075ee33d0fb8724510e304389eed50ed1371658f6f",
+      "table": "2.1",
+      "column": 1,
+      "sourceText": "328",
+      "scale": 1
+    },
+    {
+      "id": "bbacda87fa737b9d05409bed484a257fbf391117b527c02b552044b750c09ee5",
+      "table": "2.1",
+      "column": 2,
+      "sourceText": "342",
+      "scale": 1
+    },
+    {
+      "id": "2d9bb9a78833fa9ed32015d0506215a1dec6631832fb9674fabfa8b5d31a7faa",
+      "table": "2.1",
+      "column": 3,
+      "sourceText": "340",
+      "scale": 1
+    },
+    {
+      "id": "194108a994c15dfefd6a5bdd3f3c019e753366d68352909ca042b29ac89fe917",
+      "table": "2.3",
+      "column": 0,
+      "sourceText": "30295",
+      "scale": 1
+    },
+    {
+      "id": "6bcd28e2f65fa92eaa93b24b248201744ef7812300ddcd85dcb98f255b4daf5b",
+      "table": "2.3",
+      "column": 1,
+      "sourceText": "31579",
+      "scale": 1
+    },
+    {
+      "id": "bd7b6ff8ab273b48ab91b87a84b1693217ebf0e26fe11bf2132fff3d15e34fdc",
+      "table": "2.3",
+      "column": 2,
+      "sourceText": "32003",
+      "scale": 1
+    },
+    {
+      "id": "0c2ad9bf7c517f8e8e30d3cd2a670877225f8956fbada02f55cfbccd439cbcc9",
+      "table": "2.3",
+      "column": 3,
+      "sourceText": "32746",
+      "scale": 1
+    },
+    {
+      "id": "8ebc228e23d0a0e377a64a180db5966b5775f7d1d06b743512eb4896cc7623ce",
+      "table": "2.4",
+      "column": 0,
+      "sourceText": "627246",
+      "scale": 1
+    },
+    {
+      "id": "f717df256b98a3675801f95f4345a97dff44ace93148d02a4956522aaf73ee69",
+      "table": "2.4",
+      "column": 1,
+      "sourceText": "680955",
+      "scale": 1
+    },
+    {
+      "id": "3ff7fff7a2173d7843ffe9e35a924a1b9f5009776629c9762b39affbbb73f54f",
+      "table": "2.4",
+      "column": 2,
+      "sourceText": "717829",
+      "scale": 1
+    },
+    {
+      "id": "86b148b786caaa18ca2e43a6226bd205ac7bebf056f82489112b325decbf1da4",
+      "table": "2.4",
+      "column": 3,
+      "sourceText": "620007",
+      "scale": 1
+    },
+    {
+      "id": "15fa7d58c1866a3f8c9b839544700b40de0ac33ab26b224f9b4bec78249e29de",
+      "table": "2.7",
+      "column": 0,
+      "sourceText": "4246,1",
+      "scale": 1000
+    },
+    {
+      "id": "76dba8ceed2b1ea0c2a3215087b2ce0bcaac58624d9f008a9918b4c9ecd89e76",
+      "table": "2.7",
+      "column": 1,
+      "sourceText": "4658,3",
+      "scale": 1000
+    },
+    {
+      "id": "646f6e154df1227f4b2d31423642bd5cd87dc91a631c290bf53c18b238406400",
+      "table": "2.7",
+      "column": 2,
+      "sourceText": "4999,0",
+      "scale": 1000
+    },
+    {
+      "id": "4143a815fea85a668c313fa751ca7b626c0de452e1ae66ac2216aafc58c27ddc",
+      "table": "2.7",
+      "column": 3,
+      "sourceText": "4265,5",
+      "scale": 1000
+    }
+  ],
+  "version": "df64a7fe5cd2a05a683b67e07be4789095dcd1c3cc186622c109f2eb1f3963a7"
+}

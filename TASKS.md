@@ -81,3 +81,7 @@ Owner clarification: arrivals or taxable accommodation days remain separate prim
 ## Practical all-metric follow-up
 
 [ALL_METRICS_PROJECTION](task/ALL_METRICS_PROJECTION.md): six explicitly approximate targets, optional honest intervals, a separately disclosed joint annual candidate, stock-level summaries and 68 verified archived hotel values. Evidence and scope: [docs/all-metrics/REPORT.md](docs/all-metrics/REPORT.md), `all-metrics-*` logs, 36 regional/metric API/CSV/PDF workflows and actual Zen metric/mobile checks. Remaining current-data gaps (five annual Donetsk targets), historical population differences and candidate validation limitations are retained.
+
+## Forecast refinement follow-up
+
+[FORECAST_REFINEMENT](task/FORECAST_REFINEMENT.md): banner removal, explicit rough-forecast UI fallback, short-series trend selection with chronological evidence, polished chart, and 16 additional official archive records. Verified scope: `docs/forecast-refinement/REPORT.md`, tests/build/runtime logs and actual Zen screenshots. No claim of prospective accuracy or invented missing regional observations.
