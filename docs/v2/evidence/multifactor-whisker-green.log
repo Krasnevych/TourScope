@@ -1,0 +1,14 @@
+
+> @flowtrip/frontend@1.0.0 test
+> vitest run --run src/components/MultifactorGraph.spec.tsx
+
+
+ RUN  v1.6.1 /home/user/Projects/flowtrip-modernization/frontend
+
+ ✓ src/components/MultifactorGraph.spec.tsx  (2 tests) 104ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  12:48:08
+   Duration  758ms (transform 53ms, setup 35ms, collect 99ms, tests 104ms, environment 236ms, prepare 48ms)
+

@@ -146,3 +146,61 @@ export interface DatasetBundle {
   sources: DataSource[]
   observations: Observation[]
 }
+
+export interface RegionalFactor {
+  id: string
+  regionId: string
+  indicator: string
+  granularity: Granularity
+  periodStart: string
+  periodEnd: string
+  value: number | null
+  status: QualityStatus
+  unit: string
+  sourceId: string
+  sourceUrl: string
+  availableAt: string
+  publicationDate: string | null
+  rawFile: string
+  notes: string
+  metadata: Record<string, unknown>
+}
+export interface FactorBundle {
+  version: string
+  definitions: Record<string, { name: string; unit: string; kind: string; aggregation: string }>
+  sources: DataSource[]
+  records: RegionalFactor[]
+  limitations: string[]
+}
+export interface MultifactorResult {
+  version: string
+  asOf: string
+  generatedAt: string
+  regionId: string
+  factorVersion: string
+  targetMetric: string
+  limitations: string[]
+  modes: Array<{
+    mode: 'nowcast' | 'forecast'
+    status: 'OK' | 'INSUFFICIENT_DATA'
+    modelId: string | null
+    point: (Omit<Prediction, 'scenarioId'> & { intervalOffsets?: [number, number] }) | null
+    reasons: string[]
+    evaluations: Array<{
+      modelId: string
+      folds: number
+      wape?: number | null
+      mase?: number | null
+      intervalCoverage?: number | null
+      mae: number | null
+      rmse: number | null
+      bias: number | null
+      periods: string[]
+    }>
+    backtest: Array<{ periodStart: string; actual: number; predictions: Record<string, number> }>
+    usedFactors: string[]
+    selectionCandidates: string[]
+    intervalMethod: string
+    featureRecipe: Record<string, number>
+  }>
+}

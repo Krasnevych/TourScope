@@ -1,0 +1,8 @@
+{
+  "url": "https://stat.gov.ua/sdmx/workspaces/default:integration/registry/sdmx/2.1/data/DF_PRICE_CHANGE_CONSUMER_GOODS_SERVICE/INDEX_CONSUMPRICE.PREV_MONTH.UA00000000000000000.0.M/SSSU?startPeriod=2015-01&endPeriod=2026-09",
+  "retrievedAt": "2026-12-12T01:25:00.751830+00:00",
+  "httpStatus": 200,
+  "contentType": "text/csv; charset=UTF-8",
+  "sha256": "f751a2f6a4f03e9c71f5b8acf93c250a569bdf036c48a03ab7bab58e879baf46",
+  "bytes": 301664
+}

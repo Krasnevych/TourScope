@@ -1,6 +1,6 @@
 # TourScope V2 forecasting methodology
 
-Engine version: 3.1.1. Implementation: `ml-service/engine.py`; executable regression suite: `ml-service/tests/test_engine.py`.
+Engine version: 3.1.2. Implementation: `ml-service/engine.py`; executable regression suite: `ml-service/tests/test_engine.py`.
 
 ## Targets and source populations
 
@@ -20,7 +20,8 @@ The previous blanket requirement of six chronological origins/two seasonal cycle
 
 | Candidate | Fit requirement | Rationale |
 |---|---|---|
-| Last value / historical mean / drift | 2 contiguous observations | Supports chronological comparison and a training-window error scale; drift needs an observed change |
+| Last value / historical mean | 1 observation | A level is identifiable; validation and interval calibration are separate gates |
+| Drift | 2 contiguous observations | Needs an observed difference |
 | Damped robust trend | 3 | Median slope needs at least two observed changes |
 | Seasonal naive | One complete cycle | Repeats the observed positions without estimating seasonal parameters |
 | ETS/Holt-Winters | max(8, 2 × seasonal period) | Initialization plus level/trend/damping/smoothing estimation |
@@ -67,6 +68,24 @@ The public DPS Power BI UI was rendered and inspected in **Zen Browser**. Its vi
 
 A current direct source snapshot takes precedence over older DART republications of the same upstream declarations and quarter. Both are not added together. Older raw publications, revision differences and earlier PostgreSQL dataset versions remain available. Snapshot retrieval dates are **not** invented original publication dates; models evaluated on these data remain revised-data hindcasts.
 
-Quarterly history can improve regional validation, but a latest Q2 2026 observation does not establish current December demand. Completed unpublished Q3 still requires a separately validated nowcast before a current future forecast can be issued. More historical rows do not remove that freshness limitation.
+Quarterly history can improve regional validation, but a latest Q2 2026 observation does not establish current December demand. The standard engine continues to require a validated nowcast before issuing a contiguous current forecast. The separate experimental release-aware contract below can directly target a full future quarter using observed lagged inputs, without fabricating intervening target observations. More historical rows do not establish prospective accuracy.
 
 No eligible backtest folds means null MAE, RMSE, bias and baseline MAE, never a reported zero error. An all-zero actual/forecast series still has genuine zero MAE when valid test folds exist.
+
+Version 3.1.2 retains the first valid one-point level forecast in rolling-origin evaluation. Undefined MASE scale at that origin stays null and does not remove an otherwise valid MAE/error observation. Four earlier level errors can therefore be calibrated from five comparable observations; drift still needs two training values. A coverage/regime break starts a new calibration history even when a one-point level forecast is eligible.
+
+## Release-aware multifactor experiment (12 December 2026)
+
+The separate `multifactor-1.0.0` pipeline is implemented in `ml-service/multifactor.py` and served through Nest `/analytics/multifactor`. Its output is explicitly experimental and does not relax the legacy engine's contiguous-date validator. It uses the reviewed 25-region/10-quarter DPS panel. Annual accommodation arrivals retain their separate eligibility; no nights-to-arrivals conversion is made.
+
+Five explanatory variables are available: official USD/UAH mean, compounded CPI change, ERA5 reference-cell temperature/precipitation and lagged declaring-tax-agent count. Weather is estimated reanalysis, not an observed oblast mean. Aggregated economic measures remain labelled derived/ESTIMATED. The fixed ridge penalty is 10; standardization is fitted inside each training fold. The response is `log1p(target / max(1, seasonal observed target))`; predictions invert that transformation and clamp only negative counts to zero. No regional recovery multipliers, universal seasonal distribution or final-output scaling is used.
+
+Two explicit recipes are compared against last-value and seasonal-naive baselines. For an unpublished completed quarter T, inputs are observed target T−1/T−4, completed-period T economic/weather values, tax agents T−1 and quarter-of-year. For the next full future quarter T, inputs are observed targets T−3/T−4, factors T−2, agents T−3 and known calendar. Future realized weather/economic data are never supplied. Training targets stop at T−1 or T−3 respectively. Ridge requires two distinct historical training periods in addition to its region panel.
+
+Historical release vintages are unavailable. Evaluation therefore constitutes **revised-data hindcasting with assumed release lags**, not a prospective real-time experiment. Assumptions are a 90-day target publication delay and 45-day factor delay. Actual retrieval timestamps are retained; no observation is backdated to a guessed publication time. Current ridge inference checks actual factor retrieval against the information cutoff. Baseline methods do not claim to use explanatory factors.
+
+There are four common ridge/baseline nowcast test quarters (2025Q3–2026Q2). For future forecasts only two ridge test quarters are available (2026Q1–Q2); ridge is excluded from selection, while baselines share six test quarters (2025Q1–2026Q2). Models are compared for selection only on identical windows. Sparse ridge results are still shown with their actual fold counts; their MAE is not compared against six-quarter MAE as evidence of improvement. MAE, RMSE, bias, WAPE and seasonal MASE are recorded. WAPE is null if the actual sum is zero; MASE is null if any fold lacks a positive training-only seasonal scale. Independent interval coverage is unavailable (null), never filled with an invented percentage.
+
+The 80% empirical range uses rank `ceil((n+1)*0.8)` of the maximum absolute candidate error at each temporal origin. The maximum guards finite candidate selection; the 25 regions are not counted as 25 independent time origins. Bounds are nonnegative, finite and contain the point. Exchangeability under structural change is uncertain, and four/six temporal errors do not establish guaranteed coverage. No 95% claim is made. Selected baseline numbers remain unchanged by explanatory chart overlays.
+
+At the 12 December cutoff the completed estimate is **2026Q3**, the current incomplete quarter **2026Q4** remains a gap, and the next full future quarter is **2027Q1**. Only one future quarter is supported by this experiment, independently of the standard engine horizon controls. Missing intermediate targets are not generated or used as training observations. Unsupported targets/regions return explicit unavailable states. Versioned factor bundles, raw checksums, model configurations, hindcasts, selected methods, dates and run results are persisted/exportable. See `docs/v2/multifactor-results/` and `docs/MULTIFACTOR_DESIGN.md`.

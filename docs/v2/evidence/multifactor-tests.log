@@ -1,0 +1,12 @@
+test_duplicate_and_negative_targets_rejected (test_multifactor.MultifactorTests.test_duplicate_and_negative_targets_rejected) ... ok
+test_future_realized_factors_do_not_leak_into_forecast (test_multifactor.MultifactorTests.test_future_realized_factors_do_not_leak_into_forecast) ... ok
+test_future_targets_cannot_change_earlier_predictions (test_multifactor.MultifactorTests.test_future_targets_cannot_change_earlier_predictions) ... ok
+test_model_selection_identical_windows_sparse_regression_excluded (test_multifactor.MultifactorTests.test_model_selection_identical_windows_sparse_regression_excluded) ... ok
+test_period_calendar (test_multifactor.MultifactorTests.test_period_calendar) ... ok
+test_real_snapshots_reproducible_dates_units_and_intervals (test_multifactor.MultifactorTests.test_real_snapshots_reproducible_dates_units_and_intervals) ... ok
+test_unavailable_factors_and_unobserved_regions_no_synthetic_substitution (test_multifactor.MultifactorTests.test_unavailable_factors_and_unobserved_regions_no_synthetic_substitution) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.199s
+
+OK

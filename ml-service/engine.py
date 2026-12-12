@@ -3,7 +3,7 @@ No synthetic data, network fetching, war multipliers, interpolation or global pr
 """
 import calendar, datetime as dt, math, statistics, warnings
 from typing import Any
-VERSION = '3.1.1'
+VERSION = '3.1.2'
 SEASONS = {'annual':1,'quarterly':4,'monthly':12}
 EVENTS = [('2014-01-01','Conflict/occupation; source coverage excludes affected areas'),('2018-01-01','Accommodation methodology change'),('2020-01-01','COVID-19 disruption'),('2022-01-01','Full-scale invasion; annual period includes February 24')]
 
@@ -39,7 +39,8 @@ def minimum_calibration_size(level):
 
 def fit_requirement(model, season):
     """Identifiability/initialization requirements, not a universal sample cutoff."""
-    if model in ('last_value','historical_mean','drift'):return 2, 'Two observations support a chronological error and training-scale comparison.'
+    if model in ('last_value','historical_mean'):return 1, 'One observed level identifies a level forecast; empirical interval calibration is a separate eligibility requirement.'
+    if model=='drift':return 2, 'An observed difference requires two values.'
     if model=='damped_trend':return 3, 'At least two observed changes are needed for a robust median slope.'
     if model=='seasonal_naive':return max(2,season), 'One complete observed seasonal cycle is needed to repeat its positions.'
     if model in ('ets','holt_winters'):return max(8,2*season), 'Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.'
@@ -110,9 +111,9 @@ def evaluate(observations,horizons,model_ids):
     for horizon in horizons:
         for model in model_ids:
             actual=[];predicted=[];scales=[];baselines=[];periods=[];groups={};errors=[];calibration=[];bounds=[];calibration_key=None
-            for origin in range(2,len(observations)-horizon+1):
+            for origin in range(1,len(observations)-horizon+1):
                 train=comparable_tail(observations[:origin]);test=observations[origin+horizon-1];last=observations[origin-1]
-                if len(train)<2 or test['status']!='OBSERVED' or test['value'] is None or 'REVISION_CONFLICT' in test.get('qualityFlags',[]):continue
+                if len(train)<1 or test['status']!='OBSERVED' or test['value'] is None or 'REVISION_CONFLICT' in test.get('qualityFlags',[]):continue
                 if next_period(last['periodStart'],last['granularity'],horizon)[0]!=test['periodStart']:continue
                 # A forecast cannot use the actual future regime to train; the test remains a genuine disruption error.
                 try:p=predict(model,[x['value'] for x in train],horizon,season)[-1]
@@ -210,7 +211,7 @@ def forecast(payload):
     residuals={}
     for h in range(1,horizon+1):
         es=[]
-        for i in range(2,len(tail)-h+1):
+        for i in range(1,len(tail)-h+1):
             train=tail[:i]
             try:p=predict(winner['modelId'],[r['value'] for r in train],h,season)[-1]
             except (ValueError,ImportError,ArithmeticError):continue

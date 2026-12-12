@@ -42,7 +42,7 @@
     ],
     "seasonalityLimitation": null
   },
-  "runId": "ee6d8694-5f00-4afb-9673-a9d07675a1f4",
+  "runId": "a8694812-ddb0-40ab-a959-8d85633ee6e9",
   "datasetVersion": "84efeff8c8aa798560b9f0e51ea6ba18ca785b9a0bc634c401d2df7c24cab002",
   "region": {
     "id": "volyn",
@@ -368,8 +368,8 @@
       "Спершу потрібна перевірена оцінка (nowcast) завершених неопублікованих періодів; їх не можна називати майбутнім прогнозом."
     ],
     "modelId": null,
-    "modelVersion": "3.1.1",
-    "generatedAt": "2026-12-12T00:34:52.145125+00:00",
+    "modelVersion": "3.1.2",
+    "generatedAt": "2026-12-12T10:46:47.724149+00:00",
     "origin": "2026-06-30",
     "horizon": 1,
     "trainingPeriod": null,
@@ -378,20 +378,21 @@
       {
         "modelId": "last_value",
         "horizon": 1,
-        "folds": 8,
+        "folds": 9,
         "metrics": {
-          "mae": 29332.875,
-          "rmse": 37112.69755252237,
+          "mae": 27221.333333333332,
+          "rmse": 35159.172658070325,
           "mase": null,
-          "wape": 65.37793961547142,
-          "smape": 55.08572847363909,
-          "bias": -584.125,
+          "wape": 61.84168012924071,
+          "smape": 52.54455916305281,
+          "bias": -1666.888888888889,
           "intervalCoverage": 1,
-          "intervalWidth": 94120.5
+          "intervalWidth": 91860
         },
-        "baselineMAE": 29332.875,
+        "baselineMAE": 27221.333333333332,
         "beatsBaseline": false,
         "periods": [
+          "2024-04-01",
           "2024-07-01",
           "2024-10-01",
           "2025-01-01",
@@ -403,18 +404,25 @@
         ],
         "disruptionMetrics": {
           "2022-01-01": {
-            "mae": 29332.875,
-            "rmse": 37112.69755252237,
+            "mae": 27221.333333333332,
+            "rmse": 35159.172658070325,
             "mase": null,
-            "wape": 65.37793961547142,
-            "smape": 55.08572847363909,
-            "bias": -584.125,
+            "wape": 61.84168012924071,
+            "smape": 52.54455916305281,
+            "bias": -1666.888888888889,
             "intervalCoverage": null,
             "intervalWidth": null
           }
         },
         "errors": [],
         "validationPoints": [
+          {
+            "period": "2024-04-01",
+            "actual": 37227,
+            "predicted": 26898,
+            "baseline": 26898,
+            "scale": null
+          },
           {
             "period": "2024-07-01",
             "actual": 84702,
@@ -476,20 +484,21 @@
       {
         "modelId": "historical_mean",
         "horizon": 1,
-        "folds": 8,
+        "folds": 9,
         "metrics": {
-          "mae": 21749.012896825396,
-          "rmse": 27577.46933586504,
+          "mae": 20480.12257495591,
+          "rmse": 26227.260543955264,
           "mase": null,
-          "wape": 48.47481373253592,
-          "smape": 46.1976091167993,
-          "bias": -2418.7371031746034,
+          "wape": 46.52693436354078,
+          "smape": 44.644008623639664,
+          "bias": -3297.65520282187,
           "intervalCoverage": 1,
-          "intervalWidth": 95892.4007936508
+          "intervalWidth": 95372.42063492064
         },
-        "baselineMAE": 29332.875,
+        "baselineMAE": 27221.333333333332,
         "beatsBaseline": true,
         "periods": [
+          "2024-04-01",
           "2024-07-01",
           "2024-10-01",
           "2025-01-01",
@@ -501,18 +510,25 @@
         ],
         "disruptionMetrics": {
           "2022-01-01": {
-            "mae": 21749.012896825396,
-            "rmse": 27577.46933586504,
+            "mae": 20480.12257495591,
+            "rmse": 26227.260543955264,
             "mase": null,
-            "wape": 48.47481373253592,
-            "smape": 46.1976091167993,
-            "bias": -2418.7371031746034,
+            "wape": 46.52693436354078,
+            "smape": 44.644008623639664,
+            "bias": -3297.65520282187,
             "intervalCoverage": null,
             "intervalWidth": null
           }
         },
         "errors": [],
         "validationPoints": [
+          {
+            "period": "2024-04-01",
+            "actual": 37227,
+            "predicted": 26898,
+            "baseline": 26898,
+            "scale": null
+          },
           {
             "period": "2024-07-01",
             "actual": 84702,
@@ -609,7 +625,9 @@
             "intervalWidth": null
           }
         },
-        "errors": [],
+        "errors": [
+          "drift: 1 comparable observations; 2 required. An observed difference requires two values."
+        ],
         "validationPoints": [
           {
             "period": "2024-07-01",
@@ -707,6 +725,7 @@
           }
         },
         "errors": [
+          "damped_trend: 1 comparable observations; 3 required. At least two observed changes are needed for a robust median slope.",
           "damped_trend: 2 comparable observations; 3 required. At least two observed changes are needed for a robust median slope."
         ],
         "validationPoints": [
@@ -794,6 +813,7 @@
           }
         },
         "errors": [
+          "ets: 1 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
           "ets: 2 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
           "ets: 3 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
           "ets: 4 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
@@ -837,6 +857,7 @@
         "periods": [],
         "disruptionMetrics": {},
         "errors": [
+          "sarima: 1 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
           "sarima: 2 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
           "sarima: 3 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
           "sarima: 4 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
@@ -866,6 +887,7 @@
         "periods": [],
         "disruptionMetrics": {},
         "errors": [
+          "ridge_lags: 1 comparable observations; 16 required. At least three training rows per intercept/lag coefficient after lag construction.",
           "ridge_lags: 2 comparable observations; 16 required. At least three training rows per intercept/lag coefficient after lag construction.",
           "ridge_lags: 3 comparable observations; 16 required. At least three training rows per intercept/lag coefficient after lag construction.",
           "ridge_lags: 4 comparable observations; 16 required. At least three training rows per intercept/lag coefficient after lag construction.",
@@ -913,6 +935,7 @@
           }
         },
         "errors": [
+          "seasonal_naive: 1 comparable observations; 4 required. One complete observed seasonal cycle is needed to repeat its positions.",
           "seasonal_naive: 2 comparable observations; 4 required. One complete observed seasonal cycle is needed to repeat its positions.",
           "seasonal_naive: 3 comparable observations; 4 required. One complete observed seasonal cycle is needed to repeat its positions."
         ],
@@ -994,6 +1017,7 @@
           }
         },
         "errors": [
+          "holt_winters: 1 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
           "holt_winters: 2 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
           "holt_winters: 3 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
           "holt_winters: 4 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
@@ -1021,20 +1045,21 @@
       {
         "modelId": "last_value",
         "horizon": 3,
-        "folds": 6,
+        "folds": 7,
         "metrics": {
-          "mae": 28164.833333333332,
-          "rmse": 35087.68573398176,
+          "mae": 24321.714285714286,
+          "rmse": 32488.392014907196,
           "mase": null,
-          "wape": 68.67517373105214,
-          "smape": 53.124165247655654,
-          "bias": 8609.166666666666,
+          "wape": 62.0834260167523,
+          "smape": 46.19039961346409,
+          "bias": 7198.857142857143,
           "intervalCoverage": 1,
-          "intervalWidth": 102553.5
+          "intervalWidth": 95779.66666666667
         },
-        "baselineMAE": 28164.833333333332,
+        "baselineMAE": 24321.714285714286,
         "beatsBaseline": false,
         "periods": [
+          "2024-10-01",
           "2025-01-01",
           "2025-04-01",
           "2025-07-01",
@@ -1044,18 +1069,25 @@
         ],
         "disruptionMetrics": {
           "2022-01-01": {
-            "mae": 28164.833333333332,
-            "rmse": 35087.68573398176,
+            "mae": 24321.714285714286,
+            "rmse": 32488.392014907196,
             "mase": null,
-            "wape": 68.67517373105214,
-            "smape": 53.124165247655654,
-            "bias": 8609.166666666666,
+            "wape": 62.0834260167523,
+            "smape": 46.19039961346409,
+            "bias": 7198.857142857143,
             "intervalCoverage": null,
             "intervalWidth": null
           }
         },
         "errors": [],
         "validationPoints": [
+          {
+            "period": "2024-10-01",
+            "actual": 28161,
+            "predicted": 26898,
+            "baseline": 26898,
+            "scale": null
+          },
           {
             "period": "2025-01-01",
             "actual": 26277,
@@ -1103,20 +1135,21 @@
       {
         "modelId": "historical_mean",
         "horizon": 3,
-        "folds": 6,
+        "folds": 7,
         "metrics": {
-          "mae": 14449.785714285716,
-          "rmse": 18660.28673609088,
+          "mae": 12565.95918367347,
+          "rmse": 17282.662557102776,
           "mase": null,
-          "wape": 35.23335403979123,
-          "smape": 31.857719476809578,
-          "bias": 1160.119047619047,
+          "wape": 32.07577344855771,
+          "smape": 27.962017524167454,
+          "bias": 813.9591836734689,
           "intervalCoverage": 1,
           "intervalWidth": 79738
         },
-        "baselineMAE": 28164.833333333332,
+        "baselineMAE": 24321.714285714286,
         "beatsBaseline": true,
         "periods": [
+          "2024-10-01",
           "2025-01-01",
           "2025-04-01",
           "2025-07-01",
@@ -1126,18 +1159,25 @@
         ],
         "disruptionMetrics": {
           "2022-01-01": {
-            "mae": 14449.785714285716,
-            "rmse": 18660.28673609088,
+            "mae": 12565.95918367347,
+            "rmse": 17282.662557102776,
             "mase": null,
-            "wape": 35.23335403979123,
-            "smape": 31.857719476809578,
-            "bias": 1160.119047619047,
+            "wape": 32.07577344855771,
+            "smape": 27.962017524167454,
+            "bias": 813.9591836734689,
             "intervalCoverage": null,
             "intervalWidth": null
           }
         },
         "errors": [],
         "validationPoints": [
+          {
+            "period": "2024-10-01",
+            "actual": 28161,
+            "predicted": 26898,
+            "baseline": 26898,
+            "scale": null
+          },
           {
             "period": "2025-01-01",
             "actual": 26277,
@@ -1218,7 +1258,9 @@
             "intervalWidth": null
           }
         },
-        "errors": [],
+        "errors": [
+          "drift: 1 comparable observations; 2 required. An observed difference requires two values."
+        ],
         "validationPoints": [
           {
             "period": "2025-01-01",
@@ -1300,6 +1342,7 @@
           }
         },
         "errors": [
+          "damped_trend: 1 comparable observations; 3 required. At least two observed changes are needed for a robust median slope.",
           "damped_trend: 2 comparable observations; 3 required. At least two observed changes are needed for a robust median slope."
         ],
         "validationPoints": [
@@ -1359,6 +1402,7 @@
         "periods": [],
         "disruptionMetrics": {},
         "errors": [
+          "ets: 1 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
           "ets: 2 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
           "ets: 3 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
           "ets: 4 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
@@ -1386,6 +1430,7 @@
         "periods": [],
         "disruptionMetrics": {},
         "errors": [
+          "sarima: 1 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
           "sarima: 2 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
           "sarima: 3 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
           "sarima: 4 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
@@ -1413,6 +1458,7 @@
         "periods": [],
         "disruptionMetrics": {},
         "errors": [
+          "ridge_lags: 1 comparable observations; 16 required. At least three training rows per intercept/lag coefficient after lag construction.",
           "ridge_lags: 2 comparable observations; 16 required. At least three training rows per intercept/lag coefficient after lag construction.",
           "ridge_lags: 3 comparable observations; 16 required. At least three training rows per intercept/lag coefficient after lag construction.",
           "ridge_lags: 4 comparable observations; 16 required. At least three training rows per intercept/lag coefficient after lag construction.",
@@ -1456,6 +1502,7 @@
           }
         },
         "errors": [
+          "seasonal_naive: 1 comparable observations; 4 required. One complete observed seasonal cycle is needed to repeat its positions.",
           "seasonal_naive: 2 comparable observations; 4 required. One complete observed seasonal cycle is needed to repeat its positions.",
           "seasonal_naive: 3 comparable observations; 4 required. One complete observed seasonal cycle is needed to repeat its positions."
         ],
@@ -1509,6 +1556,7 @@
         "periods": [],
         "disruptionMetrics": {},
         "errors": [
+          "holt_winters: 1 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
           "holt_winters: 2 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
           "holt_winters: 3 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
           "holt_winters: 4 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
@@ -1533,20 +1581,20 @@
       "models": [
         {
           "modelId": "last_value",
-          "minimumTrainingPeriods": 2,
-          "reason": "Two observations support a chronological error and training-scale comparison.",
+          "minimumTrainingPeriods": 1,
+          "reason": "One observed level identifies a level forecast; empirical interval calibration is a separate eligibility requirement.",
           "fitEligible": true
         },
         {
           "modelId": "historical_mean",
-          "minimumTrainingPeriods": 2,
-          "reason": "Two observations support a chronological error and training-scale comparison.",
+          "minimumTrainingPeriods": 1,
+          "reason": "One observed level identifies a level forecast; empirical interval calibration is a separate eligibility requirement.",
           "fitEligible": true
         },
         {
           "modelId": "drift",
           "minimumTrainingPeriods": 2,
-          "reason": "Two observations support a chronological error and training-scale comparison.",
+          "reason": "An observed difference requires two values.",
           "fitEligible": true
         },
         {

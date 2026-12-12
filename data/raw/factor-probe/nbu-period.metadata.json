@@ -1,0 +1,8 @@
+{
+  "url": "https://bank.gov.ua/NBU_Exchange/exchange_site?start=20240101&end=20260930&valcode=usd&sort=exchangedate&order=asc&json",
+  "retrievedAt": "2026-12-12T01:14:22.993250+00:00",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "bytes": 207317,
+  "sha256": "e64931f2aeff029b8d35b15e52fdba3d4e270d9e17c553c90cddde3030bb4bb0"
+}

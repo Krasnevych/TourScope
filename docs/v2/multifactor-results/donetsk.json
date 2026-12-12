@@ -1,0 +1,287 @@
+{
+  "version": "multifactor-1.0.0",
+  "asOf": "2026-12-12",
+  "regionId": "donetsk",
+  "factorVersion": "b229052b56c43c12219666dfb9aee6ddbec367c73faf5f69e5bf54c9a5746234",
+  "targetMetric": "taxable_accommodation_nights",
+  "generatedAt": "2026-12-12T10:47:13.699956+00:00",
+  "modes": [
+    {
+      "mode": "nowcast",
+      "status": "OK",
+      "modelId": "last_value",
+      "point": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 28.0,
+        "lowerBound": 0.0,
+        "upperBound": 1559.0692068116914,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          28.0,
+          1531.0692068116914
+        ]
+      },
+      "reasons": [],
+      "evaluations": [
+        {
+          "modelId": "last_value",
+          "folds": 4,
+          "wape": 73.2490784623486,
+          "mase": 0.5476855360897925,
+          "intervalCoverage": null,
+          "mae": 347.75,
+          "rmse": 530.8208266449236,
+          "bias": 347.75,
+          "periods": [
+            "2025-07-01",
+            "2025-10-01",
+            "2026-01-01",
+            "2026-04-01"
+          ]
+        },
+        {
+          "modelId": "seasonal_naive",
+          "folds": 4,
+          "wape": 215.53449183780938,
+          "mase": 1.7082958456128563,
+          "intervalCoverage": null,
+          "mae": 1023.25,
+          "rmse": 1050.6315957556199,
+          "bias": 1023.25,
+          "periods": [
+            "2025-07-01",
+            "2025-10-01",
+            "2026-01-01",
+            "2026-04-01"
+          ]
+        },
+        {
+          "modelId": "pooled_ridge",
+          "folds": 4,
+          "wape": 143.11556435056343,
+          "mase": 1.2670374418613022,
+          "intervalCoverage": null,
+          "mae": 679.4411417542999,
+          "rmse": 928.36979713925,
+          "bias": 86.09346165154574,
+          "periods": [
+            "2025-07-01",
+            "2025-10-01",
+            "2026-01-01",
+            "2026-04-01"
+          ]
+        }
+      ],
+      "backtest": [
+        {
+          "periodStart": "2025-07-01",
+          "actual": 1392.0,
+          "predictions": {
+            "last_value": 1419.0,
+            "seasonal_naive": 2383.0,
+            "pooled_ridge": 348.3046397944916
+          }
+        },
+        {
+          "periodStart": "2025-10-01",
+          "actual": 364.0,
+          "predictions": {
+            "last_value": 1392.0,
+            "seasonal_naive": 1351.0,
+            "pooled_ridge": 1895.0692068116914
+          }
+        },
+        {
+          "periodStart": "2026-01-01",
+          "actual": 115.0,
+          "predictions": {
+            "last_value": 364.0,
+            "seasonal_naive": 839.0,
+            "pooled_ridge": 0.0
+          }
+        },
+        {
+          "periodStart": "2026-04-01",
+          "actual": 28.0,
+          "predictions": {
+            "last_value": 115.0,
+            "seasonal_naive": 1419.0,
+            "pooled_ridge": 0.0
+          }
+        }
+      ],
+      "comparisonPeriods": [
+        "2025-07-01",
+        "2025-10-01",
+        "2026-01-01",
+        "2026-04-01"
+      ],
+      "selectionCandidates": [
+        "last_value",
+        "seasonal_naive",
+        "pooled_ridge"
+      ],
+      "usedFactors": [],
+      "featureRecipe": {
+        "targetLag": 1,
+        "seasonalLag": 4,
+        "factorLag": 0,
+        "ridgePenalty": 10
+      },
+      "intervalMethod": "80% finite-sample rank of maximum candidate absolute error per temporal origin; revised-data, exchangeability uncertain"
+    },
+    {
+      "mode": "forecast",
+      "status": "OK",
+      "modelId": "last_value",
+      "point": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 28.0,
+        "lowerBound": 0.0,
+        "upperBound": 1419.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          28.0,
+          1391.0
+        ]
+      },
+      "reasons": [],
+      "evaluations": [
+        {
+          "modelId": "last_value",
+          "folds": 6,
+          "wape": 111.61895597786867,
+          "mase": null,
+          "intervalCoverage": null,
+          "mae": 773.3333333333334,
+          "rmse": 909.1734341330775,
+          "bias": 759.6666666666666,
+          "periods": [
+            "2025-01-01",
+            "2025-04-01",
+            "2025-07-01",
+            "2025-10-01",
+            "2026-01-01",
+            "2026-04-01"
+          ]
+        },
+        {
+          "modelId": "seasonal_naive",
+          "folds": 6,
+          "wape": 119.38898243925908,
+          "mase": null,
+          "intervalCoverage": null,
+          "mae": 827.1666666666666,
+          "rmse": 916.021742827829,
+          "bias": 797.8333333333334,
+          "periods": [
+            "2025-01-01",
+            "2025-04-01",
+            "2025-07-01",
+            "2025-10-01",
+            "2026-01-01",
+            "2026-04-01"
+          ]
+        },
+        {
+          "modelId": "pooled_ridge",
+          "folds": 2,
+          "wape": 1208.9115545388295,
+          "mase": 1.6710068519235841,
+          "intervalCoverage": null,
+          "mae": 864.3717614952632,
+          "rmse": 866.1824933633133,
+          "bias": 864.3717614952632,
+          "periods": [
+            "2026-01-01",
+            "2026-04-01"
+          ]
+        }
+      ],
+      "backtest": [
+        {
+          "periodStart": "2025-01-01",
+          "actual": 839.0,
+          "predictions": {
+            "last_value": 1331.0,
+            "seasonal_naive": 1621.0
+          }
+        },
+        {
+          "periodStart": "2025-04-01",
+          "actual": 1419.0,
+          "predictions": {
+            "last_value": 2383.0,
+            "seasonal_naive": 1331.0
+          }
+        },
+        {
+          "periodStart": "2025-07-01",
+          "actual": 1392.0,
+          "predictions": {
+            "last_value": 1351.0,
+            "seasonal_naive": 2383.0
+          }
+        },
+        {
+          "periodStart": "2025-10-01",
+          "actual": 364.0,
+          "predictions": {
+            "last_value": 839.0,
+            "seasonal_naive": 1351.0
+          }
+        },
+        {
+          "periodStart": "2026-01-01",
+          "actual": 115.0,
+          "predictions": {
+            "last_value": 1419.0,
+            "seasonal_naive": 839.0,
+            "pooled_ridge": 923.3934644627346
+          }
+        },
+        {
+          "periodStart": "2026-04-01",
+          "actual": 28.0,
+          "predictions": {
+            "last_value": 1392.0,
+            "seasonal_naive": 1419.0,
+            "pooled_ridge": 948.3500585277918
+          }
+        }
+      ],
+      "comparisonPeriods": [
+        "2025-01-01",
+        "2025-04-01",
+        "2025-07-01",
+        "2025-10-01",
+        "2026-01-01",
+        "2026-04-01"
+      ],
+      "selectionCandidates": [
+        "last_value",
+        "seasonal_naive"
+      ],
+      "usedFactors": [],
+      "featureRecipe": {
+        "targetLag": 3,
+        "seasonalLag": 4,
+        "factorLag": 2,
+        "ridgePenalty": 10
+      },
+      "intervalMethod": "80% finite-sample rank of maximum candidate absolute error per temporal origin; revised-data, exchangeability uncertain"
+    }
+  ],
+  "limitations": [
+    "Ретроспективна перевірка використовує переглянуті дані: історичні версії публікацій невідомі.",
+    "Припущення перевірки: публікація цільових даних із затримкою 90 днів; чинників — 45 днів. Це не виміряні дати публікацій.",
+    "Погода ERA5 — оцінка у довідковій точці, а не середня погода області.",
+    "Коефіцієнти й асоціації не доводять причинності. Оподатковувані доби не є кількістю туристів.",
+    "Невелика кількість часових контрольних періодів: результати попередні, не підтверджена точність у реальному часі.",
+    "Модель описує податковий ряд воєнного періоду 2024–2026; не оцінює причинний ефект війни або військові події."
+  ]
+}

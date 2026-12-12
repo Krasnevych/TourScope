@@ -1,6 +1,9 @@
 /home/user/Projects/flowtrip-modernization/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
   from starlette.testclient import TestClient as TestClient  # noqa
 test_actual_taxable_publication_contract (test_engine.AdditionalSourceContractTests.test_actual_taxable_publication_contract) ... ok
+test_first_chronological_baseline_error_is_kept_even_without_mase_scale (test_engine.BaselineIdentifiabilityTests.test_first_chronological_baseline_error_is_kept_even_without_mase_scale) ... ok
+test_five_observations_allow_four_prior_level_errors_for_eighty_interval (test_engine.BaselineIdentifiabilityTests.test_five_observations_allow_four_prior_level_errors_for_eighty_interval) ... ok
+test_level_models_need_one_point_but_drift_needs_a_difference (test_engine.BaselineIdentifiabilityTests.test_level_models_need_one_point_but_drift_needs_a_difference) ... ok
 test_baselines (test_engine.EngineTests.test_baselines) ... ok
 test_chronological_windows_and_training_prefix_only (test_engine.EngineTests.test_chronological_windows_and_training_prefix_only) ... ok
 test_common_baseline_windows (test_engine.EngineTests.test_common_baseline_windows) ... ok
@@ -39,6 +42,6 @@ test_shortest_valid_eighty_interval_is_not_blocked_by_blanket_six_origins (test_
 test_explicitly_mapped_xlsx (test_engine.WorkbookTests.test_explicitly_mapped_xlsx) ... ok
 
 ----------------------------------------------------------------------
-Ran 37 tests in 8.395s
+Ran 40 tests in 3.169s
 
 OK

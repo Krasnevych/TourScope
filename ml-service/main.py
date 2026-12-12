@@ -24,8 +24,22 @@ class Request(BaseModel):
     observations:list[Observation]=Field(max_length=5000)
     scenarioAssumptions:dict[str,Any]|None=None
 @app.get('/health')
-def health():return {'status':'ok','engineVersion':VERSION,'syntheticData':False}
+def health():return {'status':'ok','engineVersion':VERSION,'syntheticData':False,'multifactorVersion':'multifactor-1.0.0'}
 @app.post('/forecast')
 def run(request:Request):
     try:return forecast(request.model_dump())
+    except (ValueError,TypeError,KeyError) as e:raise HTTPException(422,str(e)) from e
+
+class MultifactorRequest(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    regionId:str
+    asOf:str
+    factorVersion:str
+    observations:list[Observation]=Field(max_length=5000)
+    factors:list[dict[str,Any]]=Field(max_length=5000)
+
+@app.post('/multifactor')
+def multifactor_run(request:MultifactorRequest):
+    from multifactor import run
+    try:return run(request.model_dump())
     except (ValueError,TypeError,KeyError) as e:raise HTTPException(422,str(e)) from e

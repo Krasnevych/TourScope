@@ -1,0 +1,23 @@
+{
+  "modelVersion": "multifactor-1.0.0",
+  "asOf": "2026-12-12",
+  "modelCodeSHA256": "98478f46a2f754e375d658961c1c7c7c48624089e8db24720a22ea8d10eade83",
+  "factorVersion": "b229052b56c43c12219666dfb9aee6ddbec367c73faf5f69e5bf54c9a5746234",
+  "targetVersion": "586c0cd66a6fca3b0a2f388b2499cb11aacfb95c026175498005708b212d49cd",
+  "regions": 25,
+  "modelSelections": {
+    "seasonal_naive": 36,
+    "last_value": 14
+  },
+  "configuration": {
+    "ridgePenalty": 10,
+    "nowcastTargetLag": 1,
+    "futureTargetLag": 3,
+    "seasonalLag": 4,
+    "futureFactorLag": 2,
+    "assumedTargetPublicationDelayDays": 90,
+    "assumedFactorPublicationDelayDays": 45,
+    "intervalLevel": 0.8
+  },
+  "evaluationKind": "revised-data hindcast; unknown historical publication vintages; no prospective accuracy claim"
+}

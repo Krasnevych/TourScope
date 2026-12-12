@@ -1,0 +1,8 @@
+{
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.70112&longitude=24.61945&start_date=2015-01-01&end_date=2026-09-30&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=Europe%2FKyiv&models=era5",
+  "retrievedAt": "2026-12-12T01:26:23.114069+00:00",
+  "httpStatus": 200,
+  "contentType": "application/json; charset=utf-8",
+  "sha256": "8efff3cdcc2f9454f8370fbbc9680e214dd5f9adf2d1094ade831eb1ed2ac7ea",
+  "bytes": 97712
+}

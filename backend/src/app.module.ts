@@ -1,3 +1,5 @@
+import { FactorQuality1700000000003 } from './database/migrations/1700000000003-FactorQuality'
+import { FactorVersions1700000000002 } from './database/migrations/1700000000002-FactorVersions'
 import { TaxableNights1700000000001 } from './database/migrations/1700000000001-TaxableNights'
 import { Module } from '@nestjs/common'
 import { ConfigModule } from '@nestjs/config'
@@ -16,7 +18,12 @@ import { AnalyticsModule } from './analytics/analytics.module'
         url: process.env.DATABASE_URL,
         entities: [UserEntity, SavedReportEntity],
         synchronize: false,
-        migrations: [VerifiedAnalytics1700000000000, TaxableNights1700000000001],
+        migrations: [
+          VerifiedAnalytics1700000000000,
+          TaxableNights1700000000001,
+          FactorVersions1700000000002,
+          FactorQuality1700000000003,
+        ],
         migrationsRun: true,
       }),
     }),

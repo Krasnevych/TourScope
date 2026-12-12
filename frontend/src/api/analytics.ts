@@ -18,6 +18,19 @@ export interface AnalysisOptions {
   scenario?: string
 }
 export interface Registry {
+  modelVersion?: string
+  factorCatalog?: {
+    version: string
+    sources: DataSource[]
+    records: number
+    coverage: Array<{
+      sourceId: string
+      records: number
+      firstPeriod: string
+      lastPeriod: string
+      statusCounts: Record<string, number>
+    }>
+  } | null
   sourceCoverage?: Array<{
     sourceId: string
     periodStart: string | null

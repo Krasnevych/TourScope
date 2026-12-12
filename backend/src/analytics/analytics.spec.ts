@@ -187,12 +187,33 @@ describe('Authoritative forecast/report contract', () => {
 })
 
 describe('Forecast service orchestration', () => {
+  it('keeps reviewed observations available if factor import fails without returning invented factors', async () => {
+    const { AnalyticsService: analyticsServiceClass } = await import('./analytics.service')
+    const { AnalyticsStore: analyticsStoreClass } = await import('./analytics.store')
+    const store = {
+      importBundle: jest.fn().mockResolvedValue(false),
+      loadBundle: jest.fn().mockResolvedValue(bundle),
+      importFactors: jest.fn().mockRejectedValue(new Error('factor store unavailable')),
+      saveRun: jest.fn().mockResolvedValue(undefined),
+    }
+    process.env.FLOWTRIP_ROOT = root
+    const service = new analyticsServiceClass(
+      store as unknown as InstanceType<typeof analyticsStoreClass>,
+    )
+    await service.onModuleInit()
+    const historical = await service.analyze('test-user', new AnalysisQueryDto())
+    expect(historical.observations).toHaveLength(11)
+    expect(() => service.factorSeries(new AnalysisQueryDto())).toThrow(
+      'Перевірені чинники недоступні',
+    )
+  })
   it('keeps verified history available when Python fails and never substitutes a forecast', async () => {
     const { AnalyticsService: analyticsServiceClass } = await import('./analytics.service')
     const { AnalyticsStore: analyticsStoreClass } = await import('./analytics.store')
     const { default: axios } = await import('axios')
     const mockStore = {
       importBundle: jest.fn().mockResolvedValue(false),
+      importFactors: jest.fn().mockResolvedValue(undefined),
       loadBundle: jest.fn().mockResolvedValue(bundle),
       saveRun: jest.fn().mockResolvedValue(undefined),
     }
@@ -220,6 +241,7 @@ describe('Forecast service orchestration', () => {
     const { default: axios } = await import('axios')
     const mockStore = {
       importBundle: jest.fn().mockResolvedValue(false),
+      importFactors: jest.fn().mockResolvedValue(undefined),
       loadBundle: jest.fn().mockResolvedValue(bundle),
       saveRun: jest.fn().mockResolvedValue(undefined),
     }

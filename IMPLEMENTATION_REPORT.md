@@ -6,7 +6,7 @@
 
 Реалізовано робоче ядро V2: український аналітичний дашборд, інтерактивна карта 27 адміністративних одиниць, реальні квартальні регіональні дані ДПС, узгоджені показники/порівняння/сезонність/рейтинги, перевірки моделей і авторитетні CSV/PDF. Початковий V2 prompt та 67 окремих завдань збережені у `task/`; статуси, залежності й докази — у [TASKS.md](TASKS.md).
 
-**Повна специфікація всіх 67 завдань ще не закрита.** Відкриті інтеграції й неперевірені числові режими не видаються за завершені. Поточні майбутні прогнози для шести цільових областей не генеруються: останній квартал ДПС — Q2 2026, а для завершеного неопублікованого Q3 немає валідованого nowcast. Історія, ретроспективне оцінювання та експорт працюють незалежно від цього обмеження.
+**Повна специфікація всіх 67 завдань ще не закрита.** Відкриті інтеграції й неперевірені числові режими не видаються за завершені. Стандартний двигун зберігає строгі freshness-gates. Окремо реалізовано експериментальний багатофакторний аналіз: 3266 версійованих записів чинників, pooled ridge і базові порівняння, оцінка завершеного 2026Q3 та прямий прогноз повного майбутнього 2027Q1 із широкими емпіричними межами. Це revised-data експерименти з явними припущеннями про затримку публікацій, не доведена оперативна точність. Подробиці й нові докази — у розділі 18.
 
 ## 2. Початкові проблеми і базова версія
 
@@ -49,7 +49,7 @@ Looker Міністерства відкритий у Zen, таблиці вид
 
 ## 6. Прогнозна методологія
 
-Двигун **3.1.1**. [FORECAST_METHODOLOGY.md](FORECAST_METHODOLOGY.md) описує реалізацію й обмеження. Кандидати: last value/naive, історичне середнє, drift, damped trend, seasonal naive, ETS/Holt–Winters, SARIMA, ridge lags — лише за відповідних вимог до навчальної історії.
+Стандартний двигун **3.1.2**; окремий експериментальний контракт **multifactor-1.0.0**. [FORECAST_METHODOLOGY.md](FORECAST_METHODOLOGY.md) описує реалізацію й обмеження. Кандидати: last value/naive, історичне середнє, drift, damped trend, seasonal naive, ETS/Holt–Winters, SARIMA, ridge lags — лише за відповідних вимог до навчальної історії.
 
 Навчання — лише хронологічний префікс і останній порівнянний неперервний режим; жодної інтерполяції через війну/COVID, змішування джерельних популяцій чи реалізованих майбутніх факторів. Ідентифікованість/калібрація залежать від моделі й горизонту. 80% скінченний емпіричний квантиль вимагає 4 попередніх похибок, 95% — 19. Це не гарантія покриття під час структурної зміни.
 
@@ -70,7 +70,7 @@ Nowcast/сценарії збережені як окремі режими з п
 | Вінницька | seasonal_naive | 5208.33 | 14118.17 | 6 |
 | Волинська | seasonal_naive | 1329.50 | 21774.50 | 6 |
 
-Це revised-data hindcasts з невідомими історичними вінтажами, не prospective accuracy і не вибір поточної майбутньої моделі. Для всіх шести current model ID залишається null через publication gap. Повні actual/predicted/periods, інші горизонти й метрики — у [common-window-comparisons.json](docs/v2/common-window-comparisons.json), [model-evaluations.csv](docs/v2/model-evaluations.csv), індивідуальних JSON.
+Це revised-data hindcasts з невідомими історичними вінтажами, не prospective accuracy і не вибір поточної майбутньої моделі. У стандартному contiguous-контракті для всіх шести current model ID залишається null через publication gap; експериментальний release-aware контракт описано окремо в розділі 18. Повні actual/predicted/periods, інші горизонти й метрики — у [common-window-comparisons.json](docs/v2/common-window-comparisons.json), [model-evaluations.csv](docs/v2/model-evaluations.csv), індивідуальних JSON.
 
 Експеримент pooled ridge на 25 регіонах: 150 прогнозів на шести часових origins; лише **5/25** регіонів мають нижчу MAE, ніж обидві naive та seasonal naive. Зміна всіх поточних/майбутніх actual не змінює прогноз із навчального префікса — виконана перевірка leakage. Це exploratory experiment без незалежного фінального тесту; він не інтегрований у production selection. Не додавались CatBoost/LightGBM/глибокі мережі лише заради AI. Доказ: [pooled-regional-evaluation.json](docs/v2/pooled-regional-evaluation.json), скрипт `evaluate_pooled_regions.py`.
 
@@ -118,10 +118,10 @@ Hover, touch/click, focus/Enter/Space; missing hatching; синхронні drop
 
 | Перевірка | Доказ |
 |---|---|
-| Backend — 30 тестів | backend-tests.log, full-test-suite.log |
-| Frontend — 8 тестів | frontend-tests.log, full-test-suite.log |
-| Python — 37 тестів | python-tests.log, full-test-suite.log |
-| Нормалізація джерел — 14 тестів | ingestion-tests.log |
+| Backend — 32 тести | multifactor-full-tests.log |
+| Frontend — 11 тестів | multifactor-full-tests.log; multifactor-whisker-green.log |
+| Python — 48 тестів | multifactor-full-tests.log |
+| Нормалізація джерел — 19 тестів | multifactor-ingestion-tests.log |
 | PostgreSQL, ізольована test DB | database-tests.json, database-tests.log |
 | 6 областей × 3 метрики, CSV/PDF/API | v2-runtime.log, regional-results/checks.json |
 | Zen: карта, dropdown, клавіатура, CSV, comparison, mobile | zen-e2e.log, screenshots/checks.json |
@@ -133,7 +133,7 @@ Hover, touch/click, focus/Enter/Space; missing hatching; синхронні drop
 
 `npm run lint`, `npm run typecheck`, `npm run build` — докази в однойменних журналах. Vite попереджає про великий frontend chunk (~1.48 MB до gzip; карта включена в bundle) та застарілу Browserslist database; це попередження, не приховані падіння build. Python TestClient повідомляє dependency deprecation warning.
 
-Реальний runtime: локальні NestJS 13001 → PostgreSQL 55483 → Python 18001; frontend 15174. Браузерні перевірки виконані **тільки в Zen** через GeckoDriver, без Chrome/Chromium. Візуально переглянуті desktop/tablet/mobile; перевірені viewport 1920/1440/1280/1024/768/390/360. Переповнення comparison filters виправлено, secondary pages також перевірено на mobile.
+Реальний runtime: локальні NestJS 13002 → PostgreSQL 55483 → Python 18002; frontend 15174. Браузерні перевірки виконані **тільки в Zen** через GeckoDriver, без Chrome/Chromium. Візуально переглянуті desktop/tablet/mobile; перевірені viewport 1920/1440/1280/1024/768/390/360. Переповнення comparison filters виправлено, secondary pages також перевірено на mobile.
 
 ## 14. Подібність регіональних кривих
 
@@ -141,7 +141,7 @@ Hover, touch/click, focus/Enter/Space; missing hatching; синхронні drop
 
 ## 15. Незавершене та блокери
 
-Повний перелік — [TASKS.md](TASKS.md). Не заявляються завершеними: повний архівний аудит кожної області/міського tourism office; нормалізований імпорт Looker й регіонального Open Budget; ліцензовані mobility/hotel series; офіційний Trends API access; валідовані transport/economic/weather/territory/displacement regressors; конверсія в visitor trips; production pooled boosting; current nowcast та числові сценарії; feature explanations для невикористаних факторів.
+Повний перелік — [TASKS.md](TASKS.md). Не заявляються завершеними: повний архівний аудит кожної області/міського tourism office; нормалізований імпорт Looker й регіонального Open Budget; ліцензовані mobility/hotel series; офіційний Trends API access; transport/territory/displacement regressors і незалежна перспективна валідація економічних/погодних чинників; конверсія в visitor trips; production pooled boosting; доведений у реальному часі nowcast та числові сценарії; feature explanations для невикористаних факторів.
 
 Відсутність джерела не зупинила незалежні UI, map, ingestion, baseline, comparison, report і QA задачі. Дані не вигадувались для закриття checklist. У `TASKS.md` є BLOCKED та IN_PROGRESS; цей звіт не є твердженням, що всі acceptance criteria повного V2 виконані. Повної незалежної WCAG 2.2 AA сертифікації не проводилось; базові keyboard/focus/labels/reduced-motion реалізовані й перевірені в описаному обсязі.
 
@@ -156,3 +156,45 @@ Hover, touch/click, focus/Enter/Space; missing hatching; синхронні drop
 Нове розгортання: [README.md](README.md), приватні environment values, `npm ci --ignore-scripts`, Python locked requirements, `npm run build`, окремі PostgreSQL/Nest/Python/frontend процеси або наявний Docker Compose із новим volume. Не застосовувати validation secrets до production.
 
 Відтворення даних: `prepare_additional_sources.py`, `prepare_tax_dashboard.py`. Перевірка: `npm test`, `npm run lint`, `npm run typecheck`, `npm run build`; ingestion unittest; `verify_database.cjs` тільки в ізольованій test DB; `verify_v2_runtime.py`; `verify_zen.py`. Підсумки/експерименти: `summarize_v2.py`, `evaluate_pooled_regions.py`. UI prerequisites — `scripts/requirements-ui.txt`, офіційний GeckoDriver і встановлений Zen, шляхи через `GECKODRIVER`/`ZEN_BINARY`.
+
+
+## 18. Реалізований багатофакторний follow-up
+
+Відповідь власника: прибуття або оподатковувані доби як окремі основні метрики; єдиний графік із доступними чинниками. Реалізація зосереджена на перевіреній квартальній панелі ДПС; річні прибуття не конвертуються з ночівель. Код: `ml-service/multifactor.py`, Nest `factors.ts`/analytics service/store/controller, типи `shared/src/analytics.ts`, `MultifactorGraph.tsx`; дизайн і методологія — [docs/MULTIFACTOR_DESIGN.md](docs/MULTIFACTOR_DESIGN.md).
+
+### Дані та міграції
+
+Реально отримані НБУ USD/UAH, CPI Держстату, Open-Meteo ERA5 та окремі прямі числа декларантів ДПС. 3266 записів чинників: курс 58, зміна цін 58, температура 1450, опади 1450, податкові агенти 250. 3016 похідних / reanalysis позначені ESTIMATED, 250 прямих значень — OBSERVED. Вони зберігаються окремо від 1836 туристичних записів. Історія економічних/погодних агрегатів 2015–2026Q3; річні лише повні 2015–2025. Географія погоди — 25 довідкових комірок, не середні по областях. Ліцензійні обмеження та невідомі вінтажі не приховані. Покриття: [factor-coverage.csv](docs/v2/factor-coverage.csv).
+
+Під час валідації знайдено реальну зміну одиниць старих курсів: 100 USD проти 1 USD. Офіційний `rate_per_unit` перевірено й використано для коректного приведення. ERA5-Land з null-опадами не заповнювався нулями; отримано повний ERA5. Raw hashes перевіряються повторно в Nest. Версія чинників `b229052b56c43c12219666dfb9aee6ddbec367c73faf5f69e5bf54c9a5746234`; маніфест `data/raw/factors/20261212T012500Z/manifest.json`.
+
+Міграції `FactorVersions1700000000002` та `FactorQuality1700000000003` розширюють наявну `regional_factors`, додають версійні набори й запуски. Від’ємна температура допустима, від’ємні опади та NaN відхиляються. Повторний імпорт idempotent, невдалий — атомарно відкочується. Збій імпорту чинників не прибирає перевірену туристичну історію. Джерела чинників і їхні статуси також показані окремо на сторінці джерел.
+
+### Метод і фактичний результат
+
+Pooled ridge з фіксованим штрафом 10, регіональними ефектами, календарем, лагами та п’ятьма чинниками порівняно з last value / seasonal naive. Перетворення та стандартизація виконуються всередині навчального префікса. Для nowcast використовуються завершені чинники T, ціль T−1/T−4; для майбутнього кварталу — чинники T−2 і ціль T−3/T−4. Майбутні реалізовані чинники не використовуються. Історичні вінтажі невідомі: припущення 90 днів затримки цілі й 45 днів чинників явно задокументовано, не видано за виміряні дати публікацій.
+
+Nowcast має 4 спільні контрольні квартали. Future ridge має лише 2, тому не допущений до вибору проти базових моделей на 6 кварталах. Оцінюються MAE/RMSE/bias/WAPE/seasonal MASE; при відсутніх/нульових знаменниках null. Незалежне interval coverage не відоме (null). 80% емпіричний діапазон враховує максимальну похибку допущених кандидатів на кожному origin; це не гарантія покриття під час структурних змін.
+
+На 25 регіонах обрано **36 seasonal naive і 14 last value** для двох режимів разом. Ridge не покращив доступний спільний nowcast-тест у жодному регіоні; це не штучне примушування до базових моделей. Майбутні MAE ridge на двох кварталах не видаються за порівнянні із шістьма кварталами базового методу. Джерельні чинники показано як контекст, коли обрана модель їх не використовує; причинних тверджень і військового прогнозування немає.
+
+| Регіон | Q2 2026: спостережені доби | Q3 2026: експериментальна оцінка | Q1 2027: експериментальний прогноз | Обраний метод обох режимів |
+|---|---:|---:|---:|---|
+| Львівська | 576178 | 770696.0 | 523819.0 | seasonal_naive |
+| Одеська | 155782 | 332066.0 | 58476.0 | seasonal_naive |
+| Донецька | 28 | 28.0 | 28.0 | last_value |
+| Дніпропетровська | 125355 | 148147.0 | 93934.0 | seasonal_naive |
+| Вінницька | 51208 | 66573.0 | 36993.0 | seasonal_naive |
+| Волинська | 41900 | 84116.0 | 27546.0 | seasonal_naive |
+
+Це оподатковувані доби звітності ДПС, не унікальні туристи або всі рекреаційні відвідувачі. Донеччина 28 не є припущеним воєнним коефіцієнтом — це пряма клітинкова сума Q2; baseline має широкий невизначений діапазон. Повні межі, MAE й actual/predictions: [результати шести областей і повної панелі](docs/v2/multifactor-results/). Експеримент відтворюється `scripts/evaluate_multifactor.py --as-of 2026-12-12`; `experiment.json` фіксує code SHA, версії й конфігурацію.
+
+### Графік, експорт і перевірки
+
+Графік є основним для квартальних taxable days: сині спостереження, сірий nowcast 2026Q3, бурштинова точка 2027Q1 із видимими вертикальними межами; 2026Q4 лишається прогалиною. Чинник має окрему вісь і власні одиниці. Довільної суми «всіх факторів у туристів» немає. Підтримується лише один майбутній квартал експерименту, не заявлений довгий горизонт. Стандартні historical CSV/PDF доступні через розгортаний блок; експеримент має власний CSV з чинниками, bounds/status, model/evaluation/configuration, target/factor versions та run ID. CSV-вікно історії узгоджене з графіком і не змінює повне навчальне вікно чи числові результати. Запуски захищені автентифікацією та власником.
+
+Фактичні докази: `multifactor-full-tests.log` (32 backend + 11 frontend + 48 Python), `multifactor-ingestion-tests.log` (19), `multifactor-database-tests.log` (12 інтеграційних перевірок), `multifactor-runtime.log` (шість регіонів, точне CSV/API, фільтри/ізоляція), `multifactor-build.log`, `multifactor-lint.log`, `multifactor-typecheck.log`. Стандартні 18 CSV / 18 PDF повторно перевірені у `v2-runtime.log`.
+
+Zen перевірено на 1920/1440/1280/1024/768/390/360 px, перемикання регіонів і чинників, видимі межі, без горизонтального переповнення. [Знімки](docs/v2/screenshots/multifactor/) переглянуті візуально. Додатковий візуальний дефект (чужі whiskers на null-точках) виправлений окремими ключами інтервалів; red/green regression evidence збережено. Точкові значення не змінено для виправлення малювання.
+
+Локальний запуск для тестування: **http://127.0.0.1:15174** (backend 13002, Python 18002, ізольований PostgreSQL 55483). Інші worktree не інтегрувалися. Відкриті обмеження повного V2 залишаються: історичні публікаційні вінтажі/реальна оперативна перевірка, довші регіональні ряди, сумісні параметри для visitor-trip conversion, ліцензовані mobility/booking series, належно валідовані сценарії/транспорт/територіальний контекст. Експеримент не оголошено завершенням усіх 67 завдань.

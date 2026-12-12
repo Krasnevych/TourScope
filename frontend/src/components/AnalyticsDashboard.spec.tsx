@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
-import { render, screen, waitFor, cleanup, fireEvent } from '@testing-library/react'
+import { render, screen, waitFor, cleanup, fireEvent, act } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { MemoryRouter } from 'react-router-dom'
 import type { AnalysisResponse } from '@flowtrip/shared'
@@ -144,8 +144,7 @@ function fixture(): AnalysisResponse {
     limitations: ['Coverage limitation'],
   }
 }
-function mount() {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+function mount(client = new QueryClient({ defaultOptions: { queries: { retry: false } } })) {
   return render(
     <MemoryRouter>
       <QueryClientProvider client={client}>
@@ -198,6 +197,35 @@ describe('No browser-side numerical distortions', () => {
       'https://stat.gov.ua/',
     )
     expect(screen.getAllByText('2024-12-31').length).toBeGreaterThan(0)
+  })
+  it('refreshes the numerical analysis when the backend model version changes', async () => {
+    const a = fixture()
+    a.region = { id: 'ukraine-total', name: 'Україна', code: 'UA' }
+    a.metric = 'arrivals'
+    a.observations = a.observations.map((o) => ({
+      ...o,
+      regionId: 'ukraine-total',
+      metric: 'arrivals',
+    }))
+    const registry = {
+      regions: [a.region],
+      sources: a.sources,
+      datasetVersion: 'unchanged-data',
+      modelVersion: 'v1',
+      metrics: ['arrivals'] as const,
+      granularities: ['annual'] as const,
+    }
+    vi.mocked(getRegistry).mockResolvedValue({
+      ...registry,
+      metrics: [...registry.metrics],
+      granularities: [...registry.granularities],
+    })
+    vi.mocked(analyze).mockResolvedValue(a)
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+    mount(client)
+    await waitFor(() => expect(analyze).toHaveBeenCalledTimes(1))
+    act(() => client.setQueryData(['analytics-registry'], { ...registry, modelVersion: 'v2' }))
+    await waitFor(() => expect(analyze).toHaveBeenCalledTimes(2))
   })
   it('switches region/metric/mode without retaining another region snapshot', async () => {
     const other = { id: 'odesa', name: 'Одеська область', code: 'UA51' }

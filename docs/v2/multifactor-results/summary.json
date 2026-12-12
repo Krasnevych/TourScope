@@ -1,0 +1,877 @@
+[
+  {
+    "region": "cherkasy",
+    "models": {
+      "nowcast": "seasonal_naive",
+      "forecast": "seasonal_naive"
+    },
+    "points": {
+      "nowcast": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 76180.0,
+        "lowerBound": 22612.044935945625,
+        "upperBound": 129747.95506405437,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          53567.955064054375,
+          53567.955064054375
+        ]
+      },
+      "forecast": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 38507.0,
+        "lowerBound": 0.0,
+        "upperBound": 94792.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          38507.0,
+          56285.0
+        ]
+      }
+    }
+  },
+  {
+    "region": "chernihiv",
+    "models": {
+      "nowcast": "seasonal_naive",
+      "forecast": "seasonal_naive"
+    },
+    "points": {
+      "nowcast": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 18094.0,
+        "lowerBound": 5916.797774130173,
+        "upperBound": 30271.202225869827,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          12177.202225869827,
+          12177.202225869827
+        ]
+      },
+      "forecast": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 13136.0,
+        "lowerBound": 8562.0,
+        "upperBound": 17710.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          4574.0,
+          4574.0
+        ]
+      }
+    }
+  },
+  {
+    "region": "chernivtsi",
+    "models": {
+      "nowcast": "seasonal_naive",
+      "forecast": "seasonal_naive"
+    },
+    "points": {
+      "nowcast": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 54328.0,
+        "lowerBound": 23553.055328471033,
+        "upperBound": 85102.94467152897,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          30774.944671528967,
+          30774.944671528967
+        ]
+      },
+      "forecast": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 33558.0,
+        "lowerBound": 19660.0,
+        "upperBound": 47456.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          13898.0,
+          13898.0
+        ]
+      }
+    }
+  },
+  {
+    "region": "dnipro",
+    "models": {
+      "nowcast": "seasonal_naive",
+      "forecast": "seasonal_naive"
+    },
+    "points": {
+      "nowcast": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 148147.0,
+        "lowerBound": 41425.336637693516,
+        "upperBound": 254868.66336230648,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          106721.66336230648,
+          106721.66336230648
+        ]
+      },
+      "forecast": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 93934.0,
+        "lowerBound": 40607.0,
+        "upperBound": 147261.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          53327.0,
+          53327.0
+        ]
+      }
+    }
+  },
+  {
+    "region": "donetsk",
+    "models": {
+      "nowcast": "last_value",
+      "forecast": "last_value"
+    },
+    "points": {
+      "nowcast": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 28.0,
+        "lowerBound": 0.0,
+        "upperBound": 1559.0692068116914,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          28.0,
+          1531.0692068116914
+        ]
+      },
+      "forecast": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 28.0,
+        "lowerBound": 0.0,
+        "upperBound": 1419.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          28.0,
+          1391.0
+        ]
+      }
+    }
+  },
+  {
+    "region": "ivano-frankivsk",
+    "models": {
+      "nowcast": "seasonal_naive",
+      "forecast": "seasonal_naive"
+    },
+    "points": {
+      "nowcast": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 481063.0,
+        "lowerBound": 81346.56460544374,
+        "upperBound": 880779.4353945563,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          399716.43539455626,
+          399716.43539455626
+        ]
+      },
+      "forecast": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 492472.0,
+        "lowerBound": 294517.0,
+        "upperBound": 690427.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          197955.0,
+          197955.0
+        ]
+      }
+    }
+  },
+  {
+    "region": "kharkiv",
+    "models": {
+      "nowcast": "last_value",
+      "forecast": "last_value"
+    },
+    "points": {
+      "nowcast": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 25030.0,
+        "lowerBound": 7502.627528427733,
+        "upperBound": 42557.372471572264,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          17527.372471572267,
+          17527.372471572267
+        ]
+      },
+      "forecast": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 25030.0,
+        "lowerBound": 18765.0,
+        "upperBound": 31295.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          6265.0,
+          6265.0
+        ]
+      }
+    }
+  },
+  {
+    "region": "kherson",
+    "models": {
+      "nowcast": "last_value",
+      "forecast": "last_value"
+    },
+    "points": {
+      "nowcast": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 0.0,
+        "lowerBound": 0.0,
+        "upperBound": 2450.875472377978,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          0.0,
+          2450.875472377978
+        ]
+      },
+      "forecast": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 0.0,
+        "lowerBound": 0.0,
+        "upperBound": 1882.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          0.0,
+          1882.0
+        ]
+      }
+    }
+  },
+  {
+    "region": "khmelnytskyi",
+    "models": {
+      "nowcast": "seasonal_naive",
+      "forecast": "seasonal_naive"
+    },
+    "points": {
+      "nowcast": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 98323.0,
+        "lowerBound": 50758.23316608742,
+        "upperBound": 145887.76683391258,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          47564.76683391258,
+          47564.76683391258
+        ]
+      },
+      "forecast": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 54895.0,
+        "lowerBound": 13407.0,
+        "upperBound": 96383.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          41488.0,
+          41488.0
+        ]
+      }
+    }
+  },
+  {
+    "region": "kirovohrad",
+    "models": {
+      "nowcast": "seasonal_naive",
+      "forecast": "seasonal_naive"
+    },
+    "points": {
+      "nowcast": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 30162.0,
+        "lowerBound": 10075.191736387103,
+        "upperBound": 50248.8082636129,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          20086.808263612897,
+          20086.808263612897
+        ]
+      },
+      "forecast": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 11231.0,
+        "lowerBound": 0.0,
+        "upperBound": 27185.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          11231.0,
+          15954.0
+        ]
+      }
+    }
+  },
+  {
+    "region": "kyiv-city",
+    "models": {
+      "nowcast": "seasonal_naive",
+      "forecast": "last_value"
+    },
+    "points": {
+      "nowcast": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 373041.0,
+        "lowerBound": 95730.57541246928,
+        "upperBound": 650351.4245875308,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          277310.4245875307,
+          277310.4245875307
+        ]
+      },
+      "forecast": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 395285.0,
+        "lowerBound": 327882.0,
+        "upperBound": 462688.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          67403.0,
+          67403.0
+        ]
+      }
+    }
+  },
+  {
+    "region": "kyiv-oblast",
+    "models": {
+      "nowcast": "seasonal_naive",
+      "forecast": "seasonal_naive"
+    },
+    "points": {
+      "nowcast": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 167999.0,
+        "lowerBound": 75333.35280650068,
+        "upperBound": 260664.64719349932,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          92665.64719349932,
+          92665.64719349932
+        ]
+      },
+      "forecast": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 116691.0,
+        "lowerBound": 52038.0,
+        "upperBound": 181344.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          64653.0,
+          64653.0
+        ]
+      }
+    }
+  },
+  {
+    "region": "luhansk",
+    "models": {
+      "nowcast": "last_value",
+      "forecast": "last_value"
+    },
+    "points": {
+      "nowcast": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 0.0,
+        "lowerBound": 0.0,
+        "upperBound": 0.8056918099005816,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          0.0,
+          0.8056918099005816
+        ]
+      },
+      "forecast": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 0.0,
+        "lowerBound": 0.0,
+        "upperBound": 45.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          0.0,
+          45.0
+        ]
+      }
+    }
+  },
+  {
+    "region": "lviv",
+    "models": {
+      "nowcast": "seasonal_naive",
+      "forecast": "seasonal_naive"
+    },
+    "points": {
+      "nowcast": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 770696.0,
+        "lowerBound": 364100.2315927191,
+        "upperBound": 1177291.768407281,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          406595.7684072809,
+          406595.7684072809
+        ]
+      },
+      "forecast": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 523819.0,
+        "lowerBound": 295347.0,
+        "upperBound": 752291.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          228472.0,
+          228472.0
+        ]
+      }
+    }
+  },
+  {
+    "region": "mykolaiv",
+    "models": {
+      "nowcast": "seasonal_naive",
+      "forecast": "seasonal_naive"
+    },
+    "points": {
+      "nowcast": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 23594.0,
+        "lowerBound": 6036.643862387089,
+        "upperBound": 41151.35613761291,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          17557.35613761291,
+          17557.35613761291
+        ]
+      },
+      "forecast": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 12012.0,
+        "lowerBound": 335.0,
+        "upperBound": 23689.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          11677.0,
+          11677.0
+        ]
+      }
+    }
+  },
+  {
+    "region": "odesa",
+    "models": {
+      "nowcast": "seasonal_naive",
+      "forecast": "seasonal_naive"
+    },
+    "points": {
+      "nowcast": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 332066.0,
+        "lowerBound": 65634.0,
+        "upperBound": 598498.0,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          266432.0,
+          266432.0
+        ]
+      },
+      "forecast": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 58476.0,
+        "lowerBound": 0.0,
+        "upperBound": 327488.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          58476.0,
+          269012.0
+        ]
+      }
+    }
+  },
+  {
+    "region": "poltava",
+    "models": {
+      "nowcast": "seasonal_naive",
+      "forecast": "seasonal_naive"
+    },
+    "points": {
+      "nowcast": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 74222.0,
+        "lowerBound": 27091.797736645465,
+        "upperBound": 121352.20226335453,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          47130.202263354535,
+          47130.202263354535
+        ]
+      },
+      "forecast": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 45419.0,
+        "lowerBound": 19801.0,
+        "upperBound": 71037.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          25618.0,
+          25618.0
+        ]
+      }
+    }
+  },
+  {
+    "region": "rivne",
+    "models": {
+      "nowcast": "last_value",
+      "forecast": "last_value"
+    },
+    "points": {
+      "nowcast": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 44395.0,
+        "lowerBound": 18741.08858946198,
+        "upperBound": 70048.91141053801,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          25653.91141053802,
+          25653.91141053802
+        ]
+      },
+      "forecast": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 44395.0,
+        "lowerBound": 22253.0,
+        "upperBound": 66537.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          22142.0,
+          22142.0
+        ]
+      }
+    }
+  },
+  {
+    "region": "sumy",
+    "models": {
+      "nowcast": "last_value",
+      "forecast": "last_value"
+    },
+    "points": {
+      "nowcast": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 10707.0,
+        "lowerBound": 0.0,
+        "upperBound": 38530.90634046051,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          10707.0,
+          27823.90634046051
+        ]
+      },
+      "forecast": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 10707.0,
+        "lowerBound": 930.0,
+        "upperBound": 20484.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          9777.0,
+          9777.0
+        ]
+      }
+    }
+  },
+  {
+    "region": "ternopil",
+    "models": {
+      "nowcast": "seasonal_naive",
+      "forecast": "last_value"
+    },
+    "points": {
+      "nowcast": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 33931.0,
+        "lowerBound": 11347.550643269766,
+        "upperBound": 56514.449356730234,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          22583.449356730234,
+          22583.449356730234
+        ]
+      },
+      "forecast": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 25431.0,
+        "lowerBound": 16931.0,
+        "upperBound": 33931.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          8500.0,
+          8500.0
+        ]
+      }
+    }
+  },
+  {
+    "region": "vinnytsia",
+    "models": {
+      "nowcast": "seasonal_naive",
+      "forecast": "seasonal_naive"
+    },
+    "points": {
+      "nowcast": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 66573.0,
+        "lowerBound": 32697.823277878386,
+        "upperBound": 100448.17672212161,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          33875.176722121614,
+          33875.176722121614
+        ]
+      },
+      "forecast": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 36993.0,
+        "lowerBound": 9471.0,
+        "upperBound": 64515.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          27522.0,
+          27522.0
+        ]
+      }
+    }
+  },
+  {
+    "region": "volyn",
+    "models": {
+      "nowcast": "seasonal_naive",
+      "forecast": "seasonal_naive"
+    },
+    "points": {
+      "nowcast": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 84116.0,
+        "lowerBound": 28989.0,
+        "upperBound": 139243.0,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          55127.0,
+          55127.0
+        ]
+      },
+      "forecast": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 27546.0,
+        "lowerBound": 0.0,
+        "upperBound": 83501.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          27546.0,
+          55955.0
+        ]
+      }
+    }
+  },
+  {
+    "region": "zakarpattia",
+    "models": {
+      "nowcast": "seasonal_naive",
+      "forecast": "seasonal_naive"
+    },
+    "points": {
+      "nowcast": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 342158.0,
+        "lowerBound": 182185.1045733353,
+        "upperBound": 502130.89542666473,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          159972.8954266647,
+          159972.8954266647
+        ]
+      },
+      "forecast": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 210413.0,
+        "lowerBound": 42762.0,
+        "upperBound": 378064.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          167651.0,
+          167651.0
+        ]
+      }
+    }
+  },
+  {
+    "region": "zaporizhzhia",
+    "models": {
+      "nowcast": "seasonal_naive",
+      "forecast": "seasonal_naive"
+    },
+    "points": {
+      "nowcast": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 16200.0,
+        "lowerBound": 2273.978766824448,
+        "upperBound": 30126.021233175554,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          13926.021233175552,
+          13926.021233175552
+        ]
+      },
+      "forecast": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 12889.0,
+        "lowerBound": 2688.0,
+        "upperBound": 23090.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          10201.0,
+          10201.0
+        ]
+      }
+    }
+  },
+  {
+    "region": "zhytomyr",
+    "models": {
+      "nowcast": "seasonal_naive",
+      "forecast": "seasonal_naive"
+    },
+    "points": {
+      "nowcast": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 36293.0,
+        "lowerBound": 15141.539020866403,
+        "upperBound": 57444.4609791336,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          21151.460979133597,
+          21151.460979133597
+        ]
+      },
+      "forecast": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 28697.0,
+        "lowerBound": 18989.0,
+        "upperBound": 38405.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          9708.0,
+          9708.0
+        ]
+      }
+    }
+  }
+]

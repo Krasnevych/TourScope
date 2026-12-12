@@ -2,7 +2,7 @@
 
 NestJS + PostgreSQL + FastAPI + React. Production data comes from traceable official Derzhstat releases and publicly rendered State Tax Service quarterly declarations, with older DART republications preserved separately. No synthetic fallback, monthly disaggregation, war multipliers, frontend forecast scaling, or mixed arrivals/nights.
 
-**TourScope V2:** interactive Ukraine map with all 27 ADM1 entities, compact Ukrainian dashboard, authoritative KPI/seasonality/rankings, regional comparisons and reconciled CSV/PDF reports. Current active release has **1836 records**, including 250 direct DPS quarterly observations (25 regions, 2024Q1–2026Q2) and separate annual/monthly Derzhstat series. Taxable days are not unique tourists. Current numerical future forecasts remain withheld because completed unpublished Q3 2026 has no validated nowcast; historical regional backtests are available.
+**TourScope V2:** interactive Ukraine map with all 27 ADM1 entities, compact Ukrainian dashboard, authoritative KPI/seasonality/rankings, regional comparisons and reconciled CSV/PDF reports. Current active release has **1836 records**, including 250 direct DPS quarterly observations (25 regions, 2024Q1–2026Q2) and separate annual/monthly Derzhstat series. Taxable days are not unique tourists. The standard engine retains its strict freshness gates. A separate, explicitly experimental multifactor panel now compares pooled ridge with baselines and displays a completed-quarter estimate and the next full future quarter, with empirical ranges and revised-data limitations.
 
 See [implementation report](IMPLEMENTATION_REPORT.md), [source registry](docs/SOURCE_REGISTRY.md), [architecture](docs/ARCHITECTURE.md), [methodology](docs/METHODOLOGY.md), [data coverage](docs/data-coverage.csv), [model evaluations](docs/model-evaluations.csv), and [regional results](docs/regional-results.json).
 
@@ -93,6 +93,22 @@ A new public DPS acquisition uses `scripts/capture_tax_dashboard_zen.py` and **Z
 
 Optional UI verification: install `scripts/requirements-ui.txt` into the development venv, provide an official Mozilla GeckoDriver executable via `GECKODRIVER` and installed Zen via `ZEN_BINARY`, then run `.venv/bin/python scripts/verify_zen.py`. This opens Zen with a fresh temporary profile and creates genuine validation accounts in the isolated local deployment. It never launches Chrome, Chromium or a separate Firefox browser. Screenshots/checks are saved under `docs/v2/screenshots`.
 
-The existing native validation deployment uses frontend **http://127.0.0.1:15174**, backend 13001, Python 18001 and isolated PostgreSQL 55483. Register through the application or use an existing account in this database. For another deployment, use your own private environment values and the local setup above; do not reuse validation secrets as production configuration. Set `ML_MODEL_VERSION=3.1.1` and restart NestJS when deploying a changed numerical engine so cache versions match.
+The existing native validation deployment uses frontend **http://127.0.0.1:15174**, backend 13002, Python 18002 and isolated PostgreSQL 55483. Register through the application or use an existing account in this database. For another deployment, use your own private environment values and the local setup above; do not reuse validation secrets as production configuration. Set `ML_MODEL_VERSION=3.1.2` and restart NestJS when deploying a changed numerical engine so cache versions match.
 
 Known engineering limits include the bundled map geometry's large frontend chunk (Vite warning), no automatic source scheduler, and no completed external-factor/pooled-boosting/visitor-conversion validation. See task statuses and implementation report rather than interpreting UI mode availability as proof of numerical model support.
+
+
+### Multifactor graph and experiment
+
+Open `http://127.0.0.1:15174/dashboard?region=lviv&metric=taxable_accommodation_nights&resolution=quarterly&mode=historical&horizon=1`. Select an oblast or another explanatory indicator. Arrivals remain a separate annual metric. The experiment supports one future quarter; its CSV is separate from standard historical CSV/PDF and reconciles with the persisted experimental run.
+
+```bash
+# Immutable reviewed factor acquisition/normalization; refresh creates a new raw folder.
+.venv/bin/python scripts/prepare_factors.py --manifest data/raw/factors/20261212T012500Z/manifest.json
+.venv/bin/python scripts/evaluate_multifactor.py --as-of 2026-12-12
+.venv/bin/python -m unittest discover -s scripts -p 'test_*.py' -v
+TOURSCOPE_API=http://127.0.0.1:13002 .venv/bin/python scripts/verify_multifactor_runtime.py
+TOURSCOPE_API=http://127.0.0.1:13002 TOURSCOPE_UI=http://127.0.0.1:15174 .venv/bin/python scripts/verify_multifactor_zen.py
+```
+
+Versioned factor provenance is imported into `regional_factors`; additive migrations 0002/0003 preserve existing records. `multifactor_runs` persists target/factor versions, configuration, inputs and results. See [multifactor methodology](docs/MULTIFACTOR_DESIGN.md). On current short histories, validated comparison selects baselines rather than forcing ridge usage. Unknown publication vintages and assumed release lags mean these are exploratory revised-data experiments, not established prospective accuracy. Commercial sources, visitor-count conversion and military predictions are not included.

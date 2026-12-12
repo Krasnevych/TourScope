@@ -1,0 +1,47 @@
+
+> @flowtrip/frontend@1.0.0 test
+> vitest run --run src/components/MultifactorGraph.spec.tsx
+
+
+ RUN  v1.6.1 /home/user/Projects/flowtrip-modernization/frontend
+
+ ❯ src/components/MultifactorGraph.spec.tsx  (2 tests | 1 failed) 103ms
+   ❯ src/components/MultifactorGraph.spec.tsx > Unified demand and factor graph > preserves backend predictions exactly and leaves the intervening quarter empty
+     → expected undefined to deeply equal [ 470696.1234567, 429303.8765433 ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/MultifactorGraph.spec.tsx > Unified demand and factor graph > preserves backend predictions exactly and leaves the intervening quarter empty
+AssertionError: expected undefined to deeply equal [ 470696.1234567, 429303.8765433 ]
+
+- Expected: 
+Array [
+  470696.1234567,
+  429303.8765433,
+]
+
++ Received: 
+undefined
+
+ ❯ src/components/MultifactorGraph.spec.tsx:116:86
+    114|     )
+    115|     expect(rows.find((r:{period:string})=>r.period==='2026-07-01').for…
+    116|     expect(rows.find((r:{period:string})=>r.period==='2026-07-01').est…
+       |                                                                                      ^
+    117|     expect(rows.find((r: { period: string }) => r.period === '2026-10-…
+    118|       period: '2026-10-01',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  12:47:54
+   Duration  715ms (transform 56ms, setup 36ms, collect 94ms, tests 103ms, environment 227ms, prepare 80ms)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /home/user/Projects/flowtrip-modernization/frontend
+npm error workspace @flowtrip/frontend@1.0.0
+npm error location /home/user/Projects/flowtrip-modernization/frontend
+npm error command failed
+npm error command sh -c vitest run --run src/components/MultifactorGraph.spec.tsx

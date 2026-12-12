@@ -11,15 +11,15 @@
 > jest --runInBand
 
 PASS src/analytics/analytics.spec.ts
-[Nest] 2396654  - 12/12/2026, 2:43:38 AM     LOG [AnalyticsService] Verified dataset f7c284e326794d75faf0ff35a7c6ba0a6de0ac042f88c431b900b152f909e023: 1585 records; imported=false
-[Nest] 2396654  - 12/12/2026, 2:43:38 AM     LOG [AnalyticsService] Verified dataset f7c284e326794d75faf0ff35a7c6ba0a6de0ac042f88c431b900b152f909e023: 1585 records; imported=false
+[Nest] 2483980  - 12/12/2026, 2:56:44 AM     LOG [AnalyticsService] Verified dataset f7c284e326794d75faf0ff35a7c6ba0a6de0ac042f88c431b900b152f909e023: 1585 records; imported=false
+[Nest] 2483980  - 12/12/2026, 2:56:44 AM     LOG [AnalyticsService] Verified dataset f7c284e326794d75faf0ff35a7c6ba0a6de0ac042f88c431b900b152f909e023: 1585 records; imported=false
 PASS src/analytics/tax-dashboard-source.spec.ts
 PASS src/analytics/intelligence.spec.ts
 
 Test Suites: 3 passed, 3 total
 Tests:       30 passed, 30 total
 Snapshots:   0 total
-Time:        2.496 s, estimated 5 s
+Time:        3.367 s
 Ran all test suites.
 
 > flowtrip@1.0.0 test:frontend
@@ -32,17 +32,17 @@ Ran all test suites.
 
  RUN  v1.6.1 /home/user/Projects/flowtrip-modernization/frontend
 
- ✓ src/components/UkraineMap.spec.tsx  (3 tests) 139ms
+ ✓ src/components/UkraineMap.spec.tsx  (3 tests) 150ms
 stderr | src/components/AnalyticsDashboard.spec.tsx > No browser-side numerical distortions > renders backend summaries, dates and provenance
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
- ✓ src/components/AnalyticsDashboard.spec.tsx  (5 tests) 352ms
+ ✓ src/components/AnalyticsDashboard.spec.tsx  (5 tests) 374ms
 
  Test Files  2 passed (2)
       Tests  8 passed (8)
-   Start at  02:43:39
-   Duration  1.63s (transform 491ms, setup 72ms, collect 1.16s, tests 491ms, environment 502ms, prepare 101ms)
+   Start at  02:56:45
+   Duration  1.71s (transform 464ms, setup 84ms, collect 1.19s, tests 524ms, environment 500ms, prepare 123ms)
 
 
 > flowtrip@1.0.0 test:python
@@ -51,6 +51,9 @@ stderr | src/components/AnalyticsDashboard.spec.tsx > No browser-side numerical 
 /home/user/Projects/flowtrip-modernization/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
   from starlette.testclient import TestClient as TestClient  # noqa
 test_actual_taxable_publication_contract (test_engine.AdditionalSourceContractTests.test_actual_taxable_publication_contract) ... ok
+test_first_chronological_baseline_error_is_kept_even_without_mase_scale (test_engine.BaselineIdentifiabilityTests.test_first_chronological_baseline_error_is_kept_even_without_mase_scale) ... ok
+test_five_observations_allow_four_prior_level_errors_for_eighty_interval (test_engine.BaselineIdentifiabilityTests.test_five_observations_allow_four_prior_level_errors_for_eighty_interval) ... ok
+test_level_models_need_one_point_but_drift_needs_a_difference (test_engine.BaselineIdentifiabilityTests.test_level_models_need_one_point_but_drift_needs_a_difference) ... ok
 test_baselines (test_engine.EngineTests.test_baselines) ... ok
 test_chronological_windows_and_training_prefix_only (test_engine.EngineTests.test_chronological_windows_and_training_prefix_only) ... ok
 test_common_baseline_windows (test_engine.EngineTests.test_common_baseline_windows) ... ok
@@ -89,6 +92,6 @@ test_shortest_valid_eighty_interval_is_not_blocked_by_blanket_six_origins (test_
 test_explicitly_mapped_xlsx (test_engine.WorkbookTests.test_explicitly_mapped_xlsx) ... ok
 
 ----------------------------------------------------------------------
-Ran 37 tests in 2.885s
+Ran 40 tests in 2.728s
 
 OK

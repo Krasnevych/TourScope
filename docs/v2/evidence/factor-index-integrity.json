@@ -1,0 +1,156 @@
+{
+  "factorVersion": "b229052b56c43c12219666dfb9aee6ddbec367c73faf5f69e5bf54c9a5746234",
+  "checkedRawFiles": 37,
+  "modelCodeSHA256": "98478f46a2f754e375d658961c1c7c7c48624089e8db24720a22ea8d10eade83",
+  "rawFiles": [
+    {
+      "path": "data/raw/factors/20261212T012500Z/nbu-usd.json",
+      "sha256": "f8ce0414d4694cee406de13f5aac3a2b1161036105a3c5ed09ec4c446860accb"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/cpi.csv",
+      "sha256": "f751a2f6a4f03e9c71f5b8acf93c250a569bdf036c48a03ab7bab58e879baf46"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/weather-kherson.json",
+      "sha256": "70451eeb948ea2555b19125fe3651c45f7eed48ccf95be4e453aae9069a6894e"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/weather-volyn.json",
+      "sha256": "a00c91688470d15f6b6bf7fcff6a8fa0a88a55dd3fd3ed376ed9100e164c7847"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/weather-rivne.json",
+      "sha256": "b04be3e552a033848fcd551522c60afeedb70767c5768322bbf668cebd64de52"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/weather-zhytomyr.json",
+      "sha256": "ad951300fc8b04cb8fd76efe403731247c3500050d75c8ebddb1feb777420b6e"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/weather-kyiv-oblast.json",
+      "sha256": "7c75f04e12d5285e6e5eb64039d3e55856a9df05a7b2ae7ee53caf9ef00a0fe1"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/weather-chernihiv.json",
+      "sha256": "915a16b0e1ff8412a8346108c79d19098c608331b22ed4476153c7009e3c4fb5"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/weather-sumy.json",
+      "sha256": "711d7585cd210677694fd3661dc94c4752d7005527d6c339c3fae1303973897e"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/weather-kharkiv.json",
+      "sha256": "897816dd70c14eb9245eb12e139af1a0f22bc9420f822dee3a90af27ac425458"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/weather-luhansk.json",
+      "sha256": "5e93a3d097252b02639ad0cbe746b5e7e8d63d83f176414380818fc0c1850edc"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/weather-donetsk.json",
+      "sha256": "cac60f32bf2bab18bac3919e25242fd9fe35c70e8a41ce25012c05a8c5a581f9"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/weather-zaporizhzhia.json",
+      "sha256": "688ceed8c9e0c0bfef136dc5bd7706c7ad29d088f9c0353e2fa839bcf31a9eba"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/weather-lviv.json",
+      "sha256": "2d7b46488d9d0ca5e842188babe46da6bf455b666217bd449f25b98a5ef20004"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/weather-ivano-frankivsk.json",
+      "sha256": "8efff3cdcc2f9454f8370fbbc9680e214dd5f9adf2d1094ade831eb1ed2ac7ea"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/weather-zakarpattia.json",
+      "sha256": "ae46942883645e0a829c9ec05382914e95ff4da4dfa3e446e014486bafc8a19a"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/weather-ternopil.json",
+      "sha256": "2553d042895dd245ba2e87c5b556b4a463365e22555ac908ba5b5bf27c4a58a6"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/weather-chernivtsi.json",
+      "sha256": "5677e55eecf58caf98d84fa03532a8c5be8165bc8bce2770c51f137ac068b982"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/weather-odesa.json",
+      "sha256": "d174c578fb333848196077f60ced62fda3bce6fc071afe84aea9ef7f27013641"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/weather-mykolaiv.json",
+      "sha256": "715544fc8e570250bed762da2e76b3ff0eb5b4a0f8c21b3cf4fad061296a308b"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/weather-vinnytsia.json",
+      "sha256": "ab6852689350a360ca72176d379046243e5a6fcc913d2d52f91562791ca1dd3c"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/weather-khmelnytskyi.json",
+      "sha256": "9ba4569e5811cf48d5f461ac9db4742fad069931531cc0729efad7e48424141f"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/weather-cherkasy.json",
+      "sha256": "4d2a217d8ba58189eb51feaea83ea1933e8cdcf51494db45df64112d95870de7"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/weather-poltava.json",
+      "sha256": "8c1ec5c04b0f710a2bf590f7075330f14f493643cf597889285955ba6590128c"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/weather-dnipro.json",
+      "sha256": "e825b0e241a40cc59aeaa9d9898f7b5b8de7c5ad28b727f88e85da26af7c3fed"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/weather-kirovohrad.json",
+      "sha256": "099e2e907b3fed23a47626f26f89a12282c1efec55d7118f3a76380cca703cb2"
+    },
+    {
+      "path": "data/raw/factors/20261212T012500Z/weather-kyiv-city.json",
+      "sha256": "285580314b59e5b6d1867f2f4901cbe03382f598a259c8a21ecbde11769a9bc1"
+    },
+    {
+      "path": "data/raw/v2/tax-public/2026-12-12-reviewed/2024-q1.json",
+      "sha256": "88d22bfe1d77e49e74b08abf6d6338d0c88b94fde6eddb78288077486c0662af"
+    },
+    {
+      "path": "data/raw/v2/tax-public/2026-12-12-reviewed/2024-q2.json",
+      "sha256": "ca2d4c1c06df84c0b03bb2ea381cb4ae22319976ecf6b50e70960eb75dbd1563"
+    },
+    {
+      "path": "data/raw/v2/tax-public/2026-12-12-reviewed/2024-q3.json",
+      "sha256": "036d60ee9946e76afa1a2394595689a46f25c540f0eb4f2c24d13b22d7d03c61"
+    },
+    {
+      "path": "data/raw/v2/tax-public/2026-12-12-reviewed/2024-q4.json",
+      "sha256": "6642cd36849bcca198cf3f41bb43693c4c63f63f86fd4e0eedb2b962a2b7819f"
+    },
+    {
+      "path": "data/raw/v2/tax-public/2026-12-12-reviewed/2025-q1.json",
+      "sha256": "a158f093cbef8ec1e3ba4c0f856b34e4274b3d4764d567dc8bb4cca33fa7b69e"
+    },
+    {
+      "path": "data/raw/v2/tax-public/2026-12-12-reviewed/2025-q2.json",
+      "sha256": "223d3e21460ddd022abd091f00e05341c5d7a92cf9685e3576f1847bb55a148d"
+    },
+    {
+      "path": "data/raw/v2/tax-public/2026-12-12-reviewed/2025-q3.json",
+      "sha256": "8185ad99e5a35f3fb2180de780d8b7b7d0e7e357d4184c6f8b8d6b477a2e6d4f"
+    },
+    {
+      "path": "data/raw/v2/tax-public/2026-12-12-reviewed/2025-q4.json",
+      "sha256": "b1a880b80fa0360d9b0b386a356f89c0f039e81c2c592c6096a7093ce32f7c00"
+    },
+    {
+      "path": "data/raw/v2/tax-public/2026-12-12-reviewed/2026-q1.json",
+      "sha256": "dc66ee1447c32a38c352e8660bbcb0c4ec5ef963d27be0c7e513b62c6ed05b0e"
+    },
+    {
+      "path": "data/raw/v2/tax-public/2026-12-12-reviewed/2026-q2.json",
+      "sha256": "842f10d2df6cc85f6c9aed65b4fc6acbb792a14b7defbc16526955a4fc0d2f73"
+    }
+  ],
+  "indexedNormalizedSnapshotsMatchWorkingBytes": true
+}

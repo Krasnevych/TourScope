@@ -67,6 +67,40 @@ export default function SourcesPage() {
             </details>
           </Card>
         ))}
+        {r.data?.factorCatalog && (
+          <section className="mt-6 space-y-4">
+            <h2 className="text-xl font-bold">Чинники багатофакторного аналізу</h2>
+            <p>
+              Окремий набір: {r.data.factorCatalog.records} записів. Ці показники не є кількістю
+              туристів. Погода й агрегати економічних індикаторів позначені як оцінені / похідні.
+            </p>
+            {r.data.factorCatalog.sources.map((s) => {
+              const c = r.data?.factorCatalog?.coverage.find((c) => c.sourceId === s.id)
+              return (
+                <Card key={s.id} className="space-y-3 p-5">
+                  <a
+                    className="font-semibold text-blue-600 underline"
+                    href={s.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {s.name}
+                  </a>
+                  <p>
+                    {c?.firstPeriod} — {c?.lastPeriod}; записів: {c?.records}.{' '}
+                    {Object.entries(c?.statusCounts ?? {})
+                      .map(([status, n]) => `${status}: ${n}`)
+                      .join('; ')}
+                    .
+                  </p>
+                  <p>{s.methodology}</p>
+                  <p>Дата завантаження: {s.retrievedAt}. Історичні публікаційні версії невідомі.</p>
+                  <p>Умови використання: {s.license}</p>
+                </Card>
+              )
+            })}
+          </section>
+        )}
       </div>
     </main>
   )

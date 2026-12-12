@@ -69,7 +69,15 @@ export default function ComparisonPage() {
     if (supported.length && !supported.includes(granularity)) setGranularity(supported[0])
   }, [supported, granularity])
   const result = useQuery({
-    queryKey: ['compare', registry.data?.datasetVersion, ids, metric, granularity, mode],
+    queryKey: [
+      'compare',
+      registry.data?.datasetVersion,
+      registry.data?.modelVersion,
+      ids,
+      metric,
+      granularity,
+      mode,
+    ],
     queryFn: async ({ signal }) =>
       (
         await apiClient.get<{

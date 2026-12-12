@@ -1,9 +1,86 @@
 import { Injectable } from '@nestjs/common'
 import { DataSource } from 'typeorm'
-import type { DatasetBundle, AnalysisResponse } from '@flowtrip/shared'
+import type { DatasetBundle, AnalysisResponse, FactorBundle } from '@flowtrip/shared'
 @Injectable()
 export class AnalyticsStore {
   constructor(private readonly db: DataSource) {}
+  async importFactors(bundle: FactorBundle): Promise<void> {
+    await this.db.transaction(async (m) => {
+      await m.query('SELECT pg_advisory_xact_lock(483125)')
+      if (
+        (
+          await m.query('SELECT version FROM factor_dataset_versions WHERE version=$1', [
+            bundle.version,
+          ])
+        ).length
+      )
+        return
+      for (const source of bundle.sources)
+        await m.query(
+          'INSERT INTO data_sources(id,metadata) VALUES($1,$2) ON CONFLICT(id) DO NOTHING',
+          [source.id, source],
+        )
+      await m.query('INSERT INTO factor_dataset_versions(version,bundle) VALUES($1,$2)', [
+        bundle.version,
+        bundle,
+      ])
+      for (const r of bundle.records)
+        await m.query(
+          `INSERT INTO regional_factors(dataset_version,id,region_id,indicator,period_start,period_end,granularity,unit,value,status,source_id,available_at,metadata) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)`,
+          [
+            bundle.version,
+            r.id,
+            r.regionId,
+            r.indicator,
+            r.periodStart,
+            r.periodEnd,
+            r.granularity,
+            r.unit,
+            r.value,
+            r.status,
+            r.sourceId,
+            r.availableAt,
+            r,
+          ],
+        )
+    })
+  }
+  async getMultifactor(
+    id: string,
+    userId: string,
+  ): Promise<
+    | {
+        request: {
+          regionId: string
+          view?: { from?: string; to?: string }
+          observations: Array<Record<string, unknown>>
+          factors: Array<Record<string, unknown>>
+        }
+        target_version: string
+        result: import('@flowtrip/shared').MultifactorResult
+      }
+    | undefined
+  > {
+    return (
+      await this.db.query(
+        'SELECT request,result,target_version FROM multifactor_runs WHERE id=$1 AND user_id=$2',
+        [id, userId],
+      )
+    )[0]
+  }
+  async saveMultifactor(
+    id: string,
+    userId: string,
+    targetVersion: string,
+    factorVersion: string,
+    request: unknown,
+    result: unknown,
+  ): Promise<void> {
+    await this.db.query(
+      'INSERT INTO multifactor_runs(id,user_id,target_version,factor_version,request,result) VALUES($1,$2,$3,$4,$5,$6)',
+      [id, userId, targetVersion, factorVersion, request, result],
+    )
+  }
   async importBundle(bundle: DatasetBundle): Promise<boolean> {
     return this.db.transaction(async (manager) => {
       await manager.query(`SELECT pg_advisory_xact_lock(483124)`)

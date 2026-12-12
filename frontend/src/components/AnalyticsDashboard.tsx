@@ -1,3 +1,4 @@
+import { MultifactorGraph } from './MultifactorGraph'
 import { useSearchParams, Link } from 'react-router-dom'
 import apiClient from '../api/client'
 import { UkraineMap, type MapMode, type MapValue } from './UkraineMap'
@@ -200,7 +201,7 @@ export function AnalyticsDashboard() {
     ...(to ? { to } : {}),
   }
   const query = useQuery({
-    queryKey: ['analytics', registry.data?.datasetVersion, options],
+    queryKey: ['analytics', registry.data?.datasetVersion, registry.data?.modelVersion, options],
     queryFn: ({ signal }) => analyze(options, signal),
     enabled: !!registry.data,
     retry: false,
@@ -581,215 +582,237 @@ export function AnalyticsDashboard() {
                 </button>
               </aside>
             </section>
-            <section
-              className={`ts-panel ts-demand-chart ${expanded ? 'ts-chart-expanded' : ''}`}
-              id="demand-chart"
+            {a && a.metric === 'taxable_accommodation_nights' && a.granularity === 'quarterly' && (
+              <MultifactorGraph key={a.region.id} analysis={a} />
+            )}
+            <details
+              open={
+                !(a && a.metric === 'taxable_accommodation_nights' && a.granularity === 'quarterly')
+              }
             >
-              <div className="ts-panel-heading">
-                <div>
-                  <h2>
-                    {stockMetric
-                      ? 'Динаміка інфраструктури розміщення'
-                      : 'Динаміка туристичного попиту'}
-                  </h2>
-                  <p>
-                    {a?.region.name ?? 'Обраний регіон'} · {metricLabels[metric]}
-                  </p>
-                </div>
-                <div className="ts-chart-actions">
-                  <div className="ts-segmented" role="tablist" aria-label="Режим аналізу">
-                    {modes.map(([id, label]) => (
-                      <button
-                        role="tab"
-                        key={id}
-                        aria-selected={mode === id}
-                        onClick={() => setMode(id)}
-                      >
-                        {id === 'nowcast' ? 'Поточна оцінка' : label}
-                      </button>
-                    ))}
+              <summary
+                hidden={
+                  !(
+                    a &&
+                    a.metric === 'taxable_accommodation_nights' &&
+                    a.granularity === 'quarterly'
+                  )
+                }
+                className="mb-3 cursor-pointer text-sm font-semibold text-slate-600"
+              >
+                Історичні дані та стандартні CSV / PDF звіти
+              </summary>
+              <section
+                className={`ts-panel ts-demand-chart ${expanded ? 'ts-chart-expanded' : ''}`}
+                id="demand-chart"
+              >
+                <div className="ts-panel-heading">
+                  <div>
+                    <h2>
+                      {stockMetric
+                        ? 'Динаміка інфраструктури розміщення'
+                        : 'Динаміка туристичного попиту'}
+                    </h2>
+                    <p>
+                      {a?.region.name ?? 'Обраний регіон'} · {metricLabels[metric]}
+                    </p>
                   </div>
-                  <button
-                    className="ts-icon-button"
-                    onClick={() => setExpanded(!expanded)}
-                    aria-label={expanded ? 'Згорнути графік' : 'Розгорнути графік'}
-                  >
-                    {expanded ? '×' : '⤢'}
-                  </button>
-                </div>
-              </div>
-              {mode === 'scenarios' && (
-                <label className="ts-caption">
-                  Умови сценарію{' '}
-                  <select value={scenario} onChange={(e) => setScenario(e.target.value)}>
-                    <option value="baseline">Базові</option>
-                    <option value="optimistic">Поліпшені</option>
-                    <option value="pessimistic">Погіршені</option>
-                  </select>
-                </label>
-              )}
-              {a && mode !== 'historical' && a.forecast.status !== 'OK' && (
-                <div className="ts-forecast-limitation" role="status">
-                  <strong>
-                    Для цієї області недостатньо актуальних спостережень для надійного прогнозу.
-                  </strong>
-                  <span>
-                    Перегляньте доступну історію або оберіть інший підтверджений показник.
-                  </span>
-                  <details>
-                    <summary>Чому прогноз недоступний?</summary>
-                    {a.forecast.reasons.map((r) => (
-                      <p key={r}>{r}</p>
-                    ))}
-                  </details>
-                </div>
-              )}
-              {query.isFetching ? (
-                <div className="ts-chart-skeleton" role="status">
-                  Завантаження даних обраного регіону…
-                </div>
-              ) : a && (a.observations.length || a.forecast.points.length) ? (
-                <div
-                  className="ts-chart-body"
-                  role="img"
-                  aria-label={`${metricLabels[a.metric]}: ${a.region.name}. Історія та прогноз розрізнені; пропуски не заповнюються.`}
-                >
-                  <ResponsiveContainer width="100%" height="100%">
-                    <ComposedChart
-                      data={chartRows(a)}
-                      margin={{ top: 15, right: 12, bottom: 10, left: 0 }}
-                    >
-                      <CartesianGrid vertical={false} stroke="#e8edf4" />
-                      <XAxis
-                        dataKey="period"
-                        axisLine={false}
-                        tickLine={false}
-                        minTickGap={36}
-                        tickFormatter={(d) => displayPeriod(d, granularity)}
-                      />
-                      <YAxis
-                        width={78}
-                        axisLine={false}
-                        tickLine={false}
-                        tickFormatter={(v) =>
-                          new Intl.NumberFormat('uk-UA', {
-                            notation: 'compact',
-                            maximumFractionDigits: 1,
-                          }).format(v)
-                        }
-                      />
-                      <Tooltip
-                        labelFormatter={(d) => displayPeriod(String(d), granularity)}
-                        formatter={(v) =>
-                          Array.isArray(v)
-                            ? v.map((x) => formatNumber(Number(x))).join(' — ')
-                            : formatNumber(Number(v))
-                        }
-                      />
-                      <Legend />
-                      {a.forecast.points.length > 0 && (
-                        <Area
-                          dataKey="interval"
-                          name="Інтервал прогнозу"
-                          fill="#fbbf24"
-                          fillOpacity={0.16}
-                          stroke="none"
-                          connectNulls={false}
-                          isAnimationActive={false}
-                        />
-                      )}
-                      <Line
-                        dataKey="observed"
-                        name="Спостереження"
-                        stroke="#2563eb"
-                        strokeWidth={2.5}
-                        dot={{ r: 3, strokeWidth: 2, fill: '#fff' }}
-                        connectNulls={false}
-                        isAnimationActive={false}
-                      />
-                      {a.observations.some((o) => o.status === 'ESTIMATED') && (
-                        <Line
-                          dataKey="estimate"
-                          name="Оцінка"
-                          stroke="#64748b"
-                          strokeDasharray="4 4"
-                          connectNulls={false}
-                          isAnimationActive={false}
-                        />
-                      )}
-                      {a.forecast.points.length > 0 && (
-                        <Line
-                          dataKey="forecast"
-                          name="Прогноз"
-                          stroke="#d97706"
-                          strokeDasharray="7 4"
-                          connectNulls={false}
-                          isAnimationActive={false}
-                        />
-                      )}
-                      {a.events.map((e) => (
-                        <ReferenceLine
-                          key={e.date}
-                          x={granularity === 'annual' ? `${e.date.slice(0, 4)}-01-01` : e.date}
-                          stroke="#cbd5e1"
-                          strokeDasharray="3 5"
-                        />
+                  <div className="ts-chart-actions">
+                    <div className="ts-segmented" role="tablist" aria-label="Режим аналізу">
+                      {modes.map(([id, label]) => (
+                        <button
+                          role="tab"
+                          key={id}
+                          aria-selected={mode === id}
+                          onClick={() => setMode(id)}
+                        >
+                          {id === 'nowcast' ? 'Поточна оцінка' : label}
+                        </button>
                       ))}
-                    </ComposedChart>
-                  </ResponsiveContainer>
+                    </div>
+                    <button
+                      className="ts-icon-button"
+                      onClick={() => setExpanded(!expanded)}
+                      aria-label={expanded ? 'Згорнути графік' : 'Розгорнути графік'}
+                    >
+                      {expanded ? '×' : '⤢'}
+                    </button>
+                  </div>
                 </div>
-              ) : (
-                <div className="ts-empty">
-                  <strong>Для цього періоду немає перевірених спостережень</strong>
-                  <p>
-                    Спробуйте всю історію або іншу доступну періодичність. Відсутні дані не
-                    означають нульову активність.
-                  </p>
-                  <button
-                    onClick={() => {
-                      setFrom('')
-                      setTo('')
-                      setGranularity('annual')
-                    }}
+                {mode === 'scenarios' && (
+                  <label className="ts-caption">
+                    Умови сценарію{' '}
+                    <select value={scenario} onChange={(e) => setScenario(e.target.value)}>
+                      <option value="baseline">Базові</option>
+                      <option value="optimistic">Поліпшені</option>
+                      <option value="pessimistic">Погіршені</option>
+                    </select>
+                  </label>
+                )}
+                {a && mode !== 'historical' && a.forecast.status !== 'OK' && (
+                  <div className="ts-forecast-limitation" role="status">
+                    <strong>
+                      Для цієї області недостатньо актуальних спостережень для надійного прогнозу.
+                    </strong>
+                    <span>
+                      Перегляньте доступну історію або оберіть інший підтверджений показник.
+                    </span>
+                    <details>
+                      <summary>Чому прогноз недоступний?</summary>
+                      {a.forecast.reasons.map((r) => (
+                        <p key={r}>{r}</p>
+                      ))}
+                    </details>
+                  </div>
+                )}
+                {query.isFetching ? (
+                  <div className="ts-chart-skeleton" role="status">
+                    Завантаження даних обраного регіону…
+                  </div>
+                ) : a && (a.observations.length || a.forecast.points.length) ? (
+                  <div
+                    className="ts-chart-body"
+                    role="img"
+                    aria-label={`${metricLabels[a.metric]}: ${a.region.name}. Історія та прогноз розрізнені; пропуски не заповнюються.`}
                   >
-                    Показати доступну історію
-                  </button>
+                    <ResponsiveContainer width="100%" height="100%">
+                      <ComposedChart
+                        data={chartRows(a)}
+                        margin={{ top: 15, right: 12, bottom: 10, left: 0 }}
+                      >
+                        <CartesianGrid vertical={false} stroke="#e8edf4" />
+                        <XAxis
+                          dataKey="period"
+                          axisLine={false}
+                          tickLine={false}
+                          minTickGap={36}
+                          tickFormatter={(d) => displayPeriod(d, granularity)}
+                        />
+                        <YAxis
+                          width={78}
+                          axisLine={false}
+                          tickLine={false}
+                          tickFormatter={(v) =>
+                            new Intl.NumberFormat('uk-UA', {
+                              notation: 'compact',
+                              maximumFractionDigits: 1,
+                            }).format(v)
+                          }
+                        />
+                        <Tooltip
+                          labelFormatter={(d) => displayPeriod(String(d), granularity)}
+                          formatter={(v) =>
+                            Array.isArray(v)
+                              ? v.map((x) => formatNumber(Number(x))).join(' — ')
+                              : formatNumber(Number(v))
+                          }
+                        />
+                        <Legend />
+                        {a.forecast.points.length > 0 && (
+                          <Area
+                            dataKey="interval"
+                            name="Інтервал прогнозу"
+                            fill="#fbbf24"
+                            fillOpacity={0.16}
+                            stroke="none"
+                            connectNulls={false}
+                            isAnimationActive={false}
+                          />
+                        )}
+                        <Line
+                          dataKey="observed"
+                          name="Спостереження"
+                          stroke="#2563eb"
+                          strokeWidth={2.5}
+                          dot={{ r: 3, strokeWidth: 2, fill: '#fff' }}
+                          connectNulls={false}
+                          isAnimationActive={false}
+                        />
+                        {a.observations.some((o) => o.status === 'ESTIMATED') && (
+                          <Line
+                            dataKey="estimate"
+                            name="Оцінка"
+                            stroke="#64748b"
+                            strokeDasharray="4 4"
+                            connectNulls={false}
+                            isAnimationActive={false}
+                          />
+                        )}
+                        {a.forecast.points.length > 0 && (
+                          <Line
+                            dataKey="forecast"
+                            name="Прогноз"
+                            stroke="#d97706"
+                            strokeDasharray="7 4"
+                            connectNulls={false}
+                            isAnimationActive={false}
+                          />
+                        )}
+                        {a.events.map((e) => (
+                          <ReferenceLine
+                            key={e.date}
+                            x={granularity === 'annual' ? `${e.date.slice(0, 4)}-01-01` : e.date}
+                            stroke="#cbd5e1"
+                            strokeDasharray="3 5"
+                          />
+                        ))}
+                      </ComposedChart>
+                    </ResponsiveContainer>
+                  </div>
+                ) : (
+                  <div className="ts-empty">
+                    <strong>Для цього періоду немає перевірених спостережень</strong>
+                    <p>
+                      Спробуйте всю історію або іншу доступну періодичність. Відсутні дані не
+                      означають нульову активність.
+                    </p>
+                    <button
+                      onClick={() => {
+                        setFrom('')
+                        setTo('')
+                        setGranularity('annual')
+                      }}
+                    >
+                      Показати доступну історію
+                    </button>
+                  </div>
+                )}
+                <div className="ts-chart-footer">
+                  <span>
+                    Суцільна лінія — спостереження. Пунктир — оцінка або прогноз. Пропуски
+                    збережено.
+                  </span>
+                  <div>
+                    <button
+                      disabled={!a}
+                      onClick={() => a && void action(() => downloadRun(a.runId, 'csv'))}
+                    >
+                      Експорт CSV
+                    </button>
+                    <button
+                      disabled={!a}
+                      onClick={() => a && void action(() => downloadRun(a.runId, 'pdf'))}
+                    >
+                      PDF
+                    </button>
+                    <button
+                      disabled={!a}
+                      onClick={() =>
+                        a &&
+                        void action(() =>
+                          saveReport(a.runId, `${a.region.name} · ${metricLabels[a.metric]}`),
+                        )
+                      }
+                    >
+                      Зберегти
+                    </button>
+                  </div>
                 </div>
-              )}
-              <div className="ts-chart-footer">
-                <span>
-                  Суцільна лінія — спостереження. Пунктир — оцінка або прогноз. Пропуски збережено.
+                <span className="ts-caption" role="status">
+                  {message}
                 </span>
-                <div>
-                  <button
-                    disabled={!a}
-                    onClick={() => a && void action(() => downloadRun(a.runId, 'csv'))}
-                  >
-                    Експорт CSV
-                  </button>
-                  <button
-                    disabled={!a}
-                    onClick={() => a && void action(() => downloadRun(a.runId, 'pdf'))}
-                  >
-                    PDF
-                  </button>
-                  <button
-                    disabled={!a}
-                    onClick={() =>
-                      a &&
-                      void action(() =>
-                        saveReport(a.runId, `${a.region.name} · ${metricLabels[a.metric]}`),
-                      )
-                    }
-                  >
-                    Зберегти
-                  </button>
-                </div>
-              </div>
-              <span className="ts-caption" role="status">
-                {message}
-              </span>
-            </section>
+              </section>
+            </details>
             <section className="ts-context-grid">
               <article className="ts-panel ts-insights">
                 <div className="ts-panel-heading">

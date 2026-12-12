@@ -1,7 +1,7 @@
 """V2 regression evidence from real authenticated API and identical CSV/JSON values."""
-import urllib.request,urllib.parse,json,csv,io,pathlib,uuid
+import urllib.request,urllib.parse,json,csv,io,pathlib,uuid,os
 ROOT=pathlib.Path(__file__).resolve().parents[1];OUT=ROOT/'docs/v2/regional-results';OUT.mkdir(parents=True,exist_ok=True)
-base='http://127.0.0.1:13001';token=None
+base=os.getenv('FLOWTRIP_API','http://127.0.0.1:13001');token=None
 
 def call(path,body=None):
  headers={'Content-Type':'application/json'}

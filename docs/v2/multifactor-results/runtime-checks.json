@@ -1,0 +1,15 @@
+{
+  "api": "http://127.0.0.1:13002",
+  "checks": [
+    "Separate factor catalog counts reconcile to 3266; target observation counts are not inflated",
+    "lviv: factors/API/persisted CSV numeric equality, correct status/units/dates/intervals",
+    "odesa: factors/API/persisted CSV numeric equality, correct status/units/dates/intervals",
+    "donetsk: factors/API/persisted CSV numeric equality, correct status/units/dates/intervals",
+    "dnipro: factors/API/persisted CSV numeric equality, correct status/units/dates/intervals",
+    "vinnytsia: factors/API/persisted CSV numeric equality, correct status/units/dates/intervals",
+    "volyn: factors/API/persisted CSV numeric equality, correct status/units/dates/intervals",
+    "Historical view/export filters agree and cannot alter full-history model predictions",
+    "Persisted multifactor export requires owning authenticated user",
+    "Unsupported metric and unknown region rejected; no overnight-to-arrivals conversion"
+  ]
+}

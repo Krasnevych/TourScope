@@ -1,0 +1,10 @@
+test_actual_hundred_dollar_quotes_are_not_a_hundredfold_currency_jump (test_factors.FactorSourceTests.test_actual_hundred_dollar_quotes_are_not_a_hundredfold_currency_jump) ... ok
+test_actual_missing_precipitation_probe_never_becomes_zero (test_factors.FactorSourceTests.test_actual_missing_precipitation_probe_never_becomes_zero) ... ok
+test_normalized_factors_are_separate_from_tourism_and_reanalysis_is_labelled (test_factors.FactorSourceTests.test_normalized_factors_are_separate_from_tourism_and_reanalysis_is_labelled) ... ok
+test_quarter_and_annual_periods_are_real_calendar_periods (test_factors.FactorSourceTests.test_quarter_and_annual_periods_are_real_calendar_periods) ... ok
+test_wrong_currency_or_quote_unit_mismatch_is_rejected (test_factors.FactorSourceTests.test_wrong_currency_or_quote_unit_mismatch_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.052s
+
+OK

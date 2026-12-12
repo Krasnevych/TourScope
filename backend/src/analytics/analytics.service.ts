@@ -1,3 +1,5 @@
+import { loadFactors } from './factors'
+import type { FactorBundle, MultifactorResult } from '@flowtrip/shared'
 import { mergeTaxDashboard } from './tax-dashboard-source'
 import { mergeAdditional } from './additional-source'
 import { intelligence, mapValues, MapResponse } from './intelligence'
@@ -131,6 +133,7 @@ export function validateForecast(
 }
 @Injectable()
 export class AnalyticsService implements OnModuleInit {
+  private factors?: FactorBundle
   private bundle!: DatasetBundle
   private readonly cache = new Map<string, { expires: number; result: ForecastResult }>()
   private readonly logger = new Logger(AnalyticsService.name)
@@ -140,15 +143,132 @@ export class AnalyticsService implements OnModuleInit {
     const verified = mergeTaxDashboard(root, mergeAdditional(root, loadVerifiedBundle(root)))
     const imported = await this.store.importBundle(verified)
     this.bundle = await this.store.loadBundle(verified.version)
+    try {
+      const factors = loadFactors(root)
+      await this.store.importFactors(factors)
+      this.factors = factors
+    } catch (error) {
+      this.logger.error(
+        `Factor import unavailable; verified tourism history remains active: ${error instanceof Error ? error.message : 'unknown error'}`,
+      )
+    }
     this.logger.log(
       `Verified dataset ${this.bundle.version}: ${this.bundle.observations.length} records; imported=${imported}`,
     )
+  }
+  private requireFactors(): FactorBundle {
+    if (!this.factors)
+      throw new ServiceUnavailableException(
+        'Перевірені чинники недоступні; історичні спостереження доступні окремо.',
+      )
+    return this.factors
+  }
+  factorSeries(q: AnalysisQueryDto): FactorBundle {
+    if (!this.bundle.regions.some((r) => r.id === q.regionId))
+      throw new BadRequestException('Unknown region')
+    const factors = this.requireFactors()
+    return {
+      ...factors,
+      records: factors.records.filter(
+        (r) =>
+          [q.regionId, 'ukraine-total'].includes(r.regionId) &&
+          r.granularity === q.granularity &&
+          (!q.from || r.periodEnd >= q.from) &&
+          (!q.to || r.periodStart <= q.to),
+      ),
+    }
+  }
+  async multifactor(
+    userId: string,
+    q: AnalysisQueryDto,
+  ): Promise<MultifactorResult & { runId: string }> {
+    if (q.metric !== 'taxable_accommodation_nights' || q.granularity !== 'quarterly')
+      throw new BadRequestException(
+        'Багатофакторна перевірка підтримує квартальні оподатковувані доби; прибуття не конвертуються з ночівель.',
+      )
+    this.factorSeries(q)
+    const factors = this.requireFactors()
+    const request = {
+      regionId: q.regionId,
+      asOf: new Date().toISOString().slice(0, 10),
+      factorVersion: factors.version,
+      observations: this.bundle.observations.filter((r) => r.sourceId === 'dps-public-dashboard'),
+      factors: factors.records,
+    }
+    let result: MultifactorResult
+    try {
+      result = (
+        await axios.post<MultifactorResult>(
+          `${process.env.ML_SERVICE_URL ?? 'http://127.0.0.1:8001'}/multifactor`,
+          request,
+          { timeout: 60000 },
+        )
+      ).data
+    } catch {
+      throw new ServiceUnavailableException(
+        'Сервіс багатофакторної перевірки недоступний; спостереження залишаються доступними.',
+      )
+    }
+    if (
+      result.version !== 'multifactor-1.0.0' ||
+      result.factorVersion !== factors.version ||
+      result.regionId !== q.regionId ||
+      !Array.isArray(result.modes)
+    )
+      throw new BadGatewayException('Invalid multifactor result')
+    for (const m of result.modes)
+      if (
+        m.point &&
+        (m.status !== 'OK' ||
+          !Number.isFinite(m.point.value) ||
+          m.point.value < 0 ||
+          !Number.isFinite(m.point.lowerBound) ||
+          !Number.isFinite(m.point.upperBound) ||
+          m.point.intervalLevel !== 0.8 ||
+          m.point.status !== (m.mode === 'nowcast' ? 'ESTIMATED' : 'FORECAST') ||
+          m.point.lowerBound === null ||
+          m.point.upperBound === null ||
+          m.point.lowerBound < 0 ||
+          m.point.lowerBound > m.point.value ||
+          m.point.upperBound < m.point.value ||
+          (m.mode === 'forecast'
+            ? m.point.periodStart <= request.asOf
+            : m.point.periodEnd >= request.asOf))
+      )
+        throw new BadGatewayException('Invalid multifactor dates or values')
+    const runId = randomUUID()
+    await this.store.saveMultifactor(
+      runId,
+      userId,
+      this.bundle.version,
+      factors.version,
+      { ...request, view: { from: q.from, to: q.to } },
+      {
+        ...result,
+        runId,
+      },
+    )
+    return { ...result, runId }
   }
   map(q: AnalysisQueryDto): MapResponse {
     return mapValues(this.bundle, q.metric, q.granularity, q.from, q.to)
   }
   registry(): Pick<DatasetBundle, 'regions' | 'sources'> & {
     datasetVersion: string
+    modelVersion: string
+    factorCatalog: {
+      version: string
+      definitions: FactorBundle['definitions']
+      sources: FactorBundle['sources']
+      records: number
+      coverage: Array<{
+        sourceId: string
+        records: number
+        firstPeriod: string
+        lastPeriod: string
+        statusCounts: Record<string, number>
+      }>
+    } | null
     sourceCoverage: Array<{
       sourceId: string
       periodStart: string | null
@@ -166,6 +286,31 @@ export class AnalyticsService implements OnModuleInit {
     return {
       regions: this.bundle.regions,
       sources: this.bundle.sources,
+      factorCatalog: this.factors
+        ? {
+            version: this.factors.version,
+            definitions: this.factors.definitions,
+            sources: this.factors.sources,
+            records: this.factors.records.length,
+            coverage: this.factors.sources.map((source) => {
+              const rows = this.factors!.records.filter((r) => r.sourceId === source.id)
+              return {
+                sourceId: source.id,
+                records: rows.length,
+                firstPeriod: rows.map((r) => r.periodStart).sort()[0] ?? '',
+                lastPeriod:
+                  rows
+                    .map((r) => r.periodEnd)
+                    .sort()
+                    .at(-1) ?? '',
+                statusCounts: rows.reduce<Record<string, number>>((counts, r) => {
+                  counts[r.status] = (counts[r.status] ?? 0) + 1
+                  return counts
+                }, {}),
+              }
+            }),
+          }
+        : null,
       sourceCoverage: this.bundle.sources.map((source) => {
         const rows = this.bundle.observations.filter((o) => o.sourceId === source.id)
         const observed = rows.filter((o) => o.status === 'OBSERVED')
@@ -198,6 +343,7 @@ export class AnalyticsService implements OnModuleInit {
         })),
       ),
       datasetVersion: this.bundle.version,
+      modelVersion: process.env.ML_MODEL_VERSION ?? '3.1.2',
       metrics: [
         'arrivals',
         'overnight_stays',
@@ -252,7 +398,14 @@ export class AnalyticsService implements OnModuleInit {
         `${process.env.ML_SERVICE_URL ?? 'http://127.0.0.1:8001'}/health`,
         { timeout: 2500 },
       )
-      return { status: 'ok', datasetVersion: this.bundle.version, forecasting: response.data }
+      return {
+        status: this.factors ? 'ok' : 'degraded',
+        datasetVersion: this.bundle.version,
+        factors: this.factors
+          ? { version: this.factors.version, records: this.factors.records.length }
+          : { status: 'unavailable' },
+        forecasting: response.data,
+      }
     } catch {
       return {
         status: 'degraded',
@@ -280,7 +433,7 @@ export class AnalyticsService implements OnModuleInit {
       .update(
         JSON.stringify([
           this.bundle.version,
-          process.env.ML_MODEL_VERSION ?? '3.1.1',
+          process.env.ML_MODEL_VERSION ?? '3.1.2',
           q.regionId,
           q.metric,
           q.granularity,

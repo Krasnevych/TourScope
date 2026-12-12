@@ -1,0 +1,287 @@
+{
+  "version": "multifactor-1.0.0",
+  "asOf": "2026-12-12",
+  "regionId": "kherson",
+  "factorVersion": "b229052b56c43c12219666dfb9aee6ddbec367c73faf5f69e5bf54c9a5746234",
+  "targetMetric": "taxable_accommodation_nights",
+  "generatedAt": "2026-12-12T10:47:13.723939+00:00",
+  "modes": [
+    {
+      "mode": "nowcast",
+      "status": "OK",
+      "modelId": "last_value",
+      "point": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2026-09-30",
+        "value": 0.0,
+        "lowerBound": 0.0,
+        "upperBound": 2450.875472377978,
+        "intervalLevel": 0.8,
+        "status": "ESTIMATED",
+        "intervalOffsets": [
+          0.0,
+          2450.875472377978
+        ]
+      },
+      "reasons": [],
+      "evaluations": [
+        {
+          "modelId": "last_value",
+          "folds": 4,
+          "wape": null,
+          "mase": 0.0,
+          "intervalCoverage": null,
+          "mae": 0.0,
+          "rmse": 0.0,
+          "bias": 0.0,
+          "periods": [
+            "2025-07-01",
+            "2025-10-01",
+            "2026-01-01",
+            "2026-04-01"
+          ]
+        },
+        {
+          "modelId": "seasonal_naive",
+          "folds": 4,
+          "wape": null,
+          "mase": 2.142994468897197,
+          "intervalCoverage": null,
+          "mae": 754.0,
+          "rmse": 1052.700099743512,
+          "bias": 754.0,
+          "periods": [
+            "2025-07-01",
+            "2025-10-01",
+            "2026-01-01",
+            "2026-04-01"
+          ]
+        },
+        {
+          "modelId": "pooled_ridge",
+          "folds": 4,
+          "wape": null,
+          "mase": 2.873110149409794,
+          "intervalCoverage": null,
+          "mae": 960.1934054293395,
+          "rmse": 1394.3635046867903,
+          "bias": 960.1934054293395,
+          "periods": [
+            "2025-07-01",
+            "2025-10-01",
+            "2026-01-01",
+            "2026-04-01"
+          ]
+        }
+      ],
+      "backtest": [
+        {
+          "periodStart": "2025-07-01",
+          "actual": 0.0,
+          "predictions": {
+            "last_value": 0.0,
+            "seasonal_naive": 919.0,
+            "pooled_ridge": 1329.233364788293
+          }
+        },
+        {
+          "periodStart": "2025-10-01",
+          "actual": 0.0,
+          "predictions": {
+            "last_value": 0.0,
+            "seasonal_naive": 1882.0,
+            "pooled_ridge": 2450.875472377978
+          }
+        },
+        {
+          "periodStart": "2026-01-01",
+          "actual": 0.0,
+          "predictions": {
+            "last_value": 0.0,
+            "seasonal_naive": 215.0,
+            "pooled_ridge": 57.7760217459269
+          }
+        },
+        {
+          "periodStart": "2026-04-01",
+          "actual": 0.0,
+          "predictions": {
+            "last_value": 0.0,
+            "seasonal_naive": 0.0,
+            "pooled_ridge": 2.8887628051604053
+          }
+        }
+      ],
+      "comparisonPeriods": [
+        "2025-07-01",
+        "2025-10-01",
+        "2026-01-01",
+        "2026-04-01"
+      ],
+      "selectionCandidates": [
+        "last_value",
+        "seasonal_naive",
+        "pooled_ridge"
+      ],
+      "usedFactors": [],
+      "featureRecipe": {
+        "targetLag": 1,
+        "seasonalLag": 4,
+        "factorLag": 0,
+        "ridgePenalty": 10
+      },
+      "intervalMethod": "80% finite-sample rank of maximum candidate absolute error per temporal origin; revised-data, exchangeability uncertain"
+    },
+    {
+      "mode": "forecast",
+      "status": "OK",
+      "modelId": "last_value",
+      "point": {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-03-31",
+        "value": 0.0,
+        "lowerBound": 0.0,
+        "upperBound": 1882.0,
+        "intervalLevel": 0.8,
+        "status": "FORECAST",
+        "intervalOffsets": [
+          0.0,
+          1882.0
+        ]
+      },
+      "reasons": [],
+      "evaluations": [
+        {
+          "modelId": "last_value",
+          "folds": 6,
+          "wape": 1408.372093023256,
+          "mase": null,
+          "intervalCoverage": null,
+          "mae": 504.6666666666667,
+          "rmse": 859.5399932522047,
+          "bias": 504.6666666666667,
+          "periods": [
+            "2025-01-01",
+            "2025-04-01",
+            "2025-07-01",
+            "2025-10-01",
+            "2026-01-01",
+            "2026-04-01"
+          ]
+        },
+        {
+          "modelId": "seasonal_naive",
+          "folds": 6,
+          "wape": 1608.372093023256,
+          "mase": null,
+          "intervalCoverage": null,
+          "mae": 576.3333333333334,
+          "rmse": 868.951859042452,
+          "bias": 504.6666666666667,
+          "periods": [
+            "2025-01-01",
+            "2025-04-01",
+            "2025-07-01",
+            "2025-10-01",
+            "2026-01-01",
+            "2026-04-01"
+          ]
+        },
+        {
+          "modelId": "pooled_ridge",
+          "folds": 2,
+          "wape": null,
+          "mase": 3.3832961323169846,
+          "intervalCoverage": null,
+          "mae": 749.8933084047129,
+          "rmse": 1054.5017078354683,
+          "bias": 749.8933084047129,
+          "periods": [
+            "2026-01-01",
+            "2026-04-01"
+          ]
+        }
+      ],
+      "backtest": [
+        {
+          "periodStart": "2025-01-01",
+          "actual": 215.0,
+          "predictions": {
+            "last_value": 227.0,
+            "seasonal_naive": 0.0
+          }
+        },
+        {
+          "periodStart": "2025-04-01",
+          "actual": 0.0,
+          "predictions": {
+            "last_value": 919.0,
+            "seasonal_naive": 227.0
+          }
+        },
+        {
+          "periodStart": "2025-07-01",
+          "actual": 0.0,
+          "predictions": {
+            "last_value": 1882.0,
+            "seasonal_naive": 919.0
+          }
+        },
+        {
+          "periodStart": "2025-10-01",
+          "actual": 0.0,
+          "predictions": {
+            "last_value": 215.0,
+            "seasonal_naive": 1882.0
+          }
+        },
+        {
+          "periodStart": "2026-01-01",
+          "actual": 0.0,
+          "predictions": {
+            "last_value": 0.0,
+            "seasonal_naive": 215.0,
+            "pooled_ridge": 1491.2662765103444
+          }
+        },
+        {
+          "periodStart": "2026-04-01",
+          "actual": 0.0,
+          "predictions": {
+            "last_value": 0.0,
+            "seasonal_naive": 0.0,
+            "pooled_ridge": 8.520340299081555
+          }
+        }
+      ],
+      "comparisonPeriods": [
+        "2025-01-01",
+        "2025-04-01",
+        "2025-07-01",
+        "2025-10-01",
+        "2026-01-01",
+        "2026-04-01"
+      ],
+      "selectionCandidates": [
+        "last_value",
+        "seasonal_naive"
+      ],
+      "usedFactors": [],
+      "featureRecipe": {
+        "targetLag": 3,
+        "seasonalLag": 4,
+        "factorLag": 2,
+        "ridgePenalty": 10
+      },
+      "intervalMethod": "80% finite-sample rank of maximum candidate absolute error per temporal origin; revised-data, exchangeability uncertain"
+    }
+  ],
+  "limitations": [
+    "Ретроспективна перевірка використовує переглянуті дані: історичні версії публікацій невідомі.",
+    "Припущення перевірки: публікація цільових даних із затримкою 90 днів; чинників — 45 днів. Це не виміряні дати публікацій.",
+    "Погода ERA5 — оцінка у довідковій точці, а не середня погода області.",
+    "Коефіцієнти й асоціації не доводять причинності. Оподатковувані доби не є кількістю туристів.",
+    "Невелика кількість часових контрольних періодів: результати попередні, не підтверджена точність у реальному часі.",
+    "Модель описує податковий ряд воєнного періоду 2024–2026; не оцінює причинний ефект війни або військові події."
+  ]
+}

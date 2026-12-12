@@ -1,0 +1,17 @@
+{
+  "version": "b229052b56c43c12219666dfb9aee6ddbec367c73faf5f69e5bf54c9a5746234",
+  "records": 3266,
+  "statusCounts": {
+    "ESTIMATED": 3016,
+    "OBSERVED": 250
+  },
+  "indicatorCounts": {
+    "precipitation_sum": 1450,
+    "reporting_tax_agents": 250,
+    "temperature_mean": 1450,
+    "cpi_growth": 58,
+    "usd_uah": 58
+  },
+  "sources": 4,
+  "manifest": "data/raw/factors/20261212T012500Z/manifest.json"
+}

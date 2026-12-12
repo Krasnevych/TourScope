@@ -21,7 +21,7 @@
     ],
     "seasonalityLimitation": "Для сезонного аналізу потрібні щонайменше два повні порівнянні спостережені цикли. Річні значення не розподіляються на місяці."
   },
-  "runId": "2477664f-0ced-40bf-bc3d-8f98a8b173fa",
+  "runId": "f24058dd-5429-4b03-96b7-1566e5df5af7",
   "datasetVersion": "84efeff8c8aa798560b9f0e51ea6ba18ca785b9a0bc634c401d2df7c24cab002",
   "region": {
     "id": "lviv",
@@ -294,8 +294,8 @@
       "У порівнянному актуальному ряді (4 періодів) недостатньо перевірок для горизонту 1: 80% інтервал потребує щонайменше 4 попередніх похибок. Це вимога скінченної квантильної калібрації, а не універсальний поріг історії."
     ],
     "modelId": null,
-    "modelVersion": "3.1.1",
-    "generatedAt": "2026-12-12T00:34:48.320021+00:00",
+    "modelVersion": "3.1.2",
+    "generatedAt": "2026-12-12T10:46:42.460619+00:00",
     "origin": "2025-12-31",
     "horizon": 1,
     "trainingPeriod": null,
@@ -304,71 +304,82 @@
       {
         "modelId": "last_value",
         "horizon": 1,
-        "folds": 6,
+        "folds": 10,
         "metrics": {
-          "mae": 559641,
-          "rmse": 801470.6988622021,
-          "mase": 5.959454170793468,
-          "wape": 37.239542755517625,
-          "smape": 38.20224559795161,
-          "bias": 292738.3333333333,
+          "mae": 400569.9,
+          "rmse": 635822.0420470652,
+          "mase": null,
+          "wape": 26.109533224759225,
+          "smape": 30.502591581092325,
+          "bias": 159109.1,
           "intervalCoverage": null,
           "intervalWidth": null
         },
-        "baselineMAE": 559641,
+        "baselineMAE": 400569.9,
         "beatsBaseline": false,
         "periods": [
+          "2016-01-01",
           "2017-01-01",
           "2018-01-01",
+          "2019-01-01",
           "2020-01-01",
+          "2021-01-01",
           "2022-01-01",
+          "2023-01-01",
           "2024-01-01",
           "2025-01-01"
         ],
         "disruptionMetrics": {
           "2014-01-01": {
-            "mae": 159791,
-            "rmse": 159791,
-            "mase": 3.5811519497982967,
-            "wape": 5.130764809576255,
-            "smape": 5.265854104227931,
-            "bias": -159791,
+            "mae": 102205.5,
+            "rmse": 117311.78133717005,
+            "mase": null,
+            "wape": 3.368144962167255,
+            "smape": 3.3823671555239354,
+            "bias": -57585.5,
             "intervalCoverage": null,
             "intervalWidth": null
           },
           "2018-01-01": {
-            "mae": 1712809,
-            "rmse": 1712809,
-            "mase": 16.75848168640631,
-            "wape": 122.20723892859462,
-            "smape": 75.8562962985927,
-            "bias": 1712809,
+            "mae": 890069,
+            "rmse": 1212074.2272488927,
+            "mase": null,
+            "wape": 65.06844633347625,
+            "smape": 40.38918960967,
+            "bias": 890069,
             "intervalCoverage": null,
             "intervalWidth": null
           },
           "2020-01-01": {
-            "mae": 844329,
-            "rmse": 844329,
-            "mase": 12.54034665597291,
-            "wape": 172.34615832113704,
-            "smape": 92.5730825843482,
-            "bias": 844329,
+            "mae": 625462.5,
+            "rmse": 662650.6498363222,
+            "mase": null,
+            "wape": 90.22815893225774,
+            "smape": 75.61396580541052,
+            "bias": 218866.5,
             "intervalCoverage": null,
             "intervalWidth": null
           },
           "2022-01-01": {
-            "mae": 213639,
-            "rmse": 246300.89484544442,
-            "mase": 0.9589149108610976,
-            "wape": 15.97878759396856,
-            "smape": 18.506080200180282,
-            "bias": -213639,
+            "mae": 192556.25,
+            "rmse": 222886.15438660607,
+            "mase": null,
+            "wape": 14.953624301510574,
+            "smape": 16.563717667428584,
+            "bias": -127902.25,
             "intervalCoverage": null,
             "intervalWidth": null
           }
         },
         "errors": [],
         "validationPoints": [
+          {
+            "period": "2016-01-01",
+            "actual": 2954579,
+            "predicted": 2999199,
+            "baseline": 2999199,
+            "scale": null
+          },
           {
             "period": "2017-01-01",
             "actual": 3114370,
@@ -384,6 +395,13 @@
             "scale": 102205.5
           },
           {
+            "period": "2019-01-01",
+            "actual": 1334232,
+            "predicted": 1401561,
+            "baseline": 1401561,
+            "scale": null
+          },
+          {
             "period": "2020-01-01",
             "actual": 489903,
             "predicted": 1334232,
@@ -391,11 +409,25 @@
             "scale": 67329
           },
           {
+            "period": "2021-01-01",
+            "actual": 896499,
+            "predicted": 489903,
+            "baseline": 489903,
+            "scale": null
+          },
+          {
             "period": "2022-01-01",
             "actual": 1269017,
             "predicted": 896499,
             "baseline": 896499,
             "scale": 406596
+          },
+          {
+            "period": "2023-01-01",
+            "actual": 1139709,
+            "predicted": 1269017,
+            "baseline": 1269017,
+            "scale": null
           },
           {
             "period": "2024-01-01",
@@ -416,71 +448,82 @@
       {
         "modelId": "historical_mean",
         "horizon": 1,
-        "folds": 6,
+        "folds": 10,
         "metrics": {
-          "mae": 583760.75,
-          "rmse": 794989.1126475937,
-          "mase": 5.898987009091464,
-          "wape": 38.84451533861535,
-          "smape": 42.21815159661022,
-          "bias": 249288.75,
+          "mae": 415041.75,
+          "rmse": 630920.8460726473,
+          "mase": null,
+          "wape": 27.05282239451145,
+          "smape": 32.912135180287486,
+          "bias": 133039.35,
           "intervalCoverage": null,
           "intervalWidth": null
         },
-        "baselineMAE": 559641,
+        "baselineMAE": 400569.9,
         "beatsBaseline": false,
         "periods": [
+          "2016-01-01",
           "2017-01-01",
           "2018-01-01",
+          "2019-01-01",
           "2020-01-01",
+          "2021-01-01",
           "2022-01-01",
+          "2023-01-01",
           "2024-01-01",
           "2025-01-01"
         ],
         "disruptionMetrics": {
           "2014-01-01": {
-            "mae": 137481,
-            "rmse": 137481,
-            "mase": 3.0811519497982967,
-            "wape": 4.414408050424323,
-            "smape": 4.514042170920659,
-            "bias": -137481,
+            "mae": 91050.5,
+            "rmse": 102205.60102313376,
+            "mase": null,
+            "wape": 3.0005360071406106,
+            "smape": 3.006461188870299,
+            "bias": -46430.5,
             "intervalCoverage": null,
             "intervalWidth": null
           },
           "2018-01-01": {
-            "mae": 1621155,
-            "rmse": 1621155,
-            "mase": 15.86171977046245,
-            "wape": 115.66781609933497,
-            "smape": 73.28451631758138,
-            "bias": 1621155,
+            "mae": 844242,
+            "rmse": 1147317.9002059542,
+            "mase": null,
+            "wape": 61.71826596529782,
+            "smape": 39.10329961916434,
+            "bias": 844242,
             "intervalCoverage": null,
             "intervalWidth": null
           },
           "2020-01-01": {
-            "mae": 877993.5,
-            "rmse": 877993.5,
-            "mase": 13.04034665597291,
-            "wape": 179.21782475306335,
-            "smape": 94.51972615990046,
-            "bias": 877993.5,
+            "mae": 642294.75,
+            "rmse": 684175.742502703,
+            "mase": null,
+            "wape": 92.6563507554086,
+            "smape": 76.58728759318664,
+            "bias": 235698.75,
             "intervalCoverage": null,
             "intervalWidth": null
           },
           "2022-01-01": {
-            "mae": 288645,
-            "rmse": 353142.55381314026,
-            "mase": 1.1369012261050422,
-            "wape": 21.588741498794953,
-            "smape": 26.99687497708628,
-            "bias": -288645,
+            "mae": 248810.75,
+            "rmse": 312589.8066176343,
+            "mase": null,
+            "wape": 19.32226285917529,
+            "smape": 22.93181375010808,
+            "bias": -184156.75,
             "intervalCoverage": null,
             "intervalWidth": null
           }
         },
         "errors": [],
         "validationPoints": [
+          {
+            "period": "2016-01-01",
+            "actual": 2954579,
+            "predicted": 2999199,
+            "baseline": 2999199,
+            "scale": null
+          },
           {
             "period": "2017-01-01",
             "actual": 3114370,
@@ -496,6 +539,13 @@
             "scale": 102205.5
           },
           {
+            "period": "2019-01-01",
+            "actual": 1334232,
+            "predicted": 1401561,
+            "baseline": 1401561,
+            "scale": null
+          },
+          {
             "period": "2020-01-01",
             "actual": 489903,
             "predicted": 1367896.5,
@@ -503,11 +553,25 @@
             "scale": 67329
           },
           {
+            "period": "2021-01-01",
+            "actual": 896499,
+            "predicted": 489903,
+            "baseline": 489903,
+            "scale": null
+          },
+          {
             "period": "2022-01-01",
             "actual": 1269017,
             "predicted": 693201,
             "baseline": 896499,
             "scale": 406596
+          },
+          {
+            "period": "2023-01-01",
+            "actual": 1139709,
+            "predicted": 1269017,
+            "baseline": 1269017,
+            "scale": null
           },
           {
             "period": "2024-01-01",
@@ -591,7 +655,9 @@
             "intervalWidth": null
           }
         },
-        "errors": [],
+        "errors": [
+          "drift: 1 comparable observations; 2 required. An observed difference requires two values."
+        ],
         "validationPoints": [
           {
             "period": "2017-01-01",
@@ -680,6 +746,7 @@
           }
         },
         "errors": [
+          "damped_trend: 1 comparable observations; 3 required. At least two observed changes are needed for a robust median slope.",
           "damped_trend: 2 comparable observations; 3 required. At least two observed changes are needed for a robust median slope."
         ],
         "validationPoints": [
@@ -718,6 +785,7 @@
         "periods": [],
         "disruptionMetrics": {},
         "errors": [
+          "ets: 1 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
           "ets: 2 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
           "ets: 3 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal."
         ]
@@ -741,6 +809,7 @@
         "periods": [],
         "disruptionMetrics": {},
         "errors": [
+          "sarima: 1 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
           "sarima: 2 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
           "sarima: 3 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization."
         ]
@@ -764,6 +833,7 @@
         "periods": [],
         "disruptionMetrics": {},
         "errors": [
+          "ridge_lags: 1 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction.",
           "ridge_lags: 2 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction.",
           "ridge_lags: 3 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction."
         ]
@@ -771,27 +841,41 @@
       {
         "modelId": "last_value",
         "horizon": 2,
-        "folds": 5,
+        "folds": 9,
         "metrics": {
-          "mae": 856499.6,
-          "rmse": 1086605.3114133026,
-          "mase": 12.27957754725492,
-          "wape": 69.29486195146396,
-          "smape": 47.10739781301973,
-          "bias": 651856,
+          "mae": 683705.3333333334,
+          "rmse": 904259.778665401,
+          "mase": null,
+          "wape": 49.674558417504734,
+          "smape": 47.697670190571024,
+          "bias": 356860.6666666667,
           "intervalCoverage": null,
           "intervalWidth": null
         },
-        "baselineMAE": 856499.6,
+        "baselineMAE": 683705.3333333334,
         "beatsBaseline": false,
         "periods": [
+          "2017-01-01",
           "2018-01-01",
           "2019-01-01",
+          "2020-01-01",
           "2021-01-01",
+          "2022-01-01",
           "2023-01-01",
+          "2024-01-01",
           "2025-01-01"
         ],
         "disruptionMetrics": {
+          "2014-01-01": {
+            "mae": 115171,
+            "rmse": 115171,
+            "mase": null,
+            "wape": 3.6980512912723924,
+            "smape": 3.7677173513540128,
+            "bias": -115171,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
           "2018-01-01": {
             "mae": 1666578,
             "rmse": 1670442.4873918886,
@@ -803,28 +887,35 @@
             "intervalWidth": null
           },
           "2020-01-01": {
-            "mae": 437733,
-            "rmse": 437733,
-            "mase": 6.501403555674375,
-            "wape": 48.82693678409011,
-            "smape": 39.24570017630992,
-            "bias": 437733,
+            "mae": 674695.5,
+            "rmse": 715098.0660905887,
+            "mase": null,
+            "wape": 97.33042797110795,
+            "smape": 67.82138836326882,
+            "bias": 674695.5,
             "intervalCoverage": null,
             "intervalWidth": null
           },
           "2022-01-01": {
-            "mae": 255804.5,
-            "rmse": 256114.35658802887,
-            "mase": 1.3369089458708716,
-            "wape": 20.080288340960124,
-            "smape": 22.478730409454556,
-            "bias": -255804.5,
+            "mae": 338907.5,
+            "rmse": 430819.18218261824,
+            "mase": null,
+            "wape": 26.319038867677342,
+            "smape": 34.633677391841985,
+            "bias": -338907.5,
             "intervalCoverage": null,
             "intervalWidth": null
           }
         },
         "errors": [],
         "validationPoints": [
+          {
+            "period": "2017-01-01",
+            "actual": 3114370,
+            "predicted": 2999199,
+            "baseline": 2999199,
+            "scale": null
+          },
           {
             "period": "2018-01-01",
             "actual": 1401561,
@@ -840,6 +931,13 @@
             "scale": 102205.5
           },
           {
+            "period": "2020-01-01",
+            "actual": 489903,
+            "predicted": 1401561,
+            "baseline": 1401561,
+            "scale": null
+          },
+          {
             "period": "2021-01-01",
             "actual": 896499,
             "predicted": 1334232,
@@ -847,11 +945,25 @@
             "scale": 67329
           },
           {
+            "period": "2022-01-01",
+            "actual": 1269017,
+            "predicted": 489903,
+            "baseline": 489903,
+            "scale": null
+          },
+          {
             "period": "2023-01-01",
             "actual": 1139709,
             "predicted": 896499,
             "baseline": 896499,
             "scale": 406596
+          },
+          {
+            "period": "2024-01-01",
+            "actual": 1333924,
+            "predicted": 1269017,
+            "baseline": 1269017,
+            "scale": null
           },
           {
             "period": "2025-01-01",
@@ -865,27 +977,41 @@
       {
         "modelId": "historical_mean",
         "horizon": 2,
-        "folds": 5,
+        "folds": 9,
         "metrics": {
-          "mae": 877092.5,
-          "rmse": 1076636.7584227514,
-          "mase": 12.300225164066148,
-          "wape": 70.9609247992228,
-          "smape": 51.084121109959156,
-          "bias": 616991.3,
+          "mae": 695145.8333333334,
+          "rmse": 897611.0120007596,
+          "mase": null,
+          "wape": 50.50576706524888,
+          "smape": 49.90696091109293,
+          "bias": 337491.3888888889,
           "intervalCoverage": null,
           "intervalWidth": null
         },
-        "baselineMAE": 856499.6,
+        "baselineMAE": 683705.3333333334,
         "beatsBaseline": false,
         "periods": [
+          "2017-01-01",
           "2018-01-01",
           "2019-01-01",
+          "2020-01-01",
           "2021-01-01",
+          "2022-01-01",
           "2023-01-01",
+          "2024-01-01",
           "2025-01-01"
         ],
         "disruptionMetrics": {
+          "2014-01-01": {
+            "mae": 115171,
+            "rmse": 115171,
+            "mase": null,
+            "wape": 3.6980512912723924,
+            "smape": 3.7677173513540128,
+            "bias": -115171,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
           "2018-01-01": {
             "mae": 1631906,
             "rmse": 1632886.4819453922,
@@ -897,28 +1023,35 @@
             "intervalWidth": null
           },
           "2020-01-01": {
-            "mae": 471397.5,
-            "rmse": 471397.5,
-            "mase": 7.001403555674375,
-            "wape": 52.58204415175031,
-            "smape": 41.63561533309883,
-            "bias": 471397.5,
+            "mae": 691527.75,
+            "rmse": 725718.9235407363,
+            "mase": null,
+            "wape": 99.7586197942588,
+            "smape": 69.01634594166329,
+            "bias": 691527.75,
             "intervalCoverage": null,
             "intervalWidth": null
           },
           "2022-01-01": {
-            "mae": 325126.5,
-            "rmse": 347045.6879785427,
-            "mase": 1.3369089458708716,
-            "wape": 25.52196645206465,
-            "smape": 32.1595451503632,
-            "bias": -325126.5,
+            "mae": 373568.5,
+            "rmse": 461549.8247031408,
+            "mase": null,
+            "wape": 29.010759193112932,
+            "smape": 39.4740847622963,
+            "bias": -373568.5,
             "intervalCoverage": null,
             "intervalWidth": null
           }
         },
         "errors": [],
         "validationPoints": [
+          {
+            "period": "2017-01-01",
+            "actual": 3114370,
+            "predicted": 2999199,
+            "baseline": 2999199,
+            "scale": null
+          },
           {
             "period": "2018-01-01",
             "actual": 1401561,
@@ -934,6 +1067,13 @@
             "scale": 102205.5
           },
           {
+            "period": "2020-01-01",
+            "actual": 489903,
+            "predicted": 1401561,
+            "baseline": 1401561,
+            "scale": null
+          },
+          {
             "period": "2021-01-01",
             "actual": 896499,
             "predicted": 1367896.5,
@@ -941,11 +1081,25 @@
             "scale": 67329
           },
           {
+            "period": "2022-01-01",
+            "actual": 1269017,
+            "predicted": 489903,
+            "baseline": 489903,
+            "scale": null
+          },
+          {
             "period": "2023-01-01",
             "actual": 1139709,
             "predicted": 693201,
             "baseline": 896499,
             "scale": 406596
+          },
+          {
+            "period": "2024-01-01",
+            "actual": 1333924,
+            "predicted": 1269017,
+            "baseline": 1269017,
+            "scale": null
           },
           {
             "period": "2025-01-01",
@@ -1011,7 +1165,9 @@
             "intervalWidth": null
           }
         },
-        "errors": [],
+        "errors": [
+          "drift: 1 comparable observations; 2 required. An observed difference requires two values."
+        ],
         "validationPoints": [
           {
             "period": "2018-01-01",
@@ -1082,6 +1238,7 @@
           }
         },
         "errors": [
+          "damped_trend: 1 comparable observations; 3 required. At least two observed changes are needed for a robust median slope.",
           "damped_trend: 2 comparable observations; 3 required. At least two observed changes are needed for a robust median slope."
         ],
         "validationPoints": [
@@ -1113,6 +1270,7 @@
         "periods": [],
         "disruptionMetrics": {},
         "errors": [
+          "ets: 1 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
           "ets: 2 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
           "ets: 3 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal."
         ]
@@ -1136,6 +1294,7 @@
         "periods": [],
         "disruptionMetrics": {},
         "errors": [
+          "sarima: 1 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
           "sarima: 2 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
           "sarima: 3 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization."
         ]
@@ -1159,6 +1318,7 @@
         "periods": [],
         "disruptionMetrics": {},
         "errors": [
+          "ridge_lags: 1 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction.",
           "ridge_lags: 2 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction.",
           "ridge_lags: 3 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction."
         ]
@@ -1179,20 +1339,20 @@
       "models": [
         {
           "modelId": "last_value",
-          "minimumTrainingPeriods": 2,
-          "reason": "Two observations support a chronological error and training-scale comparison.",
+          "minimumTrainingPeriods": 1,
+          "reason": "One observed level identifies a level forecast; empirical interval calibration is a separate eligibility requirement.",
           "fitEligible": true
         },
         {
           "modelId": "historical_mean",
-          "minimumTrainingPeriods": 2,
-          "reason": "Two observations support a chronological error and training-scale comparison.",
+          "minimumTrainingPeriods": 1,
+          "reason": "One observed level identifies a level forecast; empirical interval calibration is a separate eligibility requirement.",
           "fitEligible": true
         },
         {
           "modelId": "drift",
           "minimumTrainingPeriods": 2,
-          "reason": "Two observations support a chronological error and training-scale comparison.",
+          "reason": "An observed difference requires two values.",
           "fitEligible": true
         },
         {

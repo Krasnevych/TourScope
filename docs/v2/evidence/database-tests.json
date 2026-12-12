@@ -1,5 +1,9 @@
 {
   "passed": [
+    "3266 factor records imported idempotently into existing regional_factors table",
+    "negative temperature remains valid estimated weather",
+    "negative precipitation and NaN rejected with atomic factor-version rollback",
+    "multifactor runs persisted with version provenance and ownership isolation",
     "idempotent reimport",
     "explicit reviewed dataset selection despite newer stored revisions",
     "immutable source revisions",

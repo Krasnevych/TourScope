@@ -43,12 +43,12 @@ class EngineTests(unittest.TestCase):
     o=rows(8);seen=[]
     def spy(model,v,h,s):seen.append((len(v),v[-1]));return [v[-1]]*h
     with patch('engine.predict',side_effect=spy):e=evaluate(o,[1],['last_value'])[0]
-    self.assertEqual(seen,[(i,float(i)) for i in range(2,8)]);self.assertEqual(e['folds'],6)
+    self.assertEqual(seen,[(i,float(i)) for i in range(1,8)]);self.assertEqual(e['folds'],7)
  def test_future_changes_do_not_change_past_fold_predictions(self):
     o=rows(10);a=evaluate(o,[1],['last_value'])[0];o[-1]['value']=99999;b=evaluate(o,[1],['last_value'])[0]
     self.assertEqual(a['periods'][:-1],b['periods'][:-1]);self.assertEqual(evaluate(o[:-1],[1],['last_value'])[0],evaluate(rows(9),[1],['last_value'])[0])
  def test_common_baseline_windows(self):
-    e=evaluate(rows(9),[1],['last_value','drift']);self.assertEqual(e[0]['periods'],e[1]['periods']);self.assertLess(e[1]['metrics']['mae'],e[0]['metrics']['mae'])
+    data=rows(9);q=request(data);q['asOf']=next_period(data[-1]['periodStart'],'annual')[0];result=forecast(q);common=result['selectionValidation']['periods'];self.assertTrue(all(set(common).issubset(e['periods']) for e in result['evaluations'] if e['horizon']==1 and e['folds']>=4));self.assertLess(result['selectionValidation']['candidateMAE']['drift'],result['selectionValidation']['candidateMAE']['last_value'])
  def test_reproducible_valid_forecast_on_sufficient_test_fixture(self):
     a=forecast(request());b=forecast(request());self.assertEqual(a['status'],'OK');self.assertEqual(a['points'],b['points']);self.assertEqual(a['modelId'],'drift');self.assertEqual(a['points'][0]['value'],15);self.assertLessEqual(a['points'][0]['lowerBound'],15);self.assertGreaterEqual(a['points'][0]['upperBound'],15)
  def test_realistic_short_recent_regime_is_insufficient(self):
@@ -67,7 +67,7 @@ class V2EligibilityTests(unittest.TestCase):
     self.assertEqual(minimum_calibration_size(.8),4);self.assertEqual(minimum_calibration_size(.95),19)
     self.assertIsNone(quantile_radius([1]*18,.95));self.assertEqual(quantile_radius([1]*19,.95),1)
  def test_model_specific_identifiability(self):
-    self.assertEqual(fit_requirement('last_value',12)[0],2)
+    self.assertEqual(fit_requirement('last_value',12)[0],1)
     self.assertEqual(fit_requirement('seasonal_naive',12)[0],12)
     self.assertEqual(fit_requirement('holt_winters',12)[0],24)
     self.assertGreater(fit_requirement('sarima',12)[0],fit_requirement('last_value',12)[0])
@@ -94,7 +94,7 @@ class V2EligibilityTests(unittest.TestCase):
     sizes=[]
     def inspect(errors):sizes.append(len(errors));return None
     with patch('engine.quantile_radius',side_effect=inspect):evaluate(o,[1],['last_value'])
-    self.assertEqual(sizes[-2:],[0,1])
+    self.assertEqual(sizes[-3:],[0,1,2])
     self.assertEqual(len(comparable_tail(o)),4)
 
 class SourceTests(unittest.TestCase):
@@ -150,4 +150,13 @@ class EvaluationDefinitionTests(unittest.TestCase):
     data=json.loads((pathlib.Path(__file__).resolve().parents[2]/'data/tax-dashboard-observations.json').read_text())['observations']
     q=dict(metric='taxable_accommodation_nights',granularity='quarterly',horizon=1,mode='forecast',asOf='2026-12-12',observations=[r for r in data if r['regionId']=='donetsk'])
     result=forecast(q);self.assertEqual(len(q['observations']),10);self.assertEqual(result['status'],'INSUFFICIENT_DATA');self.assertTrue(any('nowcast' in r for r in result['reasons']));self.assertTrue(any(e['folds']>0 for e in result['evaluations']))
+class BaselineIdentifiabilityTests(unittest.TestCase):
+ def test_level_models_need_one_point_but_drift_needs_a_difference(self):
+    self.assertEqual(predict('last_value',[12],2,4),[12,12]);self.assertEqual(predict('historical_mean',[12],2,4),[12,12])
+    with self.assertRaises(ValueError):predict('drift',[12],1,4)
+ def test_first_chronological_baseline_error_is_kept_even_without_mase_scale(self):
+    result=evaluate(rows(2),[1],['last_value'])[0];self.assertEqual(result['folds'],1);self.assertIsNone(result['metrics']['mase']);self.assertEqual(result['validationPoints'][0]['predicted'],1)
+ def test_five_observations_allow_four_prior_level_errors_for_eighty_interval(self):
+    data=rows(5);q=request(data);q['asOf']=next_period(data[-1]['periodStart'],'annual')[0]
+    result=forecast(q);self.assertEqual(result['status'],'OK');self.assertEqual(result['modelId'],'last_value');self.assertEqual(len(result['selectionValidation']['periods']),4)
 if __name__=='__main__':unittest.main()
