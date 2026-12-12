@@ -7,3 +7,6 @@ frontend/src/assets/ukraine-adm1.json -text
 # Preserve captured command output and the owner's original prompt verbatim.
 docs/v2/**/*.log -text whitespace=-blank-at-eol,-blank-at-eof
 task/00-*.md -text whitespace=-blank-at-eol
+
+# Preserve captured chart QA command output verbatim.
+docs/chart-ui/*.log -text whitespace=-blank-at-eol,-blank-at-eof
