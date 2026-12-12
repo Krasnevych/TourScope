@@ -1,0 +1,16 @@
+
+> flowtrip@1.0.0 typecheck
+> npm run typecheck -w shared && npm run typecheck -w backend && npm run typecheck -w frontend
+
+
+> @flowtrip/shared@1.0.0 typecheck
+> tsc --noEmit
+
+
+> @flowtrip/backend@1.0.0 typecheck
+> tsc --noEmit
+
+
+> @flowtrip/frontend@1.0.0 typecheck
+> tsc --noEmit
+

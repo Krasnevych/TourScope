@@ -21,8 +21,8 @@
     ],
     "seasonalityLimitation": "Для сезонного аналізу потрібні щонайменше два повні порівнянні спостережені цикли. Річні значення не розподіляються на місяці."
   },
-  "runId": "463b7540-2fce-4e2f-acbe-5507eee6c7a1",
-  "datasetVersion": "84efeff8c8aa798560b9f0e51ea6ba18ca785b9a0bc634c401d2df7c24cab002",
+  "runId": "1753a90f-9c5d-4e10-b187-0da74af6fea1",
+  "datasetVersion": "a0ca4a11d6f7babe11f7a9be958abd66dd0e1a36b749bd565f737299ae79ed8d",
   "region": {
     "id": "odesa",
     "code": "UA51000000000030770",
@@ -294,8 +294,8 @@
       "У порівнянному актуальному ряді (4 періодів) недостатньо перевірок для горизонту 1: 80% інтервал потребує щонайменше 4 попередніх похибок. Це вимога скінченної квантильної калібрації, а не універсальний поріг історії."
     ],
     "modelId": null,
-    "modelVersion": "3.1.2",
-    "generatedAt": "2026-12-12T10:46:43.947491+00:00",
+    "modelVersion": "3.2.0",
+    "generatedAt": "2026-12-12T12:36:09.710603+00:00",
     "origin": "2025-12-31",
     "horizon": 1,
     "trainingPeriod": null,
@@ -1387,7 +1387,9 @@
     "latestValue": 90365,
     "yoyChangePct": 9.263155349197136,
     "forecastTotal": null,
-    "forecastAverage": null
+    "forecastAverage": null,
+    "forecastLevel": null,
+    "forecastLevelPeriod": null
   },
   "activityIndex": {
     "baseline": "2019",

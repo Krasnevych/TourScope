@@ -3,16 +3,18 @@
   "frontendHTTPStatus": 200,
   "backend": "http://127.0.0.1:13002",
   "python": "http://127.0.0.1:18002",
+  "observations": 1904,
+  "archiveObservations": 68,
   "health": {
     "status": "ok",
-    "datasetVersion": "84efeff8c8aa798560b9f0e51ea6ba18ca785b9a0bc634c401d2df7c24cab002",
+    "datasetVersion": "a0ca4a11d6f7babe11f7a9be958abd66dd0e1a36b749bd565f737299ae79ed8d",
     "factors": {
       "version": "b229052b56c43c12219666dfb9aee6ddbec367c73faf5f69e5bf54c9a5746234",
       "records": 3266
     },
     "forecasting": {
       "status": "ok",
-      "engineVersion": "3.1.2",
+      "engineVersion": "3.2.0",
       "syntheticData": false,
       "multifactorVersion": "multifactor-1.0.0"
     }

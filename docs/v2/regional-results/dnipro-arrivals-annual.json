@@ -2,10 +2,10 @@
   "intelligence": {
     "historicalTotal": null,
     "historicalPeriod": [
-      "2015-01-01",
+      "2000-01-01",
       "2025-12-31"
     ],
-    "observedCount": 11,
+    "observedCount": 22,
     "missingCount": 0,
     "historicalTotalIsPartial": true,
     "forecastChangePct": null,
@@ -21,8 +21,8 @@
     ],
     "seasonalityLimitation": "Для сезонного аналізу потрібні щонайменше два повні порівнянні спостережені цикли. Річні значення не розподіляються на місяці."
   },
-  "runId": "eb8c3004-8424-4da1-8a7f-b6fe081b6ce1",
-  "datasetVersion": "84efeff8c8aa798560b9f0e51ea6ba18ca785b9a0bc634c401d2df7c24cab002",
+  "runId": "84baa23c-a65a-4702-a5d5-a4875be75ca3",
+  "datasetVersion": "a0ca4a11d6f7babe11f7a9be958abd66dd0e1a36b749bd565f737299ae79ed8d",
   "region": {
     "id": "dnipro",
     "code": "UA12000000000090473",
@@ -33,6 +33,270 @@
   "granularity": "annual",
   "mode": "forecast",
   "observations": [
+    {
+      "id": "8cfe5f286e972a78c343f4a498cd410047c0d0da632a14d8e7b1d1e85d8f3a77",
+      "unit": "count",
+      "notes": "Official hotel archive table; Обслуговано приїжджих, тис. осіб; published in thousands with one decimal, scaled by official factor 1000; rounded to hundreds, not precise individual counts",
+      "value": 194900,
+      "metric": "arrivals",
+      "rawRow": 5,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/dnipro-hotels.json",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;population_not_specified_in_table",
+      "regionId": "dnipro",
+      "sourceId": "dnipro-hotels-2000-2010",
+      "periodEnd": "2000-12-31",
+      "sourceUrl": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+      "ingestedAt": "2026-12-12T12:13:16.506019+00:00",
+      "granularity": "annual",
+      "periodStart": "2000-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE",
+        "ROUNDED_SOURCE_HUNDREDS"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "6b3a7e069ad00a3c8158f54e25e09573270a747871c490359485c9075eceee45",
+      "unit": "count",
+      "notes": "Official hotel archive table; Обслуговано приїжджих, тис. осіб; published in thousands with one decimal, scaled by official factor 1000; rounded to hundreds, not precise individual counts",
+      "value": 235600,
+      "metric": "arrivals",
+      "rawRow": 5,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/dnipro-hotels.json",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;population_not_specified_in_table",
+      "regionId": "dnipro",
+      "sourceId": "dnipro-hotels-2000-2010",
+      "periodEnd": "2001-12-31",
+      "sourceUrl": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+      "ingestedAt": "2026-12-12T12:13:16.506019+00:00",
+      "granularity": "annual",
+      "periodStart": "2001-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE",
+        "ROUNDED_SOURCE_HUNDREDS"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "5c3a98883a968e238f8196f1a470dfe1dc52f8cf2b2cfbc135d1735a7f939573",
+      "unit": "count",
+      "notes": "Official hotel archive table; Обслуговано приїжджих, тис. осіб; published in thousands with one decimal, scaled by official factor 1000; rounded to hundreds, not precise individual counts",
+      "value": 239800,
+      "metric": "arrivals",
+      "rawRow": 5,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/dnipro-hotels.json",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;population_not_specified_in_table",
+      "regionId": "dnipro",
+      "sourceId": "dnipro-hotels-2000-2010",
+      "periodEnd": "2002-12-31",
+      "sourceUrl": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+      "ingestedAt": "2026-12-12T12:13:16.506019+00:00",
+      "granularity": "annual",
+      "periodStart": "2002-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE",
+        "ROUNDED_SOURCE_HUNDREDS"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "b8b9714db16e98c77c62d03499ed659a22506dc77317d0ea4c06044a09916e0e",
+      "unit": "count",
+      "notes": "Official hotel archive table; Обслуговано приїжджих, тис. осіб; published in thousands with one decimal, scaled by official factor 1000; rounded to hundreds, not precise individual counts",
+      "value": 258000,
+      "metric": "arrivals",
+      "rawRow": 5,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/dnipro-hotels.json",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;population_not_specified_in_table",
+      "regionId": "dnipro",
+      "sourceId": "dnipro-hotels-2000-2010",
+      "periodEnd": "2003-12-31",
+      "sourceUrl": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+      "ingestedAt": "2026-12-12T12:13:16.506019+00:00",
+      "granularity": "annual",
+      "periodStart": "2003-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE",
+        "ROUNDED_SOURCE_HUNDREDS"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "81cfcfeeb38dabc70199127cc24c87f884c6f1e5d70f48e2421462054263c1a6",
+      "unit": "count",
+      "notes": "Official hotel archive table; Обслуговано приїжджих, тис. осіб; published in thousands with one decimal, scaled by official factor 1000; rounded to hundreds, not precise individual counts",
+      "value": 292400,
+      "metric": "arrivals",
+      "rawRow": 5,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/dnipro-hotels.json",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;population_not_specified_in_table",
+      "regionId": "dnipro",
+      "sourceId": "dnipro-hotels-2000-2010",
+      "periodEnd": "2004-12-31",
+      "sourceUrl": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+      "ingestedAt": "2026-12-12T12:13:16.506019+00:00",
+      "granularity": "annual",
+      "periodStart": "2004-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE",
+        "ROUNDED_SOURCE_HUNDREDS"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "bf880d9b27f429a5f0912ab45a58b9ee90a7a5308b9c1f08d055ebc505ad4323",
+      "unit": "count",
+      "notes": "Official hotel archive table; Обслуговано приїжджих, тис. осіб; published in thousands with one decimal, scaled by official factor 1000; rounded to hundreds, not precise individual counts",
+      "value": 270300,
+      "metric": "arrivals",
+      "rawRow": 5,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/dnipro-hotels.json",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;population_not_specified_in_table",
+      "regionId": "dnipro",
+      "sourceId": "dnipro-hotels-2000-2010",
+      "periodEnd": "2005-12-31",
+      "sourceUrl": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+      "ingestedAt": "2026-12-12T12:13:16.506019+00:00",
+      "granularity": "annual",
+      "periodStart": "2005-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE",
+        "ROUNDED_SOURCE_HUNDREDS"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "30d6233f9a875149b05393ccf6a19d19e0d72aeec4220b151290fae3b435b6e1",
+      "unit": "count",
+      "notes": "Official hotel archive table; Обслуговано приїжджих, тис. осіб; published in thousands with one decimal, scaled by official factor 1000; rounded to hundreds, not precise individual counts",
+      "value": 231100,
+      "metric": "arrivals",
+      "rawRow": 5,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/dnipro-hotels.json",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;population_not_specified_in_table",
+      "regionId": "dnipro",
+      "sourceId": "dnipro-hotels-2000-2010",
+      "periodEnd": "2006-12-31",
+      "sourceUrl": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+      "ingestedAt": "2026-12-12T12:13:16.506019+00:00",
+      "granularity": "annual",
+      "periodStart": "2006-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE",
+        "ROUNDED_SOURCE_HUNDREDS"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "ed762aa9185420703fc37439f179edb5caac5dc25819839cb347c3b794c7708a",
+      "unit": "count",
+      "notes": "Official hotel archive table; Обслуговано приїжджих, тис. осіб; published in thousands with one decimal, scaled by official factor 1000; rounded to hundreds, not precise individual counts",
+      "value": 242100,
+      "metric": "arrivals",
+      "rawRow": 5,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/dnipro-hotels.json",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;population_not_specified_in_table",
+      "regionId": "dnipro",
+      "sourceId": "dnipro-hotels-2000-2010",
+      "periodEnd": "2007-12-31",
+      "sourceUrl": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+      "ingestedAt": "2026-12-12T12:13:16.506019+00:00",
+      "granularity": "annual",
+      "periodStart": "2007-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE",
+        "ROUNDED_SOURCE_HUNDREDS"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "090f95c437235bfe233889802c992ba074f56bae9b6af259bf4bb9ec5d0c6eb6",
+      "unit": "count",
+      "notes": "Official hotel archive table; Обслуговано приїжджих, тис. осіб; published in thousands with one decimal, scaled by official factor 1000; rounded to hundreds, not precise individual counts",
+      "value": 243100,
+      "metric": "arrivals",
+      "rawRow": 5,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/dnipro-hotels.json",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;population_not_specified_in_table",
+      "regionId": "dnipro",
+      "sourceId": "dnipro-hotels-2000-2010",
+      "periodEnd": "2008-12-31",
+      "sourceUrl": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+      "ingestedAt": "2026-12-12T12:13:16.506019+00:00",
+      "granularity": "annual",
+      "periodStart": "2008-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE",
+        "ROUNDED_SOURCE_HUNDREDS"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "588c57c0e607156eb2dbb22a4ef24bfb0f88cfaf859d0637b9ee65430ecd2242",
+      "unit": "count",
+      "notes": "Official hotel archive table; Обслуговано приїжджих, тис. осіб; published in thousands with one decimal, scaled by official factor 1000; rounded to hundreds, not precise individual counts",
+      "value": 171900,
+      "metric": "arrivals",
+      "rawRow": 5,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/dnipro-hotels.json",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;population_not_specified_in_table",
+      "regionId": "dnipro",
+      "sourceId": "dnipro-hotels-2000-2010",
+      "periodEnd": "2009-12-31",
+      "sourceUrl": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+      "ingestedAt": "2026-12-12T12:13:16.506019+00:00",
+      "granularity": "annual",
+      "periodStart": "2009-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE",
+        "ROUNDED_SOURCE_HUNDREDS"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "379ede2ecba8e7fc649519809d9e3b1eeaa170df9ddc5271b14a8e6e4b12c468",
+      "unit": "count",
+      "notes": "Official hotel archive table; Обслуговано приїжджих, тис. осіб; published in thousands with one decimal, scaled by official factor 1000; rounded to hundreds, not precise individual counts",
+      "value": 161900,
+      "metric": "arrivals",
+      "rawRow": 5,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/dnipro-hotels.json",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;population_not_specified_in_table",
+      "regionId": "dnipro",
+      "sourceId": "dnipro-hotels-2000-2010",
+      "periodEnd": "2010-12-31",
+      "sourceUrl": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+      "ingestedAt": "2026-12-12T12:13:16.506019+00:00",
+      "granularity": "annual",
+      "periodStart": "2010-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE",
+        "ROUNDED_SOURCE_HUNDREDS"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
     {
       "id": "9cff95df20d41d7b06da3ce8b4e80ff09186a038513947d8732ccdd803def737",
       "unit": "count",
@@ -284,6 +548,33 @@
       "methodology": "Legal-entity totals (_T/_T); SDMX unit 1750, count, source scale applied; no imputation; missing and confidential values retained.",
       "retrievedAt": "2026-12-11T19:29:29.982774+00:00",
       "publicationDate": "2026-11-25"
+    },
+    {
+      "id": "dnipro-hotels-2000-2010",
+      "url": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+      "name": "Дніпропетровськстат — готелі, 2000–2010",
+      "license": "Public official publication; attribution required. Dataset-specific reuse terms not independently confirmed.",
+      "rawFiles": [
+        {
+          "url": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+          "path": "data/raw/history-expansion/2026-12-12/dnipro-hotels.html",
+          "sha256": "db1d35d5bf2fd10f69c765214e69de27c9aadd4f5154e2e9323184ebbee72469"
+        },
+        {
+          "url": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+          "path": "data/raw/history-expansion/2026-12-12/dnipro-hotels.json",
+          "sha256": "bbb5670af8dd33e32c37199931f94dde3d97b77c82e72f6ec129031f1dee76e5"
+        }
+      ],
+      "datasetId": "dnipro-hotels-2000-2010",
+      "limitations": [
+        "Архів готелів та інших місць тимчасового проживання; охоплення вужче за сучасні колективні засоби розміщення.",
+        "Архівні значення не додаються до сучасного ряду з іншим охопленням при обчисленні порівнянного підсумку.",
+        "Пропущені роки не інтерполюються; довоєнні ряди не визначають поточний прогноз."
+      ],
+      "methodology": "Direct official hotel archive table; detailed institutional population not specified in this table. Published thousand-person guest counts scaled to counts with explicit rounding flag.",
+      "retrievedAt": "2026-12-12T12:13:16.506019+00:00",
+      "publicationDate": null
     }
   ],
   "latestObservedPeriod": "2025-12-31",
@@ -294,8 +585,8 @@
       "У порівнянному актуальному ряді (4 періодів) недостатньо перевірок для горизонту 1: 80% інтервал потребує щонайменше 4 попередніх похибок. Це вимога скінченної квантильної калібрації, а не універсальний поріг історії."
     ],
     "modelId": null,
-    "modelVersion": "3.1.2",
-    "generatedAt": "2026-12-12T10:46:45.510595+00:00",
+    "modelVersion": "3.2.0",
+    "generatedAt": "2026-12-12T12:36:11.273953+00:00",
     "origin": "2025-12-31",
     "horizon": 1,
     "trainingPeriod": null,
@@ -304,20 +595,30 @@
       {
         "modelId": "last_value",
         "horizon": 1,
-        "folds": 10,
+        "folds": 20,
         "metrics": {
-          "mae": 46109.9,
-          "rmse": 78345.1190649424,
+          "mae": 35654.95,
+          "rmse": 59951.97945564433,
           "mase": null,
-          "wape": 19.25064680393063,
-          "smape": 22.068371360992657,
-          "bias": 21583.9,
-          "intervalCoverage": null,
-          "intervalWidth": null
+          "wape": 15.039716845455567,
+          "smape": 16.501426642838016,
+          "bias": 12441.95,
+          "intervalCoverage": 0.8333333333333334,
+          "intervalWidth": 81400
         },
-        "baselineMAE": 46109.9,
+        "baselineMAE": 35654.95,
         "beatsBaseline": false,
         "periods": [
+          "2001-01-01",
+          "2002-01-01",
+          "2003-01-01",
+          "2004-01-01",
+          "2005-01-01",
+          "2006-01-01",
+          "2007-01-01",
+          "2008-01-01",
+          "2009-01-01",
+          "2010-01-01",
           "2016-01-01",
           "2017-01-01",
           "2018-01-01",
@@ -330,6 +631,16 @@
           "2025-01-01"
         ],
         "disruptionMetrics": {
+          "0001-01-01": {
+            "mae": 25200,
+            "rmse": 32411.757126080036,
+            "mase": null,
+            "wape": 10.740772312675816,
+            "smape": 10.934481924683372,
+            "bias": 3300,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
           "2014-01-01": {
             "mae": 18870.5,
             "rmse": 20264.288304798665,
@@ -373,6 +684,76 @@
         },
         "errors": [],
         "validationPoints": [
+          {
+            "period": "2001-01-01",
+            "actual": 235600,
+            "predicted": 194900,
+            "baseline": 194900,
+            "scale": null
+          },
+          {
+            "period": "2002-01-01",
+            "actual": 239800,
+            "predicted": 235600,
+            "baseline": 235600,
+            "scale": 40700
+          },
+          {
+            "period": "2003-01-01",
+            "actual": 258000,
+            "predicted": 239800,
+            "baseline": 239800,
+            "scale": 22450
+          },
+          {
+            "period": "2004-01-01",
+            "actual": 292400,
+            "predicted": 258000,
+            "baseline": 258000,
+            "scale": 21033.333333333332
+          },
+          {
+            "period": "2005-01-01",
+            "actual": 270300,
+            "predicted": 292400,
+            "baseline": 292400,
+            "scale": 24375
+          },
+          {
+            "period": "2006-01-01",
+            "actual": 231100,
+            "predicted": 270300,
+            "baseline": 270300,
+            "scale": 23920
+          },
+          {
+            "period": "2007-01-01",
+            "actual": 242100,
+            "predicted": 231100,
+            "baseline": 231100,
+            "scale": 26466.666666666668
+          },
+          {
+            "period": "2008-01-01",
+            "actual": 243100,
+            "predicted": 242100,
+            "baseline": 242100,
+            "scale": 24257.14285714286
+          },
+          {
+            "period": "2009-01-01",
+            "actual": 171900,
+            "predicted": 243100,
+            "baseline": 243100,
+            "scale": 21350
+          },
+          {
+            "period": "2010-01-01",
+            "actual": 161900,
+            "predicted": 171900,
+            "baseline": 171900,
+            "scale": 26888.88888888889
+          },
           {
             "period": "2016-01-01",
             "actual": 386642,
@@ -448,20 +829,30 @@
       {
         "modelId": "historical_mean",
         "horizon": 1,
-        "folds": 10,
+        "folds": 20,
         "metrics": {
-          "mae": 46521.3,
-          "rmse": 78261.36663901006,
+          "mae": 41231.47539682539,
+          "rmse": 63446.80978584237,
           "mase": null,
-          "wape": 19.42240419432048,
-          "smape": 23.433375658677363,
-          "bias": 17448.100000000002,
-          "intervalCoverage": null,
-          "intervalWidth": null
+          "wape": 17.391967036515872,
+          "smape": 19.7307571607788,
+          "bias": 8064.708730158732,
+          "intervalCoverage": 0.6666666666666666,
+          "intervalWidth": 120650
         },
-        "baselineMAE": 46109.9,
+        "baselineMAE": 35654.95,
         "beatsBaseline": false,
         "periods": [
+          "2001-01-01",
+          "2002-01-01",
+          "2003-01-01",
+          "2004-01-01",
+          "2005-01-01",
+          "2006-01-01",
+          "2007-01-01",
+          "2008-01-01",
+          "2009-01-01",
+          "2010-01-01",
           "2016-01-01",
           "2017-01-01",
           "2018-01-01",
@@ -474,6 +865,16 @@
           "2025-01-01"
         ],
         "disruptionMetrics": {
+          "0001-01-01": {
+            "mae": 35941.65079365079,
+            "rmse": 43887.969146409254,
+            "mase": null,
+            "wape": 15.319090782393143,
+            "smape": 16.028138662880238,
+            "bias": -1318.6825396825384,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
           "2014-01-01": {
             "mae": 15999.25,
             "rmse": 16623.912103503193,
@@ -517,6 +918,76 @@
         },
         "errors": [],
         "validationPoints": [
+          {
+            "period": "2001-01-01",
+            "actual": 235600,
+            "predicted": 194900,
+            "baseline": 194900,
+            "scale": null
+          },
+          {
+            "period": "2002-01-01",
+            "actual": 239800,
+            "predicted": 215250,
+            "baseline": 235600,
+            "scale": 40700
+          },
+          {
+            "period": "2003-01-01",
+            "actual": 258000,
+            "predicted": 223433.33333333334,
+            "baseline": 239800,
+            "scale": 22450
+          },
+          {
+            "period": "2004-01-01",
+            "actual": 292400,
+            "predicted": 232075,
+            "baseline": 258000,
+            "scale": 21033.333333333332
+          },
+          {
+            "period": "2005-01-01",
+            "actual": 270300,
+            "predicted": 244140,
+            "baseline": 292400,
+            "scale": 24375
+          },
+          {
+            "period": "2006-01-01",
+            "actual": 231100,
+            "predicted": 248500,
+            "baseline": 270300,
+            "scale": 23920
+          },
+          {
+            "period": "2007-01-01",
+            "actual": 242100,
+            "predicted": 246014.2857142857,
+            "baseline": 231100,
+            "scale": 26466.666666666668
+          },
+          {
+            "period": "2008-01-01",
+            "actual": 243100,
+            "predicted": 245525,
+            "baseline": 242100,
+            "scale": 24257.14285714286
+          },
+          {
+            "period": "2009-01-01",
+            "actual": 171900,
+            "predicted": 245255.55555555556,
+            "baseline": 243100,
+            "scale": 21350
+          },
+          {
+            "period": "2010-01-01",
+            "actual": 161900,
+            "predicted": 237920,
+            "baseline": 171900,
+            "scale": 26888.88888888889
+          },
           {
             "period": "2016-01-01",
             "actual": 386642,
@@ -592,20 +1063,29 @@
       {
         "modelId": "drift",
         "horizon": 1,
-        "folds": 6,
+        "folds": 15,
         "metrics": {
-          "mae": 72989.91666666667,
-          "rmse": 103177.78751686333,
-          "mase": 7.144759872734395,
-          "wape": 33.46488070949235,
-          "smape": 32.59832763862193,
-          "bias": 62687.75,
-          "intervalCoverage": null,
-          "intervalWidth": null
+          "mae": 45879.34232804233,
+          "rmse": 71454.38073253696,
+          "mase": 3.5389622282506625,
+          "wape": 20.126908820480576,
+          "smape": 19.89901402915204,
+          "bias": 39314.03121693122,
+          "intervalCoverage": 0.6,
+          "intervalWidth": 114616.00000000001
         },
-        "baselineMAE": 62582.5,
+        "baselineMAE": 39119.666666666664,
         "beatsBaseline": false,
         "periods": [
+          "2002-01-01",
+          "2003-01-01",
+          "2004-01-01",
+          "2005-01-01",
+          "2006-01-01",
+          "2007-01-01",
+          "2008-01-01",
+          "2009-01-01",
+          "2010-01-01",
           "2017-01-01",
           "2018-01-01",
           "2020-01-01",
@@ -614,6 +1094,16 @@
           "2025-01-01"
         ],
         "disruptionMetrics": {
+          "0001-01-01": {
+            "mae": 27805.62610229277,
+            "rmse": 37582.491294048734,
+            "mase": 1.1350971319281744,
+            "wape": 11.85684804892613,
+            "smape": 11.432804956172108,
+            "bias": 23731.55202821869,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
           "2014-01-01": {
             "mae": 37741,
             "rmse": 37741,
@@ -659,6 +1149,69 @@
           "drift: 1 comparable observations; 2 required. An observed difference requires two values."
         ],
         "validationPoints": [
+          {
+            "period": "2002-01-01",
+            "actual": 239800,
+            "predicted": 276300,
+            "baseline": 235600,
+            "scale": 40700
+          },
+          {
+            "period": "2003-01-01",
+            "actual": 258000,
+            "predicted": 262250,
+            "baseline": 239800,
+            "scale": 22450
+          },
+          {
+            "period": "2004-01-01",
+            "actual": 292400,
+            "predicted": 279033.3333333333,
+            "baseline": 258000,
+            "scale": 21033.333333333332
+          },
+          {
+            "period": "2005-01-01",
+            "actual": 270300,
+            "predicted": 316775,
+            "baseline": 292400,
+            "scale": 24375
+          },
+          {
+            "period": "2006-01-01",
+            "actual": 231100,
+            "predicted": 285380,
+            "baseline": 270300,
+            "scale": 23920
+          },
+          {
+            "period": "2007-01-01",
+            "actual": 242100,
+            "predicted": 237133.33333333334,
+            "baseline": 231100,
+            "scale": 26466.666666666668
+          },
+          {
+            "period": "2008-01-01",
+            "actual": 243100,
+            "predicted": 248842.85714285713,
+            "baseline": 242100,
+            "scale": 24257.14285714286
+          },
+          {
+            "period": "2009-01-01",
+            "actual": 171900,
+            "predicted": 249125,
+            "baseline": 243100,
+            "scale": 21350
+          },
+          {
+            "period": "2010-01-01",
+            "actual": 161900,
+            "predicted": 169344.44444444444,
+            "baseline": 171900,
+            "scale": 26888.88888888889
+          },
           {
             "period": "2017-01-01",
             "actual": 360386,
@@ -706,24 +1259,42 @@
       {
         "modelId": "damped_trend",
         "horizon": 1,
-        "folds": 2,
+        "folds": 10,
         "metrics": {
-          "mae": 19172.500000000015,
-          "rmse": 21743.70607463228,
-          "mase": 0.9742920134775526,
-          "wape": 7.058769386534131,
-          "smape": 6.70753826144701,
-          "bias": -10256.900000000009,
-          "intervalCoverage": null,
-          "intervalWidth": null
+          "mae": 25580.500000000004,
+          "rmse": 35080.11902448451,
+          "mase": 1.1435041393270937,
+          "wape": 10.596617682086972,
+          "smape": 10.478574862438144,
+          "bias": 15270.619999999999,
+          "intervalCoverage": 0.75,
+          "intervalWidth": 119280
         },
-        "baselineMAE": 16469.5,
+        "baselineMAE": 24003.9,
         "beatsBaseline": false,
         "periods": [
+          "2003-01-01",
+          "2004-01-01",
+          "2005-01-01",
+          "2006-01-01",
+          "2007-01-01",
+          "2008-01-01",
+          "2009-01-01",
+          "2010-01-01",
           "2018-01-01",
           "2025-01-01"
         ],
         "disruptionMetrics": {
+          "0001-01-01": {
+            "mae": 27182.5,
+            "rmse": 37683.832740314516,
+            "mase": 1.185807170789479,
+            "wape": 11.623904212101776,
+            "smape": 11.421334012685929,
+            "bias": 21652.5,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
           "2018-01-01": {
             "mae": 29429.400000000023,
             "rmse": 29429.400000000023,
@@ -751,6 +1322,62 @@
         ],
         "validationPoints": [
           {
+            "period": "2003-01-01",
+            "actual": 258000,
+            "predicted": 257760,
+            "baseline": 239800,
+            "scale": 22450
+          },
+          {
+            "period": "2004-01-01",
+            "actual": 292400,
+            "predicted": 272560,
+            "baseline": 258000,
+            "scale": 21033.333333333332
+          },
+          {
+            "period": "2005-01-01",
+            "actual": 270300,
+            "predicted": 313440,
+            "baseline": 292400,
+            "scale": 24375
+          },
+          {
+            "period": "2006-01-01",
+            "actual": 231100,
+            "predicted": 284860,
+            "baseline": 270300,
+            "scale": 23920
+          },
+          {
+            "period": "2007-01-01",
+            "actual": 242100,
+            "predicted": 240060,
+            "baseline": 231100,
+            "scale": 26466.666666666668
+          },
+          {
+            "period": "2008-01-01",
+            "actual": 243100,
+            "predicted": 250900,
+            "baseline": 242100,
+            "scale": 24257.14285714286
+          },
+          {
+            "period": "2009-01-01",
+            "actual": 171900,
+            "predicted": 249180,
+            "baseline": 243100,
+            "scale": 21350
+          },
+          {
+            "period": "2010-01-01",
+            "actual": 161900,
+            "predicted": 175260,
+            "baseline": 171900,
+            "scale": 26888.88888888889
+          },
+          {
             "period": "2018-01-01",
             "actual": 383907,
             "predicted": 354477.6,
@@ -769,25 +1396,67 @@
       {
         "modelId": "ets",
         "horizon": 1,
-        "folds": 0,
+        "folds": 3,
         "metrics": {
-          "mae": null,
-          "rmse": null,
-          "mase": null,
-          "wape": null,
-          "smape": null,
-          "bias": null,
+          "mae": 48112.50552146859,
+          "rmse": 58059.424707251426,
+          "mase": 2.0296403373246035,
+          "wape": 25.019503651309723,
+          "smape": 23.699742305226398,
+          "bias": 48112.50552146859,
           "intervalCoverage": null,
           "intervalWidth": null
         },
-        "baselineMAE": null,
+        "baselineMAE": 27400,
         "beatsBaseline": false,
-        "periods": [],
-        "disruptionMetrics": {},
+        "periods": [
+          "2008-01-01",
+          "2009-01-01",
+          "2010-01-01"
+        ],
+        "disruptionMetrics": {
+          "0001-01-01": {
+            "mae": 48112.50552146859,
+            "rmse": 58059.424707251426,
+            "mase": 2.0296403373246035,
+            "wape": 25.019503651309723,
+            "smape": 23.699742305226398,
+            "bias": 48112.50552146859,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
         "errors": [
           "ets: 1 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
           "ets: 2 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
-          "ets: 3 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal."
+          "ets: 3 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "ets: 4 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "ets: 5 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "ets: 6 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "ets: 7 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal."
+        ],
+        "validationPoints": [
+          {
+            "period": "2008-01-01",
+            "actual": 243100,
+            "predicted": 245363.5442224802,
+            "baseline": 242100,
+            "scale": 24257.14285714286
+          },
+          {
+            "period": "2009-01-01",
+            "actual": 171900,
+            "predicted": 245681.0662587838,
+            "baseline": 243100,
+            "scale": 21350
+          },
+          {
+            "period": "2010-01-01",
+            "actual": 161900,
+            "predicted": 230192.90608314177,
+            "baseline": 171900,
+            "scale": 26888.88888888889
+          }
         ]
       },
       {
@@ -811,7 +1480,14 @@
         "errors": [
           "sarima: 1 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
           "sarima: 2 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
-          "sarima: 3 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization."
+          "sarima: 3 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "sarima: 4 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "sarima: 5 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "sarima: 6 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "sarima: 7 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "sarima: 8 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "sarima: 9 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "sarima: 10 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization."
         ]
       },
       {
@@ -835,26 +1511,42 @@
         "errors": [
           "ridge_lags: 1 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction.",
           "ridge_lags: 2 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction.",
-          "ridge_lags: 3 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction."
+          "ridge_lags: 3 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction.",
+          "ridge_lags: 4 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction.",
+          "ridge_lags: 5 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction.",
+          "ridge_lags: 6 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction.",
+          "ridge_lags: 7 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction.",
+          "ridge_lags: 8 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction.",
+          "ridge_lags: 9 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction.",
+          "ridge_lags: 10 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction."
         ]
       },
       {
         "modelId": "last_value",
         "horizon": 2,
-        "folds": 9,
+        "folds": 18,
         "metrics": {
-          "mae": 68700.11111111111,
-          "rmse": 104865.38124715473,
+          "mae": 55744.5,
+          "rmse": 81861.99893621786,
           "mase": null,
-          "wape": 30.782730433232746,
-          "smape": 31.038141407532155,
-          "bias": 50286.77777777778,
-          "intervalCoverage": null,
-          "intervalWidth": null
+          "wape": 24.35914087138828,
+          "smape": 24.83333924009834,
+          "bias": 30515.61111111111,
+          "intervalCoverage": 0.4,
+          "intervalWidth": 122680
         },
-        "baselineMAE": 68700.11111111111,
+        "baselineMAE": 55744.5,
         "beatsBaseline": false,
         "periods": [
+          "2002-01-01",
+          "2003-01-01",
+          "2004-01-01",
+          "2005-01-01",
+          "2006-01-01",
+          "2007-01-01",
+          "2008-01-01",
+          "2009-01-01",
+          "2010-01-01",
           "2017-01-01",
           "2018-01-01",
           "2019-01-01",
@@ -866,6 +1558,16 @@
           "2025-01-01"
         ],
         "disruptionMetrics": {
+          "0001-01-01": {
+            "mae": 42788.88888888889,
+            "rmse": 49051.25437290626,
+            "mase": null,
+            "wape": 18.24599639912821,
+            "smape": 18.628537072664525,
+            "bias": 10744.444444444445,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
           "2014-01-01": {
             "mae": 14771,
             "rmse": 14771,
@@ -909,6 +1611,69 @@
         },
         "errors": [],
         "validationPoints": [
+          {
+            "period": "2002-01-01",
+            "actual": 239800,
+            "predicted": 194900,
+            "baseline": 194900,
+            "scale": null
+          },
+          {
+            "period": "2003-01-01",
+            "actual": 258000,
+            "predicted": 235600,
+            "baseline": 235600,
+            "scale": 40700
+          },
+          {
+            "period": "2004-01-01",
+            "actual": 292400,
+            "predicted": 239800,
+            "baseline": 239800,
+            "scale": 22450
+          },
+          {
+            "period": "2005-01-01",
+            "actual": 270300,
+            "predicted": 258000,
+            "baseline": 258000,
+            "scale": 21033.333333333332
+          },
+          {
+            "period": "2006-01-01",
+            "actual": 231100,
+            "predicted": 292400,
+            "baseline": 292400,
+            "scale": 24375
+          },
+          {
+            "period": "2007-01-01",
+            "actual": 242100,
+            "predicted": 270300,
+            "baseline": 270300,
+            "scale": 23920
+          },
+          {
+            "period": "2008-01-01",
+            "actual": 243100,
+            "predicted": 231100,
+            "baseline": 231100,
+            "scale": 26466.666666666668
+          },
+          {
+            "period": "2009-01-01",
+            "actual": 171900,
+            "predicted": 242100,
+            "baseline": 242100,
+            "scale": 24257.14285714286
+          },
+          {
+            "period": "2010-01-01",
+            "actual": 161900,
+            "predicted": 243100,
+            "baseline": 243100,
+            "scale": 21350
+          },
           {
             "period": "2017-01-01",
             "actual": 360386,
@@ -977,20 +1742,29 @@
       {
         "modelId": "historical_mean",
         "horizon": 2,
-        "folds": 9,
+        "folds": 18,
         "metrics": {
-          "mae": 67731.7037037037,
-          "rmse": 105322.08758495573,
+          "mae": 54653.43562610229,
+          "rmse": 82490.43290103023,
           "mase": null,
-          "wape": 30.348812297007978,
-          "smape": 31.188554441276516,
-          "bias": 47785.2962962963,
-          "intervalCoverage": null,
-          "intervalWidth": null
+          "wape": 23.882369337272316,
+          "smape": 24.827148149748815,
+          "bias": 23031.157848324518,
+          "intervalCoverage": 0.6,
+          "intervalWidth": 139796.66666666663
         },
-        "baselineMAE": 68700.11111111111,
+        "baselineMAE": 55744.5,
         "beatsBaseline": true,
         "periods": [
+          "2002-01-01",
+          "2003-01-01",
+          "2004-01-01",
+          "2005-01-01",
+          "2006-01-01",
+          "2007-01-01",
+          "2008-01-01",
+          "2009-01-01",
+          "2010-01-01",
           "2017-01-01",
           "2018-01-01",
           "2019-01-01",
@@ -1002,6 +1776,16 @@
           "2025-01-01"
         ],
         "disruptionMetrics": {
+          "0001-01-01": {
+            "mae": 41575.16754850088,
+            "rmse": 50165.73439256777,
+            "mase": null,
+            "wape": 17.72844252518279,
+            "smape": 18.46574185822111,
+            "bias": -1722.980599647265,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
           "2014-01-01": {
             "mae": 14771,
             "rmse": 14771,
@@ -1045,6 +1829,69 @@
         },
         "errors": [],
         "validationPoints": [
+          {
+            "period": "2002-01-01",
+            "actual": 239800,
+            "predicted": 194900,
+            "baseline": 194900,
+            "scale": null
+          },
+          {
+            "period": "2003-01-01",
+            "actual": 258000,
+            "predicted": 215250,
+            "baseline": 235600,
+            "scale": 40700
+          },
+          {
+            "period": "2004-01-01",
+            "actual": 292400,
+            "predicted": 223433.33333333334,
+            "baseline": 239800,
+            "scale": 22450
+          },
+          {
+            "period": "2005-01-01",
+            "actual": 270300,
+            "predicted": 232075,
+            "baseline": 258000,
+            "scale": 21033.333333333332
+          },
+          {
+            "period": "2006-01-01",
+            "actual": 231100,
+            "predicted": 244140,
+            "baseline": 292400,
+            "scale": 24375
+          },
+          {
+            "period": "2007-01-01",
+            "actual": 242100,
+            "predicted": 248500,
+            "baseline": 270300,
+            "scale": 23920
+          },
+          {
+            "period": "2008-01-01",
+            "actual": 243100,
+            "predicted": 246014.2857142857,
+            "baseline": 231100,
+            "scale": 26466.666666666668
+          },
+          {
+            "period": "2009-01-01",
+            "actual": 171900,
+            "predicted": 245525,
+            "baseline": 242100,
+            "scale": 24257.14285714286
+          },
+          {
+            "period": "2010-01-01",
+            "actual": 161900,
+            "predicted": 245255.55555555556,
+            "baseline": 243100,
+            "scale": 21350
+          },
           {
             "period": "2017-01-01",
             "actual": 360386,
@@ -1113,20 +1960,28 @@
       {
         "modelId": "drift",
         "horizon": 2,
-        "folds": 5,
+        "folds": 13,
         "metrics": {
-          "mae": 79429.2,
-          "rmse": 98673.22410461715,
-          "mase": 7.2047790669105884,
-          "wape": 31.946285618677443,
-          "smape": 32.937575356230106,
-          "bias": 66757.6,
-          "intervalCoverage": null,
-          "intervalWidth": null
+          "mae": 64540.38827838827,
+          "rmse": 80538.63288958292,
+          "mase": 4.154349058752178,
+          "wape": 26.943920028049344,
+          "smape": 26.32228444814002,
+          "bias": 58482.080586080585,
+          "intervalCoverage": 1,
+          "intervalWidth": 220100
         },
-        "baselineMAE": 55571,
+        "baselineMAE": 47542.692307692305,
         "beatsBaseline": false,
         "periods": [
+          "2003-01-01",
+          "2004-01-01",
+          "2005-01-01",
+          "2006-01-01",
+          "2007-01-01",
+          "2008-01-01",
+          "2009-01-01",
+          "2010-01-01",
           "2018-01-01",
           "2019-01-01",
           "2021-01-01",
@@ -1134,6 +1989,16 @@
           "2025-01-01"
         ],
         "disruptionMetrics": {
+          "0001-01-01": {
+            "mae": 55234.880952380954,
+            "rmse": 66747.75489145599,
+            "mase": 2.2478303036531715,
+            "wape": 23.619790871234105,
+            "smape": 22.187727630583716,
+            "bias": 53309.880952380954,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
           "2018-01-01": {
             "mae": 28692,
             "rmse": 28847.062814089062,
@@ -1169,6 +2034,62 @@
           "drift: 1 comparable observations; 2 required. An observed difference requires two values."
         ],
         "validationPoints": [
+          {
+            "period": "2003-01-01",
+            "actual": 258000,
+            "predicted": 317000,
+            "baseline": 235600,
+            "scale": 40700
+          },
+          {
+            "period": "2004-01-01",
+            "actual": 292400,
+            "predicted": 284700,
+            "baseline": 239800,
+            "scale": 22450
+          },
+          {
+            "period": "2005-01-01",
+            "actual": 270300,
+            "predicted": 300066.6666666667,
+            "baseline": 258000,
+            "scale": 21033.333333333332
+          },
+          {
+            "period": "2006-01-01",
+            "actual": 231100,
+            "predicted": 341150,
+            "baseline": 292400,
+            "scale": 24375
+          },
+          {
+            "period": "2007-01-01",
+            "actual": 242100,
+            "predicted": 300460,
+            "baseline": 270300,
+            "scale": 23920
+          },
+          {
+            "period": "2008-01-01",
+            "actual": 243100,
+            "predicted": 243166.66666666666,
+            "baseline": 231100,
+            "scale": 26466.666666666668
+          },
+          {
+            "period": "2009-01-01",
+            "actual": 171900,
+            "predicted": 255585.7142857143,
+            "baseline": 242100,
+            "scale": 24257.14285714286
+          },
+          {
+            "period": "2010-01-01",
+            "actual": 161900,
+            "predicted": 255150,
+            "baseline": 243100,
+            "scale": 21350
+          },
           {
             "period": "2018-01-01",
             "actual": 383907,
@@ -1209,23 +2130,40 @@
       {
         "modelId": "damped_trend",
         "horizon": 2,
-        "folds": 1,
+        "folds": 8,
         "metrics": {
-          "mae": 27543.119999999995,
-          "rmse": 27543.119999999995,
-          "mase": 1.4595861264937333,
-          "wape": 7.300174399804924,
-          "smape": 7.576731714278766,
-          "bias": -27543.119999999995,
-          "intervalCoverage": null,
-          "intervalWidth": null
+          "mae": 49701.89,
+          "rmse": 61307.38605108523,
+          "mase": 2.1732284926101095,
+          "wape": 19.979715531025168,
+          "smape": 20.16667923974871,
+          "bias": 37748.11,
+          "intervalCoverage": 1,
+          "intervalWidth": 198344
         },
-        "baselineMAE": 16908,
+        "baselineMAE": 41838.5,
         "beatsBaseline": false,
         "periods": [
+          "2004-01-01",
+          "2005-01-01",
+          "2006-01-01",
+          "2007-01-01",
+          "2008-01-01",
+          "2009-01-01",
+          "2010-01-01",
           "2019-01-01"
         ],
         "disruptionMetrics": {
+          "0001-01-01": {
+            "mae": 52867.42857142857,
+            "rmse": 64708.291824596505,
+            "mase": 2.275177402055306,
+            "wape": 22.94593253968254,
+            "smape": 21.9652431719587,
+            "bias": 47075.42857142857,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
           "2018-01-01": {
             "mae": 27543.119999999995,
             "rmse": 27543.119999999995,
@@ -1243,6 +2181,55 @@
         ],
         "validationPoints": [
           {
+            "period": "2004-01-01",
+            "actual": 292400,
+            "predicted": 272128,
+            "baseline": 239800,
+            "scale": 22450
+          },
+          {
+            "period": "2005-01-01",
+            "actual": 270300,
+            "predicted": 284208,
+            "baseline": 258000,
+            "scale": 21033.333333333332
+          },
+          {
+            "period": "2006-01-01",
+            "actual": 231100,
+            "predicted": 330272,
+            "baseline": 292400,
+            "scale": 24375
+          },
+          {
+            "period": "2007-01-01",
+            "actual": 242100,
+            "predicted": 296508,
+            "baseline": 270300,
+            "scale": 23920
+          },
+          {
+            "period": "2008-01-01",
+            "actual": 243100,
+            "predicted": 247228,
+            "baseline": 231100,
+            "scale": 26466.666666666668
+          },
+          {
+            "period": "2009-01-01",
+            "actual": 171900,
+            "predicted": 257940,
+            "baseline": 242100,
+            "scale": 24257.14285714286
+          },
+          {
+            "period": "2010-01-01",
+            "actual": 161900,
+            "predicted": 254044,
+            "baseline": 243100,
+            "scale": 21350
+          },
+          {
             "period": "2019-01-01",
             "actual": 377294,
             "predicted": 349750.88,
@@ -1254,25 +2241,59 @@
       {
         "modelId": "ets",
         "horizon": 2,
-        "folds": 0,
+        "folds": 2,
         "metrics": {
-          "mae": null,
-          "rmse": null,
-          "mase": null,
-          "wape": null,
-          "smape": null,
-          "bias": null,
+          "mae": 80944.91678955751,
+          "rmse": 81091.3169567192,
+          "mase": 3.577811630597978,
+          "wape": 48.49905140177203,
+          "smape": 39.06861478638805,
+          "bias": 80944.91678955751,
           "intervalCoverage": null,
           "intervalWidth": null
         },
-        "baselineMAE": null,
+        "baselineMAE": 75700,
         "beatsBaseline": false,
-        "periods": [],
-        "disruptionMetrics": {},
+        "periods": [
+          "2009-01-01",
+          "2010-01-01"
+        ],
+        "disruptionMetrics": {
+          "0001-01-01": {
+            "mae": 80944.91678955751,
+            "rmse": 81091.3169567192,
+            "mase": 3.577811630597978,
+            "wape": 48.49905140177203,
+            "smape": 39.06861478638805,
+            "bias": 80944.91678955751,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
         "errors": [
           "ets: 1 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
           "ets: 2 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
-          "ets: 3 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal."
+          "ets: 3 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "ets: 4 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "ets: 5 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "ets: 6 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "ets: 7 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal."
+        ],
+        "validationPoints": [
+          {
+            "period": "2009-01-01",
+            "actual": 171900,
+            "predicted": 247974.37968296398,
+            "baseline": 242100,
+            "scale": 24257.14285714286
+          },
+          {
+            "period": "2010-01-01",
+            "actual": 161900,
+            "predicted": 247715.45389615104,
+            "baseline": 243100,
+            "scale": 21350
+          }
         ]
       },
       {
@@ -1296,7 +2317,13 @@
         "errors": [
           "sarima: 1 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
           "sarima: 2 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
-          "sarima: 3 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization."
+          "sarima: 3 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "sarima: 4 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "sarima: 5 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "sarima: 6 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "sarima: 7 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "sarima: 8 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "sarima: 9 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization."
         ]
       },
       {
@@ -1320,7 +2347,13 @@
         "errors": [
           "ridge_lags: 1 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction.",
           "ridge_lags: 2 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction.",
-          "ridge_lags: 3 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction."
+          "ridge_lags: 3 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction.",
+          "ridge_lags: 4 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction.",
+          "ridge_lags: 5 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction.",
+          "ridge_lags: 6 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction.",
+          "ridge_lags: 7 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction.",
+          "ridge_lags: 8 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction.",
+          "ridge_lags: 9 comparable observations; 11 required. At least three training rows per intercept/lag coefficient after lag construction."
         ]
       }
     ],
@@ -1387,12 +2420,69 @@
     "latestValue": 159318,
     "yoyChangePct": 6.28285523682455,
     "forecastTotal": null,
-    "forecastAverage": null
+    "forecastAverage": null,
+    "forecastLevel": null,
+    "forecastLevelPeriod": null
   },
   "activityIndex": {
     "baseline": "2019",
     "limitation": null,
     "points": [
+      {
+        "periodStart": "2000-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2001-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2002-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2003-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2004-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2005-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2006-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2007-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2008-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2009-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2010-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
       {
         "periodStart": "2015-01-01",
         "value": null,
@@ -1478,6 +2568,9 @@
     "Methodological break in 2018; annual and monthly series are independent.",
     "Monthly regional totals unavailable in retrieved release; only national monthly observations.",
     "Publication dates are dataset update dates, not original historical publication vintages.",
-    "Accommodation activity includes purposes other than recreational tourism."
+    "Accommodation activity includes purposes other than recreational tourism.",
+    "Архів готелів та інших місць тимчасового проживання; охоплення вужче за сучасні колективні засоби розміщення.",
+    "Архівні значення не додаються до сучасного ряду з іншим охопленням при обчисленні порівнянного підсумку.",
+    "Пропущені роки не інтерполюються; довоєнні ряди не визначають поточний прогноз."
   ]
 }

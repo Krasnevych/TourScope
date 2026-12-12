@@ -3,7 +3,7 @@ No synthetic data, network fetching, war multipliers, interpolation or global pr
 """
 import calendar, datetime as dt, math, statistics, warnings
 from typing import Any
-VERSION = '3.1.2'
+VERSION = '3.2.0'
 SEASONS = {'annual':1,'quarterly':4,'monthly':12}
 EVENTS = [('2014-01-01','Conflict/occupation; source coverage excludes affected areas'),('2018-01-01','Accommodation methodology change'),('2020-01-01','COVID-19 disruption'),('2022-01-01','Full-scale invasion; annual period includes February 24')]
 
@@ -137,12 +137,8 @@ def evaluate(observations,horizons,model_ids):
                 evaluations.append(dict(modelId=model,horizon=horizon,folds=0,metrics=dict(mae=None,rmse=None,mase=None,wape=None,smape=None,bias=None,intervalCoverage=None,intervalWidth=None),baselineMAE=None,beatsBaseline=False,periods=[],disruptionMetrics={},errors=errors or ['No eligible chronological folds; error metrics are undefined']))
     return evaluations
 
-def forecast(payload):
-    observations=payload['observations'];horizon=payload['horizon'];gran=payload['granularity'];mode=payload.get('mode','forecast');asof=dt.date.fromisoformat(payload.get('asOf',dt.date.today().isoformat()))
-    generated=dt.datetime.now(dt.timezone.utc).isoformat();season=SEASONS[gran]
-    limits=['Revised-data hindcasts: historical publication vintages unavailable; not real-time accuracy.','No forecast of military developments or the end of war.','Prediction intervals are empirical; coverage can change under structural breaks.']
-    result=dict(status='INSUFFICIENT_DATA',reasons=[],modelId=None,modelVersion=VERSION,generatedAt=generated,origin=None,horizon=horizon,trainingPeriod=None,points=[],evaluations=[],limitations=limits,intervalMethod=None,selectedModelReason=None,scenarioAssumptions=None)
-    if not observations:result['reasons']=['Немає перевірених спостережень для вибраного регіону, показника та періодичності.'];return result
+def validate_observations(payload):
+    observations=payload['observations']; gran=payload['granularity']; asof=dt.date.fromisoformat(payload.get('asOf',dt.date.today().isoformat()))
     ids=set();last=None
     for row in observations:
         if row.get('isCumulative'):raise ValueError('Cumulative values cannot enter period-demand training')
@@ -155,9 +151,17 @@ def forecast(payload):
         if dt.date.fromisoformat(row['periodEnd'])>asof:raise ValueError('Future observation cannot be a training target')
         if row['status']=='OBSERVED' and (row['value'] is None or not math.isfinite(row['value']) or row['value']<0):raise ValueError('Invalid observed value')
         if row['status'] not in ('OBSERVED','MISSING','SUPPRESSED','NOT_APPLICABLE'):raise ValueError('Estimated or synthetic observations cannot train production models')
-        if not row.get('sourceId') or not row.get('sourceUrl','').startswith('https://'):raise ValueError('Missing provenance')
+        if not row.get('sourceId') or not (row.get('sourceUrl','').startswith('https://') or row.get('sourceUrl','').startswith('http://www.dneprstat.gov.ua/')):raise ValueError('Missing provenance')
         # Training cannot use a publication not available at the requested as-of.
         if row.get('publicationDate') and dt.date.fromisoformat(row['publicationDate'])>asof:raise ValueError('Observation publication is later than as-of date')
+
+def forecast(payload):
+    observations=payload['observations'];horizon=payload['horizon'];gran=payload['granularity'];mode=payload.get('mode','forecast');asof=dt.date.fromisoformat(payload.get('asOf',dt.date.today().isoformat()))
+    generated=dt.datetime.now(dt.timezone.utc).isoformat();season=SEASONS[gran]
+    limits=['Revised-data hindcasts: historical publication vintages unavailable; not real-time accuracy.','No forecast of military developments or the end of war.','Prediction intervals are empirical; coverage can change under structural breaks.']
+    result=dict(status='INSUFFICIENT_DATA',reasons=[],modelId=None,modelVersion=VERSION,generatedAt=generated,origin=None,horizon=horizon,trainingPeriod=None,points=[],evaluations=[],limitations=limits,intervalMethod=None,selectedModelReason=None,scenarioAssumptions=None)
+    if not observations:result['reasons']=['Немає перевірених спостережень для вибраного регіону, показника та періодичності.'];return result
+    validate_observations(payload)
     model_ids=['last_value','historical_mean','drift','damped_trend','ets','sarima','ridge_lags']
     if season>1:model_ids.extend(['seasonal_naive','holt_winters'])
     horizons=[h for h in ([1,2] if gran=='annual' else [1,3,6,12]) if h<=max(1,len(observations)//3)]

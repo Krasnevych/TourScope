@@ -1,0 +1,1041 @@
+{
+  "intelligence": {
+    "historicalTotal": null,
+    "historicalPeriod": [
+      "2000-01-01",
+      "2025-12-31"
+    ],
+    "observedCount": 22,
+    "missingCount": 0,
+    "historicalTotalIsPartial": true,
+    "forecastChangePct": null,
+    "forecastPeak": {
+      "periodStart": "2027-01-01",
+      "value": 68.5
+    },
+    "forecastLowest": {
+      "periodStart": "2027-01-01",
+      "value": 68.5
+    },
+    "seasonality": [],
+    "insights": [
+      "Заклади, номери та місця — показники запасу. Їх не підсумовують за різні роки чи місяці.",
+      "Зміна до порівнянного періоду попереднього року: -12,5%.",
+      "Найбільше значення серед порівнянних опублікованих періодів: 2023-01-01 — 73.",
+      "Останнє опубліковане спостереження: 2025-12-31.",
+      "Охоплення або методологія змінювалися: загальний історичний підсумок не обчислюється.",
+      "Прогноз пройшов перевірку придатності моделі."
+    ],
+    "seasonalityLimitation": "Для сезонного аналізу потрібні щонайменше два повні порівнянні спостережені цикли. Річні значення не розподіляються на місяці."
+  },
+  "runId": "a98f4f70-c684-4def-b1ed-bcabd45ead8f",
+  "datasetVersion": "a0ca4a11d6f7babe11f7a9be958abd66dd0e1a36b749bd565f737299ae79ed8d",
+  "region": {
+    "id": "dnipro",
+    "code": "UA12000000000090473",
+    "name": "Дніпропетровська область"
+  },
+  "metric": "establishments",
+  "unit": "count",
+  "granularity": "annual",
+  "mode": "projection",
+  "observations": [
+    {
+      "id": "5f9905e3b29b38112db5584cdac2ae301d5b5184ec8d5fc5b4e877474f9c1f8b",
+      "unit": "count",
+      "notes": "Official hotel archive table; Кількість готелів та інших місць для тимчасового проживання",
+      "value": 84,
+      "metric": "establishments",
+      "rawRow": 1,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/dnipro-hotels.json",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;population_not_specified_in_table",
+      "regionId": "dnipro",
+      "sourceId": "dnipro-hotels-2000-2010",
+      "periodEnd": "2000-12-31",
+      "sourceUrl": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+      "ingestedAt": "2026-12-12T12:13:16.506019+00:00",
+      "granularity": "annual",
+      "periodStart": "2000-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "489b37147f5b14785919ae47e12c9045e4be7935cf997306a014198caf6e7449",
+      "unit": "count",
+      "notes": "Official hotel archive table; Кількість готелів та інших місць для тимчасового проживання",
+      "value": 86,
+      "metric": "establishments",
+      "rawRow": 1,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/dnipro-hotels.json",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;population_not_specified_in_table",
+      "regionId": "dnipro",
+      "sourceId": "dnipro-hotels-2000-2010",
+      "periodEnd": "2001-12-31",
+      "sourceUrl": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+      "ingestedAt": "2026-12-12T12:13:16.506019+00:00",
+      "granularity": "annual",
+      "periodStart": "2001-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "a1f7c529b46f6d27ca5aeaf05b0dd8f5951a86a4456ae3850929ba72de8a351a",
+      "unit": "count",
+      "notes": "Official hotel archive table; Кількість готелів та інших місць для тимчасового проживання",
+      "value": 99,
+      "metric": "establishments",
+      "rawRow": 1,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/dnipro-hotels.json",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;population_not_specified_in_table",
+      "regionId": "dnipro",
+      "sourceId": "dnipro-hotels-2000-2010",
+      "periodEnd": "2002-12-31",
+      "sourceUrl": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+      "ingestedAt": "2026-12-12T12:13:16.506019+00:00",
+      "granularity": "annual",
+      "periodStart": "2002-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "6895e50f9fdc32d4c3e9b00df8158158979a41690b7b6d941d5d61b4f056883d",
+      "unit": "count",
+      "notes": "Official hotel archive table; Кількість готелів та інших місць для тимчасового проживання",
+      "value": 106,
+      "metric": "establishments",
+      "rawRow": 1,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/dnipro-hotels.json",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;population_not_specified_in_table",
+      "regionId": "dnipro",
+      "sourceId": "dnipro-hotels-2000-2010",
+      "periodEnd": "2003-12-31",
+      "sourceUrl": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+      "ingestedAt": "2026-12-12T12:13:16.506019+00:00",
+      "granularity": "annual",
+      "periodStart": "2003-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "4e75a7916b60dca07477fa725f27efb92fc9f7b9765fe717461d75ad484d5deb",
+      "unit": "count",
+      "notes": "Official hotel archive table; Кількість готелів та інших місць для тимчасового проживання",
+      "value": 107,
+      "metric": "establishments",
+      "rawRow": 1,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/dnipro-hotels.json",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;population_not_specified_in_table",
+      "regionId": "dnipro",
+      "sourceId": "dnipro-hotels-2000-2010",
+      "periodEnd": "2004-12-31",
+      "sourceUrl": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+      "ingestedAt": "2026-12-12T12:13:16.506019+00:00",
+      "granularity": "annual",
+      "periodStart": "2004-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "3740c1dec4bac6254c117450425d1f82b20d957b4608abbf7fee22b50bb24c53",
+      "unit": "count",
+      "notes": "Official hotel archive table; Кількість готелів та інших місць для тимчасового проживання",
+      "value": 106,
+      "metric": "establishments",
+      "rawRow": 1,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/dnipro-hotels.json",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;population_not_specified_in_table",
+      "regionId": "dnipro",
+      "sourceId": "dnipro-hotels-2000-2010",
+      "periodEnd": "2005-12-31",
+      "sourceUrl": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+      "ingestedAt": "2026-12-12T12:13:16.506019+00:00",
+      "granularity": "annual",
+      "periodStart": "2005-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "1e26f371c5cf23ac67610a735d30c6962dfeb77b6004962c45971be896ce6594",
+      "unit": "count",
+      "notes": "Official hotel archive table; Кількість готелів та інших місць для тимчасового проживання",
+      "value": 106,
+      "metric": "establishments",
+      "rawRow": 1,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/dnipro-hotels.json",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;population_not_specified_in_table",
+      "regionId": "dnipro",
+      "sourceId": "dnipro-hotels-2000-2010",
+      "periodEnd": "2006-12-31",
+      "sourceUrl": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+      "ingestedAt": "2026-12-12T12:13:16.506019+00:00",
+      "granularity": "annual",
+      "periodStart": "2006-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "671ce422a7e14f48b507e22feff947c5f280e0160e0325f36f81aa03fac7a504",
+      "unit": "count",
+      "notes": "Official hotel archive table; Кількість готелів та інших місць для тимчасового проживання",
+      "value": 107,
+      "metric": "establishments",
+      "rawRow": 1,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/dnipro-hotels.json",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;population_not_specified_in_table",
+      "regionId": "dnipro",
+      "sourceId": "dnipro-hotels-2000-2010",
+      "periodEnd": "2007-12-31",
+      "sourceUrl": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+      "ingestedAt": "2026-12-12T12:13:16.506019+00:00",
+      "granularity": "annual",
+      "periodStart": "2007-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "3d4080584cfd2c25650c85da7891de74d163847d690e965b6500a1b0edfc5d76",
+      "unit": "count",
+      "notes": "Official hotel archive table; Кількість готелів та інших місць для тимчасового проживання",
+      "value": 103,
+      "metric": "establishments",
+      "rawRow": 1,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/dnipro-hotels.json",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;population_not_specified_in_table",
+      "regionId": "dnipro",
+      "sourceId": "dnipro-hotels-2000-2010",
+      "periodEnd": "2008-12-31",
+      "sourceUrl": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+      "ingestedAt": "2026-12-12T12:13:16.506019+00:00",
+      "granularity": "annual",
+      "periodStart": "2008-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "c39b496699aaf867608dfb2c83d0aeb12daf4a800efff0f00698ba557eba8776",
+      "unit": "count",
+      "notes": "Official hotel archive table; Кількість готелів та інших місць для тимчасового проживання",
+      "value": 103,
+      "metric": "establishments",
+      "rawRow": 1,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/dnipro-hotels.json",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;population_not_specified_in_table",
+      "regionId": "dnipro",
+      "sourceId": "dnipro-hotels-2000-2010",
+      "periodEnd": "2009-12-31",
+      "sourceUrl": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+      "ingestedAt": "2026-12-12T12:13:16.506019+00:00",
+      "granularity": "annual",
+      "periodStart": "2009-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "f29d17ca7023b9d381532a9ee0df08bd1f0b0b1a64953339e46dc93ec6e9bf11",
+      "unit": "count",
+      "notes": "Official hotel archive table; Кількість готелів та інших місць для тимчасового проживання",
+      "value": 121,
+      "metric": "establishments",
+      "rawRow": 1,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/dnipro-hotels.json",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;population_not_specified_in_table",
+      "regionId": "dnipro",
+      "sourceId": "dnipro-hotels-2000-2010",
+      "periodEnd": "2010-12-31",
+      "sourceUrl": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+      "ingestedAt": "2026-12-12T12:13:16.506019+00:00",
+      "granularity": "annual",
+      "periodStart": "2010-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "e89ca2cc36673b0343c8cf0a0283e03b5edc7493a84532a7d11ff3200751f3c1",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 186,
+      "metric": "establishments",
+      "rawRow": 57,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_crimea_sevastopol_and_occupied_parts_donetsk_luhansk",
+      "regionId": "dnipro",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2015-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2015-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:pre-2018"
+    },
+    {
+      "id": "badef2c4c35f560a65d7fad6d661eda689c4d602cc2bbcbb3dde5d914beef611",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 172,
+      "metric": "establishments",
+      "rawRow": 58,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_crimea_sevastopol_and_occupied_parts_donetsk_luhansk",
+      "regionId": "dnipro",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2016-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2016-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:pre-2018"
+    },
+    {
+      "id": "6f933c25705ca99cf2d69297dd6ce95b3e18d5ffeb862ed6ddaf67f34b2c229f",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 159,
+      "metric": "establishments",
+      "rawRow": 59,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_crimea_sevastopol_and_occupied_parts_donetsk_luhansk",
+      "regionId": "dnipro",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2017-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2017-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:pre-2018"
+    },
+    {
+      "id": "23f0bfbd52e335b4c1861c0c4a624e0cccdb00f407591fb10ae66e5b5e863787",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 93,
+      "metric": "establishments",
+      "rawRow": 60,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_crimea_sevastopol_and_occupied_parts_donetsk_luhansk",
+      "regionId": "dnipro",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2018-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2018-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:2018-onward"
+    },
+    {
+      "id": "040f8a63d7b4fd4d5882545d795cd64b4fd3eecdd4965ba6ea9ca5233dcd41c3",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 106,
+      "metric": "establishments",
+      "rawRow": 61,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_crimea_sevastopol_and_occupied_parts_donetsk_luhansk",
+      "regionId": "dnipro",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2019-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2019-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:2018-onward"
+    },
+    {
+      "id": "d862dd31f9268704e5d9aa1f8c5d0ad3c1f4748a3f2f4bd8958f3f9a3494f3ed",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 87,
+      "metric": "establishments",
+      "rawRow": 62,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_crimea_sevastopol_and_occupied_parts_donetsk_luhansk",
+      "regionId": "dnipro",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2020-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2020-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:2018-onward"
+    },
+    {
+      "id": "46eacb995c273a2c46046e52d3df2d5c945d166414748122d2ae90d21a41a135",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 78,
+      "metric": "establishments",
+      "rawRow": 63,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_crimea_sevastopol_and_occupied_parts_donetsk_luhansk",
+      "regionId": "dnipro",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2021-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2021-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:2018-onward"
+    },
+    {
+      "id": "51ee6553ca40d10223b14f8ef3b51d4f8e0c27d4e8f96c16544191cbab6a0dac",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 66,
+      "metric": "establishments",
+      "rawRow": 64,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_occupied_territories_and_some_combat_areas",
+      "regionId": "dnipro",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2022-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2022-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:2018-onward"
+    },
+    {
+      "id": "4f087e3fe13fb08f6344adfdcf0dcac4baa53e491e1abfbf7a49b144fc341644",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 73,
+      "metric": "establishments",
+      "rawRow": 65,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_occupied_territories_and_some_combat_areas",
+      "regionId": "dnipro",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2023-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2023-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:2018-onward"
+    },
+    {
+      "id": "41c88376dd2e9126d3fda7a799d22b4c5cb64d390354c4fe121b449d97b3e7a9",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 72,
+      "metric": "establishments",
+      "rawRow": 66,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_occupied_territories_and_some_combat_areas",
+      "regionId": "dnipro",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2024-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2024-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:2018-onward"
+    },
+    {
+      "id": "dfa13e50d657f43ba1543e02f99475c4b0af2e45e0968cf315e8b3344256df1e",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 63,
+      "metric": "establishments",
+      "rawRow": 67,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_occupied_territories_and_some_combat_areas",
+      "regionId": "dnipro",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2025-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2025-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:2018-onward"
+    }
+  ],
+  "sources": [
+    {
+      "id": "sssu-accommodation",
+      "url": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "name": "Держстат — колективні засоби розміщення",
+      "license": "Public access; retain attribution. Dataset-specific reuse license not confirmed.",
+      "rawFiles": [
+        {
+          "url": "https://stat.gov.ua/sdmx/workspaces/default:integration/registry/sdmx/2.1/data/DF_COLLECTIVE_ACCOM_FACILITIES/*.*._T._T.A/SSSU",
+          "path": "data/raw/accommodation.csv",
+          "sha256": "c9acb40c7dc4e39f6f0952bf66b5dbdabf08578e3f14578303b1aba4bf15fa03"
+        },
+        {
+          "url": "https://stat.gov.ua/sdmx/workspaces/default:integration/registry/sdmx/2.1/data/DF_COLLECTIVE_ACCOM_FACILITIES/*.*._T._T.M/SSSU",
+          "path": "data/raw/accommodation-monthly.csv",
+          "sha256": "c1f268bb8b404729ac3f7c424abbd0237865436cf50b6558ea8b5bd204feaea1"
+        }
+      ],
+      "datasetId": "SSSU:DF_COLLECTIVE_ACCOM_FACILITIES(8.0.0)",
+      "limitations": [
+        "Legal entities and separate units only; individual entrepreneurs excluded.",
+        "Territorial coverage changes from 2022; unavailable/occupied areas are not zero demand.",
+        "Methodological break in 2018; annual and monthly series are independent.",
+        "Monthly regional totals unavailable in retrieved release; only national monthly observations.",
+        "Publication dates are dataset update dates, not original historical publication vintages.",
+        "Accommodation activity includes purposes other than recreational tourism."
+      ],
+      "methodology": "Legal-entity totals (_T/_T); SDMX unit 1750, count, source scale applied; no imputation; missing and confidential values retained.",
+      "retrievedAt": "2026-12-11T19:29:29.982774+00:00",
+      "publicationDate": "2026-11-25"
+    },
+    {
+      "id": "dnipro-hotels-2000-2010",
+      "url": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+      "name": "Дніпропетровськстат — готелі, 2000–2010",
+      "license": "Public official publication; attribution required. Dataset-specific reuse terms not independently confirmed.",
+      "rawFiles": [
+        {
+          "url": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+          "path": "data/raw/history-expansion/2026-12-12/dnipro-hotels.html",
+          "sha256": "db1d35d5bf2fd10f69c765214e69de27c9aadd4f5154e2e9323184ebbee72469"
+        },
+        {
+          "url": "http://www.dneprstat.gov.ua/statinfo/tur/tur3.shtml",
+          "path": "data/raw/history-expansion/2026-12-12/dnipro-hotels.json",
+          "sha256": "bbb5670af8dd33e32c37199931f94dde3d97b77c82e72f6ec129031f1dee76e5"
+        }
+      ],
+      "datasetId": "dnipro-hotels-2000-2010",
+      "limitations": [
+        "Архів готелів та інших місць тимчасового проживання; охоплення вужче за сучасні колективні засоби розміщення.",
+        "Архівні значення не додаються до сучасного ряду з іншим охопленням при обчисленні порівнянного підсумку.",
+        "Пропущені роки не інтерполюються; довоєнні ряди не визначають поточний прогноз."
+      ],
+      "methodology": "Direct official hotel archive table; detailed institutional population not specified in this table. Published thousand-person guest counts scaled to counts with explicit rounding flag.",
+      "retrievedAt": "2026-12-12T12:13:16.506019+00:00",
+      "publicationDate": null
+    }
+  ],
+  "latestObservedPeriod": "2025-12-31",
+  "latestPublicationDate": "2026-11-25",
+  "forecast": {
+    "status": "OK",
+    "kind": "EXPLORATORY",
+    "reasons": [],
+    "modelId": "historical_mean",
+    "modelVersion": "3.2.0",
+    "generatedAt": "2026-12-12T12:36:05.657272+00:00",
+    "origin": "2025-12-31",
+    "horizon": 2,
+    "trainingPeriod": [
+      "2022-01-01",
+      "2025-12-31"
+    ],
+    "points": [
+      {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-12-31",
+        "value": 68.5,
+        "status": "FORECAST",
+        "lowerBound": null,
+        "upperBound": null,
+        "intervalLevel": null,
+        "scenarioId": null
+      },
+      {
+        "periodStart": "2028-01-01",
+        "periodEnd": "2028-12-31",
+        "value": 68.5,
+        "status": "FORECAST",
+        "lowerBound": null,
+        "upperBound": null,
+        "intervalLevel": null,
+        "scenarioId": null
+      }
+    ],
+    "evaluations": [
+      {
+        "modelId": "last_value",
+        "horizon": 2,
+        "folds": 2,
+        "metrics": {
+          "mae": 8,
+          "rmse": 8.246211251235321,
+          "mase": null,
+          "wape": 11.851851851851853,
+          "smape": 11.70076726342711,
+          "bias": 2,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 8,
+        "beatsBaseline": false,
+        "periods": [
+          "2024-01-01",
+          "2025-01-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 8,
+            "rmse": 8.246211251235321,
+            "mase": null,
+            "wape": 11.851851851851853,
+            "smape": 11.70076726342711,
+            "bias": 2,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [],
+        "validationPoints": [
+          {
+            "period": "2024-01-01",
+            "actual": 72,
+            "predicted": 66,
+            "baseline": 66,
+            "scale": null
+          },
+          {
+            "period": "2025-01-01",
+            "actual": 63,
+            "predicted": 73,
+            "baseline": 73,
+            "scale": 7
+          }
+        ]
+      },
+      {
+        "modelId": "historical_mean",
+        "horizon": 2,
+        "folds": 2,
+        "metrics": {
+          "mae": 6.25,
+          "rmse": 6.254998001598402,
+          "mase": null,
+          "wape": 9.25925925925926,
+          "smape": 9.253486464315012,
+          "bias": 0.25,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 8,
+        "beatsBaseline": true,
+        "periods": [
+          "2024-01-01",
+          "2025-01-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 6.25,
+            "rmse": 6.254998001598402,
+            "mase": null,
+            "wape": 9.25925925925926,
+            "smape": 9.253486464315012,
+            "bias": 0.25,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [],
+        "validationPoints": [
+          {
+            "period": "2024-01-01",
+            "actual": 72,
+            "predicted": 66,
+            "baseline": 66,
+            "scale": null
+          },
+          {
+            "period": "2025-01-01",
+            "actual": 63,
+            "predicted": 69.5,
+            "baseline": 73,
+            "scale": 7
+          }
+        ]
+      },
+      {
+        "modelId": "drift",
+        "horizon": 2,
+        "folds": 1,
+        "metrics": {
+          "mae": 24,
+          "rmse": 24,
+          "mase": 3.4285714285714284,
+          "wape": 38.095238095238095,
+          "smape": 32,
+          "bias": 24,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 10,
+        "beatsBaseline": false,
+        "periods": [
+          "2025-01-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 24,
+            "rmse": 24,
+            "mase": 3.4285714285714284,
+            "wape": 38.095238095238095,
+            "smape": 32,
+            "bias": 24,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [
+          "drift: 1 comparable observations; 2 required. An observed difference requires two values."
+        ],
+        "validationPoints": [
+          {
+            "period": "2025-01-01",
+            "actual": 63,
+            "predicted": 87,
+            "baseline": 73,
+            "scale": 7
+          }
+        ]
+      },
+      {
+        "modelId": "damped_trend",
+        "horizon": 2,
+        "folds": 0,
+        "metrics": {
+          "mae": null,
+          "rmse": null,
+          "mase": null,
+          "wape": null,
+          "smape": null,
+          "bias": null,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": null,
+        "beatsBaseline": false,
+        "periods": [],
+        "disruptionMetrics": {},
+        "errors": [
+          "damped_trend: 1 comparable observations; 3 required. At least two observed changes are needed for a robust median slope.",
+          "damped_trend: 2 comparable observations; 3 required. At least two observed changes are needed for a robust median slope."
+        ]
+      }
+    ],
+    "limitations": [
+      "Орієнтовне продовження спостереженої тенденції, не точний прогноз або гарантія.",
+      "Історичні публікаційні версії невідомі; оцінювання на переглянутих даних.",
+      "Використано останній порівнянний ряд; давніші роки показано в історії, але не змішано через зміни охоплення.",
+      "За браку контрольних похибок числовий прогноз може бути доступний без каліброваного інтервалу.",
+      "Повні майбутні періоди відокремлені від поточного незавершеного періоду й затримок публікацій.",
+      "Модель не передбачає військові події або дату завершення війни.",
+      "Для частини або всіх періодів недостатньо похибок для 80% інтервалу. Відсутність інтервалу не означає високу точність."
+    ],
+    "intervalMethod": "80% empirical absolute-error interval only with finite chronological quantile; otherwise bounds and level are null.",
+    "selectedModelReason": "Найнижча MAE на однакових доступних періодах; без двох спільних перевірок збережено останнє відоме значення.",
+    "scenarioAssumptions": null,
+    "projectionMetadata": {
+      "firstFuturePeriod": "2027-01-01",
+      "leadFromLastObservation": 2,
+      "comparablePeriods": 4,
+      "selectionPeriods": [
+        "2024-01-01",
+        "2025-01-01"
+      ],
+      "inputMetric": "establishments"
+    },
+    "crossMetricExperiment": {
+      "status": "OK",
+      "usedMetrics": [
+        "arrivals",
+        "overnight_stays",
+        "establishments",
+        "bed_places",
+        "rooms"
+      ],
+      "usedFactors": [
+        "usd_uah",
+        "cpi_growth",
+        "temperature_mean",
+        "precipitation_sum"
+      ],
+      "points": [
+        {
+          "periodStart": "2027-01-01",
+          "periodEnd": "2027-12-31",
+          "value": 62.61935608482722,
+          "status": "FORECAST",
+          "lowerBound": null,
+          "upperBound": null,
+          "intervalLevel": null,
+          "scenarioId": null
+        }
+      ],
+      "trainingPeriods": [
+        "2024-01-01",
+        "2025-01-01"
+      ],
+      "validationFolds": 0,
+      "factorVersion": "b229052b56c43c12219666dfb9aee6ddbec367c73faf5f69e5bf54c9a5746234",
+      "limitations": [
+        "Експериментальний багатофакторний кандидат; часової перевірки недостатньо, тому він не замінює обрану базову модель.",
+        "Підтримано лише перший майбутній період: наступні лагові входи ще не спостерігалися."
+      ],
+      "modelId": "pooled_ridge_all_metrics",
+      "ridgePenalty": 10,
+      "trainingRows": 44
+    },
+    "relatedMetrics": [
+      {
+        "metric": "arrivals",
+        "observations": 22,
+        "firstPeriod": "2000-01-01",
+        "lastPeriod": "2025-12-31",
+        "usedByModel": false
+      },
+      {
+        "metric": "bed_places",
+        "observations": 22,
+        "firstPeriod": "2000-01-01",
+        "lastPeriod": "2025-12-31",
+        "usedByModel": false
+      },
+      {
+        "metric": "establishments",
+        "observations": 22,
+        "firstPeriod": "2000-01-01",
+        "lastPeriod": "2025-12-31",
+        "usedByModel": true
+      },
+      {
+        "metric": "overnight_stays",
+        "observations": 11,
+        "firstPeriod": "2015-01-01",
+        "lastPeriod": "2025-12-31",
+        "usedByModel": false
+      },
+      {
+        "metric": "rooms",
+        "observations": 22,
+        "firstPeriod": "2000-01-01",
+        "lastPeriod": "2025-12-31",
+        "usedByModel": false
+      }
+    ]
+  },
+  "summary": {
+    "latestValuePeriod": "2025-12-31",
+    "latestValue": 63,
+    "yoyChangePct": -12.5,
+    "forecastTotal": null,
+    "forecastAverage": null,
+    "forecastLevel": 68.5,
+    "forecastLevelPeriod": "2028-01-01"
+  },
+  "activityIndex": {
+    "baseline": "2019",
+    "limitation": null,
+    "points": [
+      {
+        "periodStart": "2000-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2001-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2002-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2003-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2004-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2005-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2006-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2007-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2008-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2009-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2010-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2015-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2016-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2017-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2018-01-01",
+        "value": 87.73584905660378,
+        "reason": null
+      },
+      {
+        "periodStart": "2019-01-01",
+        "value": 100,
+        "reason": null
+      },
+      {
+        "periodStart": "2020-01-01",
+        "value": 82.0754716981132,
+        "reason": null
+      },
+      {
+        "periodStart": "2021-01-01",
+        "value": 73.58490566037736,
+        "reason": null
+      },
+      {
+        "periodStart": "2022-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2023-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2024-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2025-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      }
+    ]
+  },
+  "events": [
+    {
+      "date": "2014-01-01",
+      "label": "Окупація і війна від 2014 року: неповне територіальне охоплення",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya"
+    },
+    {
+      "date": "2018-01-01",
+      "label": "Методологічна зміна спостереження",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya"
+    },
+    {
+      "date": "2020-03-01",
+      "label": "COVID-19: структурна зміна попиту",
+      "sourceUrl": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019"
+    },
+    {
+      "date": "2022-02-24",
+      "label": "Повномасштабне вторгнення; зміна територіального охоплення",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya"
+    }
+  ],
+  "limitations": [
+    "Legal entities and separate units only; individual entrepreneurs excluded.",
+    "Territorial coverage changes from 2022; unavailable/occupied areas are not zero demand.",
+    "Methodological break in 2018; annual and monthly series are independent.",
+    "Monthly regional totals unavailable in retrieved release; only national monthly observations.",
+    "Publication dates are dataset update dates, not original historical publication vintages.",
+    "Accommodation activity includes purposes other than recreational tourism.",
+    "Архів готелів та інших місць тимчасового проживання; охоплення вужче за сучасні колективні засоби розміщення.",
+    "Архівні значення не додаються до сучасного ряду з іншим охопленням при обчисленні порівнянного підсумку.",
+    "Пропущені роки не інтерполюються; довоєнні ряди не визначають поточний прогноз."
+  ]
+}

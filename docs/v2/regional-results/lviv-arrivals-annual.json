@@ -2,10 +2,10 @@
   "intelligence": {
     "historicalTotal": null,
     "historicalPeriod": [
-      "2015-01-01",
+      "2000-01-01",
       "2025-12-31"
     ],
-    "observedCount": 11,
+    "observedCount": 17,
     "missingCount": 0,
     "historicalTotalIsPartial": true,
     "forecastChangePct": null,
@@ -21,8 +21,8 @@
     ],
     "seasonalityLimitation": "Для сезонного аналізу потрібні щонайменше два повні порівнянні спостережені цикли. Річні значення не розподіляються на місяці."
   },
-  "runId": "dfafcc86-fb30-41f0-846d-2ecca5b7c584",
-  "datasetVersion": "84efeff8c8aa798560b9f0e51ea6ba18ca785b9a0bc634c401d2df7c24cab002",
+  "runId": "4ac91f71-a627-4872-94e1-2c5d7ead2105",
+  "datasetVersion": "a0ca4a11d6f7babe11f7a9be958abd66dd0e1a36b749bd565f737299ae79ed8d",
   "region": {
     "id": "lviv",
     "code": "UA46000000000026241",
@@ -33,6 +33,144 @@
   "granularity": "annual",
   "mode": "forecast",
   "observations": [
+    {
+      "id": "15f34aaa589a5a1b8f378b2c80808033b91cc10a41e37840615f3f83c19c6181",
+      "unit": "count",
+      "notes": "Publication printed p36, table 4.9, all guests in legal-entity hotels; not all recreational tourists",
+      "value": 164286,
+      "metric": "arrivals",
+      "rawRow": 1520,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/lviv-hotels-2010.txt",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;legal_entities",
+      "regionId": "lviv",
+      "sourceId": "lviv-hotels-2000-2010",
+      "periodEnd": "2000-12-31",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2011/ZB212010Y11_1.pdf",
+      "ingestedAt": "2026-12-12T12:16:01.979270+00:00",
+      "granularity": "annual",
+      "periodStart": "2000-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "70ceacebb7ee5066a6c64a864620870f0571cde88a0fd6cfffd2ed46cbb1a7b6",
+      "unit": "count",
+      "notes": "Publication printed p36, table 4.9, all guests in legal-entity hotels; not all recreational tourists",
+      "value": 237293,
+      "metric": "arrivals",
+      "rawRow": 1520,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/lviv-hotels-2010.txt",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;legal_entities",
+      "regionId": "lviv",
+      "sourceId": "lviv-hotels-2000-2010",
+      "periodEnd": "2005-12-31",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2011/ZB212010Y11_1.pdf",
+      "ingestedAt": "2026-12-12T12:16:01.979270+00:00",
+      "granularity": "annual",
+      "periodStart": "2005-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "2ceef85e501249f82a9e595b72468df88b51a04114766efca2cdaf033b094ef5",
+      "unit": "count",
+      "notes": "Publication printed p36, table 4.9, all guests in legal-entity hotels; not all recreational tourists",
+      "value": 303188,
+      "metric": "arrivals",
+      "rawRow": 1520,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/lviv-hotels-2010.txt",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;legal_entities",
+      "regionId": "lviv",
+      "sourceId": "lviv-hotels-2000-2010",
+      "periodEnd": "2007-12-31",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2011/ZB212010Y11_1.pdf",
+      "ingestedAt": "2026-12-12T12:16:01.979270+00:00",
+      "granularity": "annual",
+      "periodStart": "2007-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "179e92ed23946f71301d5e1d8f32f94154f82a747cb7fcfe9dad7a4d3a63ef51",
+      "unit": "count",
+      "notes": "Publication printed p36, table 4.9, all guests in legal-entity hotels; not all recreational tourists",
+      "value": 369873,
+      "metric": "arrivals",
+      "rawRow": 1520,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/lviv-hotels-2010.txt",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;legal_entities",
+      "regionId": "lviv",
+      "sourceId": "lviv-hotels-2000-2010",
+      "periodEnd": "2008-12-31",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2011/ZB212010Y11_1.pdf",
+      "ingestedAt": "2026-12-12T12:16:01.979270+00:00",
+      "granularity": "annual",
+      "periodStart": "2008-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "186d635ed8f5924d616ed210bbb646f4755440b791038ada4d6efaa0f56a9fcd",
+      "unit": "count",
+      "notes": "Publication printed p36, table 4.9, all guests in legal-entity hotels; not all recreational tourists",
+      "value": 292682,
+      "metric": "arrivals",
+      "rawRow": 1520,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/lviv-hotels-2010.txt",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;legal_entities",
+      "regionId": "lviv",
+      "sourceId": "lviv-hotels-2000-2010",
+      "periodEnd": "2009-12-31",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2011/ZB212010Y11_1.pdf",
+      "ingestedAt": "2026-12-12T12:16:01.979270+00:00",
+      "granularity": "annual",
+      "periodStart": "2009-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
+    {
+      "id": "d8466e91987a835cfee61e0febe55ba6002a589f79283a227267a7e867acde5b",
+      "unit": "count",
+      "notes": "Publication printed p36, table 4.9, all guests in legal-entity hotels; not all recreational tourists",
+      "value": 353167,
+      "metric": "arrivals",
+      "rawRow": 1520,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/history-expansion/2026-12-12/lviv-hotels-2010.txt",
+      "coverage": "historical_hotels_and_other_temporary_accommodation;legal_entities",
+      "regionId": "lviv",
+      "sourceId": "lviv-hotels-2000-2010",
+      "periodEnd": "2010-12-31",
+      "sourceUrl": "https://www.lv.ukrstat.gov.ua/ukr/publ/2011/ZB212010Y11_1.pdf",
+      "ingestedAt": "2026-12-12T12:16:01.979270+00:00",
+      "granularity": "annual",
+      "periodStart": "2010-01-01",
+      "qualityFlags": [
+        "ARCHIVAL_SCOPE_CHANGE"
+      ],
+      "publicationDate": null,
+      "methodologicalVersion": "historical_hotel_survey_pre_collective_2011"
+    },
     {
       "id": "796bebc793ef120d296249775f18c97742f7b4fd34499c298be5fb44c13389b3",
       "unit": "count",
@@ -284,6 +422,38 @@
       "methodology": "Legal-entity totals (_T/_T); SDMX unit 1750, count, source scale applied; no imputation; missing and confidential values retained.",
       "retrievedAt": "2026-12-11T19:29:29.982774+00:00",
       "publicationDate": "2026-11-25"
+    },
+    {
+      "id": "lviv-hotels-2000-2010",
+      "url": "https://www.lv.ukrstat.gov.ua/ukr/publ/2011/ZB212010Y11_1.pdf",
+      "name": "Львівстат — готельне господарство, збірник 2011 року",
+      "license": "Public official publication; attribution required. Dataset-specific reuse terms not independently confirmed.",
+      "rawFiles": [
+        {
+          "url": "https://www.lv.ukrstat.gov.ua/ukr/publ/2011/ZB212010Y11_1.pdf",
+          "path": "data/raw/history-expansion/2026-12-12/lviv-hotels-2010.pdf",
+          "sha256": "efae67025c9d4a9ab5e21d46653730cb5143d292f432741c32a4ed565ed65e56"
+        },
+        {
+          "url": "https://www.lv.ukrstat.gov.ua/ukr/publ/2011/ZB212010Y11_1.pdf",
+          "path": "data/raw/history-expansion/2026-12-12/lviv-hotels-2010.txt",
+          "sha256": "f0f52369d7825ecee6d2a14ee14eb5d574245aef12760e3681d37c5c63485fc7"
+        },
+        {
+          "url": "https://www.lv.ukrstat.gov.ua/ukr/publ/2011/ZB212010Y11_1.pdf",
+          "path": "data/raw/history-expansion/2026-12-12/lviv-hotels-2010.pdf.metadata.json",
+          "sha256": "c79ff5b6c6930bee231347bb9a5ccd1e7e9de609d7421f9b5736788dfe076e1e"
+        }
+      ],
+      "datasetId": "lviv-hotels-2000-2010",
+      "limitations": [
+        "Архів готелів та інших місць тимчасового проживання; охоплення вужче за сучасні колективні засоби розміщення.",
+        "Архівні значення не додаються до сучасного ряду з іншим охопленням при обчисленні порівнянного підсумку.",
+        "Пропущені роки не інтерполюються; довоєнні ряди не визначають поточний прогноз."
+      ],
+      "methodology": "Machine-readable official publication, printed pages 24 and 36, legal-entity hotel tables 3.1 and 4.9; FOP chapter excluded.",
+      "retrievedAt": "2026-12-12T12:16:01.979270+00:00",
+      "publicationDate": null
     }
   ],
   "latestObservedPeriod": "2025-12-31",
@@ -294,8 +464,8 @@
       "У порівнянному актуальному ряді (4 періодів) недостатньо перевірок для горизонту 1: 80% інтервал потребує щонайменше 4 попередніх похибок. Це вимога скінченної квантильної калібрації, а не універсальний поріг історії."
     ],
     "modelId": null,
-    "modelVersion": "3.1.2",
-    "generatedAt": "2026-12-12T10:46:42.282311+00:00",
+    "modelVersion": "3.2.0",
+    "generatedAt": "2026-12-12T12:36:08.430831+00:00",
     "origin": "2025-12-31",
     "horizon": 1,
     "trainingPeriod": null,
@@ -304,20 +474,23 @@
       {
         "modelId": "last_value",
         "horizon": 1,
-        "folds": 10,
+        "folds": 13,
         "metrics": {
-          "mae": 122040.5,
-          "rmse": 155382.3168603815,
+          "mae": 109597.38461538461,
+          "rmse": 140192.29070760685,
           "mase": null,
-          "wape": 22.38675921436812,
-          "smape": 25.309152197239676,
-          "bias": 3223.5,
+          "wape": 22.030711681024545,
+          "smape": 24.226027345947188,
+          "bias": -1364.923076923077,
           "intervalCoverage": null,
           "intervalWidth": null
         },
-        "baselineMAE": 122040.5,
+        "baselineMAE": 109597.38461538461,
         "beatsBaseline": false,
         "periods": [
+          "2008-01-01",
+          "2009-01-01",
+          "2010-01-01",
           "2016-01-01",
           "2017-01-01",
           "2018-01-01",
@@ -330,6 +503,16 @@
           "2025-01-01"
         ],
         "disruptionMetrics": {
+          "0001-01-01": {
+            "mae": 68120.33333333333,
+            "rmse": 68468.42321099559,
+            "mase": null,
+            "wape": 20.119776868080045,
+            "smape": 20.61561117497222,
+            "bias": -16659.666666666668,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
           "2014-01-01": {
             "mae": 107903.5,
             "rmse": 107917.32747107853,
@@ -373,6 +556,27 @@
         },
         "errors": [],
         "validationPoints": [
+          {
+            "period": "2008-01-01",
+            "actual": 369873,
+            "predicted": 303188,
+            "baseline": 303188,
+            "scale": null
+          },
+          {
+            "period": "2009-01-01",
+            "actual": 292682,
+            "predicted": 369873,
+            "baseline": 369873,
+            "scale": 66685
+          },
+          {
+            "period": "2010-01-01",
+            "actual": 353167,
+            "predicted": 292682,
+            "baseline": 292682,
+            "scale": 71938
+          },
           {
             "period": "2016-01-01",
             "actual": 736813,
@@ -448,20 +652,23 @@
       {
         "modelId": "historical_mean",
         "horizon": 1,
-        "folds": 10,
+        "folds": 13,
         "metrics": {
-          "mae": 133806.3,
-          "rmse": 157520.6224767799,
+          "mae": 113834.55128205128,
+          "rmse": 140184.98065214514,
           "mase": null,
-          "wape": 24.54504381304161,
-          "smape": 28.58295494684015,
-          "bias": -26179.73333333333,
+          "wape": 22.88244548384631,
+          "smape": 25.295500316774493,
+          "bias": -24298.96153846154,
           "intervalCoverage": null,
           "intervalWidth": null
         },
-        "baselineMAE": 122040.5,
+        "baselineMAE": 109597.38461538461,
         "beatsBaseline": false,
         "periods": [
+          "2008-01-01",
+          "2009-01-01",
+          "2010-01-01",
           "2016-01-01",
           "2017-01-01",
           "2018-01-01",
@@ -474,6 +681,16 @@
           "2025-01-01"
         ],
         "disruptionMetrics": {
+          "0001-01-01": {
+            "mae": 47262.05555555556,
+            "rmse": 49485.046061168076,
+            "mase": null,
+            "wape": 13.959150896275426,
+            "smape": 14.337318216555639,
+            "bias": -18029.72222222223,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
           "2014-01-01": {
             "mae": 135311.25,
             "rmse": 137726.57556414086,
@@ -517,6 +734,27 @@
         },
         "errors": [],
         "validationPoints": [
+          {
+            "period": "2008-01-01",
+            "actual": 369873,
+            "predicted": 303188,
+            "baseline": 303188,
+            "scale": null
+          },
+          {
+            "period": "2009-01-01",
+            "actual": 292682,
+            "predicted": 336530.5,
+            "baseline": 369873,
+            "scale": 66685
+          },
+          {
+            "period": "2010-01-01",
+            "actual": 353167,
+            "predicted": 321914.3333333333,
+            "baseline": 292682,
+            "scale": 71938
+          },
           {
             "period": "2016-01-01",
             "actual": 736813,
@@ -592,20 +830,22 @@
       {
         "modelId": "drift",
         "horizon": 1,
-        "folds": 6,
+        "folds": 8,
         "metrics": {
-          "mae": 151313.33333333334,
-          "rmse": 201551.04451374925,
-          "mase": 3.3380381516624116,
-          "wape": 27.58148017288704,
-          "smape": 28.6707689405716,
-          "bias": 113395,
+          "mae": 139686.75,
+          "rmse": 183288.95537085016,
+          "mase": 2.8874487822982218,
+          "wape": 28.380958572974883,
+          "smape": 29.000973577677954,
+          "bias": 94813.5,
           "intervalCoverage": null,
           "intervalWidth": null
         },
-        "baselineMAE": 144821.83333333334,
+        "baselineMAE": 125825.875,
         "beatsBaseline": false,
         "periods": [
+          "2009-01-01",
+          "2010-01-01",
           "2017-01-01",
           "2018-01-01",
           "2020-01-01",
@@ -614,6 +854,16 @@
           "2025-01-01"
         ],
         "disruptionMetrics": {
+          "0001-01-01": {
+            "mae": 104807,
+            "rmse": 111852.10775841464,
+            "mase": 1.5356806742056524,
+            "wape": 32.45557398091504,
+            "smape": 29.991587488997013,
+            "bias": 39069,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
           "2014-01-01": {
             "mae": 3455,
             "rmse": 3455,
@@ -659,6 +909,20 @@
           "drift: 1 comparable observations; 2 required. An observed difference requires two values."
         ],
         "validationPoints": [
+          {
+            "period": "2009-01-01",
+            "actual": 292682,
+            "predicted": 436558,
+            "baseline": 369873,
+            "scale": 66685
+          },
+          {
+            "period": "2010-01-01",
+            "actual": 353167,
+            "predicted": 287429,
+            "baseline": 292682,
+            "scale": 71938
+          },
           {
             "period": "2017-01-01",
             "actual": 842989,
@@ -706,24 +970,35 @@
       {
         "modelId": "damped_trend",
         "horizon": 1,
-        "folds": 2,
+        "folds": 3,
         "metrics": {
-          "mae": 183220.80000000005,
-          "rmse": 252630.5646129146,
-          "mase": 1.7366201170372988,
-          "wape": 31.397456614909018,
-          "smape": 24.5614570200354,
-          "bias": 183220.80000000005,
+          "mae": 143709.66666666672,
+          "rmse": 209625.7491117921,
+          "mase": 1.4574835550930823,
+          "wape": 28.358656636012093,
+          "smape": 23.09528369453616,
+          "bias": 100584.73333333335,
           "intervalCoverage": null,
           "intervalWidth": null
         },
-        "baselineMAE": 148204,
+        "baselineMAE": 118964.33333333333,
         "beatsBaseline": false,
         "periods": [
+          "2010-01-01",
           "2018-01-01",
           "2025-01-01"
         ],
         "disruptionMetrics": {
+          "0001-01-01": {
+            "mae": 64687.40000000002,
+            "rmse": 64687.40000000002,
+            "mase": 0.8992104312046487,
+            "wape": 18.316377237963916,
+            "smape": 20.16293704353768,
+            "bias": -64687.40000000002,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
           "2018-01-01": {
             "mae": 357152.80000000005,
             "rmse": 357152.80000000005,
@@ -750,6 +1025,13 @@
           "damped_trend: 2 comparable observations; 3 required. At least two observed changes are needed for a robust median slope."
         ],
         "validationPoints": [
+          {
+            "period": "2010-01-01",
+            "actual": 353167,
+            "predicted": 288479.6,
+            "baseline": 292682,
+            "scale": 71938
+          },
           {
             "period": "2018-01-01",
             "actual": 572159,
@@ -841,20 +1123,22 @@
       {
         "modelId": "last_value",
         "horizon": 2,
-        "folds": 9,
+        "folds": 11,
         "metrics": {
-          "mae": 184393,
-          "rmse": 207826.0044607294,
+          "mae": 153340.81818181818,
+          "rmse": 188079.84272715863,
           "mase": null,
-          "wape": 35.199609896480034,
-          "smape": 36.735720277446106,
-          "bias": 22186.555555555555,
+          "wape": 31.466291825661624,
+          "smape": 30.79716358954421,
+          "bias": 20626.454545454544,
           "intervalCoverage": null,
           "intervalWidth": null
         },
-        "baselineMAE": 184393,
+        "baselineMAE": 153340.81818181818,
         "beatsBaseline": false,
         "periods": [
+          "2009-01-01",
+          "2010-01-01",
           "2017-01-01",
           "2018-01-01",
           "2019-01-01",
@@ -866,6 +1150,16 @@
           "2025-01-01"
         ],
         "disruptionMetrics": {
+          "0001-01-01": {
+            "mae": 13606,
+            "rmse": 13954.685091394933,
+            "mase": null,
+            "wape": 4.213368759570735,
+            "smape": 4.07365849398567,
+            "bias": 13606,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
           "2014-01-01": {
             "mae": 215807,
             "rmse": 215807,
@@ -909,6 +1203,20 @@
         },
         "errors": [],
         "validationPoints": [
+          {
+            "period": "2009-01-01",
+            "actual": 292682,
+            "predicted": 303188,
+            "baseline": 303188,
+            "scale": null
+          },
+          {
+            "period": "2010-01-01",
+            "actual": 353167,
+            "predicted": 369873,
+            "baseline": 369873,
+            "scale": 66685
+          },
           {
             "period": "2017-01-01",
             "actual": 842989,
@@ -977,20 +1285,22 @@
       {
         "modelId": "historical_mean",
         "horizon": 2,
-        "folds": 9,
+        "folds": 11,
         "metrics": {
-          "mae": 178335.7037037037,
-          "rmse": 194434.4922274198,
+          "mae": 148378.5303030303,
+          "rmse": 175972.64639655096,
           "mase": null,
-          "wape": 34.04330533688709,
-          "smape": 37.46869298389323,
-          "bias": -3534.518518518514,
+          "wape": 30.448005890003323,
+          "smape": 31.41534529758287,
+          "bias": -3449.1969696969663,
           "intervalCoverage": null,
           "intervalWidth": null
         },
-        "baselineMAE": 184393,
+        "baselineMAE": 153340.81818181818,
         "beatsBaseline": true,
         "periods": [
+          "2009-01-01",
+          "2010-01-01",
           "2017-01-01",
           "2018-01-01",
           "2019-01-01",
@@ -1002,6 +1312,16 @@
           "2025-01-01"
         ],
         "disruptionMetrics": {
+          "0001-01-01": {
+            "mae": 13571.25,
+            "rmse": 13913.108355971357,
+            "mase": null,
+            "wape": 4.202607730289897,
+            "smape": 4.175280709186264,
+            "bias": -3065.25,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
           "2014-01-01": {
             "mae": 215807,
             "rmse": 215807,
@@ -1045,6 +1365,20 @@
         },
         "errors": [],
         "validationPoints": [
+          {
+            "period": "2009-01-01",
+            "actual": 292682,
+            "predicted": 303188,
+            "baseline": 303188,
+            "scale": null
+          },
+          {
+            "period": "2010-01-01",
+            "actual": 353167,
+            "predicted": 336530.5,
+            "baseline": 369873,
+            "scale": 66685
+          },
           {
             "period": "2017-01-01",
             "actual": 842989,
@@ -1113,20 +1447,21 @@
       {
         "modelId": "drift",
         "horizon": 2,
-        "folds": 5,
+        "folds": 6,
         "metrics": {
-          "mae": 286081,
-          "rmse": 333985.3577673728,
-          "mase": 4.512081673941528,
-          "wape": 55.22536960599941,
-          "smape": 41.26298880331466,
-          "bias": 225030.2,
+          "mae": 263413.5,
+          "rmse": 310980.68048004736,
+          "mase": 4.135154912733882,
+          "wape": 53.69776678478845,
+          "smape": 40.22710718877515,
+          "bias": 212537.83333333334,
           "intervalCoverage": null,
           "intervalWidth": null
         },
-        "baselineMAE": 152425.6,
+        "baselineMAE": 129805.66666666667,
         "beatsBaseline": false,
         "periods": [
+          "2010-01-01",
           "2018-01-01",
           "2019-01-01",
           "2021-01-01",
@@ -1134,6 +1469,16 @@
           "2025-01-01"
         ],
         "disruptionMetrics": {
+          "0001-01-01": {
+            "mae": 150076,
+            "rmse": 150076,
+            "mase": 2.2505211066956585,
+            "wape": 42.49434403554126,
+            "smape": 35.04769911607758,
+            "bias": 150076,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          },
           "2018-01-01": {
             "mae": 454417,
             "rmse": 459853.45588567667,
@@ -1169,6 +1514,13 @@
           "drift: 1 comparable observations; 2 required. An observed difference requires two values."
         ],
         "validationPoints": [
+          {
+            "period": "2010-01-01",
+            "actual": 353167,
+            "predicted": 503243,
+            "baseline": 369873,
+            "scale": 66685
+          },
           {
             "period": "2018-01-01",
             "actual": 572159,
@@ -1387,12 +1739,44 @@
     "latestValue": 594947,
     "yoyChangePct": 4.492341521930418,
     "forecastTotal": null,
-    "forecastAverage": null
+    "forecastAverage": null,
+    "forecastLevel": null,
+    "forecastLevelPeriod": null
   },
   "activityIndex": {
     "baseline": "2019",
     "limitation": null,
     "points": [
+      {
+        "periodStart": "2000-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2005-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2007-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2008-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2009-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2010-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
       {
         "periodStart": "2015-01-01",
         "value": null,
@@ -1478,6 +1862,9 @@
     "Methodological break in 2018; annual and monthly series are independent.",
     "Monthly regional totals unavailable in retrieved release; only national monthly observations.",
     "Publication dates are dataset update dates, not original historical publication vintages.",
-    "Accommodation activity includes purposes other than recreational tourism."
+    "Accommodation activity includes purposes other than recreational tourism.",
+    "Архів готелів та інших місць тимчасового проживання; охоплення вужче за сучасні колективні засоби розміщення.",
+    "Архівні значення не додаються до сучасного ряду з іншим охопленням при обчисленні порівнянного підсумку.",
+    "Пропущені роки не інтерполюються; довоєнні ряди не визначають поточний прогноз."
   ]
 }

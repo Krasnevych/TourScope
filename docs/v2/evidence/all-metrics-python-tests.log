@@ -1,0 +1,12 @@
+test_all_six_targets_and_correct_future_periods (test_projection.ProjectionTests.test_all_six_targets_and_correct_future_periods) ... ok
+test_annual_stock_forecasts_are_levels_not_sums (test_projection.ProjectionTests.test_annual_stock_forecasts_are_levels_not_sums) ... ok
+test_candidate_cannot_use_future_target_or_factors (test_projection.ProjectionTests.test_candidate_cannot_use_future_target_or_factors) ... ok
+test_estimated_targets_are_rejected (test_projection.ProjectionTests.test_estimated_targets_are_rejected) ... ok
+test_multivariate_candidate_uses_five_distinct_metrics_without_accuracy_claim (test_projection.ProjectionTests.test_multivariate_candidate_uses_five_distinct_metrics_without_accuracy_claim) ... ok
+test_prewar_or_missing_recent_history_not_extrapolated (test_projection.ProjectionTests.test_prewar_or_missing_recent_history_not_extrapolated) ... ok
+test_short_history_can_produce_point_without_fabricating_interval (test_projection.ProjectionTests.test_short_history_can_produce_point_without_fabricating_interval) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.416s
+
+OK

@@ -1,0 +1,16 @@
+
+> flowtrip@1.0.0 lint
+> npm run lint -w shared && npm run lint -w backend && npm run lint -w frontend
+
+
+> @flowtrip/shared@1.0.0 lint
+> eslint src --ext .ts
+
+
+> @flowtrip/backend@1.0.0 lint
+> eslint src --ext .ts
+
+
+> @flowtrip/frontend@1.0.0 lint
+> eslint src --ext .ts,.tsx
+

@@ -7,6 +7,7 @@ import { useQuery } from '@tanstack/react-query'
 import {
   Area,
   CartesianGrid,
+  ErrorBar,
   ComposedChart,
   Legend,
   Line,
@@ -30,13 +31,14 @@ import { ThemeToggle } from './ui/theme-toggle'
 import { Card } from './ui/card'
 
 export function chartRows(a: AnalysisResponse) {
-  return [
+  const rows = [
     ...a.observations.map((o) => ({
       period: o.periodStart,
       observed: o.status === 'OBSERVED' ? o.value : null,
       estimate: o.status === 'ESTIMATED' ? o.value : null,
       forecast: null as number | null,
       interval: undefined as [number, number] | undefined,
+      forecastInterval: undefined as [number, number] | undefined,
       status: o.status,
     })),
     ...a.forecast.points.map((p) => ({
@@ -44,6 +46,7 @@ export function chartRows(a: AnalysisResponse) {
       observed: null,
       estimate: p.status === 'ESTIMATED' ? p.value : null,
       forecast: p.status === 'FORECAST' ? p.value : null,
+      forecastInterval: p.intervalOffsets,
       interval:
         p.lowerBound === null || p.upperBound === null
           ? undefined
@@ -51,11 +54,38 @@ export function chartRows(a: AnalysisResponse) {
       status: p.status,
     })),
   ]
+  if (rows.length) {
+    const span = { annual: 12, quarterly: 3, monthly: 1 }[a.granularity]
+    const last = rows
+      .map((r) => r.period)
+      .sort()
+      .at(-1)!
+    const present = new Set(rows.map((r) => r.period))
+    for (
+      const d = new Date(rows[0].period + 'T00:00:00Z');
+      d.toISOString().slice(0, 10) < last;
+      d.setUTCMonth(d.getUTCMonth() + span)
+    ) {
+      const period = d.toISOString().slice(0, 10)
+      if (!present.has(period))
+        rows.push({
+          period,
+          observed: null,
+          estimate: null,
+          forecast: null,
+          interval: undefined,
+          forecastInterval: undefined,
+          status: 'MISSING',
+        })
+    }
+  }
+  return rows.sort((a, b) => a.period.localeCompare(b.period))
 }
 const modes: Array<[AnalysisMode, string]> = [
   ['historical', 'Історія'],
   ['nowcast', 'Оцінка неопублікованих періодів'],
-  ['forecast', 'Прогноз'],
+  ['projection', 'Орієнтовний прогноз'],
+  ['forecast', 'Прогноз із перевіркою'],
   ['scenarios', 'Сценарії'],
 ]
 export function DataPanel({ a }: { a: AnalysisResponse }) {
@@ -108,6 +138,33 @@ export function DataPanel({ a }: { a: AnalysisResponse }) {
           </p>
         </div>
       ))}
+      {a.forecast.crossMetricExperiment && (
+        <details className="mt-4 text-sm">
+          <summary className="cursor-pointer font-semibold">
+            Спільний багатофакторний розрахунок усіх показників
+          </summary>
+          <p className="mt-2">
+            Входи:{' '}
+            {a.forecast.crossMetricExperiment.usedMetrics.map((m) => metricLabels[m]).join(', ')};
+            курс, інфляція та погода. Показники не підсумовуються і не перетворюються на туристів.
+          </p>
+          {a.forecast.crossMetricExperiment.points.map((p) => (
+            <p key={p.periodStart} className="mt-2 font-semibold">
+              {displayPeriod(p.periodStart, a.granularity)}: {formatNumber(p.value)} ·{' '}
+              {metricLabels[a.metric]}
+            </p>
+          ))}
+          {a.forecast.crossMetricExperiment.limitations.map((l) => (
+            <p key={l} className="mt-2 text-app-muted">
+              {l}
+            </p>
+          ))}
+          <p>
+            Наявних часових контрольних вікон: {a.forecast.crossMetricExperiment.validationFolds}.
+            Це окремий неперевірений кандидат; основний прогноз обрано з простих методів.
+          </p>
+        </details>
+      )}
       <details className="mt-4 text-sm">
         <summary className="cursor-pointer font-semibold">Обмеження, походження та версія</summary>
         <p className="mt-3 break-all">
@@ -281,9 +338,12 @@ export function AnalyticsDashboard() {
     },
     {
       label: stockMetric ? 'Прогноз показника' : 'Очікуваний попит',
-      value: a?.summary.forecastTotal,
-      period: `Обраний горизонт: ${horizon} ${granularity === 'annual' ? 'р.' : granularity === 'quarterly' ? 'кв.' : 'міс.'}`,
-      tag: 'Прогноз',
+      value: stockMetric ? a?.summary.forecastLevel : a?.summary.forecastTotal,
+      period:
+        stockMetric && a?.summary.forecastLevelPeriod
+          ? displayPeriod(a.summary.forecastLevelPeriod, granularity)
+          : `Обраний горизонт: ${horizon} ${granularity === 'annual' ? 'р.' : granularity === 'quarterly' ? 'кв.' : 'міс.'}`,
+      tag: a?.forecast.kind === 'EXPLORATORY' ? 'Орієнтовний прогноз' : 'Прогноз',
     },
     {
       label: 'Очікувана зміна',
@@ -582,12 +642,25 @@ export function AnalyticsDashboard() {
                 </button>
               </aside>
             </section>
-            {a && a.metric === 'taxable_accommodation_nights' && a.granularity === 'quarterly' && (
-              <MultifactorGraph key={a.region.id} analysis={a} />
-            )}
+            <div className="ts-segmented flex-wrap" role="tablist" aria-label="Режим аналізу">
+              {modes.map(([id, label]) => (
+                <button role="tab" key={id} aria-selected={mode === id} onClick={() => setMode(id)}>
+                  {id === 'nowcast' ? 'Поточна оцінка' : label}
+                </button>
+              ))}
+            </div>
+            {a &&
+              a.metric === 'taxable_accommodation_nights' &&
+              a.granularity === 'quarterly' &&
+              mode !== 'projection' && <MultifactorGraph key={a.region.id} analysis={a} />}
             <details
               open={
-                !(a && a.metric === 'taxable_accommodation_nights' && a.granularity === 'quarterly')
+                !(
+                  a &&
+                  a.metric === 'taxable_accommodation_nights' &&
+                  a.granularity === 'quarterly' &&
+                  mode !== 'projection'
+                )
               }
             >
               <summary
@@ -595,7 +668,8 @@ export function AnalyticsDashboard() {
                   !(
                     a &&
                     a.metric === 'taxable_accommodation_nights' &&
-                    a.granularity === 'quarterly'
+                    a.granularity === 'quarterly' &&
+                    mode !== 'projection'
                   )
                 }
                 className="mb-3 cursor-pointer text-sm font-semibold text-slate-600"
@@ -618,18 +692,6 @@ export function AnalyticsDashboard() {
                     </p>
                   </div>
                   <div className="ts-chart-actions">
-                    <div className="ts-segmented" role="tablist" aria-label="Режим аналізу">
-                      {modes.map(([id, label]) => (
-                        <button
-                          role="tab"
-                          key={id}
-                          aria-selected={mode === id}
-                          onClick={() => setMode(id)}
-                        >
-                          {id === 'nowcast' ? 'Поточна оцінка' : label}
-                        </button>
-                      ))}
-                    </div>
                     <button
                       className="ts-icon-button"
                       onClick={() => setExpanded(!expanded)}
@@ -639,6 +701,12 @@ export function AnalyticsDashboard() {
                     </button>
                   </div>
                 </div>
+                {a?.observations.some((o) => o.qualityFlags?.includes('ARCHIVAL_SCOPE_CHANGE')) && (
+                  <p className="px-5 pb-2 text-xs text-app-muted">
+                    До 2011 року показано архів готелів; від 2015 — колективні засоби розміщення.
+                    Охоплення відрізняється; відсутні роки залишено прогалинами.
+                  </p>
+                )}
                 {mode === 'scenarios' && (
                   <label className="ts-caption">
                     Умови сценарію{' '}
@@ -648,6 +716,15 @@ export function AnalyticsDashboard() {
                       <option value="pessimistic">Погіршені</option>
                     </select>
                   </label>
+                )}
+                {a?.forecast.kind === 'EXPLORATORY' && a.forecast.status === 'OK' && (
+                  <div className="ts-forecast-limitation" role="status">
+                    <strong>Орієнтовне продовження тенденції</strong>
+                    <p>
+                      Кожний показник прогнозується у власних одиницях. За короткої історії інтервал
+                      невизначеності може бути недоступний; це не гарантія точності.
+                    </p>
+                  </div>
                 )}
                 {a && mode !== 'historical' && a.forecast.status !== 'OK' && (
                   <div className="ts-forecast-limitation" role="status">
@@ -708,7 +785,7 @@ export function AnalyticsDashboard() {
                           }
                         />
                         <Legend />
-                        {a.forecast.points.length > 0 && (
+                        {a.forecast.points.some((p) => p.intervalLevel !== null) && (
                           <Area
                             dataKey="interval"
                             name="Інтервал прогнозу"
@@ -746,7 +823,14 @@ export function AnalyticsDashboard() {
                             strokeDasharray="7 4"
                             connectNulls={false}
                             isAnimationActive={false}
-                          />
+                          >
+                            <ErrorBar
+                              dataKey="forecastInterval"
+                              width={6}
+                              stroke="#d97706"
+                              strokeWidth={1.5}
+                            />
+                          </Line>
                         )}
                         {a.events.map((e) => (
                           <ReferenceLine

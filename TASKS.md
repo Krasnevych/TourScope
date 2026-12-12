@@ -77,3 +77,7 @@ Evidence paths below are relative to `docs/v2/` when abbreviated. Read `IMPLEMEN
 ## Multifactor follow-up
 
 Owner clarification: arrivals or taxable accommodation days remain separate primary metrics; the unified graph combines demand with source-bearing explanatory indicators. Implementation and evidence: [docs/MULTIFACTOR_DESIGN.md](docs/MULTIFACTOR_DESIGN.md). Standard historical reports retain their original contract; the experimental graph has a separately persisted/exportable run. Full V2 remains partially open; unavailable source integrations and causal/real-time model validity are not marked complete.
+
+## Practical all-metric follow-up
+
+[ALL_METRICS_PROJECTION](task/ALL_METRICS_PROJECTION.md): six explicitly approximate targets, optional honest intervals, a separately disclosed joint annual candidate, stock-level summaries and 68 verified archived hotel values. Evidence and scope: [docs/all-metrics/REPORT.md](docs/all-metrics/REPORT.md), `all-metrics-*` logs, 36 regional/metric API/CSV/PDF workflows and actual Zen metric/mobile checks. Remaining current-data gaps (five annual Donetsk targets), historical population differences and candidate validation limitations are retained.

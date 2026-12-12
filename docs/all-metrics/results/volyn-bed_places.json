@@ -1,0 +1,703 @@
+{
+  "intelligence": {
+    "historicalTotal": null,
+    "historicalPeriod": [
+      "2015-01-01",
+      "2025-12-31"
+    ],
+    "observedCount": 11,
+    "missingCount": 0,
+    "historicalTotalIsPartial": true,
+    "forecastChangePct": null,
+    "forecastPeak": {
+      "periodStart": "2027-01-01",
+      "value": 1866
+    },
+    "forecastLowest": {
+      "periodStart": "2027-01-01",
+      "value": 1866
+    },
+    "seasonality": [],
+    "insights": [
+      "Заклади, номери та місця — показники запасу. Їх не підсумовують за різні роки чи місяці.",
+      "Зміна до порівнянного періоду попереднього року: 3,3%.",
+      "Найбільше значення серед порівнянних опублікованих періодів: 2025-01-01 — 1 866.",
+      "Останнє опубліковане спостереження: 2025-12-31.",
+      "Охоплення або методологія змінювалися: загальний історичний підсумок не обчислюється.",
+      "Прогноз пройшов перевірку придатності моделі."
+    ],
+    "seasonalityLimitation": "Для сезонного аналізу потрібні щонайменше два повні порівнянні спостережені цикли. Річні значення не розподіляються на місяці."
+  },
+  "runId": "178e1d30-bd7b-477f-85d6-d27935432888",
+  "datasetVersion": "a0ca4a11d6f7babe11f7a9be958abd66dd0e1a36b749bd565f737299ae79ed8d",
+  "region": {
+    "id": "volyn",
+    "code": "UA07000000000024379",
+    "name": "Волинська область"
+  },
+  "metric": "bed_places",
+  "unit": "count",
+  "granularity": "annual",
+  "mode": "projection",
+  "observations": [
+    {
+      "id": "26aaff4e9352dfed33d717a0954e03d4a719d422039a219b3bb17293541b7d2d",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 5368,
+      "metric": "bed_places",
+      "rawRow": 1366,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_crimea_sevastopol_and_occupied_parts_donetsk_luhansk",
+      "regionId": "volyn",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2015-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2015-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:pre-2018"
+    },
+    {
+      "id": "e91fac997e83ceb94041c05cce15acb7db4f24cb0d1f768550a18160b0c98029",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 5169,
+      "metric": "bed_places",
+      "rawRow": 1367,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_crimea_sevastopol_and_occupied_parts_donetsk_luhansk",
+      "regionId": "volyn",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2016-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2016-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:pre-2018"
+    },
+    {
+      "id": "687b2f117ac120a8e7c533e2c5efab6b3db8866f10b97e5a51cc8dd26fe799b3",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 5007,
+      "metric": "bed_places",
+      "rawRow": 1368,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_crimea_sevastopol_and_occupied_parts_donetsk_luhansk",
+      "regionId": "volyn",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2017-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2017-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:pre-2018"
+    },
+    {
+      "id": "9776207b82bb1b540dab32fe1c45b3710fcf3101a234a42e8c29697d687a31bf",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 3684,
+      "metric": "bed_places",
+      "rawRow": 1369,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_crimea_sevastopol_and_occupied_parts_donetsk_luhansk",
+      "regionId": "volyn",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2018-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2018-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:2018-onward"
+    },
+    {
+      "id": "db7ab880c3fd7b93320b0dec9b52fd57ab8ce47f559af5848805667e48ad4919",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 3309,
+      "metric": "bed_places",
+      "rawRow": 1370,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_crimea_sevastopol_and_occupied_parts_donetsk_luhansk",
+      "regionId": "volyn",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2019-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2019-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:2018-onward"
+    },
+    {
+      "id": "6d200f311cd0e51841949aacd92f5d5fe87f4c2c098c87eaa8d33d5927e524cc",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 1987,
+      "metric": "bed_places",
+      "rawRow": 1371,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_crimea_sevastopol_and_occupied_parts_donetsk_luhansk",
+      "regionId": "volyn",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2020-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2020-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:2018-onward"
+    },
+    {
+      "id": "bb408f6f2c4e6256bc7a332df6bcf43a76a0de3784d1bdc7bce41c155ecd064e",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 1337,
+      "metric": "bed_places",
+      "rawRow": 1372,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_crimea_sevastopol_and_occupied_parts_donetsk_luhansk",
+      "regionId": "volyn",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2021-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2021-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:2018-onward"
+    },
+    {
+      "id": "504557c2a0b534b58b636a66e08b13bb62b20eebc353d56b8adc96b6b4e0254c",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 634,
+      "metric": "bed_places",
+      "rawRow": 1373,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_occupied_territories_and_some_combat_areas",
+      "regionId": "volyn",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2022-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2022-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:2018-onward"
+    },
+    {
+      "id": "5c0d74228dbc172ffaab203c21e49306acb01b9f56f636df46e5a2efa4983d08",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 1160,
+      "metric": "bed_places",
+      "rawRow": 1374,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_occupied_territories_and_some_combat_areas",
+      "regionId": "volyn",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2023-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2023-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:2018-onward"
+    },
+    {
+      "id": "e7b2b17005ac7c2a118dc90c5022153eb4ecfe8abf1b310401b98458185cb935",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 1807,
+      "metric": "bed_places",
+      "rawRow": 1375,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_occupied_territories_and_some_combat_areas",
+      "regionId": "volyn",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2024-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2024-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:2018-onward"
+    },
+    {
+      "id": "397da659eda61d57e3ae4f8ca2338352530ba628e8002e90c86c86fba27a4f52",
+      "unit": "count",
+      "notes": "1. The state statistical survey \"Collective accommodation establіshments\" is conducted with a monthly frequency, starting from January 1, 2026. 2. Data for 2015-2021 exclude the temporarily occupied territories of the Autonomous Republic of Crimea, the city of Sevastopol and a part of temporarily occupied territories in the Donetsk and Luhansk regions. Beginning from 2022 data exclude the territories which are temporarily occupied by the russian federation and part of territories where the military actions are/were conducted.; The information for 2021-2025 has been compiled on the basis of reports actually submitted.",
+      "value": 1866,
+      "metric": "bed_places",
+      "rawRow": 1376,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/accommodation.csv",
+      "coverage": "legal_entities;excludes_occupied_territories_and_some_combat_areas",
+      "regionId": "volyn",
+      "sourceId": "sssu-accommodation",
+      "periodEnd": "2025-12-31",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "ingestedAt": "2026-12-11T19:29:29.982774+00:00",
+      "granularity": "annual",
+      "periodStart": "2025-01-01",
+      "publicationDate": "2026-11-25",
+      "methodologicalVersion": "legal-entities:2018-onward"
+    }
+  ],
+  "sources": [
+    {
+      "id": "sssu-accommodation",
+      "url": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya",
+      "name": "Держстат — колективні засоби розміщення",
+      "license": "Public access; retain attribution. Dataset-specific reuse license not confirmed.",
+      "rawFiles": [
+        {
+          "url": "https://stat.gov.ua/sdmx/workspaces/default:integration/registry/sdmx/2.1/data/DF_COLLECTIVE_ACCOM_FACILITIES/*.*._T._T.A/SSSU",
+          "path": "data/raw/accommodation.csv",
+          "sha256": "c9acb40c7dc4e39f6f0952bf66b5dbdabf08578e3f14578303b1aba4bf15fa03"
+        },
+        {
+          "url": "https://stat.gov.ua/sdmx/workspaces/default:integration/registry/sdmx/2.1/data/DF_COLLECTIVE_ACCOM_FACILITIES/*.*._T._T.M/SSSU",
+          "path": "data/raw/accommodation-monthly.csv",
+          "sha256": "c1f268bb8b404729ac3f7c424abbd0237865436cf50b6558ea8b5bd204feaea1"
+        }
+      ],
+      "datasetId": "SSSU:DF_COLLECTIVE_ACCOM_FACILITIES(8.0.0)",
+      "limitations": [
+        "Legal entities and separate units only; individual entrepreneurs excluded.",
+        "Territorial coverage changes from 2022; unavailable/occupied areas are not zero demand.",
+        "Methodological break in 2018; annual and monthly series are independent.",
+        "Monthly regional totals unavailable in retrieved release; only national monthly observations.",
+        "Publication dates are dataset update dates, not original historical publication vintages.",
+        "Accommodation activity includes purposes other than recreational tourism."
+      ],
+      "methodology": "Legal-entity totals (_T/_T); SDMX unit 1750, count, source scale applied; no imputation; missing and confidential values retained.",
+      "retrievedAt": "2026-12-11T19:29:29.982774+00:00",
+      "publicationDate": "2026-11-25"
+    }
+  ],
+  "latestObservedPeriod": "2025-12-31",
+  "latestPublicationDate": "2026-11-25",
+  "forecast": {
+    "status": "OK",
+    "kind": "EXPLORATORY",
+    "reasons": [],
+    "modelId": "last_value",
+    "modelVersion": "3.2.0",
+    "generatedAt": "2026-12-12T12:36:07.717546+00:00",
+    "origin": "2025-12-31",
+    "horizon": 2,
+    "trainingPeriod": [
+      "2022-01-01",
+      "2025-12-31"
+    ],
+    "points": [
+      {
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-12-31",
+        "value": 1866,
+        "status": "FORECAST",
+        "lowerBound": null,
+        "upperBound": null,
+        "intervalLevel": null,
+        "scenarioId": null
+      },
+      {
+        "periodStart": "2028-01-01",
+        "periodEnd": "2028-12-31",
+        "value": 1866,
+        "status": "FORECAST",
+        "lowerBound": null,
+        "upperBound": null,
+        "intervalLevel": null,
+        "scenarioId": null
+      }
+    ],
+    "evaluations": [
+      {
+        "modelId": "last_value",
+        "horizon": 2,
+        "folds": 2,
+        "metrics": {
+          "mae": 939.5,
+          "rmse": 968.0818663728807,
+          "mase": null,
+          "wape": 51.1570922951266,
+          "smape": 71.38520640317034,
+          "bias": -939.5,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 939.5,
+        "beatsBaseline": false,
+        "periods": [
+          "2024-01-01",
+          "2025-01-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 939.5,
+            "rmse": 968.0818663728807,
+            "mase": null,
+            "wape": 51.1570922951266,
+            "smape": 71.38520640317034,
+            "bias": -939.5,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [],
+        "validationPoints": [
+          {
+            "period": "2024-01-01",
+            "actual": 1807,
+            "predicted": 634,
+            "baseline": 634,
+            "scale": null
+          },
+          {
+            "period": "2025-01-01",
+            "actual": 1866,
+            "predicted": 1160,
+            "baseline": 1160,
+            "scale": 526
+          }
+        ]
+      },
+      {
+        "modelId": "historical_mean",
+        "horizon": 2,
+        "folds": 2,
+        "metrics": {
+          "mae": 1071,
+          "rmse": 1075.8461785961783,
+          "mase": null,
+          "wape": 58.317451674380614,
+          "smape": 83.12465165973433,
+          "bias": -1071,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 939.5,
+        "beatsBaseline": false,
+        "periods": [
+          "2024-01-01",
+          "2025-01-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 1071,
+            "rmse": 1075.8461785961783,
+            "mase": null,
+            "wape": 58.317451674380614,
+            "smape": 83.12465165973433,
+            "bias": -1071,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [],
+        "validationPoints": [
+          {
+            "period": "2024-01-01",
+            "actual": 1807,
+            "predicted": 634,
+            "baseline": 634,
+            "scale": null
+          },
+          {
+            "period": "2025-01-01",
+            "actual": 1866,
+            "predicted": 897,
+            "baseline": 1160,
+            "scale": 526
+          }
+        ]
+      },
+      {
+        "modelId": "drift",
+        "horizon": 2,
+        "folds": 1,
+        "metrics": {
+          "mae": 346,
+          "rmse": 346,
+          "mase": 0.6577946768060836,
+          "wape": 18.542336548767416,
+          "smape": 16.96910250122609,
+          "bias": 346,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 706,
+        "beatsBaseline": true,
+        "periods": [
+          "2025-01-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 346,
+            "rmse": 346,
+            "mase": 0.6577946768060836,
+            "wape": 18.542336548767416,
+            "smape": 16.96910250122609,
+            "bias": 346,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [
+          "drift: 1 comparable observations; 2 required. An observed difference requires two values."
+        ],
+        "validationPoints": [
+          {
+            "period": "2025-01-01",
+            "actual": 1866,
+            "predicted": 2212,
+            "baseline": 1160,
+            "scale": 526
+          }
+        ]
+      },
+      {
+        "modelId": "damped_trend",
+        "horizon": 2,
+        "folds": 0,
+        "metrics": {
+          "mae": null,
+          "rmse": null,
+          "mase": null,
+          "wape": null,
+          "smape": null,
+          "bias": null,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": null,
+        "beatsBaseline": false,
+        "periods": [],
+        "disruptionMetrics": {},
+        "errors": [
+          "damped_trend: 1 comparable observations; 3 required. At least two observed changes are needed for a robust median slope.",
+          "damped_trend: 2 comparable observations; 3 required. At least two observed changes are needed for a robust median slope."
+        ]
+      }
+    ],
+    "limitations": [
+      "Орієнтовне продовження спостереженої тенденції, не точний прогноз або гарантія.",
+      "Історичні публікаційні версії невідомі; оцінювання на переглянутих даних.",
+      "Використано останній порівнянний ряд; давніші роки показано в історії, але не змішано через зміни охоплення.",
+      "За браку контрольних похибок числовий прогноз може бути доступний без каліброваного інтервалу.",
+      "Повні майбутні періоди відокремлені від поточного незавершеного періоду й затримок публікацій.",
+      "Модель не передбачає військові події або дату завершення війни.",
+      "Для частини або всіх періодів недостатньо похибок для 80% інтервалу. Відсутність інтервалу не означає високу точність."
+    ],
+    "intervalMethod": "80% empirical absolute-error interval only with finite chronological quantile; otherwise bounds and level are null.",
+    "selectedModelReason": "Найнижча MAE на однакових доступних періодах; без двох спільних перевірок збережено останнє відоме значення.",
+    "scenarioAssumptions": null,
+    "projectionMetadata": {
+      "firstFuturePeriod": "2027-01-01",
+      "leadFromLastObservation": 2,
+      "comparablePeriods": 4,
+      "selectionPeriods": [
+        "2024-01-01",
+        "2025-01-01"
+      ],
+      "inputMetric": "bed_places"
+    },
+    "crossMetricExperiment": {
+      "status": "OK",
+      "usedMetrics": [
+        "arrivals",
+        "overnight_stays",
+        "establishments",
+        "bed_places",
+        "rooms"
+      ],
+      "usedFactors": [
+        "usd_uah",
+        "cpi_growth",
+        "temperature_mean",
+        "precipitation_sum"
+      ],
+      "points": [
+        {
+          "periodStart": "2027-01-01",
+          "periodEnd": "2027-12-31",
+          "value": 3588.4919674537828,
+          "status": "FORECAST",
+          "lowerBound": null,
+          "upperBound": null,
+          "intervalLevel": null,
+          "scenarioId": null
+        }
+      ],
+      "trainingPeriods": [
+        "2024-01-01",
+        "2025-01-01"
+      ],
+      "validationFolds": 0,
+      "factorVersion": "b229052b56c43c12219666dfb9aee6ddbec367c73faf5f69e5bf54c9a5746234",
+      "limitations": [
+        "Експериментальний багатофакторний кандидат; часової перевірки недостатньо, тому він не замінює обрану базову модель.",
+        "Підтримано лише перший майбутній період: наступні лагові входи ще не спостерігалися."
+      ],
+      "modelId": "pooled_ridge_all_metrics",
+      "ridgePenalty": 10,
+      "trainingRows": 44
+    },
+    "relatedMetrics": [
+      {
+        "metric": "arrivals",
+        "observations": 11,
+        "firstPeriod": "2015-01-01",
+        "lastPeriod": "2025-12-31",
+        "usedByModel": false
+      },
+      {
+        "metric": "bed_places",
+        "observations": 11,
+        "firstPeriod": "2015-01-01",
+        "lastPeriod": "2025-12-31",
+        "usedByModel": true
+      },
+      {
+        "metric": "establishments",
+        "observations": 11,
+        "firstPeriod": "2015-01-01",
+        "lastPeriod": "2025-12-31",
+        "usedByModel": false
+      },
+      {
+        "metric": "overnight_stays",
+        "observations": 11,
+        "firstPeriod": "2015-01-01",
+        "lastPeriod": "2025-12-31",
+        "usedByModel": false
+      },
+      {
+        "metric": "rooms",
+        "observations": 11,
+        "firstPeriod": "2015-01-01",
+        "lastPeriod": "2025-12-31",
+        "usedByModel": false
+      }
+    ]
+  },
+  "summary": {
+    "latestValuePeriod": "2025-12-31",
+    "latestValue": 1866,
+    "yoyChangePct": 3.26508024349751,
+    "forecastTotal": null,
+    "forecastAverage": null,
+    "forecastLevel": 1866,
+    "forecastLevelPeriod": "2028-01-01"
+  },
+  "activityIndex": {
+    "baseline": "2019",
+    "limitation": null,
+    "points": [
+      {
+        "periodStart": "2015-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2016-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2017-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2018-01-01",
+        "value": 111.3327289211242,
+        "reason": null
+      },
+      {
+        "periodStart": "2019-01-01",
+        "value": 100,
+        "reason": null
+      },
+      {
+        "periodStart": "2020-01-01",
+        "value": 60.048352976730136,
+        "reason": null
+      },
+      {
+        "periodStart": "2021-01-01",
+        "value": 40.40495618011484,
+        "reason": null
+      },
+      {
+        "periodStart": "2022-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2023-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2024-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      },
+      {
+        "periodStart": "2025-01-01",
+        "value": null,
+        "reason": "Coverage or methodology differs from baseline."
+      }
+    ]
+  },
+  "events": [
+    {
+      "date": "2014-01-01",
+      "label": "Окупація і війна від 2014 року: неповне територіальне охоплення",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya"
+    },
+    {
+      "date": "2018-01-01",
+      "label": "Методологічна зміна спостереження",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya"
+    },
+    {
+      "date": "2020-03-01",
+      "label": "COVID-19: структурна зміна попиту",
+      "sourceUrl": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019"
+    },
+    {
+      "date": "2022-02-24",
+      "label": "Повномасштабне вторгнення; зміна територіального охоплення",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya"
+    }
+  ],
+  "limitations": [
+    "Legal entities and separate units only; individual entrepreneurs excluded.",
+    "Territorial coverage changes from 2022; unavailable/occupied areas are not zero demand.",
+    "Methodological break in 2018; annual and monthly series are independent.",
+    "Monthly regional totals unavailable in retrieved release; only national monthly observations.",
+    "Publication dates are dataset update dates, not original historical publication vintages.",
+    "Accommodation activity includes purposes other than recreational tourism."
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://www.lv.ukrstat.gov.ua/ukr/publ/2011/ZB212010Y11_1.pdf",
+  "retrievedAt": "2026-12-12T12:16:01.979270+00:00",
+  "sha256": "efae67025c9d4a9ab5e21d46653730cb5143d292f432741c32a4ed565ed65e56",
+  "bytes": 1776427,
+  "acquisition": "Successful curl --fail public download; original receipt timestamp preserved before Git checkout can alter filesystem times",
+  "extraction": "pdftotext -layout; printed pages 24 and 36 reviewed"
+}

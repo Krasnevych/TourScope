@@ -1,3 +1,4 @@
+const {mergeHistorical}=require('../backend/dist/analytics/historical-source');
 const {FactorQuality1700000000003}=require('../backend/dist/database/migrations/1700000000003-FactorQuality');
 const {FactorVersions1700000000002}=require('../backend/dist/database/migrations/1700000000002-FactorVersions');
 // Integration tests use a separate database. No application or legacy databases are modified.
@@ -16,9 +17,9 @@ const fs=require('fs');
  const testUrl=new URL(url);testUrl.pathname='/'+name;
  const db=new DataSource({type:'postgres',url:testUrl.toString(),migrations:[VerifiedAnalytics1700000000000,TaxableNights1700000000001,FactorVersions1700000000002,FactorQuality1700000000003],synchronize:false});await db.initialize();
  try{
-  await db.runMigrations();const bundle=mergeTaxDashboard(process.cwd(),mergeAdditional(process.cwd(),loadVerifiedBundle(process.cwd())));const store=new AnalyticsStore(db);const unique='test-'+Date.now();bundle.version=unique;
+  await db.runMigrations();const bundle=mergeHistorical(process.cwd(),mergeTaxDashboard(process.cwd(),mergeAdditional(process.cwd(),loadVerifiedBundle(process.cwd()))));const store=new AnalyticsStore(db);const unique='test-'+Date.now();bundle.version=unique;
   assert.equal(await store.importBundle(bundle),true);assert.equal(await store.importBundle(bundle),false);
-  assert.equal(Number((await db.query('SELECT count(*) n FROM tourism_observations WHERE dataset_version=$1',[unique]))[0].n),1836);
+  assert.equal(Number((await db.query('SELECT count(*) n FROM tourism_observations WHERE dataset_version=$1',[unique]))[0].n),1904);
   assert.equal(Number((await db.query("SELECT count(*) n FROM tourism_observations WHERE dataset_version=$1 AND metric='taxable_accommodation_nights'",[unique]))[0].n),251);
   const revision=structuredClone(bundle);revision.version=unique+'-revision';revision.observations[0].notes+='; isolated test revision';assert.equal(await store.importBundle(revision),true);
   const versions=await db.query('SELECT dataset_version,provenance FROM tourism_observations WHERE id=$1 AND dataset_version=ANY($2)',[bundle.observations[0].id,[unique,revision.version]]);assert.equal(versions.length,2);assert.notEqual(versions[0].provenance.notes,versions[1].provenance.notes);

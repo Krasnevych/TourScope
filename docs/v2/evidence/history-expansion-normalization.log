@@ -1,0 +1,27 @@
+{
+  "version": "6e8dfd8706445bcef80f161bb4fac4a52853098566e6e3f96a0f2a3ba411893b",
+  "observations": 68,
+  "regions": [
+    "lviv",
+    "dnipro"
+  ],
+  "metrics": [
+    "arrivals",
+    "establishments",
+    "bed_places",
+    "rooms"
+  ],
+  "years": [
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010"
+  ]
+}

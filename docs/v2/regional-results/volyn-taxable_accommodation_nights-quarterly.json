@@ -42,8 +42,8 @@
     ],
     "seasonalityLimitation": null
   },
-  "runId": "a8694812-ddb0-40ab-a959-8d85633ee6e9",
-  "datasetVersion": "84efeff8c8aa798560b9f0e51ea6ba18ca785b9a0bc634c401d2df7c24cab002",
+  "runId": "8faca734-e73e-4aa7-bd2a-70ba0c18656e",
+  "datasetVersion": "a0ca4a11d6f7babe11f7a9be958abd66dd0e1a36b749bd565f737299ae79ed8d",
   "region": {
     "id": "volyn",
     "code": "UA07000000000024379",
@@ -368,8 +368,8 @@
       "Спершу потрібна перевірена оцінка (nowcast) завершених неопублікованих періодів; їх не можна називати майбутнім прогнозом."
     ],
     "modelId": null,
-    "modelVersion": "3.1.2",
-    "generatedAt": "2026-12-12T10:46:47.724149+00:00",
+    "modelVersion": "3.2.0",
+    "generatedAt": "2026-12-12T12:36:12.739711+00:00",
     "origin": "2026-06-30",
     "horizon": 1,
     "trainingPeriod": null,
@@ -1641,7 +1641,9 @@
     "latestValue": 41900,
     "yoyChangePct": 12.507384136190321,
     "forecastTotal": null,
-    "forecastAverage": null
+    "forecastAverage": null,
+    "forecastLevel": null,
+    "forecastLevelPeriod": null
   },
   "activityIndex": {
     "baseline": "2019",

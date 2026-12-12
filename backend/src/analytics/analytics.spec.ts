@@ -174,6 +174,64 @@ describe('Authoritative forecast/report contract', () => {
     g.points[0].lowerBound = 1000
     expect(() => validateForecast(g, q, history)).toThrow()
   })
+  it('validates explicit approximate projections against full future periods and permits honest null intervals', () => {
+    const f = forecast()
+    f.kind = 'EXPLORATORY'
+    f.points[0] = {
+      ...f.points[0],
+      periodStart: '2027-01-01',
+      periodEnd: '2027-12-31',
+      lowerBound: null,
+      upperBound: null,
+      intervalLevel: null,
+    }
+    f.projectionMetadata = {
+      firstFuturePeriod: '2027-01-01',
+      leadFromLastObservation: 2,
+      comparablePeriods: 4,
+      selectionPeriods: [],
+      inputMetric: 'overnight_stays',
+    }
+    expect(() =>
+      validateForecast(f, Object.assign(new AnalysisQueryDto(), { mode: 'projection' }), history),
+    ).not.toThrow()
+    expect(() => validateForecast(f, new AnalysisQueryDto(), history)).toThrow('strict forecast')
+    f.points[0].periodStart = '2026-01-01'
+    f.projectionMetadata.firstFuturePeriod = '2026-01-01'
+    expect(() =>
+      validateForecast(f, Object.assign(new AnalysisQueryDto(), { mode: 'projection' }), history),
+    ).toThrow()
+  })
+  it('resolves approximate annual periods using Kyiv date at the UTC new-year boundary', () => {
+    const f = forecast()
+    f.kind = 'EXPLORATORY'
+    f.generatedAt = '2026-12-31T22:30:00Z'
+    f.points[0] = {
+      ...f.points[0],
+      periodStart: '2028-01-01',
+      periodEnd: '2028-12-31',
+      lowerBound: null,
+      upperBound: null,
+      intervalLevel: null,
+    }
+    f.projectionMetadata = {
+      firstFuturePeriod: '2028-01-01',
+      leadFromLastObservation: 3,
+      comparablePeriods: 4,
+      selectionPeriods: [],
+      inputMetric: 'overnight_stays',
+    }
+    expect(() =>
+      validateForecast(f, Object.assign(new AnalysisQueryDto(), { mode: 'projection' }), history),
+    ).not.toThrow()
+  })
+  it('reports stock forecast level without summing infrastructure over years', () => {
+    const records = history.slice(-2).map((o) => ({ ...o, metric: 'rooms' as const, value: 50 }))
+    const f = forecast()
+    const s = summarize(records, f)
+    expect(s.forecastTotal).toBeNull()
+    expect(s.forecastLevel).toBe(f.points[0].value)
+  })
   it('validates request horizon, metric and resolution', async () => {
     for (const q of [
       { horizon: 'NaN' },

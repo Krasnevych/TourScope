@@ -1,3 +1,4 @@
+import { mergeHistorical } from './historical-source'
 import { loadFactors } from './factors'
 import type { FactorBundle, MultifactorResult } from '@flowtrip/shared'
 import { mergeTaxDashboard } from './tax-dashboard-source'
@@ -67,6 +68,8 @@ export function summarize(
         : null,
     forecastTotal: total,
     forecastAverage: total === null ? null : total / forecast.points.length,
+    forecastLevel: forecast.points.at(-1)?.value ?? null,
+    forecastLevelPeriod: forecast.points.at(-1)?.periodStart ?? null,
   }
 }
 export function validateForecast(
@@ -86,8 +89,31 @@ export function validateForecast(
     throw new BadGatewayException('Unsupported result must not contain forecasts')
   if (f.status === 'OK' && (f.points.length !== q.horizon || !f.modelId || !f.trainingPeriod))
     throw new BadGatewayException('Invalid forecast horizon or metadata')
+  if (q.mode !== 'projection' && f.kind === 'EXPLORATORY')
+    throw new BadGatewayException(
+      'Approximate projection cannot replace the strict forecast contract',
+    )
   const last = observations.filter((o) => o.status === 'OBSERVED').at(-1)
   let previous = last?.periodEnd ?? ''
+  if (q.mode === 'projection' && f.status === 'OK') {
+    if (
+      f.kind !== 'EXPLORATORY' ||
+      !f.projectionMetadata ||
+      f.projectionMetadata.inputMetric !== q.metric
+    )
+      throw new BadGatewayException('Missing approximate-projection metadata')
+    const localDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Kyiv' }).format(
+      new Date(f.generatedAt),
+    )
+    const asOf = new Date(localDate + 'T00:00:00Z')
+    const span = { annual: 12, quarterly: 3, monthly: 1 }[q.granularity]
+    const currentMonth = Math.floor(asOf.getUTCMonth() / span) * span
+    previous = new Date(Date.UTC(asOf.getUTCFullYear(), currentMonth + span, 0))
+      .toISOString()
+      .slice(0, 10)
+    if (f.projectionMetadata.firstFuturePeriod !== f.points[0]?.periodStart)
+      throw new BadGatewayException('Invalid first projection period')
+  }
   for (const p of f.points) {
     if (
       !Number.isFinite(p.value) ||
@@ -140,7 +166,10 @@ export class AnalyticsService implements OnModuleInit {
   constructor(private readonly store: AnalyticsStore) {}
   async onModuleInit(): Promise<void> {
     const root = process.env.FLOWTRIP_ROOT ?? resolve(__dirname, '../../..')
-    const verified = mergeTaxDashboard(root, mergeAdditional(root, loadVerifiedBundle(root)))
+    const verified = mergeHistorical(
+      root,
+      mergeTaxDashboard(root, mergeAdditional(root, loadVerifiedBundle(root))),
+    )
     const imported = await this.store.importBundle(verified)
     this.bundle = await this.store.loadBundle(verified.version)
     try {
@@ -343,7 +372,7 @@ export class AnalyticsService implements OnModuleInit {
         })),
       ),
       datasetVersion: this.bundle.version,
-      modelVersion: process.env.ML_MODEL_VERSION ?? '3.1.2',
+      modelVersion: process.env.ML_MODEL_VERSION ?? '3.2.0',
       metrics: [
         'arrivals',
         'overnight_stays',
@@ -433,12 +462,13 @@ export class AnalyticsService implements OnModuleInit {
       .update(
         JSON.stringify([
           this.bundle.version,
-          process.env.ML_MODEL_VERSION ?? '3.1.2',
+          process.env.ML_MODEL_VERSION ?? '3.2.0',
           q.regionId,
           q.metric,
           q.granularity,
           q.horizon,
           q.mode,
+          q.mode === 'projection' ? this.factors?.version : null,
           q.scenario,
           asOf,
         ]),
@@ -475,6 +505,13 @@ export class AnalyticsService implements OnModuleInit {
             mode: q.mode,
             asOf,
             observations: all,
+            ...(q.mode === 'projection'
+              ? {
+                  supportingObservations: this.bundle.observations,
+                  supportingFactors: this.factors?.records ?? [],
+                  factorVersion: this.factors?.version ?? null,
+                }
+              : {}),
             scenarioAssumptions:
               q.mode === 'scenarios'
                 ? {

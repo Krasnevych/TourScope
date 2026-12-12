@@ -42,8 +42,8 @@
     ],
     "seasonalityLimitation": null
   },
-  "runId": "d3500d81-c334-4e6d-903e-2244d58f66f4",
-  "datasetVersion": "84efeff8c8aa798560b9f0e51ea6ba18ca785b9a0bc634c401d2df7c24cab002",
+  "runId": "7791a0f4-403d-4a9a-b3ec-c4ea28d9ceef",
+  "datasetVersion": "a0ca4a11d6f7babe11f7a9be958abd66dd0e1a36b749bd565f737299ae79ed8d",
   "region": {
     "id": "dnipro",
     "code": "UA12000000000090473",
@@ -368,8 +368,8 @@
       "Спершу потрібна перевірена оцінка (nowcast) завершених неопублікованих періодів; їх не можна називати майбутнім прогнозом."
     ],
     "modelId": null,
-    "modelVersion": "3.1.2",
-    "generatedAt": "2026-12-12T10:46:45.632110+00:00",
+    "modelVersion": "3.2.0",
+    "generatedAt": "2026-12-12T12:36:11.562864+00:00",
     "origin": "2026-06-30",
     "horizon": 1,
     "trainingPeriod": null,
@@ -1641,7 +1641,9 @@
     "latestValue": 125355,
     "yoyChangePct": 17.025149834761667,
     "forecastTotal": null,
-    "forecastAverage": null
+    "forecastAverage": null,
+    "forecastLevel": null,
+    "forecastLevelPeriod": null
   },
   "activityIndex": {
     "baseline": "2019",

@@ -69,6 +69,10 @@ export function reportRows(a: AnalysisResponse): Record<string, unknown>[] {
         scenarioAssumptions: a.forecast.scenarioAssumptions,
         modelId: a.forecast.modelId,
         modelVersion: a.forecast.modelVersion,
+        kind: a.forecast.kind ?? null,
+        projectionMetadata: a.forecast.projectionMetadata ?? null,
+        relatedMetrics: a.forecast.relatedMetrics ?? null,
+        crossMetricExperiment: a.forecast.crossMetricExperiment ?? null,
       }),
     },
   ]

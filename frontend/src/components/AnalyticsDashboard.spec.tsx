@@ -27,6 +27,7 @@ vi.mock('recharts', () => {
   return {
     Area: C,
     CartesianGrid: C,
+    ErrorBar: C,
     ComposedChart: C,
     Legend: C,
     Line: C,
@@ -158,6 +159,22 @@ afterEach(() => {
   vi.clearAllMocks()
 })
 describe('No browser-side numerical distortions', () => {
+  it('keeps unrecorded archive years and the current annual period as gaps without inventing observations', () => {
+    const a = fixture()
+    a.observations = [
+      { ...a.observations[0], periodStart: '2010-01-01', periodEnd: '2010-12-31' },
+      { ...a.observations[0], periodStart: '2015-01-01', periodEnd: '2015-12-31' },
+    ]
+    a.forecast.points = []
+    const rows = chartRows(a)
+    expect(rows).toHaveLength(6)
+    expect(rows.find((r) => r.period === '2011-01-01')).toMatchObject({
+      observed: null,
+      forecast: null,
+      status: 'MISSING',
+    })
+    expect(a.observations).toHaveLength(2)
+  })
   it('passes forecast values and bounds unchanged; never anchors lines', () => {
     const a = fixture()
     const rows = chartRows(a)
@@ -251,7 +268,7 @@ describe('No browser-side numerical distortions', () => {
     await screen.findByText('Львівська область', { selector: 'option' })
     fireEvent.change(screen.getByLabelText('Регіон'), { target: { value: 'odesa' } })
     fireEvent.change(screen.getByLabelText('Показник'), { target: { value: 'arrivals' } })
-    fireEvent.click(screen.getByRole('tab', { name: 'Прогноз' }))
+    fireEvent.click(screen.getByRole('tab', { name: 'Прогноз із перевіркою' }))
     await waitFor(() =>
       expect(analyze).toHaveBeenLastCalledWith(
         expect.objectContaining({ regionId: 'odesa', metric: 'arrivals', mode: 'forecast' }),

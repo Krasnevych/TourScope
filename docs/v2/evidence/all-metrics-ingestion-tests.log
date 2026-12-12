@@ -1,0 +1,29 @@
+test_conflicting_lineage_observation_rejected (test_additional_sources.AdditionalSourceTests.test_conflicting_lineage_observation_rejected) ... ok
+test_conflicts_preserved_not_averaged (test_additional_sources.AdditionalSourceTests.test_conflicts_preserved_not_averaged) ... ok
+test_cumulative_increment_same_vintage_only (test_additional_sources.AdditionalSourceTests.test_cumulative_increment_same_vintage_only) ... ok
+test_mismatched_vintage_or_scope_rejected (test_additional_sources.AdditionalSourceTests.test_mismatched_vintage_or_scope_rejected) ... ok
+test_missing_or_duplicate_extraction_fails (test_additional_sources.AdditionalSourceTests.test_missing_or_duplicate_extraction_fails) ... ok
+test_no_cumulative_values_in_quarterly_series (test_additional_sources.AdditionalSourceTests.test_no_cumulative_values_in_quarterly_series) ... ok
+test_real_source_extraction (test_additional_sources.AdditionalSourceTests.test_real_source_extraction) ... ok
+test_same_lineage_publications_deduplicate (test_additional_sources.AdditionalSourceTests.test_same_lineage_publications_deduplicate) ... ok
+test_actual_hundred_dollar_quotes_are_not_a_hundredfold_currency_jump (test_factors.FactorSourceTests.test_actual_hundred_dollar_quotes_are_not_a_hundredfold_currency_jump) ... ok
+test_actual_missing_precipitation_probe_never_becomes_zero (test_factors.FactorSourceTests.test_actual_missing_precipitation_probe_never_becomes_zero) ... ok
+test_normalized_factors_are_separate_from_tourism_and_reanalysis_is_labelled (test_factors.FactorSourceTests.test_normalized_factors_are_separate_from_tourism_and_reanalysis_is_labelled) ... ok
+test_quarter_and_annual_periods_are_real_calendar_periods (test_factors.FactorSourceTests.test_quarter_and_annual_periods_are_real_calendar_periods) ... ok
+test_wrong_currency_or_quote_unit_mismatch_is_rejected (test_factors.FactorSourceTests.test_wrong_currency_or_quote_unit_mismatch_is_rejected) ... ok
+test_complete_actual_public_quarter (test_tax_dashboard.TaxDashboardTests.test_complete_actual_public_quarter) ... ok
+test_cumulative_or_multiquarter_selection_rejected (test_tax_dashboard.TaxDashboardTests.test_cumulative_or_multiquarter_selection_rejected) ... ok
+test_displayed_period_must_match_selected_quarter (test_tax_dashboard.TaxDashboardTests.test_displayed_period_must_match_selected_quarter) ... ok
+test_exact_count_not_rounded_money (test_tax_dashboard.TaxDashboardTests.test_exact_count_not_rounded_money) ... ok
+test_schema_change_rejected (test_tax_dashboard.TaxDashboardTests.test_schema_change_rejected) ... ok
+test_unknown_geography_is_not_guessed (test_tax_dashboard.TaxDashboardTests.test_unknown_geography_is_not_guessed) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.076s
+
+OK
+{
+  "observations": 45,
+  "directQuarterlyRegions": 22,
+  "conflicts": 19
+}

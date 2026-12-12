@@ -2,7 +2,7 @@
 
 NestJS + PostgreSQL + FastAPI + React. Production data comes from traceable official Derzhstat releases and publicly rendered State Tax Service quarterly declarations, with older DART republications preserved separately. No synthetic fallback, monthly disaggregation, war multipliers, frontend forecast scaling, or mixed arrivals/nights.
 
-**TourScope V2:** interactive Ukraine map with all 27 ADM1 entities, compact Ukrainian dashboard, authoritative KPI/seasonality/rankings, regional comparisons and reconciled CSV/PDF reports. Current active release has **1836 records**, including 250 direct DPS quarterly observations (25 regions, 2024Q1–2026Q2) and separate annual/monthly Derzhstat series. Taxable days are not unique tourists. The standard engine retains its strict freshness gates. A separate, explicitly experimental multifactor panel now compares pooled ridge with baselines and displays a completed-quarter estimate and the next full future quarter, with empirical ranges and revised-data limitations.
+**TourScope V2:** interactive Ukraine map with all 27 ADM1 entities, compact Ukrainian dashboard, authoritative KPI/seasonality/rankings, regional comparisons and reconciled CSV/PDF reports. Current active release has **1904 records**, including 250 direct DPS quarterly observations (25 regions, 2024Q1–2026Q2) separate annual/monthly Derzhstat series, and 68 explicitly scoped historical hotel observations from 2000–2010. Taxable days are not unique tourists. The standard engine retains its strict freshness gates. A separate, explicitly experimental multifactor panel now compares pooled ridge with baselines and displays a completed-quarter estimate and the next full future quarter, with empirical ranges and revised-data limitations.
 
 See [implementation report](IMPLEMENTATION_REPORT.md), [source registry](docs/SOURCE_REGISTRY.md), [architecture](docs/ARCHITECTURE.md), [methodology](docs/METHODOLOGY.md), [data coverage](docs/data-coverage.csv), [model evaluations](docs/model-evaluations.csv), and [regional results](docs/regional-results.json).
 
@@ -93,7 +93,7 @@ A new public DPS acquisition uses `scripts/capture_tax_dashboard_zen.py` and **Z
 
 Optional UI verification: install `scripts/requirements-ui.txt` into the development venv, provide an official Mozilla GeckoDriver executable via `GECKODRIVER` and installed Zen via `ZEN_BINARY`, then run `.venv/bin/python scripts/verify_zen.py`. This opens Zen with a fresh temporary profile and creates genuine validation accounts in the isolated local deployment. It never launches Chrome, Chromium or a separate Firefox browser. Screenshots/checks are saved under `docs/v2/screenshots`.
 
-The existing native validation deployment uses frontend **http://127.0.0.1:15174**, backend 13002, Python 18002 and isolated PostgreSQL 55483. Register through the application or use an existing account in this database. For another deployment, use your own private environment values and the local setup above; do not reuse validation secrets as production configuration. Set `ML_MODEL_VERSION=3.1.2` and restart NestJS when deploying a changed numerical engine so cache versions match.
+The existing native validation deployment uses frontend **http://127.0.0.1:15174**, backend 13002, Python 18002 and isolated PostgreSQL 55483. Register through the application or use an existing account in this database. For another deployment, use your own private environment values and the local setup above; do not reuse validation secrets as production configuration. Set `ML_MODEL_VERSION=3.2.0` and restart NestJS when deploying a changed numerical engine so cache versions match.
 
 Known engineering limits include the bundled map geometry's large frontend chunk (Vite warning), no automatic source scheduler, and no completed external-factor/pooled-boosting/visitor-conversion validation. See task statuses and implementation report rather than interpreting UI mode availability as proof of numerical model support.
 
@@ -112,3 +112,20 @@ TOURSCOPE_API=http://127.0.0.1:13002 TOURSCOPE_UI=http://127.0.0.1:15174 .venv/b
 ```
 
 Versioned factor provenance is imported into `regional_factors`; additive migrations 0002/0003 preserve existing records. `multifactor_runs` persists target/factor versions, configuration, inputs and results. See [multifactor methodology](docs/MULTIFACTOR_DESIGN.md). On current short histories, validated comparison selects baselines rather than forcing ridge usage. Unknown publication vintages and assumed release lags mean these are exploratory revised-data experiments, not established prospective accuracy. Commercial sources, visitor-count conversion and military predictions are not included.
+
+
+### Practical forecasts for every menu metric
+
+Open `http://127.0.0.1:15174/dashboard?region=lviv&metric=arrivals&resolution=annual&mode=projection&horizon=2`, or choose **Орієнтовний прогноз** above the chart. Arrivals, overnight stays, taxable days, establishments, bed places and rooms each retain their own target units. This explicit mode can produce a simple point projection without claiming an 80% interval when calibration evidence is too short. The stricter forecast mode remains separate. Stock indicators show the final forecast level, not a sum across years.
+
+An optional annual cross-metric candidate combines five accommodation metrics and available lagged economic/weather factors. It is disclosed in the methodology panel as unvalidated and does not silently replace the baseline chosen through common-window checks. No annual totals are spread into fictional months. Annual Donetsk projections remain unavailable because recent verified observations are missing; recent taxable days remain separately usable.
+
+Historical expansion: 44 Dnipropetrovsk hotel values for 2000–2010 and 24 Lviv hotel values for 2000, 2005, 2007–2010. Narrow historical hotel coverage remains distinct from modern collective accommodation; chart gaps and comparison restrictions are preserved.
+
+```bash
+.venv/bin/python scripts/prepare_historical_archive.py
+TOURSCOPE_API=http://127.0.0.1:13002 .venv/bin/python scripts/verify_all_metrics.py
+.venv/bin/python scripts/verify_all_metrics_zen.py
+```
+
+See [all-metric delivery evidence](docs/all-metrics/REPORT.md). Historical discovery refreshes create new timestamped folders; they never overwrite the reviewed raw release automatically.

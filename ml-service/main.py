@@ -19,15 +19,22 @@ class Request(BaseModel):
     metric:Literal['overnight_stays','arrivals','establishments','bed_places','rooms','tourism_tax','taxable_accommodation_nights']
     granularity:Literal['annual','quarterly','monthly']
     horizon:int=Field(ge=1,le=12)
-    mode:Literal['historical','forecast','nowcast','scenarios']='forecast'
+    mode:Literal['historical','forecast','nowcast','scenarios','projection']='forecast'
     asOf:str
     observations:list[Observation]=Field(max_length=5000)
     scenarioAssumptions:dict[str,Any]|None=None
+    supportingObservations:list[Observation]=Field(default_factory=list,max_length=5000)
+    supportingFactors:list[dict[str,Any]]=Field(default_factory=list,max_length=5000)
+    factorVersion:str|None=None
 @app.get('/health')
 def health():return {'status':'ok','engineVersion':VERSION,'syntheticData':False,'multifactorVersion':'multifactor-1.0.0'}
 @app.post('/forecast')
 def run(request:Request):
-    try:return forecast(request.model_dump())
+    try:
+        if request.mode=='projection':
+            from projection import project
+            return project(request.model_dump())
+        return forecast(request.model_dump())
     except (ValueError,TypeError,KeyError) as e:raise HTTPException(422,str(e)) from e
 
 class MultifactorRequest(BaseModel):

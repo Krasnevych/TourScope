@@ -18,4 +18,4 @@ volyn/overnight_stays: CSV equals backend observations, status, summary and inte
 volyn/taxable_accommodation_nights: CSV equals backend observations, status, summary and intelligence; PDF exported
 Comparison latest cards use one common backend period and preserve unavailable Donetsk as null
 Common-period map retains all 27 ADM1 entities, Donetsk missing legal-entity annual demand and 28 directly reported Q2 taxable days remain separate
-V2 RUNTIME PASSED: 84efeff8c8aa798560b9f0e51ea6ba18ca785b9a0bc634c401d2df7c24cab002
+V2 RUNTIME PASSED: a0ca4a11d6f7babe11f7a9be958abd66dd0e1a36b749bd565f737299ae79ed8d

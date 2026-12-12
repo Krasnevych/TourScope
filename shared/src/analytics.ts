@@ -8,7 +8,7 @@ export type Metric =
   | 'taxable_accommodation_nights'
 export type Granularity = 'annual' | 'quarterly' | 'monthly'
 export type QualityStatus = 'OBSERVED' | 'ESTIMATED' | 'MISSING' | 'SUPPRESSED' | 'NOT_APPLICABLE'
-export type AnalysisMode = 'historical' | 'forecast' | 'nowcast' | 'scenarios'
+export type AnalysisMode = 'historical' | 'forecast' | 'nowcast' | 'scenarios' | 'projection'
 export interface AnalyticsRegion {
   id: string
   name: string
@@ -72,6 +72,7 @@ export interface ModelEvaluation {
   errors: string[]
 }
 export interface Prediction {
+  intervalOffsets?: [number, number]
   periodStart: string
   periodEnd: string
   value: number
@@ -83,6 +84,33 @@ export interface Prediction {
   scenarioId: string | null
 }
 export interface ForecastResult {
+  kind?: 'EXPLORATORY'
+  projectionMetadata?: {
+    firstFuturePeriod: string
+    leadFromLastObservation: number
+    comparablePeriods: number
+    selectionPeriods: string[]
+    inputMetric: Metric
+  }
+  crossMetricExperiment?: {
+    status: string
+    usedMetrics: Metric[]
+    usedFactors: string[]
+    points: Prediction[]
+    trainingPeriods: string[]
+    validationFolds: number
+    factorVersion: string | null
+    limitations: string[]
+    modelId?: string
+    trainingRows?: number
+  }
+  relatedMetrics?: Array<{
+    metric: Metric
+    observations: number
+    firstPeriod: string
+    lastPeriod: string
+    usedByModel: boolean
+  }>
   status: 'OK' | 'INSUFFICIENT_DATA' | 'UNSUPPORTED'
   reasons: string[]
   modelId: string | null
@@ -135,6 +163,8 @@ export interface AnalysisResponse {
     yoyChangePct: number | null
     forecastTotal: number | null
     forecastAverage: number | null
+    forecastLevel?: number | null
+    forecastLevelPeriod?: string | null
   }
   activityIndex: { baseline: string; points: ActivityPoint[]; limitation: string | null }
   events: Array<{ date: string; label: string; sourceUrl: string }>

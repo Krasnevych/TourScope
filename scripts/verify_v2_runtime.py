@@ -9,7 +9,7 @@ def call(path,body=None):
  req=urllib.request.Request(base+path,data=json.dumps(body).encode() if body else None,headers=headers)
  with urllib.request.urlopen(req,timeout=120) as r:return r.read()
 token=json.loads(call('/auth/register',{'email':'v2-'+uuid.uuid4().hex[:8]+'@example.org','password':uuid.uuid4().hex,'name':'V2 verification'}))['accessToken']
-registry=json.loads(call('/analytics/registry'));assert sum(c['records'] for c in registry['sourceCoverage'])==1836;assert next(c for c in registry['sourceCoverage'] if c['sourceId']=='dps-public-dashboard')['records']==250;checks=[];summary=[]
+registry=json.loads(call('/analytics/registry'));assert sum(c['records'] for c in registry['sourceCoverage'])==1904;assert next(c for c in registry['sourceCoverage'] if c['sourceId']=='dps-public-dashboard')['records']==250;checks=[];summary=[]
 for region in ['lviv','odesa','donetsk','dnipro','vinnytsia','volyn']:
  for metric,gran in [('arrivals','annual'),('overnight_stays','annual'),('taxable_accommodation_nights','quarterly')]:
   a=json.loads(call('/analytics/analysis?'+urllib.parse.urlencode(dict(regionId=region,metric=metric,granularity=gran,mode='forecast',horizon=1))))
