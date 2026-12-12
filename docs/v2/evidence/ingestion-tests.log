@@ -1,0 +1,24 @@
+test_conflicting_lineage_observation_rejected (test_additional_sources.AdditionalSourceTests.test_conflicting_lineage_observation_rejected) ... ok
+test_conflicts_preserved_not_averaged (test_additional_sources.AdditionalSourceTests.test_conflicts_preserved_not_averaged) ... ok
+test_cumulative_increment_same_vintage_only (test_additional_sources.AdditionalSourceTests.test_cumulative_increment_same_vintage_only) ... ok
+test_mismatched_vintage_or_scope_rejected (test_additional_sources.AdditionalSourceTests.test_mismatched_vintage_or_scope_rejected) ... ok
+test_missing_or_duplicate_extraction_fails (test_additional_sources.AdditionalSourceTests.test_missing_or_duplicate_extraction_fails) ... ok
+test_no_cumulative_values_in_quarterly_series (test_additional_sources.AdditionalSourceTests.test_no_cumulative_values_in_quarterly_series) ... ok
+test_real_source_extraction (test_additional_sources.AdditionalSourceTests.test_real_source_extraction) ... ok
+test_same_lineage_publications_deduplicate (test_additional_sources.AdditionalSourceTests.test_same_lineage_publications_deduplicate) ... ok
+test_complete_actual_public_quarter (test_tax_dashboard.TaxDashboardTests.test_complete_actual_public_quarter) ... ok
+test_cumulative_or_multiquarter_selection_rejected (test_tax_dashboard.TaxDashboardTests.test_cumulative_or_multiquarter_selection_rejected) ... ok
+test_displayed_period_must_match_selected_quarter (test_tax_dashboard.TaxDashboardTests.test_displayed_period_must_match_selected_quarter) ... ok
+test_exact_count_not_rounded_money (test_tax_dashboard.TaxDashboardTests.test_exact_count_not_rounded_money) ... ok
+test_schema_change_rejected (test_tax_dashboard.TaxDashboardTests.test_schema_change_rejected) ... ok
+test_unknown_geography_is_not_guessed (test_tax_dashboard.TaxDashboardTests.test_unknown_geography_is_not_guessed) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.045s
+
+OK
+{
+  "observations": 45,
+  "directQuarterlyRegions": 22,
+  "conflicts": 19
+}

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- Primary Meta Tags -->
+    <title>Transport Data Hub | Міністерство розвитку громад та територій України</title>
+    <meta name="title" content="Transport Data Hub | Міністерство розвитку громад та територій України">
+    <meta name="description" content="Єдина національна платформа для керування транспортними та логістичними даними. Дашборди, аналітика та дослідження для держави, бізнесу та громадян.">
+    <meta name="keywords" content="транспорт, дані, аналітика, дашборд, логістика, Україна, пасажиропотоки, маршрути, Мінрегіон, transport data, analytics">
+    <meta name="author" content="Міністерство розвитку громад та територій України">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="Ukrainian">
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#2A7C7C">
+    <meta name="msapplication-TileColor" content="#2A7C7C">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://transportdata.gov.ua/">
+    <meta property="og:title" content="Transport Data Hub | Платформа транспортних даних України">
+    <meta property="og:description" content="Єдина національна платформа для керування транспортними та логістичними даними.">
+    <meta property="og:image" content="https://transportdata.gov.ua/images/og-image.jpg">
+    <meta property="og:locale" content="uk_UA">
+    <meta property="og:site_name" content="Transport Data Hub">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://transportdata.gov.ua/">
+    <meta property="twitter:title" content="Transport Data Hub | Платформа транспортних даних України">
+    <meta property="twitter:description" content="Єдина національна платформа для керування транспортними та логістичними даними.">
+    <meta property="twitter:image" content="https://transportdata.gov.ua/images/og-image.jpg">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://transportdata.gov.ua/">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' stroke='%232A7C7C' stroke-width='1.5' fill='none' opacity='0.3'/%3E%3Ccircle cx='16' cy='16' r='10' stroke='%232A7C7C' stroke-width='1.5' fill='none' opacity='0.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%232A7C7C'/%3E%3Crect x='14' y='14' width='4' height='4' fill='white'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect fill='%232A7C7C' width='180' height='180' rx='40'/%3E%3Ccircle cx='90' cy='90' r='60' stroke='white' stroke-width='3' fill='none' opacity='0.3'/%3E%3Ccircle cx='90' cy='90' r='40' stroke='white' stroke-width='3' fill='none' opacity='0.5'/%3E%3Ccircle cx='90' cy='90' r='20' fill='white'/%3E%3Crect x='82' y='82' width='16' height='16' fill='%232A7C7C'/%3E%3C/svg%3E">
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://app.powerbi.com">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="css/vendor/swiper-bundle.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Transport Data Hub",
+        "alternateName": "Транспортний Дата Хаб",
+        "url": "https://transportdata.gov.ua/",
+        "description": "Єдина національна платформа для керування транспортними та логістичними даними",
+        "publisher": {
+            "@type": "GovernmentOrganization",
+            "name": "Міністерство розвитку громад та територій України",
+            "url": "https://mindev.gov.ua/"
+        },
+        "inLanguage": "uk-UA"
+    }
+    </script>
+</head>
+<body class="home-page">
+    <!-- Background Pattern -->
+    <div class="bg-pattern">
+        <div class="bg-gradient"></div>
+        <div class="bg-shapes">
+            <div class="bg-shape shape-1"></div>
+            <div class="bg-shape shape-2"></div>
+            <div class="bg-shape shape-3"></div>
+            <div class="bg-shape shape-4"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <svg class="logo-icon" viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+                        <circle cx="20" cy="20" r="12" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+                        <circle cx="20" cy="20" r="6" fill="currentColor" opacity="0.15"/>
+                        <path d="M20 5 L20 20" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>
+                        <path d="M20 20 L32 28" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>
+                        <path d="M20 20 L8 28" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>
+                        <path d="M20 20 L30 14" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M20 20 L10 14" stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="20" cy="5" r="3" fill="currentColor"/>
+                        <circle cx="32" cy="28" r="2.5" fill="currentColor" opacity="0.8"/>
+                        <circle cx="8" cy="28" r="2.5" fill="currentColor" opacity="0.8"/>
+                        <circle cx="30" cy="14" r="2" fill="currentColor"/>
+                        <circle cx="10" cy="14" r="2" fill="currentColor"/>
+                        <circle cx="20" cy="20" r="4" fill="currentColor"/>
+                        <rect x="18" y="18" width="4" height="4" fill="white"/>
+                    </svg>
+                    <span class="logo-title">Transport Data Hub</span>
+                </a>
+                
+                <div class="header-right">
+                    <nav class="main-nav">
+                        <ul class="nav-list">
+                            <li><a href="index.html" class="nav-link active">Головна</a></li>
+                            <li><a href="analytics.html" class="nav-link">Аналітика та дані</a></li>
+                            <li><a href="about.html" class="nav-link">Про платформу</a></li>
+                            <li><a href="#contacts" class="nav-link">Контакти</a></li>
+                        </ul>
+                    </nav>
+                    
+                    <div class="lang-switcher">
+                        <a href="index.html" class="lang-btn lang-active">УКР</a>
+                        <a href="en/index.html" class="lang-btn">ENG</a>
+                        <a href="pl/index.html" class="lang-btn">POL</a>
+                        <a href="ro/index.html" class="lang-btn">ROM</a>
+                    </div>
+                    
+                    <button class="theme-toggle" aria-label="Переключити тему" title="Переключити тему">
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"/>
+                            <line x1="12" y1="1" x2="12" y2="3"/>
+                            <line x1="12" y1="21" x2="12" y2="23"/>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                            <line x1="1" y1="12" x2="3" y2="12"/>
+                            <line x1="21" y1="12" x2="23" y2="12"/>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                    </button>
+                    
+                    <button class="mobile-menu-btn" aria-label="Меню">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Transport <span>Data Hub</span></h1>
+                <p class="hero-tagline">Дані, що формують майбутнє транспорту України</p>
+                <p class="hero-description">
+                    Єдина національна платформа для керування транспортними та логістичними даними. 
+                    Платформа створена Міністерством розвитку громад та територій України для держави, бізнесу та громадян.
+                </p>
+                <div class="hero-actions">
+                    <a href="about.html" class="btn btn-primary">Дізнатися більше</a>
+                    <a href="analytics.html" class="btn btn-secondary">Переглянути дашборди</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-illustration">
+                    <img src="img/map.svg" alt="Карта транспортних маршрутів України" class="hero-map">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Cards Section -->
+    <section class="value-section">
+        <div class="container">
+            <div class="value-cards">
+                <article class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M3 21h18"/>
+                            <path d="M6 21V10"/>
+                            <path d="M10 21V10"/>
+                            <path d="M14 21V10"/>
+                            <path d="M18 21V10"/>
+                            <path d="M3 10h18"/>
+                            <path d="M12 3L3 10"/>
+                            <path d="M12 3L21 10"/>
+                        </svg>
+                    </div>
+                    <h3 class="value-title">Для держави</h3>
+                    <p class="value-text">Якісне планування проєктів у транспорті</p>
+                </article>
+                
+                <article class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/>
+                            <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/>
+                            <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>
+                        </svg>
+                    </div>
+                    <h3 class="value-title">Для бізнесу</h3>
+                    <p class="value-text">Прогнозування попиту та інвестицій</p>
+                </article>
+                
+                <article class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <h3 class="value-title">Для громадян</h3>
+                    <p class="value-text">Можливість планувати поїздки та логістику</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Що таке Transport Data Hub?</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        Transport Data Hub – це єдина національна платформа для керування транспортними та логістичними даними. 
+                        Вона створена Міністерством розвитку громад та територій України для того, щоб:
+                    </p>
+                </div>
+                <div class="about-list-wrapper">
+                    <ul class="about-list">
+                        <li>
+                            <span class="list-icon">→</span>
+                            надати бізнесу інструменти для прогнозування попиту, планування маршрутів та інвестицій
+                        </li>
+                        <li>
+                            <span class="list-icon">→</span>
+                            забезпечити державу якісними даними для планування проєктів транспортної галузі
+                        </li>
+                        <li>
+                            <span class="list-icon">→</span>
+                            зробити подорожі для пасажирів зручнішими, безпечнішими та більш прогнозованими
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section">
+        <div class="container">
+            <h2 class="section-title">Які проблеми вирішує проєкт?</h2>
+            
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-number">01</div>
+                    <p>Відсутність якісних даних та аналітики про транспорт, пасажиропотоки та маршрути</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-number">02</div>
+                    <p>Неможливість формувати ефективні політики та приймати обґрунтовані рішення</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-number">03</div>
+                    <p>Незбалансована маршрутна мережа та нерентабельні маршрути</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-number">04</div>
+                    <p>Дублювання та нерентабельні маршрути, які створюють витрати й стримують відкриття нових напрямків</p>
+                </div>
+            </div>
+            
+            <div class="solution-block">
+                <p>
+                    Transport Data Hub об'єднує дані від мобільних операторів, державних органів, перевізників та інших джерел, 
+                    перетворюючи їх на інтерактивні дашборди, аналітичні моделі та зручні сервіси.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Section -->
+    <section class="progress-section">
+        <div class="container">
+            <div class="progress-grid">
+                <div class="progress-block done">
+                    <h2 class="section-title">Що вже зроблено?</h2>
+                    <ul class="progress-list">
+                        <li>
+                            <span class="check-icon">✓</span>
+                            Створено методики збору та обробки транспортних даних у сфері перевезень та мобільності громадян
+                        </li>
+                        <li>
+                            <span class="check-icon">✓</span>
+                            Запущено аналітичні дашборди для аналізу пасажиропотоків і автобусних маршрутів
+                        </li>
+                        <li>
+                            <span class="check-icon">✓</span>
+                            Проведено перші дослідження щодо економічного ефекту реформи перевезень пасажирів
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="progress-block next">
+                    <h2 class="section-title">Що далі?</h2>
+                    <p>
+                        Масштабування наборів публічних дашбордів та підготовка нових продуктів: калькулятору рентабельності маршрутів, дашборду мобільності в межах України, дашборду нелегальних перевезень та інших інструментів.
+                    </p>
+                    <a href="analytics.html" class="btn btn-primary">Переглянути аналітику</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="partners-section">
+        <div class="container">
+            <h2 class="section-title">Партнери проєкту</h2>
+            
+            <div class="swiper partners-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <a href="#" target="_blank" rel="noopener noreferrer" class="partner-logo">
+                            <img src="img/giz.png" alt="GIZ" class="partner-image" style="background: #fff;border-radius: 12px;">
+                        </a>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="https://www.gov.uk/government/organisations/foreign-commonwealth-development-office" target="_blank" rel="noopener noreferrer" class="partner-logo">
+                            <img src="img/UK DEV.svg" alt="UK DEV" class="partner-image">
+                        </a>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="https://www.eurasia.org/project/digitalisation-for-growth-integrity-and-transparency/" target="_blank" rel="noopener noreferrer" class="partner-logo">
+                            <img src="img/eurasia-foundation.png" alt="Eurasia Foundation" class="partner-image partner-image-white">
+                        </a>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="https://ukraine.iom.int/uk" target="_blank" rel="noopener noreferrer" class="partner-logo">
+                            <img src="img/iom.svg" alt="МОМ" class="partner-image partner-image-white">
+                        </a>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="https://www.eeas.europa.eu/delegations/ukraine_en" target="_blank" rel="noopener noreferrer" class="partner-logo">
+                            <img src="img/eu.png" alt="Європейський Союз" class="partner-image">
+                        </a>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="https://www.mastercard.ua/uk-ua/vision/who-we-are.html" target="_blank" rel="noopener noreferrer" class="partner-logo">
+                            <img src="img/mastercard.svg" alt="Mastercard" class="partner-image">
+                        </a>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="https://kyivstar.ua/about" target="_blank" rel="noopener noreferrer" class="partner-logo">
+                            <img src="img/kyivstar.svg" alt="Київстар" class="partner-image">
+                        </a>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="https://www.vodafone.ua/company" target="_blank" rel="noopener noreferrer" class="partner-logo">
+                            <img src="img/vodafon.png" alt="Vodafone" class="partner-image">
+                        </a>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <!-- Navigation below carousel -->
+            <div class="partners-navigation">
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Долучайтеся до трансформації транспортної системи</h2>
+                <p>Ознайомтеся з аналітичними дашбордами та дослідженнями</p>
+                <a href="analytics.html" class="btn">Перейти до аналітики</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contacts">
+        <div class="footer-grid-bg"></div>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <svg class="logo-icon" viewBox="0 0 40 40" fill="none">
+                            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+                            <circle cx="20" cy="20" r="12" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+                            <circle cx="20" cy="20" r="6" fill="currentColor" opacity="0.15"/>
+                            <path d="M20 5 L20 20" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>
+                            <path d="M20 20 L32 28" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>
+                            <path d="M20 20 L8 28" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>
+                            <circle cx="20" cy="5" r="3" fill="currentColor"/>
+                            <circle cx="32" cy="28" r="2.5" fill="currentColor" opacity="0.8"/>
+                            <circle cx="8" cy="28" r="2.5" fill="currentColor" opacity="0.8"/>
+                            <circle cx="20" cy="20" r="4" fill="currentColor"/>
+                            <rect x="18" y="18" width="4" height="4" fill="#1A1F1F"/>
+                        </svg>
+                        <span>Transport Data Hub</span>
+                    </div>
+                    <p class="footer-description">
+                        Єдина національна платформа для керування транспортними та логістичними даними
+                    </p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Навігація</h4>
+                    <ul>
+                        <li><a href="index.html">Головна</a></li>
+                        <li><a href="analytics.html">Аналітика та дані</a></li>
+                        <li><a href="about.html">Про платформу</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Дашборди</h4>
+                    <ul>
+                        <li><a href="dashboard-mobility.html">Мобільність громадян</a></li>
+                        <li><a href="dashboard-bus-routes.html">Автобусні маршрути</a></li>
+                        <li><span class="footer-coming-soon">Нелегальні перевезення</span></li>
+                        <li><span class="footer-coming-soon">Аварійність</span></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Контакти</h4>
+                    <p>Міністерство розвитку громад та територій України</p>
+                    <a href="https://mindev.gov.ua" target="_blank" class="footer-link">mindev.gov.ua</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2025 Transport Data Hub. Міністерство розвитку громад та територій України</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Swiper JS -->
+    <script src="js/vendor/swiper-bundle.min.js"></script>
+    
+    <script src="js/main.js"></script>
+    
+    <!-- Partners Swiper Init -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const swiper = new Swiper('.partners-swiper', {
+                slidesPerView: 2,
+                spaceBetween: 20,
+                loop: false,
+                grabCursor: true,
+                autoplay: {
+                    delay: 2500,
+                    disableOnInteraction: false,
+                    pauseOnMouseEnter: true,
+                },
+                navigation: {
+                    nextEl: '.partners-navigation .swiper-button-next',
+                    prevEl: '.partners-navigation .swiper-button-prev',
+                },
+                breakpoints: {
+                    480: { slidesPerView: 2, spaceBetween: 20 },
+                    640: { slidesPerView: 3, spaceBetween: 30 },
+                    900: { slidesPerView: 4, spaceBetween: 40 },
+                    1200: { slidesPerView: 5, spaceBetween: 50 },
+                },
+            });
+        });
+    </script>
+</body>
+</html>

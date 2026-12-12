@@ -3,7 +3,7 @@ import { Type } from 'class-transformer'
 import type { AnalysisMode, Granularity, Metric } from '@flowtrip/shared'
 export class AnalysisQueryDto {
   @IsString() @Matches(/^[a-z][a-z-]{1,40}$/) regionId = 'lviv'
-  @IsIn(['overnight_stays', 'arrivals', 'establishments', 'bed_places', 'rooms', 'tourism_tax'])
+  @IsIn(['overnight_stays', 'arrivals', 'establishments', 'bed_places', 'rooms', 'tourism_tax','taxable_accommodation_nights'])
   metric: Metric = 'overnight_stays'
   @IsIn(['annual', 'quarterly', 'monthly']) granularity: Granularity = 'annual'
   @IsIn(['historical', 'forecast', 'nowcast', 'scenarios']) mode: AnalysisMode = 'historical'

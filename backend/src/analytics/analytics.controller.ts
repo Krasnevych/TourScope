@@ -1,3 +1,4 @@
+import type { MapValue } from './intelligence'
 import {
   Controller,
   Get,
@@ -30,6 +31,9 @@ export class AnalyticsController {
     private readonly analytics: AnalyticsService,
     private readonly store: AnalyticsStore,
   ) {}
+  @Get('map') map(@Query() q: AnalysisQueryDto): ReturnType<AnalyticsService['map']> {
+    return this.analytics.map(q)
+  }
   @Get('registry') registry(): ReturnType<AnalyticsService['registry']> {
     return this.analytics.registry()
   }
@@ -42,16 +46,25 @@ export class AnalyticsController {
   @Get('compare') async compare(
     @Req() req: AuthRequest,
     @Query() q: ComparisonQueryDto,
-  ): Promise<{ analyses: AnalysisResponse[]; warnings: string[] }> {
+  ): Promise<{
+    analyses: AnalysisResponse[]
+    warnings: string[]
+    latestComparison: { period: string; values: MapValue[] }
+  }> {
     const analyses = await Promise.all(
       [...new Set(q.ids.split(','))].map((regionId) =>
         this.analytics.analyze(req.user.userId, { ...q, regionId }),
       ),
     )
+    const snapshot = this.analytics.map(q)
     return {
       analyses,
+      latestComparison: {
+        period: snapshot.periodLabel,
+        values: snapshot.regions.filter((r) => analyses.some((a) => a.region.id === r.regionId)),
+      },
       warnings: [
-        'Compare only the same metric, granularity and covered legal-entity universe. Territorial exclusions differ by region and year. Indices are withheld when baseline coverage is incompatible.',
+        'Порівнюйте однакові метрики, періодичність і популяції джерел. Територіальне охоплення може відрізнятися між роками й регіонами. Індекс недоступний без порівнянної бази 2019 року; податкові доби не є всіма туристичними поїздками.',
       ],
     }
   }

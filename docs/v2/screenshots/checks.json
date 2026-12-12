@@ -1,0 +1,22 @@
+[
+  "27 ADM1 entities rendered in Zen",
+  "No horizontal overflow at 1920px: {'scroll': 1908, 'width': 1920}",
+  "No horizontal overflow at 1440px: {'scroll': 1428, 'width': 1440}",
+  "No horizontal overflow at 1280px: {'scroll': 1268, 'width': 1280}",
+  "No horizontal overflow at 1024px: {'scroll': 1012, 'width': 1024}",
+  "No horizontal overflow at 768px: {'scroll': 756, 'width': 768}",
+  "No horizontal overflow at 390px: {'scroll': 378, 'width': 390}",
+  "No horizontal overflow at 360px: {'scroll': 348, 'width': 360}",
+  "Map click synchronizes Lviv dropdown and URL",
+  "Dropdown synchronizes Odesa map selection",
+  "Keyboard selection of Donetsk retains stale observation date without zero replacement",
+  "Taxable nights select supported quarterly resolution and real Lviv data",
+  "Donetsk shows exactly 28 observed Q2 taxable days, distinct from suppressed accommodation statistics",
+  "Actual browser CSV download reconciles exactly with persisted API run and Donetsk KPI 28",
+  "Forecast mode and horizon update while insufficient data stays explicit",
+  "Regional comparison loads Lviv and Odesa from genuine API",
+  "Year-over-year comparison uses backend common-period values",
+  "compare: no mobile horizontal page overflow",
+  "regions: no mobile horizontal page overflow",
+  "reports: no mobile horizontal page overflow"
+]

@@ -22,7 +22,7 @@ Each reviewed release is a versioned set of observations with raw file hash/row 
 
 ## ADR-003: Conservative eligibility and comparable regimes
 
-Use source methodology/coverage and known structural dates to delimit contiguous training regimes inside each chronological fold. Do not interpolate gaps or suppress 2021/2022 unconditionally. Event dates are documented context, not military forecasts or arbitrary regional coefficients. Require minimum comparable history and six common validation origins plus horizon-specific interval calibration before issuing forecasts. National monthly data have fewer than two full seasonal cycles. Current regional annual post-2022 history has at most four points. Both may legitimately be insufficient. Do not weaken gates just to display curves.
+Use source methodology/coverage and known structural dates to delimit contiguous training regimes inside each chronological fold. Do not interpolate gaps or suppress 2021/2022 unconditionally. Event dates are documented context, not military forecasts or arbitrary regional coefficients. Require minimum comparable history and model-specific fit requirements and at least four common chronological calibration errors for finite 80% empirical intervals plus horizon-specific interval calibration before issuing forecasts. National monthly data have fewer than two full seasonal cycles. Current regional annual post-2022 history has at most four points. Both may legitimately be insufficient. Do not weaken gates just to display curves.
 
 ## ADR-004: Advanced modes report unsupported sensitivity honestly
 

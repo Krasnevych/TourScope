@@ -1,0 +1,1475 @@
+{
+  "sourceSha256": "2f48c380672634f370adfb4b7bff587a90cf8507d23f4a122b2c8d9217dfb2d5",
+  "method": "Pooled ridge; alpha=1 fixed; training-prefix regional mean normalization; region effects; quarter indicators; two lag features; nonnegative count output",
+  "target": "taxable_accommodation_nights",
+  "periods": [
+    "2025-01-01",
+    "2025-04-01",
+    "2025-07-01",
+    "2025-10-01",
+    "2026-01-01",
+    "2026-04-01"
+  ],
+  "regions": 25,
+  "results": [
+    {
+      "region": "cherkasy",
+      "folds": 6,
+      "mae": {
+        "lastValue": 30020,
+        "seasonalNaive": 6226.333333333333,
+        "pooledRidge": 15894.138742764275
+      },
+      "pooledBeatsBothBaselines": false
+    },
+    {
+      "region": "chernihiv",
+      "folds": 6,
+      "mae": {
+        "lastValue": 2259.8333333333335,
+        "seasonalNaive": 929.6666666666666,
+        "pooledRidge": 1576.3533727568495
+      },
+      "pooledBeatsBothBaselines": false
+    },
+    {
+      "region": "chernivtsi",
+      "folds": 6,
+      "mae": {
+        "lastValue": 9885.166666666666,
+        "seasonalNaive": 2737.1666666666665,
+        "pooledRidge": 3736.471824661335
+      },
+      "pooledBeatsBothBaselines": false
+    },
+    {
+      "region": "dnipro",
+      "folds": 6,
+      "mae": {
+        "lastValue": 26870.166666666668,
+        "seasonalNaive": 7091.666666666667,
+        "pooledRidge": 16680.413395299016
+      },
+      "pooledBeatsBothBaselines": false
+    },
+    {
+      "region": "donetsk",
+      "folds": 6,
+      "mae": {
+        "lastValue": 413.8333333333333,
+        "seasonalNaive": 827.1666666666666,
+        "pooledRidge": 749.2322507861262
+      },
+      "pooledBeatsBothBaselines": false
+    },
+    {
+      "region": "ivano-frankivsk",
+      "folds": 6,
+      "mae": {
+        "lastValue": 129062.83333333333,
+        "seasonalNaive": 55077,
+        "pooledRidge": 83780.47698127021
+      },
+      "pooledBeatsBothBaselines": false
+    },
+    {
+      "region": "kharkiv",
+      "folds": 6,
+      "mae": {
+        "lastValue": 1265.8333333333333,
+        "seasonalNaive": 3319.3333333333335,
+        "pooledRidge": 3015.0992678972775
+      },
+      "pooledBeatsBothBaselines": false
+    },
+    {
+      "region": "kherson",
+      "folds": 6,
+      "mae": {
+        "lastValue": 313.6666666666667,
+        "seasonalNaive": 576.3333333333334,
+        "pooledRidge": 642.6168352747181
+      },
+      "pooledBeatsBothBaselines": false
+    },
+    {
+      "region": "khmelnytskyi",
+      "folds": 6,
+      "mae": {
+        "lastValue": 18754.666666666668,
+        "seasonalNaive": 8998,
+        "pooledRidge": 8847.043457117948
+      },
+      "pooledBeatsBothBaselines": true
+    },
+    {
+      "region": "kirovohrad",
+      "folds": 6,
+      "mae": {
+        "lastValue": 8480.833333333334,
+        "seasonalNaive": 1165.8333333333333,
+        "pooledRidge": 4209.83713946227
+      },
+      "pooledBeatsBothBaselines": false
+    },
+    {
+      "region": "kyiv-city",
+      "folds": 6,
+      "mae": {
+        "lastValue": 32989.5,
+        "seasonalNaive": 29137.166666666668,
+        "pooledRidge": 49968.77895883576
+      },
+      "pooledBeatsBothBaselines": false
+    },
+    {
+      "region": "kyiv-oblast",
+      "folds": 6,
+      "mae": {
+        "lastValue": 31040.5,
+        "seasonalNaive": 19830.5,
+        "pooledRidge": 19871.52400987231
+      },
+      "pooledBeatsBothBaselines": false
+    },
+    {
+      "region": "luhansk",
+      "folds": 6,
+      "mae": {
+        "lastValue": 0,
+        "seasonalNaive": 7.5,
+        "pooledRidge": 3.6912995700423092
+      },
+      "pooledBeatsBothBaselines": false
+    },
+    {
+      "region": "lviv",
+      "folds": 6,
+      "mae": {
+        "lastValue": 113345.66666666667,
+        "seasonalNaive": 48678,
+        "pooledRidge": 50479.48298608098
+      },
+      "pooledBeatsBothBaselines": false
+    },
+    {
+      "region": "mykolaiv",
+      "folds": 6,
+      "mae": {
+        "lastValue": 4840.5,
+        "seasonalNaive": 3636.1666666666665,
+        "pooledRidge": 2384.3764740573756
+      },
+      "pooledBeatsBothBaselines": true
+    },
+    {
+      "region": "odesa",
+      "folds": 6,
+      "mae": {
+        "lastValue": 111014,
+        "seasonalNaive": 31455.166666666668,
+        "pooledRidge": 69397.33237963408
+      },
+      "pooledBeatsBothBaselines": false
+    },
+    {
+      "region": "poltava",
+      "folds": 6,
+      "mae": {
+        "lastValue": 14768.5,
+        "seasonalNaive": 4136.5,
+        "pooledRidge": 7526.287734661736
+      },
+      "pooledBeatsBothBaselines": false
+    },
+    {
+      "region": "rivne",
+      "folds": 6,
+      "mae": {
+        "lastValue": 7939.166666666667,
+        "seasonalNaive": 9009,
+        "pooledRidge": 6673.0147115820155
+      },
+      "pooledBeatsBothBaselines": true
+    },
+    {
+      "region": "sumy",
+      "folds": 6,
+      "mae": {
+        "lastValue": 2254.6666666666665,
+        "seasonalNaive": 5910.5,
+        "pooledRidge": 2870.347244767257
+      },
+      "pooledBeatsBothBaselines": false
+    },
+    {
+      "region": "ternopil",
+      "folds": 6,
+      "mae": {
+        "lastValue": 5603,
+        "seasonalNaive": 4083.5,
+        "pooledRidge": 1928.3733798558194
+      },
+      "pooledBeatsBothBaselines": true
+    },
+    {
+      "region": "vinnytsia",
+      "folds": 6,
+      "mae": {
+        "lastValue": 14118.166666666666,
+        "seasonalNaive": 5208.333333333333,
+        "pooledRidge": 6867.6288009189875
+      },
+      "pooledBeatsBothBaselines": false
+    },
+    {
+      "region": "volyn",
+      "folds": 6,
+      "mae": {
+        "lastValue": 21774.5,
+        "seasonalNaive": 1329.5,
+        "pooledRidge": 14782.145320784099
+      },
+      "pooledBeatsBothBaselines": false
+    },
+    {
+      "region": "zakarpattia",
+      "folds": 6,
+      "mae": {
+        "lastValue": 60582.833333333336,
+        "seasonalNaive": 45891.666666666664,
+        "pooledRidge": 39858.848400357776
+      },
+      "pooledBeatsBothBaselines": true
+    },
+    {
+      "region": "zaporizhzhia",
+      "folds": 6,
+      "mae": {
+        "lastValue": 2449.1666666666665,
+        "seasonalNaive": 3700.5,
+        "pooledRidge": 3307.4376125931803
+      },
+      "pooledBeatsBothBaselines": false
+    },
+    {
+      "region": "zhytomyr",
+      "folds": 6,
+      "mae": {
+        "lastValue": 4368.166666666667,
+        "seasonalNaive": 3044.3333333333335,
+        "pooledRidge": 3617.5519878221317
+      },
+      "pooledBeatsBothBaselines": false
+    }
+  ],
+  "points": [
+    {
+      "region": "cherkasy",
+      "period": "2025-01-01",
+      "actual": 31643,
+      "pooledRidge": 65255.17697020411,
+      "lastValue": 87366,
+      "seasonalNaive": 26390
+    },
+    {
+      "region": "chernihiv",
+      "period": "2025-01-01",
+      "actual": 13819,
+      "pooledRidge": 15213.970975527607,
+      "lastValue": 13520,
+      "seasonalNaive": 11846
+    },
+    {
+      "region": "chernivtsi",
+      "period": "2025-01-01",
+      "actual": 33625,
+      "pooledRidge": 42776.344989142046,
+      "lastValue": 40430,
+      "seasonalNaive": 26611
+    },
+    {
+      "region": "dnipro",
+      "period": "2025-01-01",
+      "actual": 83690,
+      "pooledRidge": 116770.47829110356,
+      "lastValue": 94820,
+      "seasonalNaive": 87374
+    },
+    {
+      "region": "donetsk",
+      "period": "2025-01-01",
+      "actual": 839,
+      "pooledRidge": 1737.225429964667,
+      "lastValue": 1351,
+      "seasonalNaive": 1621
+    },
+    {
+      "region": "ivano-frankivsk",
+      "period": "2025-01-01",
+      "actual": 421057,
+      "pooledRidge": 355929.1921778668,
+      "lastValue": 323045,
+      "seasonalNaive": 329869
+    },
+    {
+      "region": "kharkiv",
+      "period": "2025-01-01",
+      "actual": 18713,
+      "pooledRidge": 18615.331263790005,
+      "lastValue": 17435,
+      "seasonalNaive": 17870
+    },
+    {
+      "region": "kherson",
+      "period": "2025-01-01",
+      "actual": 215,
+      "pooledRidge": 1031.1845789737263,
+      "lastValue": 1882,
+      "seasonalNaive": 0
+    },
+    {
+      "region": "khmelnytskyi",
+      "period": "2025-01-01",
+      "actual": 52758,
+      "pooledRidge": 63737.23287798652,
+      "lastValue": 56835,
+      "seasonalNaive": 44785
+    },
+    {
+      "region": "kirovohrad",
+      "period": "2025-01-01",
+      "actual": 10735,
+      "pooledRidge": 18545.633933284607,
+      "lastValue": 14208,
+      "seasonalNaive": 10752
+    },
+    {
+      "region": "kyiv-city",
+      "period": "2025-01-01",
+      "actual": 327692,
+      "pooledRidge": 367530.3488950282,
+      "lastValue": 384156,
+      "seasonalNaive": 263919
+    },
+    {
+      "region": "kyiv-oblast",
+      "period": "2025-01-01",
+      "actual": 95797,
+      "pooledRidge": 121245.66259622885,
+      "lastValue": 103346,
+      "seasonalNaive": 90346
+    },
+    {
+      "region": "luhansk",
+      "period": "2025-01-01",
+      "actual": 0,
+      "pooledRidge": 7.836968530230574,
+      "lastValue": 0,
+      "seasonalNaive": 45
+    },
+    {
+      "region": "lviv",
+      "period": "2025-01-01",
+      "actual": 466041,
+      "pooledRidge": 578197.2091571108,
+      "lastValue": 542224,
+      "seasonalNaive": 449067
+    },
+    {
+      "region": "mykolaiv",
+      "period": "2025-01-01",
+      "actual": 12264,
+      "pooledRidge": 15287.007723968572,
+      "lastValue": 11917,
+      "seasonalNaive": 19515
+    },
+    {
+      "region": "odesa",
+      "period": "2025-01-01",
+      "actual": 49966,
+      "pooledRidge": 114256.69234436049,
+      "lastValue": 63054,
+      "seasonalNaive": 45819
+    },
+    {
+      "region": "poltava",
+      "period": "2025-01-01",
+      "actual": 45394,
+      "pooledRidge": 58024.49889147378,
+      "lastValue": 48604,
+      "seasonalNaive": 44361
+    },
+    {
+      "region": "rivne",
+      "period": "2025-01-01",
+      "actual": 31768,
+      "pooledRidge": 33553.45883805761,
+      "lastValue": 32536,
+      "seasonalNaive": 25951
+    },
+    {
+      "region": "sumy",
+      "period": "2025-01-01",
+      "actual": 19415,
+      "pooledRidge": 16567.638897475426,
+      "lastValue": 21327,
+      "seasonalNaive": 9807
+    },
+    {
+      "region": "ternopil",
+      "period": "2025-01-01",
+      "actual": 25518,
+      "pooledRidge": 30292.163414421073,
+      "lastValue": 34245,
+      "seasonalNaive": 21337
+    },
+    {
+      "region": "vinnytsia",
+      "period": "2025-01-01",
+      "actual": 32355,
+      "pooledRidge": 44192.33329868743,
+      "lastValue": 39051,
+      "seasonalNaive": 30028
+    },
+    {
+      "region": "volyn",
+      "period": "2025-01-01",
+      "actual": 26277,
+      "pooledRidge": 46769.70647741164,
+      "lastValue": 28161,
+      "seasonalNaive": 26898
+    },
+    {
+      "region": "zakarpattia",
+      "period": "2025-01-01",
+      "actual": 172742,
+      "pooledRidge": 203539.3197370282,
+      "lastValue": 174507,
+      "seasonalNaive": 132178
+    },
+    {
+      "region": "zaporizhzhia",
+      "period": "2025-01-01",
+      "actual": 10645,
+      "pooledRidge": 16626.616884066567,
+      "lastValue": 13357,
+      "seasonalNaive": 14060
+    },
+    {
+      "region": "zhytomyr",
+      "period": "2025-01-01",
+      "actual": 25603,
+      "pooledRidge": 30759.82721792757,
+      "lastValue": 28146,
+      "seasonalNaive": 21996
+    },
+    {
+      "region": "cherkasy",
+      "period": "2025-04-01",
+      "actual": 47011,
+      "pooledRidge": 56927.489095878205,
+      "lastValue": 31643,
+      "seasonalNaive": 43405
+    },
+    {
+      "region": "chernihiv",
+      "period": "2025-04-01",
+      "actual": 14446,
+      "pooledRidge": 15707.064118328122,
+      "lastValue": 13819,
+      "seasonalNaive": 13988
+    },
+    {
+      "region": "chernivtsi",
+      "period": "2025-04-01",
+      "actual": 44434,
+      "pooledRidge": 43180.62723366944,
+      "lastValue": 33625,
+      "seasonalNaive": 40054
+    },
+    {
+      "region": "dnipro",
+      "period": "2025-04-01",
+      "actual": 107118,
+      "pooledRidge": 120523.0831049097,
+      "lastValue": 83690,
+      "seasonalNaive": 108976
+    },
+    {
+      "region": "donetsk",
+      "period": "2025-04-01",
+      "actual": 1419,
+      "pooledRidge": 1741.502421419793,
+      "lastValue": 839,
+      "seasonalNaive": 1331
+    },
+    {
+      "region": "ivano-frankivsk",
+      "period": "2025-04-01",
+      "actual": 294517,
+      "pooledRidge": 380692.0822739768,
+      "lastValue": 421057,
+      "seasonalNaive": 273216
+    },
+    {
+      "region": "kharkiv",
+      "period": "2025-04-01",
+      "actual": 18765,
+      "pooledRidge": 18758.372191409282,
+      "lastValue": 18713,
+      "seasonalNaive": 16891
+    },
+    {
+      "region": "kherson",
+      "period": "2025-04-01",
+      "actual": 0,
+      "pooledRidge": 773.7300495110338,
+      "lastValue": 215,
+      "seasonalNaive": 227
+    },
+    {
+      "region": "khmelnytskyi",
+      "period": "2025-04-01",
+      "actual": 62948,
+      "pooledRidge": 65884.79390669244,
+      "lastValue": 52758,
+      "seasonalNaive": 55640
+    },
+    {
+      "region": "kirovohrad",
+      "period": "2025-04-01",
+      "actual": 19505,
+      "pooledRidge": 19638.106308920185,
+      "lastValue": 10735,
+      "seasonalNaive": 15822
+    },
+    {
+      "region": "kyiv-city",
+      "period": "2025-04-01",
+      "actual": 368443,
+      "pooledRidge": 359936.7584140966,
+      "lastValue": 327692,
+      "seasonalNaive": 334733
+    },
+    {
+      "region": "kyiv-oblast",
+      "period": "2025-04-01",
+      "actual": 127770,
+      "pooledRidge": 124255.39709479266,
+      "lastValue": 95797,
+      "seasonalNaive": 117664
+    },
+    {
+      "region": "luhansk",
+      "period": "2025-04-01",
+      "actual": 0,
+      "pooledRidge": 5.280278130097068,
+      "lastValue": 0,
+      "seasonalNaive": 0
+    },
+    {
+      "region": "lviv",
+      "period": "2025-04-01",
+      "actual": 548513,
+      "pooledRidge": 582786.5686305328,
+      "lastValue": 466041,
+      "seasonalNaive": 480528
+    },
+    {
+      "region": "mykolaiv",
+      "period": "2025-04-01",
+      "actual": 16093,
+      "pooledRidge": 15296.194285828204,
+      "lastValue": 12264,
+      "seasonalNaive": 12761
+    },
+    {
+      "region": "odesa",
+      "period": "2025-04-01",
+      "actual": 121714,
+      "pooledRidge": 132505.26196203052,
+      "lastValue": 49966,
+      "seasonalNaive": 79524
+    },
+    {
+      "region": "poltava",
+      "period": "2025-04-01",
+      "actual": 56601,
+      "pooledRidge": 59458.87839186635,
+      "lastValue": 45394,
+      "seasonalNaive": 57179
+    },
+    {
+      "region": "rivne",
+      "period": "2025-04-01",
+      "actual": 40851,
+      "pooledRidge": 33883.13511518115,
+      "lastValue": 31768,
+      "seasonalNaive": 30549
+    },
+    {
+      "region": "sumy",
+      "period": "2025-04-01",
+      "actual": 14846,
+      "pooledRidge": 16416.368542736218,
+      "lastValue": 19415,
+      "seasonalNaive": 9638
+    },
+    {
+      "region": "ternopil",
+      "period": "2025-04-01",
+      "actual": 27717,
+      "pooledRidge": 28795.799494553004,
+      "lastValue": 25518,
+      "seasonalNaive": 25134
+    },
+    {
+      "region": "vinnytsia",
+      "period": "2025-04-01",
+      "actual": 47357,
+      "pooledRidge": 45146.99634359159,
+      "lastValue": 32355,
+      "seasonalNaive": 39448
+    },
+    {
+      "region": "volyn",
+      "period": "2025-04-01",
+      "actual": 37242,
+      "pooledRidge": 52658.874743558314,
+      "lastValue": 26277,
+      "seasonalNaive": 37227
+    },
+    {
+      "region": "zakarpattia",
+      "period": "2025-04-01",
+      "actual": 210390,
+      "pooledRidge": 215701.43601252575,
+      "lastValue": 172742,
+      "seasonalNaive": 173515
+    },
+    {
+      "region": "zaporizhzhia",
+      "period": "2025-04-01",
+      "actual": 12161,
+      "pooledRidge": 16138.336057153774,
+      "lastValue": 10645,
+      "seasonalNaive": 20846
+    },
+    {
+      "region": "zhytomyr",
+      "period": "2025-04-01",
+      "actual": 31324,
+      "pooledRidge": 31145.926307897684,
+      "lastValue": 25603,
+      "seasonalNaive": 29719
+    },
+    {
+      "region": "cherkasy",
+      "period": "2025-07-01",
+      "actual": 76180,
+      "pooledRidge": 75362.88809241935,
+      "lastValue": 47011,
+      "seasonalNaive": 65294
+    },
+    {
+      "region": "chernihiv",
+      "period": "2025-07-01",
+      "actual": 18094,
+      "pooledRidge": 18979.07716240362,
+      "lastValue": 14446,
+      "seasonalNaive": 18412
+    },
+    {
+      "region": "chernivtsi",
+      "period": "2025-07-01",
+      "actual": 54328,
+      "pooledRidge": 53939.95646458069,
+      "lastValue": 44434,
+      "seasonalNaive": 52093
+    },
+    {
+      "region": "dnipro",
+      "period": "2025-07-01",
+      "actual": 148147,
+      "pooledRidge": 144069.34898591583,
+      "lastValue": 107118,
+      "seasonalNaive": 154600
+    },
+    {
+      "region": "donetsk",
+      "period": "2025-07-01",
+      "actual": 1392,
+      "pooledRidge": 2075.849415447209,
+      "lastValue": 1419,
+      "seasonalNaive": 2383
+    },
+    {
+      "region": "ivano-frankivsk",
+      "period": "2025-07-01",
+      "actual": 481063,
+      "pooledRidge": 442697.89256810135,
+      "lastValue": 294517,
+      "seasonalNaive": 426166
+    },
+    {
+      "region": "kharkiv",
+      "period": "2025-07-01",
+      "actual": 21540,
+      "pooledRidge": 23270.584014697844,
+      "lastValue": 18765,
+      "seasonalNaive": 19388
+    },
+    {
+      "region": "kherson",
+      "period": "2025-07-01",
+      "actual": 0,
+      "pooledRidge": 1009.0821815823608,
+      "lastValue": 0,
+      "seasonalNaive": 919
+    },
+    {
+      "region": "khmelnytskyi",
+      "period": "2025-07-01",
+      "actual": 98323,
+      "pooledRidge": 80248.33405592418,
+      "lastValue": 62948,
+      "seasonalNaive": 81880
+    },
+    {
+      "region": "kirovohrad",
+      "period": "2025-07-01",
+      "actual": 30162,
+      "pooledRidge": 23718.678309901417,
+      "lastValue": 19505,
+      "seasonalNaive": 28657
+    },
+    {
+      "region": "kyiv-city",
+      "period": "2025-07-01",
+      "actual": 373041,
+      "pooledRidge": 457302.59697517933,
+      "lastValue": 368443,
+      "seasonalNaive": 382137
+    },
+    {
+      "region": "kyiv-oblast",
+      "period": "2025-07-01",
+      "actual": 167999,
+      "pooledRidge": 153170.76503529205,
+      "lastValue": 127770,
+      "seasonalNaive": 150987
+    },
+    {
+      "region": "luhansk",
+      "period": "2025-07-01",
+      "actual": 0,
+      "pooledRidge": 5.854695692779149,
+      "lastValue": 0,
+      "seasonalNaive": 0
+    },
+    {
+      "region": "lviv",
+      "period": "2025-07-01",
+      "actual": 770696,
+      "pooledRidge": 717197.635831233,
+      "lastValue": 548513,
+      "seasonalNaive": 696714
+    },
+    {
+      "region": "mykolaiv",
+      "period": "2025-07-01",
+      "actual": 23594,
+      "pooledRidge": 19003.860142770718,
+      "lastValue": 16093,
+      "seasonalNaive": 16981
+    },
+    {
+      "region": "odesa",
+      "period": "2025-07-01",
+      "actual": 332066,
+      "pooledRidge": 151395.12442773613,
+      "lastValue": 121714,
+      "seasonalNaive": 234830
+    },
+    {
+      "region": "poltava",
+      "period": "2025-07-01",
+      "actual": 74222,
+      "pooledRidge": 72158.41484705728,
+      "lastValue": 56601,
+      "seasonalNaive": 72136
+    },
+    {
+      "region": "rivne",
+      "period": "2025-07-01",
+      "actual": 54678,
+      "pooledRidge": 43732.30945161846,
+      "lastValue": 40851,
+      "seasonalNaive": 37211
+    },
+    {
+      "region": "sumy",
+      "period": "2025-07-01",
+      "actual": 16300,
+      "pooledRidge": 20796.903801827382,
+      "lastValue": 14846,
+      "seasonalNaive": 16780
+    },
+    {
+      "region": "ternopil",
+      "period": "2025-07-01",
+      "actual": 33931,
+      "pooledRidge": 36891.2344585407,
+      "lastValue": 27717,
+      "seasonalNaive": 29912
+    },
+    {
+      "region": "vinnytsia",
+      "period": "2025-07-01",
+      "actual": 66573,
+      "pooledRidge": 56159.87717393881,
+      "lastValue": 47357,
+      "seasonalNaive": 57290
+    },
+    {
+      "region": "volyn",
+      "period": "2025-07-01",
+      "actual": 84116,
+      "pooledRidge": 58232.02365422113,
+      "lastValue": 37242,
+      "seasonalNaive": 84702
+    },
+    {
+      "region": "zakarpattia",
+      "period": "2025-07-01",
+      "actual": 342158,
+      "pooledRidge": 260916.14621595902,
+      "lastValue": 210390,
+      "seasonalNaive": 280541
+    },
+    {
+      "region": "zaporizhzhia",
+      "period": "2025-07-01",
+      "actual": 16200,
+      "pooledRidge": 19087.712792023627,
+      "lastValue": 12161,
+      "seasonalNaive": 17558
+    },
+    {
+      "region": "zhytomyr",
+      "period": "2025-07-01",
+      "actual": 36293,
+      "pooledRidge": 38571.36440533792,
+      "lastValue": 31324,
+      "seasonalNaive": 36335
+    },
+    {
+      "region": "cherkasy",
+      "period": "2025-10-01",
+      "actual": 87928,
+      "pooledRidge": 59839.16222897571,
+      "lastValue": 76180,
+      "seasonalNaive": 87366
+    },
+    {
+      "region": "chernihiv",
+      "period": "2025-10-01",
+      "actual": 12181,
+      "pooledRidge": 14787.900638897234,
+      "lastValue": 18094,
+      "seasonalNaive": 13520
+    },
+    {
+      "region": "chernivtsi",
+      "period": "2025-10-01",
+      "actual": 37860,
+      "pooledRidge": 42059.60082649369,
+      "lastValue": 54328,
+      "seasonalNaive": 40430
+    },
+    {
+      "region": "dnipro",
+      "period": "2025-10-01",
+      "actual": 96894,
+      "pooledRidge": 113403.59390872704,
+      "lastValue": 148147,
+      "seasonalNaive": 94820
+    },
+    {
+      "region": "donetsk",
+      "period": "2025-10-01",
+      "actual": 364,
+      "pooledRidge": 1350.9274166513633,
+      "lastValue": 1392,
+      "seasonalNaive": 1351
+    },
+    {
+      "region": "ivano-frankivsk",
+      "period": "2025-10-01",
+      "actual": 393505,
+      "pooledRidge": 385122.2875586656,
+      "lastValue": 481063,
+      "seasonalNaive": 323045
+    },
+    {
+      "region": "kharkiv",
+      "period": "2025-10-01",
+      "actual": 22295,
+      "pooledRidge": 17927.835016025932,
+      "lastValue": 21540,
+      "seasonalNaive": 17435
+    },
+    {
+      "region": "kherson",
+      "period": "2025-10-01",
+      "actual": 0,
+      "pooledRidge": 534.7178887694051,
+      "lastValue": 0,
+      "seasonalNaive": 1882
+    },
+    {
+      "region": "khmelnytskyi",
+      "period": "2025-10-01",
+      "actual": 65557,
+      "pooledRidge": 69424.91865587381,
+      "lastValue": 98323,
+      "seasonalNaive": 56835
+    },
+    {
+      "region": "kirovohrad",
+      "period": "2025-10-01",
+      "actual": 14722,
+      "pooledRidge": 20264.923563858007,
+      "lastValue": 30162,
+      "seasonalNaive": 14208
+    },
+    {
+      "region": "kyiv-city",
+      "period": "2025-10-01",
+      "actual": 395095,
+      "pooledRidge": 332282.2713624304,
+      "lastValue": 373041,
+      "seasonalNaive": 384156
+    },
+    {
+      "region": "kyiv-oblast",
+      "period": "2025-10-01",
+      "actual": 124761,
+      "pooledRidge": 123302.36573969123,
+      "lastValue": 167999,
+      "seasonalNaive": 103346
+    },
+    {
+      "region": "luhansk",
+      "period": "2025-10-01",
+      "actual": 0,
+      "pooledRidge": 1.6842778615727387,
+      "lastValue": 0,
+      "seasonalNaive": 0
+    },
+    {
+      "region": "lviv",
+      "period": "2025-10-01",
+      "actual": 589908,
+      "pooledRidge": 584011.5844529608,
+      "lastValue": 770696,
+      "seasonalNaive": 542224
+    },
+    {
+      "region": "mykolaiv",
+      "period": "2025-10-01",
+      "actual": 14583,
+      "pooledRidge": 16131.421359971318,
+      "lastValue": 23594,
+      "seasonalNaive": 11917
+    },
+    {
+      "region": "odesa",
+      "period": "2025-10-01",
+      "actual": 65634,
+      "pooledRidge": 177219.0883327918,
+      "lastValue": 332066,
+      "seasonalNaive": 63054
+    },
+    {
+      "region": "poltava",
+      "period": "2025-10-01",
+      "actual": 53113,
+      "pooledRidge": 56712.76872820022,
+      "lastValue": 74222,
+      "seasonalNaive": 48604
+    },
+    {
+      "region": "rivne",
+      "period": "2025-10-01",
+      "actual": 43670,
+      "pooledRidge": 37732.78831558176,
+      "lastValue": 54678,
+      "seasonalNaive": 32536
+    },
+    {
+      "region": "sumy",
+      "period": "2025-10-01",
+      "actual": 13152,
+      "pooledRidge": 16128.537818784238,
+      "lastValue": 16300,
+      "seasonalNaive": 21327
+    },
+    {
+      "region": "ternopil",
+      "period": "2025-10-01",
+      "actual": 26889,
+      "pooledRidge": 28368.895501251915,
+      "lastValue": 33931,
+      "seasonalNaive": 34245
+    },
+    {
+      "region": "vinnytsia",
+      "period": "2025-10-01",
+      "actual": 42293,
+      "pooledRidge": 46818.51809685593,
+      "lastValue": 66573,
+      "seasonalNaive": 39051
+    },
+    {
+      "region": "volyn",
+      "period": "2025-10-01",
+      "actual": 28989,
+      "pooledRidge": 54604.424809467826,
+      "lastValue": 84116,
+      "seasonalNaive": 28161
+    },
+    {
+      "region": "zakarpattia",
+      "period": "2025-10-01",
+      "actual": 212536,
+      "pooledRidge": 233758.1551407939,
+      "lastValue": 342158,
+      "seasonalNaive": 174507
+    },
+    {
+      "region": "zaporizhzhia",
+      "period": "2025-10-01",
+      "actual": 16013,
+      "pooledRidge": 13561.522514403858,
+      "lastValue": 16200,
+      "seasonalNaive": 13357
+    },
+    {
+      "region": "zhytomyr",
+      "period": "2025-10-01",
+      "actual": 35311,
+      "pooledRidge": 29301.254245601212,
+      "lastValue": 36293,
+      "seasonalNaive": 28146
+    },
+    {
+      "region": "cherkasy",
+      "period": "2026-01-01",
+      "actual": 38507,
+      "pooledRidge": 54556.13881973112,
+      "lastValue": 87928,
+      "seasonalNaive": 31643
+    },
+    {
+      "region": "chernihiv",
+      "period": "2026-01-01",
+      "actual": 13136,
+      "pooledRidge": 10728.312553159012,
+      "lastValue": 12181,
+      "seasonalNaive": 13819
+    },
+    {
+      "region": "chernivtsi",
+      "period": "2026-01-01",
+      "actual": 33558,
+      "pooledRidge": 31339.733455938294,
+      "lastValue": 37860,
+      "seasonalNaive": 33625
+    },
+    {
+      "region": "dnipro",
+      "period": "2026-01-01",
+      "actual": 93934,
+      "pooledRidge": 80431.21779793815,
+      "lastValue": 96894,
+      "seasonalNaive": 83690
+    },
+    {
+      "region": "donetsk",
+      "period": "2026-01-01",
+      "actual": 115,
+      "pooledRidge": 806.5587087643859,
+      "lastValue": 364,
+      "seasonalNaive": 839
+    },
+    {
+      "region": "ivano-frankivsk",
+      "period": "2026-01-01",
+      "actual": 492472,
+      "pooledRidge": 293369.0658276517,
+      "lastValue": 393505,
+      "seasonalNaive": 421057
+    },
+    {
+      "region": "kharkiv",
+      "period": "2026-01-01",
+      "actual": 22635,
+      "pooledRidge": 15682.569041539015,
+      "lastValue": 22295,
+      "seasonalNaive": 18713
+    },
+    {
+      "region": "kherson",
+      "period": "2026-01-01",
+      "actual": 0,
+      "pooledRidge": 368.07682826953885,
+      "lastValue": 0,
+      "seasonalNaive": 215
+    },
+    {
+      "region": "khmelnytskyi",
+      "period": "2026-01-01",
+      "actual": 54895,
+      "pooledRidge": 49338.174920579986,
+      "lastValue": 65557,
+      "seasonalNaive": 52758
+    },
+    {
+      "region": "kirovohrad",
+      "period": "2026-01-01",
+      "actual": 11231,
+      "pooledRidge": 12755.25408283057,
+      "lastValue": 14722,
+      "seasonalNaive": 10735
+    },
+    {
+      "region": "kyiv-city",
+      "period": "2026-01-01",
+      "actual": 358155,
+      "pooledRidge": 295027.3929438226,
+      "lastValue": 395095,
+      "seasonalNaive": 327692
+    },
+    {
+      "region": "kyiv-oblast",
+      "period": "2026-01-01",
+      "actual": 116691,
+      "pooledRidge": 93498.70717310905,
+      "lastValue": 124761,
+      "seasonalNaive": 95797
+    },
+    {
+      "region": "luhansk",
+      "period": "2026-01-01",
+      "actual": 0,
+      "pooledRidge": 0.3873296288408439,
+      "lastValue": 0,
+      "seasonalNaive": 0
+    },
+    {
+      "region": "lviv",
+      "period": "2026-01-01",
+      "actual": 523819,
+      "pooledRidge": 443682.9481110222,
+      "lastValue": 589908,
+      "seasonalNaive": 466041
+    },
+    {
+      "region": "mykolaiv",
+      "period": "2026-01-01",
+      "actual": 12012,
+      "pooledRidge": 11080.613954400937,
+      "lastValue": 14583,
+      "seasonalNaive": 12264
+    },
+    {
+      "region": "odesa",
+      "period": "2026-01-01",
+      "actual": 58476,
+      "pooledRidge": 68585.19178467484,
+      "lastValue": 65634,
+      "seasonalNaive": 49966
+    },
+    {
+      "region": "poltava",
+      "period": "2026-01-01",
+      "actual": 45419,
+      "pooledRidge": 42019.55079986439,
+      "lastValue": 53113,
+      "seasonalNaive": 45394
+    },
+    {
+      "region": "rivne",
+      "period": "2026-01-01",
+      "actual": 37558,
+      "pooledRidge": 29929.376655831627,
+      "lastValue": 43670,
+      "seasonalNaive": 31768
+    },
+    {
+      "region": "sumy",
+      "period": "2026-01-01",
+      "actual": 11562,
+      "pooledRidge": 12669.576163982152,
+      "lastValue": 13152,
+      "seasonalNaive": 19415
+    },
+    {
+      "region": "ternopil",
+      "period": "2026-01-01",
+      "actual": 21442,
+      "pooledRidge": 22016.318421084023,
+      "lastValue": 26889,
+      "seasonalNaive": 25518
+    },
+    {
+      "region": "vinnytsia",
+      "period": "2026-01-01",
+      "actual": 36993,
+      "pooledRidge": 33149.82891711448,
+      "lastValue": 42293,
+      "seasonalNaive": 32355
+    },
+    {
+      "region": "volyn",
+      "period": "2026-01-01",
+      "actual": 27546,
+      "pooledRidge": 28323.983077054872,
+      "lastValue": 28989,
+      "seasonalNaive": 26277
+    },
+    {
+      "region": "zakarpattia",
+      "period": "2026-01-01",
+      "actual": 210413,
+      "pooledRidge": 160933.68049968767,
+      "lastValue": 212536,
+      "seasonalNaive": 172742
+    },
+    {
+      "region": "zaporizhzhia",
+      "period": "2026-01-01",
+      "actual": 12889,
+      "pooledRidge": 11127.986032202416,
+      "lastValue": 16013,
+      "seasonalNaive": 10645
+    },
+    {
+      "region": "zhytomyr",
+      "period": "2026-01-01",
+      "actual": 28697,
+      "pooledRidge": 25122.808112841627,
+      "lastValue": 35311,
+      "seasonalNaive": 25603
+    },
+    {
+      "region": "cherkasy",
+      "period": "2026-04-01",
+      "actual": 57198,
+      "pooledRidge": 50316.922107832725,
+      "lastValue": 38507,
+      "seasonalNaive": 47011
+    },
+    {
+      "region": "chernihiv",
+      "period": "2026-04-01",
+      "actual": 15253,
+      "pooledRidge": 14350.580105456474,
+      "lastValue": 13136,
+      "seasonalNaive": 14446
+    },
+    {
+      "region": "chernivtsi",
+      "period": "2026-04-01",
+      "actual": 44591,
+      "pooledRidge": 39382.797713479304,
+      "lastValue": 33558,
+      "seasonalNaive": 44434
+    },
+    {
+      "region": "dnipro",
+      "period": "2026-04-01",
+      "actual": 125355,
+      "pooledRidge": 105848.10814909222,
+      "lastValue": 93934,
+      "seasonalNaive": 107118
+    },
+    {
+      "region": "donetsk",
+      "period": "2026-04-01",
+      "actual": 28,
+      "pooledRidge": 940.3301124693386,
+      "lastValue": 115,
+      "seasonalNaive": 1419
+    },
+    {
+      "region": "ivano-frankivsk",
+      "period": "2026-04-01",
+      "actual": 315718,
+      "pooledRidge": 421247.21774592996,
+      "lastValue": 492472,
+      "seasonalNaive": 294517
+    },
+    {
+      "region": "kharkiv",
+      "period": "2026-04-01",
+      "actual": 25030,
+      "pooledRidge": 20093.880894549944,
+      "lastValue": 22635,
+      "seasonalNaive": 18765
+    },
+    {
+      "region": "kherson",
+      "period": "2026-04-01",
+      "actual": 0,
+      "pooledRidge": 353.9094845422438,
+      "lastValue": 0,
+      "seasonalNaive": 0
+    },
+    {
+      "region": "khmelnytskyi",
+      "period": "2026-04-01",
+      "actual": 74353,
+      "pooledRidge": 62686.17572134093,
+      "lastValue": 54895,
+      "seasonalNaive": 62948
+    },
+    {
+      "region": "kirovohrad",
+      "period": "2026-04-01",
+      "actual": 20285,
+      "pooledRidge": 16480.216742218334,
+      "lastValue": 11231,
+      "seasonalNaive": 19505
+    },
+    {
+      "region": "kyiv-city",
+      "period": "2026-04-01",
+      "actual": 395285,
+      "pooledRidge": 354018.8493968433,
+      "lastValue": 358155,
+      "seasonalNaive": 368443
+    },
+    {
+      "region": "kyiv-oblast",
+      "period": "2026-04-01",
+      "actual": 171875,
+      "pooledRidge": 121088.28349411,
+      "lastValue": 116691,
+      "seasonalNaive": 127770
+    },
+    {
+      "region": "luhansk",
+      "period": "2026-04-01",
+      "actual": 0,
+      "pooledRidge": 1.104247576733481,
+      "lastValue": 0,
+      "seasonalNaive": 0
+    },
+    {
+      "region": "lviv",
+      "period": "2026-04-01",
+      "actual": 576178,
+      "pooledRidge": 559261.7114759418,
+      "lastValue": 523819,
+      "seasonalNaive": 548513
+    },
+    {
+      "region": "mykolaiv",
+      "period": "2026-04-01",
+      "actual": 17796,
+      "pooledRidge": 14379.50185659578,
+      "lastValue": 12012,
+      "seasonalNaive": 16093
+    },
+    {
+      "region": "odesa",
+      "period": "2026-04-01",
+      "actual": 155782,
+      "pooledRidge": 116845.11571831707,
+      "lastValue": 58476,
+      "seasonalNaive": 121714
+    },
+    {
+      "region": "poltava",
+      "period": "2026-04-01",
+      "actual": 73189,
+      "pooledRidge": 52582.453956648256,
+      "lastValue": 45419,
+      "seasonalNaive": 56601
+    },
+    {
+      "region": "rivne",
+      "period": "2026-04-01",
+      "actual": 44395,
+      "pooledRidge": 37621.76103035252,
+      "lastValue": 37558,
+      "seasonalNaive": 40851
+    },
+    {
+      "region": "sumy",
+      "period": "2026-04-01",
+      "actual": 10707,
+      "pooledRidge": 14930.336038748977,
+      "lastValue": 11562,
+      "seasonalNaive": 14846
+    },
+    {
+      "region": "ternopil",
+      "period": "2026-04-01",
+      "actual": 25431,
+      "pooledRidge": 26133.828989284204,
+      "lastValue": 21442,
+      "seasonalNaive": 27717
+    },
+    {
+      "region": "vinnytsia",
+      "period": "2026-04-01",
+      "actual": 51208,
+      "pooledRidge": 42831.376155384554,
+      "lastValue": 36993,
+      "seasonalNaive": 47357
+    },
+    {
+      "region": "volyn",
+      "period": "2026-04-01",
+      "actual": 41900,
+      "pooledRidge": 41394.093528566926,
+      "lastValue": 27546,
+      "seasonalNaive": 37242
+    },
+    {
+      "region": "zakarpattia",
+      "period": "2026-04-01",
+      "actual": 270984,
+      "pooledRidge": 219882.99377255453,
+      "lastValue": 210413,
+      "seasonalNaive": 210390
+    },
+    {
+      "region": "zaporizhzhia",
+      "period": "2026-04-01",
+      "actual": 16006,
+      "pooledRidge": 13220.531511078612,
+      "lastValue": 12889,
+      "seasonalNaive": 12161
+    },
+    {
+      "region": "zhytomyr",
+      "period": "2026-04-01",
+      "actual": 34077,
+      "pooledRidge": 29568.891029992174,
+      "lastValue": 28697,
+      "seasonalNaive": 31324
+    }
+  ],
+  "leakageCheck": "Changing every current/future actual leaves predictions exactly unchanged at each origin",
+  "limitations": [
+    "Only six independent temporal origins; 25 regions are not 25 independent time replications.",
+    "Exploratory revised-data hindcast; no original publication vintages, nested tuning or independent prospective holdout.",
+    "This experiment does not authorize a current forecast across unpublished Q3 2026.",
+    "Not integrated as a selectable production model; no CatBoost/LightGBM dependency introduced without sufficient independent temporal validation."
+  ]
+}

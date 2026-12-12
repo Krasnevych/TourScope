@@ -1,0 +1,153 @@
+[
+  {
+    "id": "regional-odesa",
+    "url": "https://od.ukrstat.gov.ua/stat_info/tyrizm/tyrizm1.htm",
+    "retrievedAt": "2026-12-11T23:50:08.433128+00:00",
+    "integrated": false,
+    "status": 200,
+    "finalUrl": "https://od.ukrstat.gov.ua/stat_info/tyrizm/tyrizm1.htm",
+    "contentType": "text/html; charset=utf-8",
+    "truncated": false,
+    "sha256": "b542b8dda603ddb7db986f0e90b3527c46ebd95e1af33a96b13d4d79178671ee",
+    "bytes": 82637
+  },
+  {
+    "id": "regional-lviv",
+    "url": "https://www.lv.ukrstat.gov.ua/",
+    "retrievedAt": "2026-12-11T23:50:08.433640+00:00",
+    "integrated": false,
+    "status": 200,
+    "finalUrl": "https://www.lv.ukrstat.gov.ua/",
+    "contentType": "text/html",
+    "truncated": false,
+    "sha256": "e1b354e4f560b5a8c57c2ecdd4834df8389fa89db9d5f2e82b75372cd38efbab",
+    "bytes": 414215
+  },
+  {
+    "id": "regional-vinnytsia",
+    "url": "https://vn.ukrstat.gov.ua/",
+    "retrievedAt": "2026-12-11T23:50:08.433971+00:00",
+    "integrated": false,
+    "status": 200,
+    "finalUrl": "https://vn.ukrstat.gov.ua/",
+    "contentType": "text/html; charset=UTF-8",
+    "truncated": false,
+    "sha256": "29bc628f0046095b5c489ac168c7dedd1a474d56df1a44246a55cb9b29a99839",
+    "bytes": 70593
+  },
+  {
+    "id": "municipal-lviv",
+    "url": "https://lviv.travel/ua/sustainable-tourism/turyzm-u-lvovi-2025-zvit",
+    "retrievedAt": "2026-12-11T23:50:08.434262+00:00",
+    "integrated": false,
+    "status": 200,
+    "finalUrl": "https://lviv.travel/ua/sustainable-tourism/turyzm-u-lvovi-2025-zvit",
+    "contentType": "text/html; charset=UTF-8",
+    "truncated": false,
+    "sha256": "832e775437bfa5a1e8426f3965374b3fee1ba15ca213b362f4943dbe126d5692",
+    "bytes": 153329
+  },
+  {
+    "id": "mobility-kyivstar",
+    "url": "https://kyivstar.ua/business",
+    "retrievedAt": "2026-12-11T23:50:08.567115+00:00",
+    "integrated": false,
+    "status": 200,
+    "finalUrl": "https://kyivstar.ua/business",
+    "contentType": "text/html; charset=utf-8",
+    "truncated": false,
+    "sha256": "1b2c5e3dc859f7d48b989fe735a6f555595110a476f7bf65adf71742ee0ffdd8",
+    "bytes": 337630
+  },
+  {
+    "id": "hotelmatrix",
+    "url": "https://hotelmatrix.report/",
+    "retrievedAt": "2026-12-11T23:50:08.605545+00:00",
+    "integrated": false,
+    "status": 200,
+    "finalUrl": "https://hotelmatrix.report/login",
+    "contentType": "text/html; charset=UTF-8",
+    "truncated": false,
+    "sha256": "c243846b6f3ca928af14b393ec4586615a2277e771e501b2edb17024092538cf",
+    "bytes": 26564
+  },
+  {
+    "id": "google-trends-api",
+    "url": "https://developers.google.com/search/apis/trends",
+    "retrievedAt": "2026-12-11T23:50:08.617254+00:00",
+    "integrated": false,
+    "status": 200,
+    "finalUrl": "https://developers.google.com/search/apis/trends",
+    "contentType": "text/html; charset=utf-8",
+    "truncated": false,
+    "sha256": "7b1354e353da49d856f0d4c84e76fe487250e8daacc3d6dd195eea5453e06c46",
+    "bytes": 130772
+  },
+  {
+    "id": "google-trends",
+    "url": "https://trends.google.com/",
+    "retrievedAt": "2026-12-11T23:50:08.749484+00:00",
+    "integrated": false,
+    "status": 200,
+    "finalUrl": "https://trends.google.com/trends/",
+    "contentType": "text/html; charset=utf-8",
+    "truncated": false,
+    "sha256": "76157685063f7f0f59ed6adf9b22c7c4e9680c506d636e997214de19c69bb317",
+    "bytes": 1022666
+  },
+  {
+    "id": "rail-transport-hub",
+    "url": "https://transport-hub.mindev.gov.ua/",
+    "retrievedAt": "2026-12-11T23:50:08.903261+00:00",
+    "integrated": false,
+    "status": 200,
+    "finalUrl": "https://transport-hub.mindev.gov.ua/",
+    "contentType": "text/html",
+    "truncated": false,
+    "sha256": "6160a2191c0cf82420d38324e9acd827fe23d087622e04fd6a77d685a70aac27",
+    "bytes": 28409
+  },
+  {
+    "id": "nbu-exchange",
+    "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=USD&date=20261211&json",
+    "retrievedAt": "2026-12-11T23:50:08.989657+00:00",
+    "integrated": false,
+    "status": 200,
+    "finalUrl": "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=USD&date=20261211&json",
+    "contentType": "application/json; charset=utf-8",
+    "truncated": false,
+    "sha256": "e4952c3106a49d2e5cd0d793db475979077f38474f9ff89ba1ca522973c57eaa",
+    "bytes": 120
+  },
+  {
+    "id": "open-meteo-archive-docs",
+    "url": "https://open-meteo.com/en/docs/historical-weather-api",
+    "retrievedAt": "2026-12-11T23:50:09.038739+00:00",
+    "integrated": false,
+    "status": 200,
+    "finalUrl": "https://open-meteo.com/en/docs/historical-weather-api",
+    "contentType": "text/html; charset=utf-8",
+    "truncated": false,
+    "sha256": "26f8a954fa086f565e87288dec5ce31d4dfbbaa836dad83c6bc7e0e38961859c",
+    "bytes": 395434
+  },
+  {
+    "id": "iom-displacement",
+    "url": "https://dtm.iom.int/ukraine",
+    "retrievedAt": "2026-12-11T23:50:09.081978+00:00",
+    "integrated": false,
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "official-reintegration",
+    "url": "https://minregion.gov.ua/en/reintegration",
+    "retrievedAt": "2026-12-11T23:50:09.153261+00:00",
+    "integrated": false,
+    "status": 200,
+    "finalUrl": "https://minregion.gov.ua/en/reintegration",
+    "contentType": "text/html; charset=utf-8",
+    "truncated": false,
+    "sha256": "935782c35e60a0b842e603889a18cf45465561358f1f7852c5c5d3a54b457de3",
+    "bytes": 310988
+  }
+]

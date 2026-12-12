@@ -1,0 +1,1685 @@
+{
+  "intelligence": {
+    "historicalTotal": 1100908,
+    "historicalPeriod": [
+      "2024-01-01",
+      "2026-06-30"
+    ],
+    "observedCount": 10,
+    "missingCount": 0,
+    "historicalTotalIsPartial": false,
+    "forecastChangePct": null,
+    "forecastPeak": null,
+    "forecastLowest": null,
+    "seasonality": [
+      {
+        "month": 1,
+        "value": 88332.66666666667,
+        "samples": 3
+      },
+      {
+        "month": 4,
+        "value": 113816.33333333333,
+        "samples": 3
+      },
+      {
+        "month": 7,
+        "value": 151373.5,
+        "samples": 2
+      },
+      {
+        "month": 10,
+        "value": 95857,
+        "samples": 2
+      }
+    ],
+    "insights": [
+      "Зміна до порівнянного періоду попереднього року: 17%.",
+      "Найбільше значення серед порівнянних опублікованих періодів: 2024-07-01 — 154 600.",
+      "Останнє опубліковане спостереження: 2026-06-30.",
+      "Усі записи вибраного ряду опубліковані.",
+      "Надійний числовий прогноз наразі недоступний. Доступну історію можна переглядати та експортувати."
+    ],
+    "seasonalityLimitation": null
+  },
+  "runId": "357f7b58-5da3-408a-810d-d207873335d0",
+  "datasetVersion": "84efeff8c8aa798560b9f0e51ea6ba18ca785b9a0bc634c401d2df7c24cab002",
+  "region": {
+    "id": "dnipro",
+    "code": "UA12000000000090473",
+    "name": "Дніпропетровська область"
+  },
+  "metric": "taxable_accommodation_nights",
+  "unit": "count",
+  "granularity": "quarterly",
+  "mode": "forecast",
+  "observations": [
+    {
+      "id": "b4625c06a61e5ad73f5231e94adb64478485e67ba8635429d170e57d75974ec8",
+      "unit": "count",
+      "notes": "Exact displayed domestic days 82686 + inbound days 4688. Independent selected quarter; not cumulative revenue or unique tourists. Reported regional tax geography; destination-wide recreational coverage is not established. Publication vintage unavailable; snapshot retrieval is not publication date.",
+      "value": 87374,
+      "metric": "taxable_accommodation_nights",
+      "rawRow": 4,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/v2/tax-public/2026-12-12-reviewed/2024-q1.json",
+      "coverage": "taxable_nonexempt_stays;legal_entities_and_individual_entrepreneurs;DPS_reported_region",
+      "regionId": "dnipro",
+      "sourceId": "dps-public-dashboard",
+      "periodEnd": "2024-03-31",
+      "sourceUrl": "https://app.powerbi.com/view?language=uk-UA&pageName=9e35193637c9663169e4&r=eyJrIjoiM2Y3MjIxNjktN2I0ZC00MjU5LTlhMTktYWUwZWFmY2U3NDg0IiwidCI6ImZjYjFmYmY4LThlMjItNGU3Ny1iZGU0LTcwNDdhMjI5YjVkOCIsImMiOjl9",
+      "ingestedAt": "2026-12-12T00:08:57.925453+00:00",
+      "granularity": "quarterly",
+      "periodStart": "2024-01-01",
+      "isCumulative": false,
+      "qualityFlags": [],
+      "publicationDate": null,
+      "upstreamLineage": "state-tax-service:tourism-tax-declarations",
+      "methodologicalVersion": "DPS-public-dashboard-independent-quarters"
+    },
+    {
+      "id": "b8538c338a7fce2d06154c9163e02b8772033f5c1883315af4797608fd62c547",
+      "unit": "count",
+      "notes": "Exact displayed domestic days 104302 + inbound days 4674. Independent selected quarter; not cumulative revenue or unique tourists. Reported regional tax geography; destination-wide recreational coverage is not established. Publication vintage unavailable; snapshot retrieval is not publication date.",
+      "value": 108976,
+      "metric": "taxable_accommodation_nights",
+      "rawRow": 4,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/v2/tax-public/2026-12-12-reviewed/2024-q2.json",
+      "coverage": "taxable_nonexempt_stays;legal_entities_and_individual_entrepreneurs;DPS_reported_region",
+      "regionId": "dnipro",
+      "sourceId": "dps-public-dashboard",
+      "periodEnd": "2024-06-30",
+      "sourceUrl": "https://app.powerbi.com/view?language=uk-UA&pageName=9e35193637c9663169e4&r=eyJrIjoiM2Y3MjIxNjktN2I0ZC00MjU5LTlhMTktYWUwZWFmY2U3NDg0IiwidCI6ImZjYjFmYmY4LThlMjItNGU3Ny1iZGU0LTcwNDdhMjI5YjVkOCIsImMiOjl9",
+      "ingestedAt": "2026-12-12T00:09:06.892380+00:00",
+      "granularity": "quarterly",
+      "periodStart": "2024-04-01",
+      "isCumulative": false,
+      "qualityFlags": [],
+      "publicationDate": null,
+      "upstreamLineage": "state-tax-service:tourism-tax-declarations",
+      "methodologicalVersion": "DPS-public-dashboard-independent-quarters"
+    },
+    {
+      "id": "e76c96af9e1656c91811791d2decd8c425de12aca92092730a75cbd1afa9ab0a",
+      "unit": "count",
+      "notes": "Exact displayed domestic days 150141 + inbound days 4459. Independent selected quarter; not cumulative revenue or unique tourists. Reported regional tax geography; destination-wide recreational coverage is not established. Publication vintage unavailable; snapshot retrieval is not publication date.",
+      "value": 154600,
+      "metric": "taxable_accommodation_nights",
+      "rawRow": 4,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/v2/tax-public/2026-12-12-reviewed/2024-q3.json",
+      "coverage": "taxable_nonexempt_stays;legal_entities_and_individual_entrepreneurs;DPS_reported_region",
+      "regionId": "dnipro",
+      "sourceId": "dps-public-dashboard",
+      "periodEnd": "2024-09-30",
+      "sourceUrl": "https://app.powerbi.com/view?language=uk-UA&pageName=9e35193637c9663169e4&r=eyJrIjoiM2Y3MjIxNjktN2I0ZC00MjU5LTlhMTktYWUwZWFmY2U3NDg0IiwidCI6ImZjYjFmYmY4LThlMjItNGU3Ny1iZGU0LTcwNDdhMjI5YjVkOCIsImMiOjl9",
+      "ingestedAt": "2026-12-12T00:09:15.695169+00:00",
+      "granularity": "quarterly",
+      "periodStart": "2024-07-01",
+      "isCumulative": false,
+      "qualityFlags": [],
+      "publicationDate": null,
+      "upstreamLineage": "state-tax-service:tourism-tax-declarations",
+      "methodologicalVersion": "DPS-public-dashboard-independent-quarters"
+    },
+    {
+      "id": "946de8ff37910ee882f96f2655d4f0c6bbe418a8dbd5da4fdc17a4320c9227a1",
+      "unit": "count",
+      "notes": "Exact displayed domestic days 90953 + inbound days 3867. Independent selected quarter; not cumulative revenue or unique tourists. Reported regional tax geography; destination-wide recreational coverage is not established. Publication vintage unavailable; snapshot retrieval is not publication date.",
+      "value": 94820,
+      "metric": "taxable_accommodation_nights",
+      "rawRow": 4,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/v2/tax-public/2026-12-12-reviewed/2024-q4.json",
+      "coverage": "taxable_nonexempt_stays;legal_entities_and_individual_entrepreneurs;DPS_reported_region",
+      "regionId": "dnipro",
+      "sourceId": "dps-public-dashboard",
+      "periodEnd": "2024-12-31",
+      "sourceUrl": "https://app.powerbi.com/view?language=uk-UA&pageName=9e35193637c9663169e4&r=eyJrIjoiM2Y3MjIxNjktN2I0ZC00MjU5LTlhMTktYWUwZWFmY2U3NDg0IiwidCI6ImZjYjFmYmY4LThlMjItNGU3Ny1iZGU0LTcwNDdhMjI5YjVkOCIsImMiOjl9",
+      "ingestedAt": "2026-12-12T00:09:24.525617+00:00",
+      "granularity": "quarterly",
+      "periodStart": "2024-10-01",
+      "isCumulative": false,
+      "qualityFlags": [],
+      "publicationDate": null,
+      "upstreamLineage": "state-tax-service:tourism-tax-declarations",
+      "methodologicalVersion": "DPS-public-dashboard-independent-quarters"
+    },
+    {
+      "id": "f442da0e4540c97593f745570736aaa8559a4812fd37394b868a1b11de38fc45",
+      "unit": "count",
+      "notes": "Exact displayed domestic days 79925 + inbound days 3765. Independent selected quarter; not cumulative revenue or unique tourists. Reported regional tax geography; destination-wide recreational coverage is not established. Publication vintage unavailable; snapshot retrieval is not publication date.",
+      "value": 83690,
+      "metric": "taxable_accommodation_nights",
+      "rawRow": 4,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/v2/tax-public/2026-12-12-reviewed/2025-q1.json",
+      "coverage": "taxable_nonexempt_stays;legal_entities_and_individual_entrepreneurs;DPS_reported_region",
+      "regionId": "dnipro",
+      "sourceId": "dps-public-dashboard",
+      "periodEnd": "2025-03-31",
+      "sourceUrl": "https://app.powerbi.com/view?language=uk-UA&pageName=9e35193637c9663169e4&r=eyJrIjoiM2Y3MjIxNjktN2I0ZC00MjU5LTlhMTktYWUwZWFmY2U3NDg0IiwidCI6ImZjYjFmYmY4LThlMjItNGU3Ny1iZGU0LTcwNDdhMjI5YjVkOCIsImMiOjl9",
+      "ingestedAt": "2026-12-12T00:09:34.514169+00:00",
+      "granularity": "quarterly",
+      "periodStart": "2025-01-01",
+      "isCumulative": false,
+      "qualityFlags": [],
+      "publicationDate": null,
+      "upstreamLineage": "state-tax-service:tourism-tax-declarations",
+      "methodologicalVersion": "DPS-public-dashboard-independent-quarters"
+    },
+    {
+      "id": "88cd53546407308a7d177ff8a59f87369a21a79aba08420f6cd764f4f88e8fe0",
+      "unit": "count",
+      "notes": "Exact displayed domestic days 103929 + inbound days 3189. Independent selected quarter; not cumulative revenue or unique tourists. Reported regional tax geography; destination-wide recreational coverage is not established. Publication vintage unavailable; snapshot retrieval is not publication date.",
+      "value": 107118,
+      "metric": "taxable_accommodation_nights",
+      "rawRow": 4,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/v2/tax-public/2026-12-12-reviewed/2025-q2.json",
+      "coverage": "taxable_nonexempt_stays;legal_entities_and_individual_entrepreneurs;DPS_reported_region",
+      "regionId": "dnipro",
+      "sourceId": "dps-public-dashboard",
+      "periodEnd": "2025-06-30",
+      "sourceUrl": "https://app.powerbi.com/view?language=uk-UA&pageName=9e35193637c9663169e4&r=eyJrIjoiM2Y3MjIxNjktN2I0ZC00MjU5LTlhMTktYWUwZWFmY2U3NDg0IiwidCI6ImZjYjFmYmY4LThlMjItNGU3Ny1iZGU0LTcwNDdhMjI5YjVkOCIsImMiOjl9",
+      "ingestedAt": "2026-12-12T00:09:43.523723+00:00",
+      "granularity": "quarterly",
+      "periodStart": "2025-04-01",
+      "isCumulative": false,
+      "qualityFlags": [],
+      "publicationDate": null,
+      "upstreamLineage": "state-tax-service:tourism-tax-declarations",
+      "methodologicalVersion": "DPS-public-dashboard-independent-quarters"
+    },
+    {
+      "id": "ac6fe286d7b22070d024e6eb6fd7a5551fcadcfcf68ce98ecce2f5ba39bfe4d3",
+      "unit": "count",
+      "notes": "Exact displayed domestic days 142014 + inbound days 6133. Independent selected quarter; not cumulative revenue or unique tourists. Reported regional tax geography; destination-wide recreational coverage is not established. Publication vintage unavailable; snapshot retrieval is not publication date.",
+      "value": 148147,
+      "metric": "taxable_accommodation_nights",
+      "rawRow": 4,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/v2/tax-public/2026-12-12-reviewed/2025-q3.json",
+      "coverage": "taxable_nonexempt_stays;legal_entities_and_individual_entrepreneurs;DPS_reported_region",
+      "regionId": "dnipro",
+      "sourceId": "dps-public-dashboard",
+      "periodEnd": "2025-09-30",
+      "sourceUrl": "https://app.powerbi.com/view?language=uk-UA&pageName=9e35193637c9663169e4&r=eyJrIjoiM2Y3MjIxNjktN2I0ZC00MjU5LTlhMTktYWUwZWFmY2U3NDg0IiwidCI6ImZjYjFmYmY4LThlMjItNGU3Ny1iZGU0LTcwNDdhMjI5YjVkOCIsImMiOjl9",
+      "ingestedAt": "2026-12-12T00:09:52.208315+00:00",
+      "granularity": "quarterly",
+      "periodStart": "2025-07-01",
+      "isCumulative": false,
+      "qualityFlags": [],
+      "publicationDate": null,
+      "upstreamLineage": "state-tax-service:tourism-tax-declarations",
+      "methodologicalVersion": "DPS-public-dashboard-independent-quarters"
+    },
+    {
+      "id": "45cee7bb0e98d62d4d28e79f95cc6fd695951e6d752e33b65cd02619695697dc",
+      "unit": "count",
+      "notes": "Exact displayed domestic days 90555 + inbound days 6339. Independent selected quarter; not cumulative revenue or unique tourists. Reported regional tax geography; destination-wide recreational coverage is not established. Publication vintage unavailable; snapshot retrieval is not publication date.",
+      "value": 96894,
+      "metric": "taxable_accommodation_nights",
+      "rawRow": 4,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/v2/tax-public/2026-12-12-reviewed/2025-q4.json",
+      "coverage": "taxable_nonexempt_stays;legal_entities_and_individual_entrepreneurs;DPS_reported_region",
+      "regionId": "dnipro",
+      "sourceId": "dps-public-dashboard",
+      "periodEnd": "2025-12-31",
+      "sourceUrl": "https://app.powerbi.com/view?language=uk-UA&pageName=9e35193637c9663169e4&r=eyJrIjoiM2Y3MjIxNjktN2I0ZC00MjU5LTlhMTktYWUwZWFmY2U3NDg0IiwidCI6ImZjYjFmYmY4LThlMjItNGU3Ny1iZGU0LTcwNDdhMjI5YjVkOCIsImMiOjl9",
+      "ingestedAt": "2026-12-12T00:10:00.784836+00:00",
+      "granularity": "quarterly",
+      "periodStart": "2025-10-01",
+      "isCumulative": false,
+      "qualityFlags": [],
+      "publicationDate": null,
+      "upstreamLineage": "state-tax-service:tourism-tax-declarations",
+      "methodologicalVersion": "DPS-public-dashboard-independent-quarters"
+    },
+    {
+      "id": "fd065817ca0ccec70054e2f85a652489aff8fed84ebbb6ea999cfa4517747633",
+      "unit": "count",
+      "notes": "Exact displayed domestic days 86845 + inbound days 7089. Independent selected quarter; not cumulative revenue or unique tourists. Reported regional tax geography; destination-wide recreational coverage is not established. Publication vintage unavailable; snapshot retrieval is not publication date.",
+      "value": 93934,
+      "metric": "taxable_accommodation_nights",
+      "rawRow": 4,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/v2/tax-public/2026-12-12-reviewed/2026-q1.json",
+      "coverage": "taxable_nonexempt_stays;legal_entities_and_individual_entrepreneurs;DPS_reported_region",
+      "regionId": "dnipro",
+      "sourceId": "dps-public-dashboard",
+      "periodEnd": "2026-03-31",
+      "sourceUrl": "https://app.powerbi.com/view?language=uk-UA&pageName=9e35193637c9663169e4&r=eyJrIjoiM2Y3MjIxNjktN2I0ZC00MjU5LTlhMTktYWUwZWFmY2U3NDg0IiwidCI6ImZjYjFmYmY4LThlMjItNGU3Ny1iZGU0LTcwNDdhMjI5YjVkOCIsImMiOjl9",
+      "ingestedAt": "2026-12-12T00:10:10.244809+00:00",
+      "granularity": "quarterly",
+      "periodStart": "2026-01-01",
+      "isCumulative": false,
+      "qualityFlags": [],
+      "publicationDate": null,
+      "upstreamLineage": "state-tax-service:tourism-tax-declarations",
+      "methodologicalVersion": "DPS-public-dashboard-independent-quarters"
+    },
+    {
+      "id": "4f47566e104b760fa8a85beeb402a2b819099815c3f92ce0db77c2cf139a5070",
+      "unit": "count",
+      "notes": "Exact displayed domestic days 117600 + inbound days 7755. Independent selected quarter; not cumulative revenue or unique tourists. Reported regional tax geography; destination-wide recreational coverage is not established. Publication vintage unavailable; snapshot retrieval is not publication date.",
+      "value": 125355,
+      "metric": "taxable_accommodation_nights",
+      "rawRow": 4,
+      "status": "OBSERVED",
+      "rawFile": "data/raw/v2/tax-public/2026-12-12-reviewed/2026-q2.json",
+      "coverage": "taxable_nonexempt_stays;legal_entities_and_individual_entrepreneurs;DPS_reported_region",
+      "regionId": "dnipro",
+      "sourceId": "dps-public-dashboard",
+      "periodEnd": "2026-06-30",
+      "sourceUrl": "https://app.powerbi.com/view?language=uk-UA&pageName=9e35193637c9663169e4&r=eyJrIjoiM2Y3MjIxNjktN2I0ZC00MjU5LTlhMTktYWUwZWFmY2U3NDg0IiwidCI6ImZjYjFmYmY4LThlMjItNGU3Ny1iZGU0LTcwNDdhMjI5YjVkOCIsImMiOjl9",
+      "ingestedAt": "2026-12-12T00:10:18.792811+00:00",
+      "granularity": "quarterly",
+      "periodStart": "2026-04-01",
+      "isCumulative": false,
+      "qualityFlags": [],
+      "publicationDate": null,
+      "upstreamLineage": "state-tax-service:tourism-tax-declarations",
+      "methodologicalVersion": "DPS-public-dashboard-independent-quarters"
+    }
+  ],
+  "sources": [
+    {
+      "id": "dps-public-dashboard",
+      "url": "https://app.powerbi.com/view?language=uk-UA&pageName=9e35193637c9663169e4&r=eyJrIjoiM2Y3MjIxNjktN2I0ZC00MjU5LTlhMTktYWUwZWFmY2U3NDg0IiwidCI6ImZjYjFmYmY4LThlMjItNGU3Ny1iZGU0LTcwNDdhMjI5YjVkOCIsImMiOjl9",
+      "name": "ДПС — аналітика туристичного збору, квартальні доби розміщення",
+      "license": "Public dashboard accessible without authentication; dataset-specific reuse license not confirmed. Retain official attribution; no implied license grant.",
+      "rawFiles": [
+        {
+          "url": "https://app.powerbi.com/view?language=uk-UA&pageName=9e35193637c9663169e4&r=eyJrIjoiM2Y3MjIxNjktN2I0ZC00MjU5LTlhMTktYWUwZWFmY2U3NDg0IiwidCI6ImZjYjFmYmY4LThlMjItNGU3Ny1iZGU0LTcwNDdhMjI5YjVkOCIsImMiOjl9",
+          "path": "data/raw/v2/tax-public/2026-12-12-reviewed/2024-q1.json",
+          "sha256": "88d22bfe1d77e49e74b08abf6d6338d0c88b94fde6eddb78288077486c0662af"
+        },
+        {
+          "url": "https://app.powerbi.com/view?language=uk-UA&pageName=9e35193637c9663169e4&r=eyJrIjoiM2Y3MjIxNjktN2I0ZC00MjU5LTlhMTktYWUwZWFmY2U3NDg0IiwidCI6ImZjYjFmYmY4LThlMjItNGU3Ny1iZGU0LTcwNDdhMjI5YjVkOCIsImMiOjl9",
+          "path": "data/raw/v2/tax-public/2026-12-12-reviewed/2024-q2.json",
+          "sha256": "ca2d4c1c06df84c0b03bb2ea381cb4ae22319976ecf6b50e70960eb75dbd1563"
+        },
+        {
+          "url": "https://app.powerbi.com/view?language=uk-UA&pageName=9e35193637c9663169e4&r=eyJrIjoiM2Y3MjIxNjktN2I0ZC00MjU5LTlhMTktYWUwZWFmY2U3NDg0IiwidCI6ImZjYjFmYmY4LThlMjItNGU3Ny1iZGU0LTcwNDdhMjI5YjVkOCIsImMiOjl9",
+          "path": "data/raw/v2/tax-public/2026-12-12-reviewed/2024-q3.json",
+          "sha256": "036d60ee9946e76afa1a2394595689a46f25c540f0eb4f2c24d13b22d7d03c61"
+        },
+        {
+          "url": "https://app.powerbi.com/view?language=uk-UA&pageName=9e35193637c9663169e4&r=eyJrIjoiM2Y3MjIxNjktN2I0ZC00MjU5LTlhMTktYWUwZWFmY2U3NDg0IiwidCI6ImZjYjFmYmY4LThlMjItNGU3Ny1iZGU0LTcwNDdhMjI5YjVkOCIsImMiOjl9",
+          "path": "data/raw/v2/tax-public/2026-12-12-reviewed/2024-q4.json",
+          "sha256": "6642cd36849bcca198cf3f41bb43693c4c63f63f86fd4e0eedb2b962a2b7819f"
+        },
+        {
+          "url": "https://app.powerbi.com/view?language=uk-UA&pageName=9e35193637c9663169e4&r=eyJrIjoiM2Y3MjIxNjktN2I0ZC00MjU5LTlhMTktYWUwZWFmY2U3NDg0IiwidCI6ImZjYjFmYmY4LThlMjItNGU3Ny1iZGU0LTcwNDdhMjI5YjVkOCIsImMiOjl9",
+          "path": "data/raw/v2/tax-public/2026-12-12-reviewed/2025-q1.json",
+          "sha256": "a158f093cbef8ec1e3ba4c0f856b34e4274b3d4764d567dc8bb4cca33fa7b69e"
+        },
+        {
+          "url": "https://app.powerbi.com/view?language=uk-UA&pageName=9e35193637c9663169e4&r=eyJrIjoiM2Y3MjIxNjktN2I0ZC00MjU5LTlhMTktYWUwZWFmY2U3NDg0IiwidCI6ImZjYjFmYmY4LThlMjItNGU3Ny1iZGU0LTcwNDdhMjI5YjVkOCIsImMiOjl9",
+          "path": "data/raw/v2/tax-public/2026-12-12-reviewed/2025-q2.json",
+          "sha256": "223d3e21460ddd022abd091f00e05341c5d7a92cf9685e3576f1847bb55a148d"
+        },
+        {
+          "url": "https://app.powerbi.com/view?language=uk-UA&pageName=9e35193637c9663169e4&r=eyJrIjoiM2Y3MjIxNjktN2I0ZC00MjU5LTlhMTktYWUwZWFmY2U3NDg0IiwidCI6ImZjYjFmYmY4LThlMjItNGU3Ny1iZGU0LTcwNDdhMjI5YjVkOCIsImMiOjl9",
+          "path": "data/raw/v2/tax-public/2026-12-12-reviewed/2025-q3.json",
+          "sha256": "8185ad99e5a35f3fb2180de780d8b7b7d0e7e357d4184c6f8b8d6b477a2e6d4f"
+        },
+        {
+          "url": "https://app.powerbi.com/view?language=uk-UA&pageName=9e35193637c9663169e4&r=eyJrIjoiM2Y3MjIxNjktN2I0ZC00MjU5LTlhMTktYWUwZWFmY2U3NDg0IiwidCI6ImZjYjFmYmY4LThlMjItNGU3Ny1iZGU0LTcwNDdhMjI5YjVkOCIsImMiOjl9",
+          "path": "data/raw/v2/tax-public/2026-12-12-reviewed/2025-q4.json",
+          "sha256": "b1a880b80fa0360d9b0b386a356f89c0f039e81c2c592c6096a7093ce32f7c00"
+        },
+        {
+          "url": "https://app.powerbi.com/view?language=uk-UA&pageName=9e35193637c9663169e4&r=eyJrIjoiM2Y3MjIxNjktN2I0ZC00MjU5LTlhMTktYWUwZWFmY2U3NDg0IiwidCI6ImZjYjFmYmY4LThlMjItNGU3Ny1iZGU0LTcwNDdhMjI5YjVkOCIsImMiOjl9",
+          "path": "data/raw/v2/tax-public/2026-12-12-reviewed/2026-q1.json",
+          "sha256": "dc66ee1447c32a38c352e8660bbcb0c4ec5ef963d27be0c7e513b62c6ed05b0e"
+        },
+        {
+          "url": "https://app.powerbi.com/view?language=uk-UA&pageName=9e35193637c9663169e4&r=eyJrIjoiM2Y3MjIxNjktN2I0ZC00MjU5LTlhMTktYWUwZWFmY2U3NDg0IiwidCI6ImZjYjFmYmY4LThlMjItNGU3Ny1iZGU0LTcwNDdhMjI5YjVkOCIsImMiOjl9",
+          "path": "data/raw/v2/tax-public/2026-12-12-reviewed/2026-q2.json",
+          "sha256": "842f10d2df6cc85f6c9aed65b4fc6acbb792a14b7defbc16526955a4fc0d2f73"
+        }
+      ],
+      "datasetId": "DPS public Power BI; independent year/quarter hierarchy; visible exact domestic/inbound day cells",
+      "limitations": [
+        "Taxable accommodation days are not unique tourists, all overnight stays or recreational trips.",
+        "Exempt accommodation days are excluded; businesses include legal entities and individual entrepreneurs.",
+        "Regional allocation follows the public tax dashboard; a complete destination-location methodology has not been confirmed.",
+        "Snapshots are revised-data vintages; original publication dates and historical revision timelines are unavailable.",
+        "Crimea and Sevastopol are retained geographically but have no separately published rows. Explicit displayed zero is retained as a tax observation, not proof of no tourism.",
+        "Rounded monetary cells, tax rates, taxpayer and establishment counts are not converted into tourist counts.",
+        "Latest direct dashboard vintage supersedes overlapping DART republications for the same upstream quarters; older files and revision differences remain preserved."
+      ],
+      "methodology": "Public rendered table in Zen. One independent quarter selected and verified through visible period title and hierarchy. Total taxable days = exact domestic + inbound day counts. No cumulative differencing. Tax geography is source-reported; not comprehensive recreational visitors.",
+      "retrievedAt": "2026-12-12T00:10:18.792811+00:00",
+      "publicationDate": null,
+      "upstreamLineage": "state-tax-service:tourism-tax-declarations"
+    }
+  ],
+  "latestObservedPeriod": "2026-06-30",
+  "latestPublicationDate": null,
+  "forecast": {
+    "status": "INSUFFICIENT_DATA",
+    "reasons": [
+      "Запитаний прогноз повністю стосується минулого; немає перевіреної оцінки (nowcast), яка покриває затримку публікації.",
+      "Спершу потрібна перевірена оцінка (nowcast) завершених неопублікованих періодів; їх не можна називати майбутнім прогнозом."
+    ],
+    "modelId": null,
+    "modelVersion": "3.1.1",
+    "generatedAt": "2026-12-12T00:34:51.010475+00:00",
+    "origin": "2026-06-30",
+    "horizon": 1,
+    "trainingPeriod": null,
+    "points": [],
+    "evaluations": [
+      {
+        "modelId": "last_value",
+        "horizon": 1,
+        "folds": 8,
+        "metrics": {
+          "mae": 33328.125,
+          "rmse": 38135.0159810508,
+          "mase": null,
+          "wape": 29.47572184425985,
+          "smape": 28.16484664176611,
+          "bias": -2047.375,
+          "intervalCoverage": 1,
+          "intervalWidth": 119560
+        },
+        "baselineMAE": 33328.125,
+        "beatsBaseline": false,
+        "periods": [
+          "2024-07-01",
+          "2024-10-01",
+          "2025-01-01",
+          "2025-04-01",
+          "2025-07-01",
+          "2025-10-01",
+          "2026-01-01",
+          "2026-04-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 33328.125,
+            "rmse": 38135.0159810508,
+            "mase": null,
+            "wape": 29.47572184425985,
+            "smape": 28.16484664176611,
+            "bias": -2047.375,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [],
+        "validationPoints": [
+          {
+            "period": "2024-07-01",
+            "actual": 154600,
+            "predicted": 108976,
+            "baseline": 108976,
+            "scale": null
+          },
+          {
+            "period": "2024-10-01",
+            "actual": 94820,
+            "predicted": 154600,
+            "baseline": 154600,
+            "scale": null
+          },
+          {
+            "period": "2025-01-01",
+            "actual": 83690,
+            "predicted": 94820,
+            "baseline": 94820,
+            "scale": null
+          },
+          {
+            "period": "2025-04-01",
+            "actual": 107118,
+            "predicted": 83690,
+            "baseline": 83690,
+            "scale": 3684
+          },
+          {
+            "period": "2025-07-01",
+            "actual": 148147,
+            "predicted": 107118,
+            "baseline": 107118,
+            "scale": 2771
+          },
+          {
+            "period": "2025-10-01",
+            "actual": 96894,
+            "predicted": 148147,
+            "baseline": 148147,
+            "scale": 3998.3333333333335
+          },
+          {
+            "period": "2026-01-01",
+            "actual": 93934,
+            "predicted": 96894,
+            "baseline": 96894,
+            "scale": 3517.25
+          },
+          {
+            "period": "2026-04-01",
+            "actual": 125355,
+            "predicted": 93934,
+            "baseline": 93934,
+            "scale": 4862.6
+          }
+        ]
+      },
+      {
+        "modelId": "historical_mean",
+        "horizon": 1,
+        "folds": 8,
+        "metrics": {
+          "mae": 24756.95858134921,
+          "rmse": 29577.434588749744,
+          "mase": null,
+          "wape": 21.89529788590601,
+          "smape": 21.656572595580677,
+          "bias": -4408.513640873016,
+          "intervalCoverage": 1,
+          "intervalWidth": 112850
+        },
+        "baselineMAE": 33328.125,
+        "beatsBaseline": true,
+        "periods": [
+          "2024-07-01",
+          "2024-10-01",
+          "2025-01-01",
+          "2025-04-01",
+          "2025-07-01",
+          "2025-10-01",
+          "2026-01-01",
+          "2026-04-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 24756.95858134921,
+            "rmse": 29577.434588749744,
+            "mase": null,
+            "wape": 21.89529788590601,
+            "smape": 21.656572595580677,
+            "bias": -4408.513640873016,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [],
+        "validationPoints": [
+          {
+            "period": "2024-07-01",
+            "actual": 154600,
+            "predicted": 98175,
+            "baseline": 108976,
+            "scale": null
+          },
+          {
+            "period": "2024-10-01",
+            "actual": 94820,
+            "predicted": 116983.33333333333,
+            "baseline": 154600,
+            "scale": null
+          },
+          {
+            "period": "2025-01-01",
+            "actual": 83690,
+            "predicted": 111442.5,
+            "baseline": 94820,
+            "scale": null
+          },
+          {
+            "period": "2025-04-01",
+            "actual": 107118,
+            "predicted": 105892,
+            "baseline": 83690,
+            "scale": 3684
+          },
+          {
+            "period": "2025-07-01",
+            "actual": 148147,
+            "predicted": 106096.33333333333,
+            "baseline": 107118,
+            "scale": 2771
+          },
+          {
+            "period": "2025-10-01",
+            "actual": 96894,
+            "predicted": 112103.57142857143,
+            "baseline": 148147,
+            "scale": 3998.3333333333335
+          },
+          {
+            "period": "2026-01-01",
+            "actual": 93934,
+            "predicted": 110202.375,
+            "baseline": 96894,
+            "scale": 3517.25
+          },
+          {
+            "period": "2026-04-01",
+            "actual": 125355,
+            "predicted": 108394.77777777778,
+            "baseline": 93934,
+            "scale": 4862.6
+          }
+        ]
+      },
+      {
+        "modelId": "drift",
+        "horizon": 1,
+        "folds": 8,
+        "metrics": {
+          "mae": 36094.879166666666,
+          "rmse": 44965.575130316516,
+          "mase": null,
+          "wape": 31.922666466200432,
+          "smape": 29.068750147330462,
+          "bias": 7081.829166666668,
+          "intervalCoverage": 1,
+          "intervalWidth": 186786
+        },
+        "baselineMAE": 33328.125,
+        "beatsBaseline": false,
+        "periods": [
+          "2024-07-01",
+          "2024-10-01",
+          "2025-01-01",
+          "2025-04-01",
+          "2025-07-01",
+          "2025-10-01",
+          "2026-01-01",
+          "2026-04-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 36094.879166666666,
+            "rmse": 44965.575130316516,
+            "mase": null,
+            "wape": 31.922666466200432,
+            "smape": 29.068750147330462,
+            "bias": 7081.829166666668,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [],
+        "validationPoints": [
+          {
+            "period": "2024-07-01",
+            "actual": 154600,
+            "predicted": 130578,
+            "baseline": 108976,
+            "scale": null
+          },
+          {
+            "period": "2024-10-01",
+            "actual": 94820,
+            "predicted": 188213,
+            "baseline": 154600,
+            "scale": null
+          },
+          {
+            "period": "2025-01-01",
+            "actual": 83690,
+            "predicted": 97302,
+            "baseline": 94820,
+            "scale": null
+          },
+          {
+            "period": "2025-04-01",
+            "actual": 107118,
+            "predicted": 82769,
+            "baseline": 83690,
+            "scale": 3684
+          },
+          {
+            "period": "2025-07-01",
+            "actual": 148147,
+            "predicted": 111066.8,
+            "baseline": 107118,
+            "scale": 2771
+          },
+          {
+            "period": "2025-10-01",
+            "actual": 96894,
+            "predicted": 158275.83333333334,
+            "baseline": 148147,
+            "scale": 3998.3333333333335
+          },
+          {
+            "period": "2026-01-01",
+            "actual": 93934,
+            "predicted": 98254,
+            "baseline": 96894,
+            "scale": 3517.25
+          },
+          {
+            "period": "2026-04-01",
+            "actual": 125355,
+            "predicted": 94754,
+            "baseline": 93934,
+            "scale": 4862.6
+          }
+        ]
+      },
+      {
+        "modelId": "damped_trend",
+        "horizon": 1,
+        "folds": 7,
+        "metrics": {
+          "mae": 38791.34285714286,
+          "rmse": 46344.53050071204,
+          "mase": null,
+          "wape": 36.20728094106603,
+          "smape": 31.738319057392673,
+          "bias": 19662.54285714286,
+          "intervalCoverage": 1,
+          "intervalWidth": 173340.8
+        },
+        "baselineMAE": 31571.571428571428,
+        "beatsBaseline": false,
+        "periods": [
+          "2024-10-01",
+          "2025-01-01",
+          "2025-04-01",
+          "2025-07-01",
+          "2025-10-01",
+          "2026-01-01",
+          "2026-04-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 38791.34285714286,
+            "rmse": 46344.53050071204,
+            "mase": null,
+            "wape": 36.20728094106603,
+            "smape": 31.738319057392673,
+            "bias": 19662.54285714286,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [
+          "damped_trend: 2 comparable observations; 3 required. At least two observed changes are needed for a robust median slope."
+        ],
+        "validationPoints": [
+          {
+            "period": "2024-10-01",
+            "actual": 94820,
+            "predicted": 181490.4,
+            "baseline": 154600,
+            "scale": null
+          },
+          {
+            "period": "2025-01-01",
+            "actual": 83690,
+            "predicted": 112101.6,
+            "baseline": 94820,
+            "scale": null
+          },
+          {
+            "period": "2025-04-01",
+            "actual": 107118,
+            "predicted": 87878.8,
+            "baseline": 83690,
+            "scale": 3684
+          },
+          {
+            "period": "2025-07-01",
+            "actual": 148147,
+            "predicted": 124399.6,
+            "baseline": 107118,
+            "scale": 2771
+          },
+          {
+            "period": "2025-10-01",
+            "actual": 96894,
+            "predicted": 166159,
+            "baseline": 148147,
+            "scale": 3998.3333333333335
+          },
+          {
+            "period": "2026-01-01",
+            "actual": 93934,
+            "predicted": 114175.6,
+            "baseline": 96894,
+            "scale": 3517.25
+          },
+          {
+            "period": "2026-04-01",
+            "actual": 125355,
+            "predicted": 101390.8,
+            "baseline": 93934,
+            "scale": 4862.6
+          }
+        ]
+      },
+      {
+        "modelId": "ets",
+        "horizon": 1,
+        "folds": 2,
+        "metrics": {
+          "mae": 9754.428903167478,
+          "rmse": 9868.266319600303,
+          "mase": 2.4484445804721893,
+          "wape": 8.896414232512782,
+          "smape": 9.775907495576078,
+          "bias": -9754.428903167478,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 17190.5,
+        "beatsBaseline": true,
+        "periods": [
+          "2026-01-01",
+          "2026-04-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 9754.428903167478,
+            "rmse": 9868.266319600303,
+            "mase": 2.4484445804721893,
+            "wape": 8.896414232512782,
+            "smape": 9.775907495576078,
+            "bias": -9754.428903167478,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [
+          "ets: 2 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "ets: 3 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "ets: 4 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "ets: 5 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "ets: 6 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "ets: 7 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal."
+        ],
+        "validationPoints": [
+          {
+            "period": "2026-01-01",
+            "actual": 93934,
+            "predicted": 82684.9818798205,
+            "baseline": 96894,
+            "scale": 3517.25
+          },
+          {
+            "period": "2026-04-01",
+            "actual": 125355,
+            "predicted": 117095.16031384455,
+            "baseline": 93934,
+            "scale": 4862.6
+          }
+        ]
+      },
+      {
+        "modelId": "sarima",
+        "horizon": 1,
+        "folds": 0,
+        "metrics": {
+          "mae": null,
+          "rmse": null,
+          "mase": null,
+          "wape": null,
+          "smape": null,
+          "bias": null,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": null,
+        "beatsBaseline": false,
+        "periods": [],
+        "disruptionMetrics": {},
+        "errors": [
+          "sarima: 2 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "sarima: 3 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "sarima: 4 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "sarima: 5 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "sarima: 6 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "sarima: 7 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "sarima: 8 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "sarima: 9 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization."
+        ]
+      },
+      {
+        "modelId": "ridge_lags",
+        "horizon": 1,
+        "folds": 0,
+        "metrics": {
+          "mae": null,
+          "rmse": null,
+          "mase": null,
+          "wape": null,
+          "smape": null,
+          "bias": null,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": null,
+        "beatsBaseline": false,
+        "periods": [],
+        "disruptionMetrics": {},
+        "errors": [
+          "ridge_lags: 2 comparable observations; 16 required. At least three training rows per intercept/lag coefficient after lag construction.",
+          "ridge_lags: 3 comparable observations; 16 required. At least three training rows per intercept/lag coefficient after lag construction.",
+          "ridge_lags: 4 comparable observations; 16 required. At least three training rows per intercept/lag coefficient after lag construction.",
+          "ridge_lags: 5 comparable observations; 16 required. At least three training rows per intercept/lag coefficient after lag construction.",
+          "ridge_lags: 6 comparable observations; 16 required. At least three training rows per intercept/lag coefficient after lag construction.",
+          "ridge_lags: 7 comparable observations; 16 required. At least three training rows per intercept/lag coefficient after lag construction.",
+          "ridge_lags: 8 comparable observations; 16 required. At least three training rows per intercept/lag coefficient after lag construction.",
+          "ridge_lags: 9 comparable observations; 16 required. At least three training rows per intercept/lag coefficient after lag construction."
+        ]
+      },
+      {
+        "modelId": "seasonal_naive",
+        "horizon": 1,
+        "folds": 6,
+        "metrics": {
+          "mae": 7091.666666666667,
+          "rmse": 9133.221501748438,
+          "mase": null,
+          "wape": 6.494814832905433,
+          "smape": 6.612904702749411,
+          "bias": -3093.3333333333335,
+          "intervalCoverage": 0,
+          "intervalWidth": 16697
+        },
+        "baselineMAE": 26870.166666666668,
+        "beatsBaseline": true,
+        "periods": [
+          "2025-01-01",
+          "2025-04-01",
+          "2025-07-01",
+          "2025-10-01",
+          "2026-01-01",
+          "2026-04-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 7091.666666666667,
+            "rmse": 9133.221501748438,
+            "mase": null,
+            "wape": 6.494814832905433,
+            "smape": 6.612904702749411,
+            "bias": -3093.3333333333335,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [
+          "seasonal_naive: 2 comparable observations; 4 required. One complete observed seasonal cycle is needed to repeat its positions.",
+          "seasonal_naive: 3 comparable observations; 4 required. One complete observed seasonal cycle is needed to repeat its positions."
+        ],
+        "validationPoints": [
+          {
+            "period": "2025-01-01",
+            "actual": 83690,
+            "predicted": 87374,
+            "baseline": 94820,
+            "scale": null
+          },
+          {
+            "period": "2025-04-01",
+            "actual": 107118,
+            "predicted": 108976,
+            "baseline": 83690,
+            "scale": 3684
+          },
+          {
+            "period": "2025-07-01",
+            "actual": 148147,
+            "predicted": 154600,
+            "baseline": 107118,
+            "scale": 2771
+          },
+          {
+            "period": "2025-10-01",
+            "actual": 96894,
+            "predicted": 94820,
+            "baseline": 148147,
+            "scale": 3998.3333333333335
+          },
+          {
+            "period": "2026-01-01",
+            "actual": 93934,
+            "predicted": 83690,
+            "baseline": 96894,
+            "scale": 3517.25
+          },
+          {
+            "period": "2026-04-01",
+            "actual": 125355,
+            "predicted": 107118,
+            "baseline": 93934,
+            "scale": 4862.6
+          }
+        ]
+      },
+      {
+        "modelId": "holt_winters",
+        "horizon": 1,
+        "folds": 2,
+        "metrics": {
+          "mae": 9754.428903167478,
+          "rmse": 9868.266319600303,
+          "mase": 2.4484445804721893,
+          "wape": 8.896414232512782,
+          "smape": 9.775907495576078,
+          "bias": -9754.428903167478,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 17190.5,
+        "beatsBaseline": true,
+        "periods": [
+          "2026-01-01",
+          "2026-04-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 9754.428903167478,
+            "rmse": 9868.266319600303,
+            "mase": 2.4484445804721893,
+            "wape": 8.896414232512782,
+            "smape": 9.775907495576078,
+            "bias": -9754.428903167478,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [
+          "holt_winters: 2 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "holt_winters: 3 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "holt_winters: 4 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "holt_winters: 5 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "holt_winters: 6 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "holt_winters: 7 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal."
+        ],
+        "validationPoints": [
+          {
+            "period": "2026-01-01",
+            "actual": 93934,
+            "predicted": 82684.9818798205,
+            "baseline": 96894,
+            "scale": 3517.25
+          },
+          {
+            "period": "2026-04-01",
+            "actual": 125355,
+            "predicted": 117095.16031384455,
+            "baseline": 93934,
+            "scale": 4862.6
+          }
+        ]
+      },
+      {
+        "modelId": "last_value",
+        "horizon": 3,
+        "folds": 6,
+        "metrics": {
+          "mae": 29212.5,
+          "rmse": 33179.63678975404,
+          "mase": null,
+          "wape": 26.75390528407755,
+          "smape": 25.139225864653604,
+          "bias": 7035.5,
+          "intervalCoverage": 1,
+          "intervalWidth": 106654
+        },
+        "baselineMAE": 29212.5,
+        "beatsBaseline": false,
+        "periods": [
+          "2025-01-01",
+          "2025-04-01",
+          "2025-07-01",
+          "2025-10-01",
+          "2026-01-01",
+          "2026-04-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 29212.5,
+            "rmse": 33179.63678975404,
+            "mase": null,
+            "wape": 26.75390528407755,
+            "smape": 25.139225864653604,
+            "bias": 7035.5,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [],
+        "validationPoints": [
+          {
+            "period": "2025-01-01",
+            "actual": 83690,
+            "predicted": 108976,
+            "baseline": 108976,
+            "scale": null
+          },
+          {
+            "period": "2025-04-01",
+            "actual": 107118,
+            "predicted": 154600,
+            "baseline": 154600,
+            "scale": null
+          },
+          {
+            "period": "2025-07-01",
+            "actual": 148147,
+            "predicted": 94820,
+            "baseline": 94820,
+            "scale": null
+          },
+          {
+            "period": "2025-10-01",
+            "actual": 96894,
+            "predicted": 83690,
+            "baseline": 83690,
+            "scale": 3684
+          },
+          {
+            "period": "2026-01-01",
+            "actual": 93934,
+            "predicted": 107118,
+            "baseline": 107118,
+            "scale": 2771
+          },
+          {
+            "period": "2026-04-01",
+            "actual": 125355,
+            "predicted": 148147,
+            "baseline": 148147,
+            "scale": 3998.3333333333335
+          }
+        ]
+      },
+      {
+        "modelId": "historical_mean",
+        "horizon": 3,
+        "folds": 6,
+        "metrics": {
+          "mae": 15911.099206349203,
+          "rmse": 18524.070207537014,
+          "mase": null,
+          "wape": 14.5719825804785,
+          "smape": 14.201423479182745,
+          "bias": -740.8769841269847,
+          "intervalCoverage": 1,
+          "intervalWidth": 73408.99999999999
+        },
+        "baselineMAE": 29212.5,
+        "beatsBaseline": true,
+        "periods": [
+          "2025-01-01",
+          "2025-04-01",
+          "2025-07-01",
+          "2025-10-01",
+          "2026-01-01",
+          "2026-04-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 15911.099206349203,
+            "rmse": 18524.070207537014,
+            "mase": null,
+            "wape": 14.5719825804785,
+            "smape": 14.201423479182745,
+            "bias": -740.8769841269847,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [],
+        "validationPoints": [
+          {
+            "period": "2025-01-01",
+            "actual": 83690,
+            "predicted": 98175,
+            "baseline": 108976,
+            "scale": null
+          },
+          {
+            "period": "2025-04-01",
+            "actual": 107118,
+            "predicted": 116983.33333333333,
+            "baseline": 154600,
+            "scale": null
+          },
+          {
+            "period": "2025-07-01",
+            "actual": 148147,
+            "predicted": 111442.5,
+            "baseline": 94820,
+            "scale": null
+          },
+          {
+            "period": "2025-10-01",
+            "actual": 96894,
+            "predicted": 105892,
+            "baseline": 83690,
+            "scale": 3684
+          },
+          {
+            "period": "2026-01-01",
+            "actual": 93934,
+            "predicted": 106096.33333333333,
+            "baseline": 107118,
+            "scale": 2771
+          },
+          {
+            "period": "2026-04-01",
+            "actual": 125355,
+            "predicted": 112103.57142857143,
+            "baseline": 148147,
+            "scale": 3998.3333333333335
+          }
+        ]
+      },
+      {
+        "modelId": "drift",
+        "horizon": 3,
+        "folds": 6,
+        "metrics": {
+          "mae": 63078.31666666667,
+          "rmse": 77384.50807645546,
+          "mase": null,
+          "wape": 57.76949283967653,
+          "smape": 44.15279876660858,
+          "bias": 42462.316666666666,
+          "intervalCoverage": 1,
+          "intervalWidth": 281963.7
+        },
+        "baselineMAE": 29212.5,
+        "beatsBaseline": false,
+        "periods": [
+          "2025-01-01",
+          "2025-04-01",
+          "2025-07-01",
+          "2025-10-01",
+          "2026-01-01",
+          "2026-04-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 63078.31666666667,
+            "rmse": 77384.50807645546,
+            "mase": null,
+            "wape": 57.76949283967653,
+            "smape": 44.15279876660858,
+            "bias": 42462.316666666666,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [],
+        "validationPoints": [
+          {
+            "period": "2025-01-01",
+            "actual": 83690,
+            "predicted": 173782,
+            "baseline": 108976,
+            "scale": null
+          },
+          {
+            "period": "2025-04-01",
+            "actual": 107118,
+            "predicted": 255439,
+            "baseline": 154600,
+            "scale": null
+          },
+          {
+            "period": "2025-07-01",
+            "actual": 148147,
+            "predicted": 102266,
+            "baseline": 94820,
+            "scale": null
+          },
+          {
+            "period": "2025-10-01",
+            "actual": 96894,
+            "predicted": 80927,
+            "baseline": 83690,
+            "scale": 3684
+          },
+          {
+            "period": "2026-01-01",
+            "actual": 93934,
+            "predicted": 118964.4,
+            "baseline": 107118,
+            "scale": 2771
+          },
+          {
+            "period": "2026-04-01",
+            "actual": 125355,
+            "predicted": 178533.5,
+            "baseline": 148147,
+            "scale": 3998.3333333333335
+          }
+        ]
+      },
+      {
+        "modelId": "damped_trend",
+        "horizon": 3,
+        "folds": 5,
+        "metrics": {
+          "mae": 49866.0368,
+          "rmse": 63940.550224976,
+          "mase": null,
+          "wape": 43.63129873584298,
+          "smape": 33.52393800779095,
+          "bias": 44208.7472,
+          "intervalCoverage": 1,
+          "intervalWidth": 226189.15200000003
+        },
+        "baselineMAE": 29997.8,
+        "beatsBaseline": false,
+        "periods": [
+          "2025-04-01",
+          "2025-07-01",
+          "2025-10-01",
+          "2026-01-01",
+          "2026-04-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 49866.0368,
+            "rmse": 63940.550224976,
+            "mase": null,
+            "wape": 43.63129873584298,
+            "smape": 33.52393800779095,
+            "bias": 44208.7472,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [
+          "damped_trend: 2 comparable observations; 3 required. At least two observed changes are needed for a robust median slope."
+        ],
+        "validationPoints": [
+          {
+            "period": "2025-04-01",
+            "actual": 107118,
+            "predicted": 220212.576,
+            "baseline": 154600,
+            "scale": null
+          },
+          {
+            "period": "2025-07-01",
+            "actual": 148147,
+            "predicted": 136987.104,
+            "baseline": 94820,
+            "scale": null
+          },
+          {
+            "period": "2025-10-01",
+            "actual": 96894,
+            "predicted": 93910.672,
+            "baseline": 83690,
+            "scale": 3684
+          },
+          {
+            "period": "2026-01-01",
+            "actual": 93934,
+            "predicted": 149285.104,
+            "baseline": 107118,
+            "scale": 2771
+          },
+          {
+            "period": "2026-04-01",
+            "actual": 125355,
+            "predicted": 192096.28,
+            "baseline": 148147,
+            "scale": 3998.3333333333335
+          }
+        ]
+      },
+      {
+        "modelId": "ets",
+        "horizon": 3,
+        "folds": 0,
+        "metrics": {
+          "mae": null,
+          "rmse": null,
+          "mase": null,
+          "wape": null,
+          "smape": null,
+          "bias": null,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": null,
+        "beatsBaseline": false,
+        "periods": [],
+        "disruptionMetrics": {},
+        "errors": [
+          "ets: 2 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "ets: 3 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "ets: 4 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "ets: 5 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "ets: 6 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "ets: 7 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal."
+        ]
+      },
+      {
+        "modelId": "sarima",
+        "horizon": 3,
+        "folds": 0,
+        "metrics": {
+          "mae": null,
+          "rmse": null,
+          "mase": null,
+          "wape": null,
+          "smape": null,
+          "bias": null,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": null,
+        "beatsBaseline": false,
+        "periods": [],
+        "disruptionMetrics": {},
+        "errors": [
+          "sarima: 2 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "sarima: 3 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "sarima: 4 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "sarima: 5 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "sarima: 6 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "sarima: 7 comparable observations; 12 required. Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization."
+        ]
+      },
+      {
+        "modelId": "ridge_lags",
+        "horizon": 3,
+        "folds": 0,
+        "metrics": {
+          "mae": null,
+          "rmse": null,
+          "mase": null,
+          "wape": null,
+          "smape": null,
+          "bias": null,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": null,
+        "beatsBaseline": false,
+        "periods": [],
+        "disruptionMetrics": {},
+        "errors": [
+          "ridge_lags: 2 comparable observations; 16 required. At least three training rows per intercept/lag coefficient after lag construction.",
+          "ridge_lags: 3 comparable observations; 16 required. At least three training rows per intercept/lag coefficient after lag construction.",
+          "ridge_lags: 4 comparable observations; 16 required. At least three training rows per intercept/lag coefficient after lag construction.",
+          "ridge_lags: 5 comparable observations; 16 required. At least three training rows per intercept/lag coefficient after lag construction.",
+          "ridge_lags: 6 comparable observations; 16 required. At least three training rows per intercept/lag coefficient after lag construction.",
+          "ridge_lags: 7 comparable observations; 16 required. At least three training rows per intercept/lag coefficient after lag construction."
+        ]
+      },
+      {
+        "modelId": "seasonal_naive",
+        "horizon": 3,
+        "folds": 4,
+        "metrics": {
+          "mae": 9252,
+          "rmse": 10993.980057285897,
+          "mase": null,
+          "wape": 7.970193612301596,
+          "smape": 8.412661576694621,
+          "bias": -6025.5,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": 25626.75,
+        "beatsBaseline": true,
+        "periods": [
+          "2025-07-01",
+          "2025-10-01",
+          "2026-01-01",
+          "2026-04-01"
+        ],
+        "disruptionMetrics": {
+          "2022-01-01": {
+            "mae": 9252,
+            "rmse": 10993.980057285897,
+            "mase": null,
+            "wape": 7.970193612301596,
+            "smape": 8.412661576694621,
+            "bias": -6025.5,
+            "intervalCoverage": null,
+            "intervalWidth": null
+          }
+        },
+        "errors": [
+          "seasonal_naive: 2 comparable observations; 4 required. One complete observed seasonal cycle is needed to repeat its positions.",
+          "seasonal_naive: 3 comparable observations; 4 required. One complete observed seasonal cycle is needed to repeat its positions."
+        ],
+        "validationPoints": [
+          {
+            "period": "2025-07-01",
+            "actual": 148147,
+            "predicted": 154600,
+            "baseline": 94820,
+            "scale": null
+          },
+          {
+            "period": "2025-10-01",
+            "actual": 96894,
+            "predicted": 94820,
+            "baseline": 83690,
+            "scale": 3684
+          },
+          {
+            "period": "2026-01-01",
+            "actual": 93934,
+            "predicted": 83690,
+            "baseline": 107118,
+            "scale": 2771
+          },
+          {
+            "period": "2026-04-01",
+            "actual": 125355,
+            "predicted": 107118,
+            "baseline": 148147,
+            "scale": 3998.3333333333335
+          }
+        ]
+      },
+      {
+        "modelId": "holt_winters",
+        "horizon": 3,
+        "folds": 0,
+        "metrics": {
+          "mae": null,
+          "rmse": null,
+          "mase": null,
+          "wape": null,
+          "smape": null,
+          "bias": null,
+          "intervalCoverage": null,
+          "intervalWidth": null
+        },
+        "baselineMAE": null,
+        "beatsBaseline": false,
+        "periods": [],
+        "disruptionMetrics": {},
+        "errors": [
+          "holt_winters: 2 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "holt_winters: 3 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "holt_winters: 4 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "holt_winters: 5 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "holt_winters: 6 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "holt_winters: 7 comparable observations; 8 required. Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal."
+        ]
+      }
+    ],
+    "limitations": [
+      "Revised-data hindcasts: historical publication vintages unavailable; not real-time accuracy.",
+      "No forecast of military developments or the end of war.",
+      "Prediction intervals are empirical; coverage can change under structural breaks."
+    ],
+    "intervalMethod": null,
+    "selectedModelReason": null,
+    "scenarioAssumptions": null,
+    "eligibility": {
+      "comparablePeriods": 10,
+      "requiredCalibrationResiduals80": 4,
+      "requiredCalibrationResiduals95": 19,
+      "models": [
+        {
+          "modelId": "last_value",
+          "minimumTrainingPeriods": 2,
+          "reason": "Two observations support a chronological error and training-scale comparison.",
+          "fitEligible": true
+        },
+        {
+          "modelId": "historical_mean",
+          "minimumTrainingPeriods": 2,
+          "reason": "Two observations support a chronological error and training-scale comparison.",
+          "fitEligible": true
+        },
+        {
+          "modelId": "drift",
+          "minimumTrainingPeriods": 2,
+          "reason": "Two observations support a chronological error and training-scale comparison.",
+          "fitEligible": true
+        },
+        {
+          "modelId": "damped_trend",
+          "minimumTrainingPeriods": 3,
+          "reason": "At least two observed changes are needed for a robust median slope.",
+          "fitEligible": true
+        },
+        {
+          "modelId": "ets",
+          "minimumTrainingPeriods": 8,
+          "reason": "Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "fitEligible": true
+        },
+        {
+          "modelId": "sarima",
+          "minimumTrainingPeriods": 12,
+          "reason": "Differencing and AR/MA estimation require residual degrees of freedom and seasonal initialization.",
+          "fitEligible": false
+        },
+        {
+          "modelId": "ridge_lags",
+          "minimumTrainingPeriods": 16,
+          "reason": "At least three training rows per intercept/lag coefficient after lag construction.",
+          "fitEligible": false
+        },
+        {
+          "modelId": "seasonal_naive",
+          "minimumTrainingPeriods": 4,
+          "reason": "One complete observed seasonal cycle is needed to repeat its positions.",
+          "fitEligible": true
+        },
+        {
+          "modelId": "holt_winters",
+          "minimumTrainingPeriods": 8,
+          "reason": "Estimate level/trend/damping/smoothing and initialize two seasonal cycles where seasonal.",
+          "fitEligible": true
+        }
+      ]
+    }
+  },
+  "summary": {
+    "latestValuePeriod": "2026-06-30",
+    "latestValue": 125355,
+    "yoyChangePct": 17.025149834761667,
+    "forecastTotal": null,
+    "forecastAverage": null
+  },
+  "activityIndex": {
+    "baseline": "2019",
+    "limitation": "Comparable nonzero annual baseline unavailable.",
+    "points": [
+      {
+        "periodStart": "2024-01-01",
+        "value": null,
+        "reason": "Comparable nonzero annual baseline unavailable."
+      },
+      {
+        "periodStart": "2024-04-01",
+        "value": null,
+        "reason": "Comparable nonzero annual baseline unavailable."
+      },
+      {
+        "periodStart": "2024-07-01",
+        "value": null,
+        "reason": "Comparable nonzero annual baseline unavailable."
+      },
+      {
+        "periodStart": "2024-10-01",
+        "value": null,
+        "reason": "Comparable nonzero annual baseline unavailable."
+      },
+      {
+        "periodStart": "2025-01-01",
+        "value": null,
+        "reason": "Comparable nonzero annual baseline unavailable."
+      },
+      {
+        "periodStart": "2025-04-01",
+        "value": null,
+        "reason": "Comparable nonzero annual baseline unavailable."
+      },
+      {
+        "periodStart": "2025-07-01",
+        "value": null,
+        "reason": "Comparable nonzero annual baseline unavailable."
+      },
+      {
+        "periodStart": "2025-10-01",
+        "value": null,
+        "reason": "Comparable nonzero annual baseline unavailable."
+      },
+      {
+        "periodStart": "2026-01-01",
+        "value": null,
+        "reason": "Comparable nonzero annual baseline unavailable."
+      },
+      {
+        "periodStart": "2026-04-01",
+        "value": null,
+        "reason": "Comparable nonzero annual baseline unavailable."
+      }
+    ]
+  },
+  "events": [
+    {
+      "date": "2014-01-01",
+      "label": "Окупація і війна від 2014 року: неповне територіальне охоплення",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya"
+    },
+    {
+      "date": "2018-01-01",
+      "label": "Методологічна зміна спостереження",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya"
+    },
+    {
+      "date": "2020-03-01",
+      "label": "COVID-19: структурна зміна попиту",
+      "sourceUrl": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019"
+    },
+    {
+      "date": "2022-02-24",
+      "label": "Повномасштабне вторгнення; зміна територіального охоплення",
+      "sourceUrl": "https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya"
+    }
+  ],
+  "limitations": [
+    "Taxable accommodation days are not unique tourists, all overnight stays or recreational trips.",
+    "Exempt accommodation days are excluded; businesses include legal entities and individual entrepreneurs.",
+    "Regional allocation follows the public tax dashboard; a complete destination-location methodology has not been confirmed.",
+    "Snapshots are revised-data vintages; original publication dates and historical revision timelines are unavailable.",
+    "Crimea and Sevastopol are retained geographically but have no separately published rows. Explicit displayed zero is retained as a tax observation, not proof of no tourism.",
+    "Rounded monetary cells, tax rates, taxpayer and establishment counts are not converted into tourist counts.",
+    "Latest direct dashboard vintage supersedes overlapping DART republications for the same upstream quarters; older files and revision differences remain preserved."
+  ]
+}

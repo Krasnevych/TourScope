@@ -11,9 +11,12 @@ class Observation(BaseModel):
     status:Literal['OBSERVED','MISSING','SUPPRESSED','NOT_APPLICABLE']
     sourceId:str;sourceUrl:str;publicationDate:str|None;ingestedAt:str;coverage:str
     methodologicalVersion:str;notes:str;rawFile:str;rawRow:int
+    upstreamLineage:str|None=None
+    isCumulative:bool=False
+    qualityFlags:list[str]=Field(default_factory=list)
 class Request(BaseModel):
     model_config=ConfigDict(extra='forbid')
-    metric:Literal['overnight_stays','arrivals','establishments','bed_places','rooms','tourism_tax']
+    metric:Literal['overnight_stays','arrivals','establishments','bed_places','rooms','tourism_tax','taxable_accommodation_nights']
     granularity:Literal['annual','quarterly','monthly']
     horizon:int=Field(ge=1,le=12)
     mode:Literal['historical','forecast','nowcast','scenarios']='forecast'

@@ -1,0 +1,13 @@
+{
+  "passed": [
+    "idempotent reimport",
+    "explicit reviewed dataset selection despite newer stored revisions",
+    "immutable source revisions",
+    "concurrent import serialization",
+    "invalid counts rejected",
+    "atomic rollback",
+    "repeat migrations no-op",
+    "251 taxable-night observations with deduplicated lineage accepted by additive migration"
+  ],
+  "isolatedDatabase": "flowtrip_analytics_tests"
+}

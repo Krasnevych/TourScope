@@ -1,7 +1,7 @@
 import unittest,copy,datetime as dt,sys,pathlib,math
 from unittest.mock import patch
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
-from engine import forecast,predict,evaluate,comparable_tail,metrics,next_period,quantile_radius
+from engine import forecast,predict,evaluate,comparable_tail,metrics,next_period,quantile_radius,minimum_calibration_size,fit_requirement
 from main import app
 from fastapi.testclient import TestClient
 
@@ -62,6 +62,41 @@ class EngineTests(unittest.TestCase):
     self.assertIsNone(quantile_radius([1],.8));self.assertEqual(quantile_radius([1,2,3,4,5,6],.8),6)
  def test_health_and_api_schema(self):
     c=TestClient(app);self.assertEqual(c.get('/health').json()['syntheticData'],False);self.assertEqual(c.post('/forecast',json={**request(), 'horizon':0}).status_code,422);self.assertEqual(c.post('/forecast',json={'region':'lviv'}).status_code,422)
+class V2EligibilityTests(unittest.TestCase):
+ def test_interval_sample_sizes_are_derived_from_rank(self):
+    self.assertEqual(minimum_calibration_size(.8),4);self.assertEqual(minimum_calibration_size(.95),19)
+    self.assertIsNone(quantile_radius([1]*18,.95));self.assertEqual(quantile_radius([1]*19,.95),1)
+ def test_model_specific_identifiability(self):
+    self.assertEqual(fit_requirement('last_value',12)[0],2)
+    self.assertEqual(fit_requirement('seasonal_naive',12)[0],12)
+    self.assertEqual(fit_requirement('holt_winters',12)[0],24)
+    self.assertGreater(fit_requirement('sarima',12)[0],fit_requirement('last_value',12)[0])
+ def test_shortest_valid_eighty_interval_is_not_blocked_by_blanket_six_origins(self):
+    q=request(rows(6));q['asOf']='2028-01-01'
+    result=forecast(q)
+    self.assertEqual(result['status'],'OK')
+    self.assertEqual(result['eligibility']['requiredCalibrationResiduals80'],4)
+    self.assertEqual(result['selectionValidation']['periods'],['2024-01-01','2025-01-01','2026-01-01','2027-01-01'])
+    self.assertEqual([i['level'] for i in result['points'][0]['intervals']],[.8])
+ def test_ninety_five_only_with_finite_calibration_rank(self):
+    q=request(rows(21));q['asOf']='2043-01-01'
+    result=forecast(q)
+    self.assertEqual(result['status'],'OK')
+    self.assertEqual([i['level'] for i in result['points'][0]['intervals']],[.8,.95])
+ def test_current_selection_never_uses_prior_regime_windows(self):
+    result=forecast(request(rows(11,2015)))
+    self.assertEqual(result['status'],'INSUFFICIENT_DATA')
+    self.assertEqual(result['eligibility']['comparablePeriods'],4)
+    self.assertNotIn('selectionValidation',result)
+ def test_calibration_resets_after_coverage_change(self):
+    o=rows(12)
+    for row in o[8:]:row['coverage']='new'
+    sizes=[]
+    def inspect(errors):sizes.append(len(errors));return None
+    with patch('engine.quantile_radius',side_effect=inspect):evaluate(o,[1],['last_value'])
+    self.assertEqual(sizes[-2:],[0,1])
+    self.assertEqual(len(comparable_tail(o)),4)
+
 class SourceTests(unittest.TestCase):
  def setUp(self):
     sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[2]/'scripts'))
@@ -88,4 +123,31 @@ class WorkbookTests(unittest.TestCase):
     with tempfile.TemporaryDirectory() as tmp:
       path=pathlib.Path(tmp)/'mapped.xlsx';wb=openpyxl.Workbook();wb.active.append(['INDICATOR','OBS_VALUE']);wb.active.append(['NIGHTS_NUM_LEGAL','123']);wb.save(path)
       self.assertEqual(read_table(path),[{'INDICATOR':'NIGHTS_NUM_LEGAL','OBS_VALUE':'123'}])
+
+class AdditionalSourceContractTests(unittest.TestCase):
+ def test_actual_taxable_publication_contract(self):
+    root=pathlib.Path(__file__).resolve().parents[2]
+    import json
+    rows=json.loads((root/'data/additional-observations.json').read_text())['observations']
+    obs=[r for r in rows if r['regionId']=='lviv']
+    q=dict(metric='taxable_accommodation_nights',granularity='quarterly',horizon=1,mode='forecast',asOf='2026-12-12',observations=obs)
+    response=TestClient(app).post('/forecast',json=q)
+    self.assertEqual(response.status_code,200);self.assertEqual(response.json()['status'],'INSUFFICIENT_DATA');self.assertEqual(response.json()['points'],[])
+    self.assertEqual(len(comparable_tail(obs)),1)
+    q['observations'][0]['isCumulative']=True
+    self.assertEqual(TestClient(app).post('/forecast',json=q).status_code,422)
+
+class EvaluationDefinitionTests(unittest.TestCase):
+ def test_no_folds_is_undefined_error_not_perfect_accuracy(self):
+    e=evaluate(rows(2),[1],['sarima'])[0];self.assertEqual(e['folds'],0);self.assertIsNone(e['metrics']['mae']);self.assertIsNone(e['metrics']['rmse']);self.assertIsNone(e['baselineMAE'])
+ def test_quarterly_mase_never_falls_back_to_a_monthless_lag_one_scale(self):
+    data=rows(8)
+    for i,row in enumerate(data):
+      year,quarter=divmod(i,4);row['granularity']='quarterly';row['periodStart'],row['periodEnd']=next_period('2024-01-01','quarterly',i)
+    e=evaluate(data,[1],['last_value'])[0];self.assertIsNone(e['validationPoints'][0]['scale']);self.assertIsNone(e['metrics']['mase'])
+ def test_real_current_tax_history_still_requires_a_publication_gap_nowcast(self):
+    import json
+    data=json.loads((pathlib.Path(__file__).resolve().parents[2]/'data/tax-dashboard-observations.json').read_text())['observations']
+    q=dict(metric='taxable_accommodation_nights',granularity='quarterly',horizon=1,mode='forecast',asOf='2026-12-12',observations=[r for r in data if r['regionId']=='donetsk'])
+    result=forecast(q);self.assertEqual(len(q['observations']),10);self.assertEqual(result['status'],'INSUFFICIENT_DATA');self.assertTrue(any('nowcast' in r for r in result['reasons']));self.assertTrue(any(e['folds']>0 for e in result['evaluations']))
 if __name__=='__main__':unittest.main()

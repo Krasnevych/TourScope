@@ -1,0 +1,6 @@
+{
+  "origins": 6,
+  "regionalPredictions": 150,
+  "pooledBeatsBothBaselinesRegions": 5,
+  "regions": 25
+}

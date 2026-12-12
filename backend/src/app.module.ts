@@ -1,3 +1,4 @@
+import { TaxableNights1700000000001 } from './database/migrations/1700000000001-TaxableNights'
 import { Module } from '@nestjs/common'
 import { ConfigModule } from '@nestjs/config'
 import { TypeOrmModule } from '@nestjs/typeorm'
@@ -15,7 +16,7 @@ import { AnalyticsModule } from './analytics/analytics.module'
         url: process.env.DATABASE_URL,
         entities: [UserEntity, SavedReportEntity],
         synchronize: false,
-        migrations: [VerifiedAnalytics1700000000000],
+        migrations: [VerifiedAnalytics1700000000000, TaxableNights1700000000001],
         migrationsRun: true,
       }),
     }),

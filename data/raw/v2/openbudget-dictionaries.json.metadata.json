@@ -1,0 +1,8 @@
+{
+  "url": "https://api.openbudget.gov.ua/items",
+  "retrievedAt": "2026-12-11T20:48:08.534498+00:00",
+  "httpStatus": 200,
+  "sha256": "aaa5456222382316cd79c523cc36c4cb94dc267ccfa58bc93cfe401c6b9ba768",
+  "bytes": 44561,
+  "contentType": "application/json;charset=UTF-8"
+}

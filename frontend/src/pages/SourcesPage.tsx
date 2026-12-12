@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { getRegistry } from '../api/analytics'
+import { getRegistry, metricLabels } from '../api/analytics'
 import { AppSidebar } from '../components/layout/AppSidebar'
 import { Card } from '../components/ui/card'
 export default function SourcesPage() {
@@ -7,7 +7,7 @@ export default function SourcesPage() {
   return (
     <main className="min-h-screen bg-app-surface-muted text-app-foreground lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
       <AppSidebar />
-      <div className="space-y-5 p-6">
+      <div className="min-w-0 space-y-5 p-6 pb-20">
         <h1 className="text-2xl font-bold">Джерела даних</h1>
         {r.isLoading && <p>Завантаження…</p>}
         {r.isError && <p role="alert">Реєстр джерел недоступний.</p>}
@@ -18,7 +18,31 @@ export default function SourcesPage() {
                 {s.name}
               </a>
             </h2>
-            <p>{s.datasetId}</p>
+            {r.data?.sourceCoverage
+              ?.filter((c) => c.sourceId === s.id)
+              .map((c) => (
+                <div key={c.sourceId} className="rounded-lg bg-app-surface-muted p-3 text-sm">
+                  <p>
+                    Історія: {c.periodStart ?? 'Невідомо'} · останнє спостереження:{' '}
+                    {c.latestObservedPeriod ?? 'Немає'}
+                  </p>
+                  <p>
+                    Поточна версія: {c.records} записів, {c.observed} спостережень; географічних
+                    рядів: {c.geographicSeries}.
+                  </p>
+                  <p>Показники: {c.metrics.map((m) => metricLabels[m]).join('; ')}.</p>
+                  <p>
+                    Періодичність:{' '}
+                    {c.granularities
+                      .map((g) =>
+                        g === 'annual' ? 'річна' : g === 'quarterly' ? 'квартальна' : 'місячна',
+                      )
+                      .join(', ')}
+                    . Деталі географічного охоплення наведено нижче.
+                  </p>
+                </div>
+              ))}
+            <p className="break-all">{s.datasetId}</p>
             <p>
               Отримано: {s.retrievedAt}. Оновлення джерела: {s.publicationDate ?? 'невідомо'}.
             </p>

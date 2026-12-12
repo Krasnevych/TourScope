@@ -22,7 +22,7 @@ interface SidebarItem {
 }
 
 const sidebarItems: SidebarItem[] = [
-  { label: 'Дашборд', icon: ChartBar, to: '/dashboard', end: true },
+  { label: 'Огляд', icon: ChartBar, to: '/dashboard', end: true },
   { label: 'Порівняння регіонів', icon: ChartBar, to: '/compare' },
   { label: 'Джерела даних', icon: ChartPie, to: '/regions' },
   { label: 'Мої звіти', icon: ChartPie, to: '/reports' },
@@ -80,7 +80,7 @@ export function AppSidebar() {
                   cn(
                     'relative flex h-12 w-full items-center gap-3 rounded-[7px] border px-4 text-left text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400',
                     isActive
-                      ? 'border-amber-300 bg-amber-100/80 text-[#102145] shadow-sm dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-200'
+                      ? 'border-blue-200 bg-blue-50 text-[#102145] shadow-sm dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-200'
                       : 'border-transparent text-slate-500 hover:bg-app-surface-muted hover:text-[#102145] dark:text-app-muted dark:hover:text-app-foreground',
                   )
                 }
@@ -92,7 +92,7 @@ export function AppSidebar() {
                     <Icon
                       className={cn(
                         'h-5 w-5 shrink-0',
-                        isActive ? 'text-amber-500' : 'text-slate-500',
+                        isActive ? 'text-blue-600' : 'text-slate-500',
                       )}
                       strokeWidth={2.25}
                     />

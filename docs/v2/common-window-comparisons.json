@@ -1,0 +1,230 @@
+[
+  {
+    "region": "lviv",
+    "periods": [
+      "2025-01-01",
+      "2025-04-01",
+      "2025-07-01",
+      "2025-10-01",
+      "2026-01-01",
+      "2026-04-01"
+    ],
+    "folds": 6,
+    "candidates": [
+      {
+        "modelId": "seasonal_naive",
+        "mae": 48678.0
+      },
+      {
+        "modelId": "historical_mean",
+        "mae": 70036.25257936509
+      },
+      {
+        "modelId": "last_value",
+        "mae": 113345.66666666667
+      },
+      {
+        "modelId": "drift",
+        "mae": 125229.1015873016
+      },
+      {
+        "modelId": "damped_trend",
+        "mae": 130426.0
+      }
+    ],
+    "bestRetrospectiveCandidate": "seasonal_naive",
+    "currentProductionModel": null,
+    "currentForecastStatus": "INSUFFICIENT_DATA",
+    "limitation": "Exploratory revised-data hindcast and model ranking on six common targets; no independent prospective accuracy claim, no current forecast across publication gap."
+  },
+  {
+    "region": "odesa",
+    "periods": [
+      "2025-01-01",
+      "2025-04-01",
+      "2025-07-01",
+      "2025-10-01",
+      "2026-01-01",
+      "2026-04-01"
+    ],
+    "folds": 6,
+    "candidates": [
+      {
+        "modelId": "seasonal_naive",
+        "mae": 31455.166666666668
+      },
+      {
+        "modelId": "historical_mean",
+        "mae": 81202.7621031746
+      },
+      {
+        "modelId": "last_value",
+        "mae": 111014.0
+      },
+      {
+        "modelId": "drift",
+        "mae": 117428.27876984126
+      },
+      {
+        "modelId": "damped_trend",
+        "mae": 119393.93333333333
+      }
+    ],
+    "bestRetrospectiveCandidate": "seasonal_naive",
+    "currentProductionModel": null,
+    "currentForecastStatus": "INSUFFICIENT_DATA",
+    "limitation": "Exploratory revised-data hindcast and model ranking on six common targets; no independent prospective accuracy claim, no current forecast across publication gap."
+  },
+  {
+    "region": "donetsk",
+    "periods": [
+      "2025-01-01",
+      "2025-04-01",
+      "2025-07-01",
+      "2025-10-01",
+      "2026-01-01",
+      "2026-04-01"
+    ],
+    "folds": 6,
+    "candidates": [
+      {
+        "modelId": "drift",
+        "mae": 383.02698412698413
+      },
+      {
+        "modelId": "damped_trend",
+        "mae": 388.6666666666667
+      },
+      {
+        "modelId": "last_value",
+        "mae": 413.8333333333333
+      },
+      {
+        "modelId": "historical_mean",
+        "mae": 754.3174603174604
+      },
+      {
+        "modelId": "seasonal_naive",
+        "mae": 827.1666666666666
+      }
+    ],
+    "bestRetrospectiveCandidate": "drift",
+    "currentProductionModel": null,
+    "currentForecastStatus": "INSUFFICIENT_DATA",
+    "limitation": "Exploratory revised-data hindcast and model ranking on six common targets; no independent prospective accuracy claim, no current forecast across publication gap."
+  },
+  {
+    "region": "dnipro",
+    "periods": [
+      "2025-01-01",
+      "2025-04-01",
+      "2025-07-01",
+      "2025-10-01",
+      "2026-01-01",
+      "2026-04-01"
+    ],
+    "folds": 6,
+    "candidates": [
+      {
+        "modelId": "seasonal_naive",
+        "mae": 7091.666666666667
+      },
+      {
+        "modelId": "historical_mean",
+        "mae": 19911.222552910054
+      },
+      {
+        "modelId": "last_value",
+        "mae": 26870.166666666668
+      },
+      {
+        "modelId": "drift",
+        "mae": 28557.338888888888
+      },
+      {
+        "modelId": "damped_trend",
+        "mae": 30811.5
+      }
+    ],
+    "bestRetrospectiveCandidate": "seasonal_naive",
+    "currentProductionModel": null,
+    "currentForecastStatus": "INSUFFICIENT_DATA",
+    "limitation": "Exploratory revised-data hindcast and model ranking on six common targets; no independent prospective accuracy claim, no current forecast across publication gap."
+  },
+  {
+    "region": "vinnytsia",
+    "periods": [
+      "2025-01-01",
+      "2025-04-01",
+      "2025-07-01",
+      "2025-10-01",
+      "2026-01-01",
+      "2026-04-01"
+    ],
+    "folds": 6,
+    "candidates": [
+      {
+        "modelId": "seasonal_naive",
+        "mae": 5208.333333333333
+      },
+      {
+        "modelId": "historical_mean",
+        "mae": 9965.528240740741
+      },
+      {
+        "modelId": "last_value",
+        "mae": 14118.166666666666
+      },
+      {
+        "modelId": "drift",
+        "mae": 15106.911309523808
+      },
+      {
+        "modelId": "damped_trend",
+        "mae": 16546.033333333336
+      }
+    ],
+    "bestRetrospectiveCandidate": "seasonal_naive",
+    "currentProductionModel": null,
+    "currentForecastStatus": "INSUFFICIENT_DATA",
+    "limitation": "Exploratory revised-data hindcast and model ranking on six common targets; no independent prospective accuracy claim, no current forecast across publication gap."
+  },
+  {
+    "region": "volyn",
+    "periods": [
+      "2025-01-01",
+      "2025-04-01",
+      "2025-07-01",
+      "2025-10-01",
+      "2026-01-01",
+      "2026-04-01"
+    ],
+    "folds": 6,
+    "candidates": [
+      {
+        "modelId": "seasonal_naive",
+        "mae": 1329.5
+      },
+      {
+        "modelId": "historical_mean",
+        "mae": 16650.767195767196
+      },
+      {
+        "modelId": "last_value",
+        "mae": 21774.5
+      },
+      {
+        "modelId": "drift",
+        "mae": 23151.41626984127
+      },
+      {
+        "modelId": "damped_trend",
+        "mae": 23415.899999999998
+      }
+    ],
+    "bestRetrospectiveCandidate": "seasonal_naive",
+    "currentProductionModel": null,
+    "currentForecastStatus": "INSUFFICIENT_DATA",
+    "limitation": "Exploratory revised-data hindcast and model ranking on six common targets; no independent prospective accuracy claim, no current forecast across publication gap."
+  }
+]

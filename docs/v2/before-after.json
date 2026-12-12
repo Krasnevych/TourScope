@@ -1,0 +1,298 @@
+[
+  {
+    "region": "lviv",
+    "originalFile": "/home/user/Downloads/flowtrip-lviv-2015-01_2024-12-report.csv",
+    "originalSha256": "162bf87165d98049b0cc30a45b8c0e16f071e494cada578ff10a1f6a07138b3b",
+    "originalExpectedMonthlyDemandLabel": "92 780",
+    "current": [
+      {
+        "region": "lviv",
+        "metric": "arrivals",
+        "granularity": "annual",
+        "latestObservedPeriod": "2025-12-31",
+        "latestValue": 594947,
+        "observedCount": 11,
+        "forecastStatus": "INSUFFICIENT_DATA",
+        "modelVersion": "3.1.1",
+        "reasons": [
+          "У порівнянному актуальному ряді (4 періодів) недостатньо перевірок для горизонту 1: 80% інтервал потребує щонайменше 4 попередніх похибок. Це вимога скінченної квантильної калібрації, а не універсальний поріг історії."
+        ]
+      },
+      {
+        "region": "lviv",
+        "metric": "overnight_stays",
+        "granularity": "annual",
+        "latestObservedPeriod": "2025-12-31",
+        "latestValue": 1408108,
+        "observedCount": 11,
+        "forecastStatus": "INSUFFICIENT_DATA",
+        "modelVersion": "3.1.1",
+        "reasons": [
+          "У порівнянному актуальному ряді (4 періодів) недостатньо перевірок для горизонту 1: 80% інтервал потребує щонайменше 4 попередніх похибок. Це вимога скінченної квантильної калібрації, а не універсальний поріг історії."
+        ]
+      },
+      {
+        "region": "lviv",
+        "metric": "taxable_accommodation_nights",
+        "granularity": "quarterly",
+        "latestObservedPeriod": "2026-06-30",
+        "latestValue": 576178,
+        "observedCount": 10,
+        "forecastStatus": "INSUFFICIENT_DATA",
+        "modelVersion": "3.1.1",
+        "reasons": [
+          "Запитаний прогноз повністю стосується минулого; немає перевіреної оцінки (nowcast), яка покриває затримку публікації.",
+          "Спершу потрібна перевірена оцінка (nowcast) завершених неопублікованих періодів; їх не можна називати майбутнім прогнозом."
+        ]
+      }
+    ],
+    "comparisonLimitation": "Original synthetic monthly forecasts mixed targets and were scaled; real annual arrivals/nights and quarterly taxable nights have incompatible populations/frequencies. No numeric forecast-error or growth claim between them is valid."
+  },
+  {
+    "region": "odesa",
+    "originalFile": "/home/user/Downloads/flowtrip-odesa-2015-01_2024-12-report.csv",
+    "originalSha256": "2a860d40757cbdc76885d572c7fb30b40bfeb5a29ab18458e5384b29d01f5f7b",
+    "originalExpectedMonthlyDemandLabel": "55 222",
+    "current": [
+      {
+        "region": "odesa",
+        "metric": "arrivals",
+        "granularity": "annual",
+        "latestObservedPeriod": "2025-12-31",
+        "latestValue": 90365,
+        "observedCount": 11,
+        "forecastStatus": "INSUFFICIENT_DATA",
+        "modelVersion": "3.1.1",
+        "reasons": [
+          "У порівнянному актуальному ряді (4 періодів) недостатньо перевірок для горизонту 1: 80% інтервал потребує щонайменше 4 попередніх похибок. Це вимога скінченної квантильної калібрації, а не універсальний поріг історії."
+        ]
+      },
+      {
+        "region": "odesa",
+        "metric": "overnight_stays",
+        "granularity": "annual",
+        "latestObservedPeriod": "2025-12-31",
+        "latestValue": 201211,
+        "observedCount": 11,
+        "forecastStatus": "INSUFFICIENT_DATA",
+        "modelVersion": "3.1.1",
+        "reasons": [
+          "У порівнянному актуальному ряді (4 періодів) недостатньо перевірок для горизонту 1: 80% інтервал потребує щонайменше 4 попередніх похибок. Це вимога скінченної квантильної калібрації, а не універсальний поріг історії."
+        ]
+      },
+      {
+        "region": "odesa",
+        "metric": "taxable_accommodation_nights",
+        "granularity": "quarterly",
+        "latestObservedPeriod": "2026-06-30",
+        "latestValue": 155782,
+        "observedCount": 10,
+        "forecastStatus": "INSUFFICIENT_DATA",
+        "modelVersion": "3.1.1",
+        "reasons": [
+          "Запитаний прогноз повністю стосується минулого; немає перевіреної оцінки (nowcast), яка покриває затримку публікації.",
+          "Спершу потрібна перевірена оцінка (nowcast) завершених неопублікованих періодів; їх не можна називати майбутнім прогнозом."
+        ]
+      }
+    ],
+    "comparisonLimitation": "Original synthetic monthly forecasts mixed targets and were scaled; real annual arrivals/nights and quarterly taxable nights have incompatible populations/frequencies. No numeric forecast-error or growth claim between them is valid."
+  },
+  {
+    "region": "donetsk",
+    "originalFile": "/home/user/Downloads/flowtrip-donetsk-2015-01_2024-12-report.csv",
+    "originalSha256": "0b968b4d54c92147ee635ff33ce5cf7a3d5087abda0ed04429a2c20514ff82fb",
+    "originalExpectedMonthlyDemandLabel": "25 008",
+    "current": [
+      {
+        "region": "donetsk",
+        "metric": "arrivals",
+        "granularity": "annual",
+        "latestObservedPeriod": "2021-12-31",
+        "latestValue": 51886,
+        "observedCount": 7,
+        "forecastStatus": "INSUFFICIENT_DATA",
+        "modelVersion": "3.1.1",
+        "reasons": [
+          "Останні періоди відсутні або конфіденційні. Їх не можна заповнити вигаданою історією.",
+          "У порівнянному актуальному ряді (0 періодів) недостатньо перевірок для горизонту 1: 80% інтервал потребує щонайменше 4 попередніх похибок. Це вимога скінченної квантильної калібрації, а не універсальний поріг історії."
+        ]
+      },
+      {
+        "region": "donetsk",
+        "metric": "overnight_stays",
+        "granularity": "annual",
+        "latestObservedPeriod": "2021-12-31",
+        "latestValue": 306081,
+        "observedCount": 7,
+        "forecastStatus": "INSUFFICIENT_DATA",
+        "modelVersion": "3.1.1",
+        "reasons": [
+          "Останні періоди відсутні або конфіденційні. Їх не можна заповнити вигаданою історією.",
+          "У порівнянному актуальному ряді (0 періодів) недостатньо перевірок для горизонту 1: 80% інтервал потребує щонайменше 4 попередніх похибок. Це вимога скінченної квантильної калібрації, а не універсальний поріг історії."
+        ]
+      },
+      {
+        "region": "donetsk",
+        "metric": "taxable_accommodation_nights",
+        "granularity": "quarterly",
+        "latestObservedPeriod": "2026-06-30",
+        "latestValue": 28,
+        "observedCount": 10,
+        "forecastStatus": "INSUFFICIENT_DATA",
+        "modelVersion": "3.1.1",
+        "reasons": [
+          "Запитаний прогноз повністю стосується минулого; немає перевіреної оцінки (nowcast), яка покриває затримку публікації.",
+          "Спершу потрібна перевірена оцінка (nowcast) завершених неопублікованих періодів; їх не можна називати майбутнім прогнозом."
+        ]
+      }
+    ],
+    "comparisonLimitation": "Original synthetic monthly forecasts mixed targets and were scaled; real annual arrivals/nights and quarterly taxable nights have incompatible populations/frequencies. No numeric forecast-error or growth claim between them is valid."
+  },
+  {
+    "region": "dnipro",
+    "originalFile": "/home/user/Downloads/flowtrip-dnipro-2015-01_2024-12-report.csv",
+    "originalSha256": "673d23f4b3443a1e0fa2ab86abe0ace3025f90e660ce84c5748bf49763b1dd63",
+    "originalExpectedMonthlyDemandLabel": "31 010",
+    "current": [
+      {
+        "region": "dnipro",
+        "metric": "arrivals",
+        "granularity": "annual",
+        "latestObservedPeriod": "2025-12-31",
+        "latestValue": 159318,
+        "observedCount": 11,
+        "forecastStatus": "INSUFFICIENT_DATA",
+        "modelVersion": "3.1.1",
+        "reasons": [
+          "У порівнянному актуальному ряді (4 періодів) недостатньо перевірок для горизонту 1: 80% інтервал потребує щонайменше 4 попередніх похибок. Це вимога скінченної квантильної калібрації, а не універсальний поріг історії."
+        ]
+      },
+      {
+        "region": "dnipro",
+        "metric": "overnight_stays",
+        "granularity": "annual",
+        "latestObservedPeriod": "2025-12-31",
+        "latestValue": 311829,
+        "observedCount": 11,
+        "forecastStatus": "INSUFFICIENT_DATA",
+        "modelVersion": "3.1.1",
+        "reasons": [
+          "У порівнянному актуальному ряді (4 періодів) недостатньо перевірок для горизонту 1: 80% інтервал потребує щонайменше 4 попередніх похибок. Це вимога скінченної квантильної калібрації, а не універсальний поріг історії."
+        ]
+      },
+      {
+        "region": "dnipro",
+        "metric": "taxable_accommodation_nights",
+        "granularity": "quarterly",
+        "latestObservedPeriod": "2026-06-30",
+        "latestValue": 125355,
+        "observedCount": 10,
+        "forecastStatus": "INSUFFICIENT_DATA",
+        "modelVersion": "3.1.1",
+        "reasons": [
+          "Запитаний прогноз повністю стосується минулого; немає перевіреної оцінки (nowcast), яка покриває затримку публікації.",
+          "Спершу потрібна перевірена оцінка (nowcast) завершених неопублікованих періодів; їх не можна називати майбутнім прогнозом."
+        ]
+      }
+    ],
+    "comparisonLimitation": "Original synthetic monthly forecasts mixed targets and were scaled; real annual arrivals/nights and quarterly taxable nights have incompatible populations/frequencies. No numeric forecast-error or growth claim between them is valid."
+  },
+  {
+    "region": "vinnytsia",
+    "originalFile": "/home/user/Downloads/flowtrip-vinnytsia-2015-01_2024-12-report.csv",
+    "originalSha256": "27c7c7a1d5c31ac96fe621d3a5e348efe8e9e7efcaf004bd9fe70e0ba93b9821",
+    "originalExpectedMonthlyDemandLabel": "25 200",
+    "current": [
+      {
+        "region": "vinnytsia",
+        "metric": "arrivals",
+        "granularity": "annual",
+        "latestObservedPeriod": "2025-12-31",
+        "latestValue": 35961,
+        "observedCount": 11,
+        "forecastStatus": "INSUFFICIENT_DATA",
+        "modelVersion": "3.1.1",
+        "reasons": [
+          "У порівнянному актуальному ряді (4 періодів) недостатньо перевірок для горизонту 1: 80% інтервал потребує щонайменше 4 попередніх похибок. Це вимога скінченної квантильної калібрації, а не універсальний поріг історії."
+        ]
+      },
+      {
+        "region": "vinnytsia",
+        "metric": "overnight_stays",
+        "granularity": "annual",
+        "latestObservedPeriod": "2025-12-31",
+        "latestValue": 69114,
+        "observedCount": 11,
+        "forecastStatus": "INSUFFICIENT_DATA",
+        "modelVersion": "3.1.1",
+        "reasons": [
+          "У порівнянному актуальному ряді (4 періодів) недостатньо перевірок для горизонту 1: 80% інтервал потребує щонайменше 4 попередніх похибок. Це вимога скінченної квантильної калібрації, а не універсальний поріг історії."
+        ]
+      },
+      {
+        "region": "vinnytsia",
+        "metric": "taxable_accommodation_nights",
+        "granularity": "quarterly",
+        "latestObservedPeriod": "2026-06-30",
+        "latestValue": 51208,
+        "observedCount": 10,
+        "forecastStatus": "INSUFFICIENT_DATA",
+        "modelVersion": "3.1.1",
+        "reasons": [
+          "Запитаний прогноз повністю стосується минулого; немає перевіреної оцінки (nowcast), яка покриває затримку публікації.",
+          "Спершу потрібна перевірена оцінка (nowcast) завершених неопублікованих періодів; їх не можна називати майбутнім прогнозом."
+        ]
+      }
+    ],
+    "comparisonLimitation": "Original synthetic monthly forecasts mixed targets and were scaled; real annual arrivals/nights and quarterly taxable nights have incompatible populations/frequencies. No numeric forecast-error or growth claim between them is valid."
+  },
+  {
+    "region": "volyn",
+    "originalFile": "/home/user/Downloads/flowtrip-volyn-2015-01_2024-12-report.csv",
+    "originalSha256": "dae4663a7c270fab14eab82381d6d6db4b6eb71afe4655912ad1c0e2296c3215",
+    "originalExpectedMonthlyDemandLabel": "34 653",
+    "current": [
+      {
+        "region": "volyn",
+        "metric": "arrivals",
+        "granularity": "annual",
+        "latestObservedPeriod": "2025-12-31",
+        "latestValue": 50799,
+        "observedCount": 11,
+        "forecastStatus": "INSUFFICIENT_DATA",
+        "modelVersion": "3.1.1",
+        "reasons": [
+          "У порівнянному актуальному ряді (4 періодів) недостатньо перевірок для горизонту 1: 80% інтервал потребує щонайменше 4 попередніх похибок. Це вимога скінченної квантильної калібрації, а не універсальний поріг історії."
+        ]
+      },
+      {
+        "region": "volyn",
+        "metric": "overnight_stays",
+        "granularity": "annual",
+        "latestObservedPeriod": "2025-12-31",
+        "latestValue": 134847,
+        "observedCount": 11,
+        "forecastStatus": "INSUFFICIENT_DATA",
+        "modelVersion": "3.1.1",
+        "reasons": [
+          "У порівнянному актуальному ряді (4 періодів) недостатньо перевірок для горизонту 1: 80% інтервал потребує щонайменше 4 попередніх похибок. Це вимога скінченної квантильної калібрації, а не універсальний поріг історії."
+        ]
+      },
+      {
+        "region": "volyn",
+        "metric": "taxable_accommodation_nights",
+        "granularity": "quarterly",
+        "latestObservedPeriod": "2026-06-30",
+        "latestValue": 41900,
+        "observedCount": 10,
+        "forecastStatus": "INSUFFICIENT_DATA",
+        "modelVersion": "3.1.1",
+        "reasons": [
+          "Запитаний прогноз повністю стосується минулого; немає перевіреної оцінки (nowcast), яка покриває затримку публікації.",
+          "Спершу потрібна перевірена оцінка (nowcast) завершених неопублікованих періодів; їх не можна називати майбутнім прогнозом."
+        ]
+      }
+    ],
+    "comparisonLimitation": "Original synthetic monthly forecasts mixed targets and were scaled; real annual arrivals/nights and quarterly taxable nights have incompatible populations/frequencies. No numeric forecast-error or growth claim between them is valid."
+  }
+]

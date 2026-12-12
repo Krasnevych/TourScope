@@ -1,0 +1,5 @@
+{
+  "status": "passed",
+  "rawSourceFilesChecked": 14,
+  "checks": "Git index bytes match every active/archived source SHA and transformed map asset SHA."
+}

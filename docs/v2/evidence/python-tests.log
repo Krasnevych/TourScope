@@ -1,0 +1,44 @@
+/home/user/Projects/flowtrip-modernization/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_actual_taxable_publication_contract (test_engine.AdditionalSourceContractTests.test_actual_taxable_publication_contract) ... ok
+test_baselines (test_engine.EngineTests.test_baselines) ... ok
+test_chronological_windows_and_training_prefix_only (test_engine.EngineTests.test_chronological_windows_and_training_prefix_only) ... ok
+test_common_baseline_windows (test_engine.EngineTests.test_common_baseline_windows) ... ok
+test_coverage_change (test_engine.EngineTests.test_coverage_change) ... ok
+test_date_boundaries (test_engine.EngineTests.test_date_boundaries) ... ok
+test_finite_sample_interval_rank (test_engine.EngineTests.test_finite_sample_interval_rank) ... ok
+test_future_changes_do_not_change_past_fold_predictions (test_engine.EngineTests.test_future_changes_do_not_change_past_fold_predictions) ... ok
+test_health_and_api_schema (test_engine.EngineTests.test_health_and_api_schema) ... ok
+test_missing_and_estimated_not_training_targets (test_engine.EngineTests.test_missing_and_estimated_not_training_targets) ... ok
+test_mixed_targets_and_regions_rejected (test_engine.EngineTests.test_mixed_targets_and_regions_rejected) ... ok
+test_no_interpolation_across_gap (test_engine.EngineTests.test_no_interpolation_across_gap) ... ok
+test_no_relabeling_of_completed_unpublished_periods (test_engine.EngineTests.test_no_relabeling_of_completed_unpublished_periods) ... ok
+test_nonnegative (test_engine.EngineTests.test_nonnegative) ... ok
+test_nowcast_and_scenarios_require_validated_inputs (test_engine.EngineTests.test_nowcast_and_scenarios_require_validated_inputs) ... ok
+test_publication_and_future_observation_leakage (test_engine.EngineTests.test_publication_and_future_observation_leakage) ... ok
+test_realistic_short_recent_regime_is_insufficient (test_engine.EngineTests.test_realistic_short_recent_regime_is_insufficient) ... ok
+test_regime_changes (test_engine.EngineTests.test_regime_changes) ... ok
+test_reproducible_valid_forecast_on_sufficient_test_fixture (test_engine.EngineTests.test_reproducible_valid_forecast_on_sufficient_test_fixture) ... ok
+test_seasonal (test_engine.EngineTests.test_seasonal) ... ok
+test_seasonal_insufficiency (test_engine.EngineTests.test_seasonal_insufficiency) ... ok
+test_zero_metrics (test_engine.EngineTests.test_zero_metrics) ... ok
+test_no_folds_is_undefined_error_not_perfect_accuracy (test_engine.EvaluationDefinitionTests.test_no_folds_is_undefined_error_not_perfect_accuracy) ... ok
+test_quarterly_mase_never_falls_back_to_a_monthless_lag_one_scale (test_engine.EvaluationDefinitionTests.test_quarterly_mase_never_falls_back_to_a_monthless_lag_one_scale) ... ok
+test_real_current_tax_history_still_requires_a_publication_gap_nowcast (test_engine.EvaluationDefinitionTests.test_real_current_tax_history_still_requires_a_publication_gap_nowcast) ... ok
+test_actual_observation_and_source_scale (test_engine.SourceTests.test_actual_observation_and_source_scale) ... ok
+test_duplicates_rejected (test_engine.SourceTests.test_duplicates_rejected) ... ok
+test_invalid_units_values_flags_regions (test_engine.SourceTests.test_invalid_units_values_flags_regions) ... ok
+test_missing_suppression_explicit_zero (test_engine.SourceTests.test_missing_suppression_explicit_zero) ... ok
+test_total_and_entrepreneur_universes_not_mixed (test_engine.SourceTests.test_total_and_entrepreneur_universes_not_mixed) ... ok
+test_calibration_resets_after_coverage_change (test_engine.V2EligibilityTests.test_calibration_resets_after_coverage_change) ... ok
+test_current_selection_never_uses_prior_regime_windows (test_engine.V2EligibilityTests.test_current_selection_never_uses_prior_regime_windows) ... ok
+test_interval_sample_sizes_are_derived_from_rank (test_engine.V2EligibilityTests.test_interval_sample_sizes_are_derived_from_rank) ... ok
+test_model_specific_identifiability (test_engine.V2EligibilityTests.test_model_specific_identifiability) ... ok
+test_ninety_five_only_with_finite_calibration_rank (test_engine.V2EligibilityTests.test_ninety_five_only_with_finite_calibration_rank) ... ok
+test_shortest_valid_eighty_interval_is_not_blocked_by_blanket_six_origins (test_engine.V2EligibilityTests.test_shortest_valid_eighty_interval_is_not_blocked_by_blanket_six_origins) ... ok
+test_explicitly_mapped_xlsx (test_engine.WorkbookTests.test_explicitly_mapped_xlsx) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 8.395s
+
+OK

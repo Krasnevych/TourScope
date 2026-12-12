@@ -1,3 +1,6 @@
+import { mergeTaxDashboard } from './tax-dashboard-source'
+import { mergeAdditional } from './additional-source'
+import { intelligence, mapValues, MapResponse } from './intelligence'
 import {
   Injectable,
   OnModuleInit,
@@ -134,23 +137,75 @@ export class AnalyticsService implements OnModuleInit {
   constructor(private readonly store: AnalyticsStore) {}
   async onModuleInit(): Promise<void> {
     const root = process.env.FLOWTRIP_ROOT ?? resolve(__dirname, '../../..')
-    const verified = loadVerifiedBundle(root)
+    const verified = mergeTaxDashboard(root, mergeAdditional(root, loadVerifiedBundle(root)))
     const imported = await this.store.importBundle(verified)
-    this.bundle = await this.store.loadBundle()
+    this.bundle = await this.store.loadBundle(verified.version)
     this.logger.log(
       `Verified dataset ${this.bundle.version}: ${this.bundle.observations.length} records; imported=${imported}`,
     )
   }
+  map(q: AnalysisQueryDto): MapResponse {
+    return mapValues(this.bundle, q.metric, q.granularity, q.from, q.to)
+  }
   registry(): Pick<DatasetBundle, 'regions' | 'sources'> & {
     datasetVersion: string
+    sourceCoverage: Array<{
+      sourceId: string
+      periodStart: string | null
+      latestObservedPeriod: string | null
+      records: number
+      observed: number
+      geographicSeries: number
+      metrics: string[]
+      granularities: string[]
+    }>
+    capabilities: Array<{ regionId: string; metric: string; granularities: string[] }>
     metrics: string[]
     granularities: string[]
   } {
     return {
       regions: this.bundle.regions,
       sources: this.bundle.sources,
+      sourceCoverage: this.bundle.sources.map((source) => {
+        const rows = this.bundle.observations.filter((o) => o.sourceId === source.id)
+        const observed = rows.filter((o) => o.status === 'OBSERVED')
+        return {
+          sourceId: source.id,
+          periodStart: rows.map((o) => o.periodStart).sort()[0] ?? null,
+          latestObservedPeriod:
+            observed
+              .map((o) => o.periodEnd)
+              .sort()
+              .at(-1) ?? null,
+          records: rows.length,
+          observed: observed.length,
+          geographicSeries: new Set(rows.map((o) => o.regionId)).size,
+          metrics: [...new Set(rows.map((o) => o.metric))],
+          granularities: [...new Set(rows.map((o) => o.granularity))],
+        }
+      }),
+      capabilities: this.bundle.regions.flatMap((region) =>
+        [...new Set(this.bundle.observations.map((o) => o.metric))].map((metric) => ({
+          regionId: region.id,
+          metric,
+          granularities: [
+            ...new Set(
+              this.bundle.observations
+                .filter((o) => o.regionId === region.id && o.metric === metric)
+                .map((o) => o.granularity),
+            ),
+          ],
+        })),
+      ),
       datasetVersion: this.bundle.version,
-      metrics: ['overnight_stays', 'arrivals', 'establishments', 'bed_places', 'rooms'],
+      metrics: [
+        'arrivals',
+        'overnight_stays',
+        'taxable_accommodation_nights',
+        'establishments',
+        'bed_places',
+        'rooms',
+      ],
       granularities: ['annual', 'monthly', 'quarterly'],
     }
   }
@@ -168,7 +223,14 @@ export class AnalyticsService implements OnModuleInit {
     return this.bundle.regions.map((region) => ({
       region,
       series: ['annual', 'monthly', 'quarterly'].flatMap((granularity) =>
-        ['overnight_stays', 'arrivals', 'establishments', 'bed_places', 'rooms'].map((metric) => {
+        [
+          'overnight_stays',
+          'arrivals',
+          'taxable_accommodation_nights',
+          'establishments',
+          'bed_places',
+          'rooms',
+        ].map((metric) => {
           const o = this.bundle.observations.filter(
             (r) => r.regionId === region.id && r.granularity === granularity && r.metric === metric,
           )
@@ -213,11 +275,12 @@ export class AnalyticsService implements OnModuleInit {
     const observations = all.filter(
       (o) => (!q.from || o.periodStart >= q.from) && (!q.to || o.periodStart <= q.to),
     )
-    const asOf = new Date().toISOString().slice(0, 10)
+    const asOf = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Kyiv' }).format(new Date())
     const key = createHash('sha256')
       .update(
         JSON.stringify([
           this.bundle.version,
+          process.env.ML_MODEL_VERSION ?? '3.1.1',
           q.regionId,
           q.metric,
           q.granularity,
@@ -236,7 +299,7 @@ export class AnalyticsService implements OnModuleInit {
         status: 'UNSUPPORTED',
         reasons: ['Historical mode displays verified observations only.'],
         modelId: null,
-        modelVersion: '3.0.0',
+        modelVersion: 'not_applicable',
         generatedAt: new Date().toISOString(),
         origin: null,
         horizon: q.horizon,
@@ -286,6 +349,7 @@ export class AnalyticsService implements OnModuleInit {
     }
     const latest = all.filter((o) => o.status === 'OBSERVED').at(-1)
     const result: AnalysisResponse = {
+      intelligence: intelligence(observations, forecast),
       runId: randomUUID(),
       datasetVersion: this.bundle.version,
       region,
@@ -294,14 +358,16 @@ export class AnalyticsService implements OnModuleInit {
       granularity: q.granularity,
       mode: q.mode,
       observations,
-      sources: this.bundle.sources,
+      sources: this.bundle.sources.filter((s) => all.some((o) => o.sourceId === s.id)),
       latestObservedPeriod: latest?.periodEnd ?? null,
       latestPublicationDate: latest?.publicationDate ?? null,
       forecast,
       summary: summarize(observations, forecast),
       activityIndex: activityIndex(observations),
       events,
-      limitations: this.bundle.sources.flatMap((s) => s.limitations),
+      limitations: this.bundle.sources
+        .filter((s) => all.some((o) => o.sourceId === s.id))
+        .flatMap((s) => s.limitations),
     }
     await this.store.saveRun(userId, q, result)
     return result

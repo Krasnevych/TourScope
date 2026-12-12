@@ -31,6 +31,9 @@ export function reportRows(a: AnalysisResponse): Record<string, unknown>[] {
     methodological_version: o.methodologicalVersion,
     raw_file: o.rawFile,
     raw_row: o.rawRow,
+    upstream_lineage: o.upstreamLineage ?? null,
+    is_cumulative: o.isCumulative ?? false,
+    quality_flags: JSON.stringify(o.qualityFlags ?? []),
     notes: o.notes,
   }))
   const forecast = a.forecast.points.map((p) => ({
@@ -43,6 +46,7 @@ export function reportRows(a: AnalysisResponse): Record<string, unknown>[] {
     lower_bound: p.lowerBound,
     upper_bound: p.upperBound,
     interval_level: p.intervalLevel,
+    prediction_intervals: JSON.stringify(p.intervals ?? []),
     source_id: a.sources.map((s) => s.id).join(';'),
     source_url: a.sources.map((s) => s.url).join(';'),
     model_id: a.forecast.modelId,
@@ -59,6 +63,7 @@ export function reportRows(a: AnalysisResponse): Record<string, unknown>[] {
       record_type: 'report_metadata',
       notes: JSON.stringify({
         summary: a.summary,
+        intelligence: a.intelligence,
         evaluations: a.forecast.evaluations,
         trainingPeriod: a.forecast.trainingPeriod,
         scenarioAssumptions: a.forecast.scenarioAssumptions,
@@ -84,6 +89,7 @@ export function csvReport(a: AnalysisResponse): string {
     'lower_bound',
     'upper_bound',
     'interval_level',
+    'prediction_intervals',
     'source_id',
     'source_url',
     'publication_date',
@@ -103,6 +109,9 @@ export function csvReport(a: AnalysisResponse): string {
     'forecast_status',
     'raw_file',
     'raw_row',
+    'upstream_lineage',
+    'is_cumulative',
+    'quality_flags',
     'notes',
     'limitations',
   ]
@@ -130,29 +139,34 @@ export async function pdfReport(a: AnalysisResponse): Promise<Buffer> {
       ),
     )
     doc.fontSize(17).text(`TourScope — ${a.region.name}`)
-    doc.fontSize(9).text(`Metric: ${a.metric}; unit: ${a.unit}; ${a.granularity}; mode: ${a.mode}`)
+    doc
+      .fontSize(9)
+      .text(`Показник: ${a.metric}; одиниці: ${a.unit}; ${a.granularity}; режим: ${a.mode}`)
     doc.text(
-      `Latest observed: ${a.latestObservedPeriod ?? 'unavailable'}; publication: ${a.latestPublicationDate ?? 'unknown'}`,
+      `Останнє спостереження: ${a.latestObservedPeriod ?? 'unavailable'}; публікація: ${a.latestPublicationDate ?? 'unknown'}`,
     )
-    doc.text(`Forecast generated: ${a.forecast.generatedAt}; run: ${a.runId}`)
-    doc.text(`Dataset: ${a.datasetVersion}`)
-    doc.text(`Model: ${a.forecast.modelId ?? 'none'}; version: ${a.forecast.modelVersion}`)
+    doc.text(`Розраховано: ${a.forecast.generatedAt}; запуск: ${a.runId}`)
+    doc.text(`Версія даних: ${a.datasetVersion}`)
+    doc.text(`Модель: ${a.forecast.modelId ?? 'none'}; версія: ${a.forecast.modelVersion}`)
     doc.text(
-      `Training: ${JSON.stringify(a.forecast.trainingPeriod)}; horizon: ${a.forecast.horizon}`,
+      `Навчальний період: ${JSON.stringify(a.forecast.trainingPeriod)}; горизонт: ${a.forecast.horizon}`,
     )
     doc.text(
-      `Forecast periods: ${a.forecast.points[0]?.periodStart ?? 'none'} — ${a.forecast.points.at(-1)?.periodEnd ?? 'none'}`,
+      `Прогнозний період: ${a.forecast.points[0]?.periodStart ?? 'none'} — ${a.forecast.points.at(-1)?.periodEnd ?? 'none'}`,
     )
-    doc.text(`Summary (unrounded): ${JSON.stringify(a.summary)}`)
-    doc.moveDown().text(`Status: ${a.forecast.status}. ${a.forecast.reasons.join(' ')}`)
+    doc.text(`Підсумки без округлення: ${JSON.stringify(a.summary)}`)
+    doc.text(
+      `Історичний період: ${a.intelligence?.historicalPeriod?.join(' — ') ?? 'немає'}; дата походження прогнозу: ${a.forecast.origin ?? 'немає'}`,
+    )
+    doc.moveDown().text(`Статус: ${a.forecast.status}. ${a.forecast.reasons.join(' ')}`)
     for (const s of a.sources) doc.moveDown().text(`${s.name}: ${s.url}\n${s.methodology}`)
     doc.moveDown().text([...a.limitations, ...a.forecast.limitations].join('\n'))
     doc
       .moveDown()
       .text(
-        `Interval method: ${a.forecast.intervalMethod ?? 'not available'}; scenarios: ${JSON.stringify(a.forecast.scenarioAssumptions)}`,
+        `Метод інтервалів: ${a.forecast.intervalMethod ?? 'not available'}; сценарні припущення: ${JSON.stringify(a.forecast.scenarioAssumptions)}`,
       )
-    doc.moveDown().fontSize(10).text('Observations and predictions (unrounded)')
+    doc.moveDown().fontSize(10).text('Спостереження та прогнози без округлення')
     for (const r of reportRows(a).filter((r) => r.record_type !== 'report_metadata'))
       doc
         .fontSize(8)

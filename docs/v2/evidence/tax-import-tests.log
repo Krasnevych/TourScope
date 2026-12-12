@@ -1,0 +1,11 @@
+test_complete_actual_public_quarter (test_tax_dashboard.TaxDashboardTests.test_complete_actual_public_quarter) ... ok
+test_cumulative_or_multiquarter_selection_rejected (test_tax_dashboard.TaxDashboardTests.test_cumulative_or_multiquarter_selection_rejected) ... ok
+test_displayed_period_must_match_selected_quarter (test_tax_dashboard.TaxDashboardTests.test_displayed_period_must_match_selected_quarter) ... ok
+test_exact_count_not_rounded_money (test_tax_dashboard.TaxDashboardTests.test_exact_count_not_rounded_money) ... ok
+test_schema_change_rejected (test_tax_dashboard.TaxDashboardTests.test_schema_change_rejected) ... ok
+test_unknown_geography_is_not_guessed (test_tax_dashboard.TaxDashboardTests.test_unknown_geography_is_not_guessed) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.051s
+
+OK

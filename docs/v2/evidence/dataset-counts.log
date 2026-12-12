@@ -1,0 +1,19 @@
+{
+  "records": 1836,
+  "statusCounts": {
+    "OBSERVED": 1665,
+    "MISSING": 155,
+    "SUPPRESSED": 16
+  },
+  "metrics": {
+    "establishments": 317,
+    "arrivals": 317,
+    "rooms": 317,
+    "overnight_stays": 317,
+    "bed_places": 317,
+    "taxable_accommodation_nights": 251
+  },
+  "revisionFlagged": 0,
+  "directTaxRecords": 250,
+  "retainedDartRecords": 1
+}

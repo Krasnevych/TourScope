@@ -1,0 +1,22 @@
+
+> flowtrip@1.0.0 test:frontend
+> npm run test -w frontend
+
+
+> @flowtrip/frontend@1.0.0 test
+> vitest run
+
+
+ RUN  v1.6.1 /home/user/Projects/flowtrip-modernization/frontend
+
+stderr | src/components/AnalyticsDashboard.spec.tsx > No browser-side numerical distortions > renders backend summaries, dates and provenance
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/components/AnalyticsDashboard.spec.tsx  (5 tests) 179ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  22:46:15
+   Duration  1.07s (transform 108ms, setup 40ms, collect 274ms, tests 179ms, environment 258ms, prepare 52ms)
+

@@ -16,6 +16,12 @@ vi.mock('../api/analytics', async () => {
     saveReport: vi.fn(),
   }
 })
+vi.mock('../api/client', async () => ({
+  ...(await vi.importActual<typeof import('../api/client')>('../api/client')),
+  default: {
+    get: vi.fn().mockResolvedValue({ data: { regions: [], periodLabel: '2025', warnings: [] } }),
+  },
+}))
 vi.mock('recharts', () => {
   const C = () => null
   return {
@@ -221,10 +227,13 @@ describe('No browser-side numerical distortions', () => {
     await waitFor(() =>
       expect(analyze).toHaveBeenLastCalledWith(
         expect.objectContaining({ regionId: 'odesa', metric: 'arrivals', mode: 'forecast' }),
+        expect.anything(),
       ),
     )
     expect(
-      await screen.findByText('Недостатньо даних для надійного числового результату'),
+      await screen.findByText(
+        'Для цієї області недостатньо актуальних спостережень для надійного прогнозу.',
+      ),
     ).toBeTruthy()
     expect(screen.getByText('Insufficient verified inputs')).toBeTruthy()
   })

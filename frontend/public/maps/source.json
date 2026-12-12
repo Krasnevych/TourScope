@@ -1,0 +1,12 @@
+{
+  "provider": "geoBoundaries / OpenStreetMap / Wambacher",
+  "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/UKR/ADM1/geoBoundaries-UKR-ADM1_simplified.geojson",
+  "catalog": "https://www.geoboundaries.org/api/current/gbOpen/UKR/ADM1/",
+  "license": "Open Data Commons Open Database License 1.0",
+  "licenseUrl": "https://www.openstreetmap.org/copyright",
+  "boundaryYear": "2017",
+  "sha256": "6027f04295e84f88f9db067e5ba686a0239fc944b50d3d633c0f420845119ee0",
+  "retrievedAt": "2026-12-11",
+  "transformation": "Region ID mapping; polygon winding normalized for d3 spherical projection (clockwise exteriors). Coordinates and topology preserved.",
+  "localAssetSha256": "52e5873a138c7118671a74dff98ab0a3f95dc4560994d05455a37f23e7a21b57"
+}

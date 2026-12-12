@@ -1,0 +1,8 @@
+{
+  "url": "https://api.openbudget.gov.ua/api/public/generalData?budgetItem=INCOMES&year=2026",
+  "retrievedAt": "2026-12-11T20:48:08.534932+00:00",
+  "httpStatus": 200,
+  "sha256": "403b5fd5e3f8472873983523c5f1eb6ad10b6923cf1f7449b625a51f178eec37",
+  "bytes": 4912181,
+  "contentType": "text/csv;charset=windows-1251"
+}

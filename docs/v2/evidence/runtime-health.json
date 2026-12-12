@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-12-12T00:44:45.915292+00:00",
+  "frontendHttpStatus": 200,
+  "analytics": {
+    "status": "ok",
+    "datasetVersion": "84efeff8c8aa798560b9f0e51ea6ba18ca785b9a0bc634c401d2df7c24cab002",
+    "forecasting": {
+      "status": "ok",
+      "engineVersion": "3.1.1",
+      "syntheticData": false
+    }
+  },
+  "existingValidationAccountLogin": "passed; credentials not recorded"
+}

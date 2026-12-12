@@ -1,0 +1,58 @@
+
+> flowtrip@1.0.0 test
+> npm run test:backend && npm run test:frontend && npm run test:python
+
+
+> flowtrip@1.0.0 test:backend
+> npm run test -w backend -- --runInBand
+
+
+> @flowtrip/backend@1.0.0 test
+> jest --runInBand
+
+PASS src/analytics/intelligence.spec.ts
+PASS src/analytics/analytics.spec.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       22 passed, 22 total
+Snapshots:   0 total
+Time:        2.45 s, estimated 5 s
+Ran all test suites.
+[Nest] 67  - 12/12/2026, 1:47:41 AM     LOG [AnalyticsService] Verified dataset f7c284e326794d75faf0ff35a7c6ba0a6de0ac042f88c431b900b152f909e023: 1585 records; imported=false
+[Nest] 67  - 12/12/2026, 1:47:42 AM     LOG [AnalyticsService] Verified dataset f7c284e326794d75faf0ff35a7c6ba0a6de0ac042f88c431b900b152f909e023: 1585 records; imported=false
+
+> flowtrip@1.0.0 test:frontend
+> npm run test -w frontend
+
+
+> @flowtrip/frontend@1.0.0 test
+> vitest run
+
+
+ RUN  v1.6.1 /home/user/Projects/flowtrip-modernization/frontend
+
+stderr | src/components/AnalyticsDashboard.spec.tsx > No browser-side numerical distortions > renders backend summaries, dates and provenance
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/components/AnalyticsDashboard.spec.tsx  (5 tests) 558ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  01:47:42
+   Duration  2.22s (transform 555ms, setup 61ms, collect 864ms, tests 558ms, environment 301ms, prepare 57ms)
+
+
+> flowtrip@1.0.0 test:python
+> .venv/bin/python -m unittest discover -s ml-service/tests -v
+
+/home/user/Projects/flowtrip-modernization/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_baselines (test_engine.EngineTests.test_baselines) ... ok
+test_chronological_windows_and_training_prefix_only (test_engine.EngineTests.test_chronological_windows_and_training_prefix_only) ... ok
+test_common_baseline_windows (test_engine.EngineTests.test_common_baseline_windows) ... ok
+test_coverage_change (test_engine.EngineTests.test_coverage_change) ... ok
+test_date_boundaries (test_engine.EngineTests.test_date_boundaries) ... ok
+test_finite_sample_interval_rank (test_engine.EngineTests.test_finite_sample_interval_rank) ... ok
+test_future_changes_do_not_change_past_fold_predictions (test_engine.EngineTests.test_future_changes_do_not_change_past_fold_predictions) ... ok
+test_health_and_api_schema (test_engine.EngineTests.test_health_and_api_schema) ... 

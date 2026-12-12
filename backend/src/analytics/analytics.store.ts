@@ -50,9 +50,12 @@ export class AnalyticsStore {
       return true
     })
   }
-  async loadBundle(): Promise<DatasetBundle> {
+  async loadBundle(version?: string): Promise<DatasetBundle> {
     const [row] = await this.db.query(
-      'SELECT version,metadata FROM dataset_versions ORDER BY imported_at DESC,version LIMIT 1',
+      version
+        ? 'SELECT version,metadata FROM dataset_versions WHERE version=$1'
+        : 'SELECT version,metadata FROM dataset_versions ORDER BY imported_at DESC,version LIMIT 1',
+      version ? [version] : [],
     )
     if (!row) throw new Error('No verified dataset imported')
     const observations = await this.db.query(

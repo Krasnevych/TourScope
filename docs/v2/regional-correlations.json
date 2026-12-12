@@ -1,0 +1,83 @@
+{
+  "metric": "taxable_accommodation_nights",
+  "period": "2024Q1\u20132026Q2",
+  "n": 10,
+  "meaning": "Observed quarterly source data, not forecasts. Descriptive correlation only; no causal or dissimilarity acceptance claim.",
+  "pairs": [
+    {
+      "a": "lviv",
+      "b": "odesa",
+      "observedTaxQuarterCorrelation": 0.9241182721419972
+    },
+    {
+      "a": "lviv",
+      "b": "donetsk",
+      "observedTaxQuarterCorrelation": 0.2563644234620495
+    },
+    {
+      "a": "lviv",
+      "b": "dnipro",
+      "observedTaxQuarterCorrelation": 0.8759498976378265
+    },
+    {
+      "a": "lviv",
+      "b": "vinnytsia",
+      "observedTaxQuarterCorrelation": 0.9484789271205198
+    },
+    {
+      "a": "lviv",
+      "b": "volyn",
+      "observedTaxQuarterCorrelation": 0.8927101023098807
+    },
+    {
+      "a": "odesa",
+      "b": "donetsk",
+      "observedTaxQuarterCorrelation": 0.35935829647904094
+    },
+    {
+      "a": "odesa",
+      "b": "dnipro",
+      "observedTaxQuarterCorrelation": 0.934742622083815
+    },
+    {
+      "a": "odesa",
+      "b": "vinnytsia",
+      "observedTaxQuarterCorrelation": 0.9617805024255976
+    },
+    {
+      "a": "odesa",
+      "b": "volyn",
+      "observedTaxQuarterCorrelation": 0.9529375205567173
+    },
+    {
+      "a": "donetsk",
+      "b": "dnipro",
+      "observedTaxQuarterCorrelation": 0.40718630794838956
+    },
+    {
+      "a": "donetsk",
+      "b": "vinnytsia",
+      "observedTaxQuarterCorrelation": 0.2444381275274285
+    },
+    {
+      "a": "donetsk",
+      "b": "volyn",
+      "observedTaxQuarterCorrelation": 0.5332025479592278
+    },
+    {
+      "a": "dnipro",
+      "b": "vinnytsia",
+      "observedTaxQuarterCorrelation": 0.9355983399547734
+    },
+    {
+      "a": "dnipro",
+      "b": "volyn",
+      "observedTaxQuarterCorrelation": 0.959657687298306
+    },
+    {
+      "a": "vinnytsia",
+      "b": "volyn",
+      "observedTaxQuarterCorrelation": 0.8978357969824577
+    }
+  ]
+}

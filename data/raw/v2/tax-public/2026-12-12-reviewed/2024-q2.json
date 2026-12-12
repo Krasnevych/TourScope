@@ -1,0 +1,4554 @@
+{
+  "url": "https://app.powerbi.com/view?language=uk-UA&pageName=9e35193637c9663169e4&r=eyJrIjoiM2Y3MjIxNjktN2I0ZC00MjU5LTlhMTktYWUwZWFmY2U3NDg0IiwidCI6ImZjYjFmYmY4LThlMjItNGU3Ny1iZGU0LTcwNDdhMjI5YjVkOCIsImMiOjl9",
+  "retrievedAt": "2026-12-12T00:09:06.892380+00:00",
+  "year": 2024,
+  "quarter": 2,
+  "quarterLabel": "II квартал",
+  "selectedLeafIds": [
+    "0:1,1:2"
+  ],
+  "periodLabel": "Картка \"Період, Дані за II квартал 2024 року\"",
+  "headers": [
+    {
+      "column": "1",
+      "text": "Область"
+    },
+    {
+      "column": "2",
+      "text": "Кількість податкових агентів, які подали декларацію"
+    },
+    {
+      "column": "3",
+      "text": "Кількість діб, внутнрішній туризм"
+    },
+    {
+      "column": "4",
+      "text": "Ставка внутрішній туризм"
+    },
+    {
+      "column": "5",
+      "text": "Кількість діб, в'їзний туризм"
+    },
+    {
+      "column": "6",
+      "text": "Ставка в'їзний туризм"
+    },
+    {
+      "column": "7",
+      "text": "Сума задекларованого збору"
+    },
+    {
+      "column": "8",
+      "text": "Сума сплаченого збору"
+    }
+  ],
+  "rows": {
+    "Область": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Область"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "Кількість податкових агентів, які подали декларацію"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "Кількість діб, внутнрішній туризм"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "Ставка внутрішній туризм"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "Кількість діб, в'їзний туризм"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "Ставка в'їзний туризм"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "Сума задекларованого збору"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": "Сума сплаченого збору"
+      }
+    ],
+    "Вінницька": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Вінницька"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "207\nгістограма 22%"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "38 861\nгістограма 9%"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "587\nгістограма 1%"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "1 337,90 тис.\nгістограма 10%"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": "1 045,49 тис.\nгістограма 10%"
+      }
+    ],
+    "Волинська": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Волинська"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "179\nгістограма 19%"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "36 582\nгістограма 8%"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "645\nгістограма 1%"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "911,01 тис.\nгістограма 7%"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": "741,74 тис.\nгістограма 7%"
+      }
+    ],
+    "Дніпропетровська": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Дніпропетровська"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "345\nгістограма 36%"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "104 302\nгістограма 23%"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "4 674\nгістограма 6%"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "3 923,02 тис.\nгістограма 29%"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": "3 526,97 тис.\nгістограма 32%"
+      }
+    ],
+    "Донецька": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Донецька"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "41\nгістограма 4%"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "1 119\nгістограма 0%"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "212\nгістограма 0%"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "97,37 тис.\nгістограма 1%"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": "73,35 тис.\nгістограма 1%"
+      }
+    ],
+    "Житомирська": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Житомирська"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "109\nгістограма 11%"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "28 044\nгістограма 6%"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "1 675\nгістограма 2%"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "940,91 тис.\nгістограма 7%"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": "751,18 тис.\nгістограма 7%"
+      }
+    ],
+    "Закарпатська": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Закарпатська"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "562\nгістограма 59%"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "172 240\nгістограма 39%"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "1 275\nгістограма 2%"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "5 441,22 тис.\nгістограма 40%"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": "4 565,61 тис.\nгістограма 42%"
+      }
+    ],
+    "Запорізька": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Запорізька"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "96\nгістограма 10%"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "20 267\nгістограма 5%"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "579\nгістограма 1%"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "575,32 тис.\nгістограма 4%"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": "416,87 тис.\nгістограма 4%"
+      }
+    ],
+    "Івано-Франківська": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Івано-Франківська"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "960\nгістограма 100%"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "263 634\nгістограма 59%"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "9 582\nгістограма 12%"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "7 287,90 тис.\nгістограма 53%"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": "9 135,03 тис.\nгістограма 83%"
+      }
+    ],
+    "Київська": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Київська"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "294\nгістограма 31%"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "116 655\nгістограма 26%"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "0.05 - 0.5"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "1 009\nгістограма 1%"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "3 985,23 тис.\nгістограма 29%"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": "3 737,80 тис.\nгістограма 34%"
+      }
+    ],
+    "Кіровоградська": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Кіровоградська"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "76\nгістограма 8%"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "15 234\nгістограма 3%"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "0.1"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "588\nгістограма 1%"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "430,38 тис.\nгістограма 3%"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": "392,44 тис.\nгістограма 4%"
+      }
+    ],
+    "Луганська": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Луганська"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "1\nгістограма 0%"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "0\nгістограма 0%"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "0\nгістограма 0%"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "0,00 тис.\nгістограма 0%"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": " "
+      }
+    ],
+    "Львівська": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Львівська"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "927\nгістограма 97%"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "445 522\nгістограма 100%"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "35 006\nгістограма 45%"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "10 803,87 тис.\nгістограма 79%"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": "10 766,98 тис.\nгістограма 98%"
+      }
+    ],
+    "Миколаївська": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Миколаївська"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "136\nгістограма 14%"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "12 093\nгістограма 3%"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "668\nгістограма 1%"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "362,01 тис.\nгістограма 3%"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": "358,42 тис.\nгістограма 3%"
+      }
+    ],
+    "Одеська": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Одеська"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "548\nгістограма 57%"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "78 197\nгістограма 18%"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "1 327\nгістограма 2%"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "2 786,31 тис.\nгістограма 20%"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": "1 762,42 тис.\nгістограма 16%"
+      }
+    ],
+    "Полтавська": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Полтавська"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "191\nгістограма 20%"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "56 276\nгістограма 13%"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "903\nгістограма 1%"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "1 938,06 тис.\nгістограма 14%"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": "1 610,79 тис.\nгістограма 15%"
+      }
+    ],
+    "Рівненська": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Рівненська"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "120\nгістограма 13%"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "28 614\nгістограма 6%"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "1 935\nгістограма 2%"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "600,88 тис.\nгістограма 4%"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": "571,86 тис.\nгістограма 5%"
+      }
+    ],
+    "Сумська": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Сумська"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "62\nгістограма 6%"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "9 357\nгістограма 2%"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "281\nгістограма 0%"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "305,33 тис.\nгістограма 2%"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": "299,29 тис.\nгістограма 3%"
+      }
+    ],
+    "Тернопільська": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Тернопільська"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "112\nгістограма 12%"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "24 432\nгістограма 5%"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "702\nгістограма 1%"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "541,48 тис.\nгістограма 4%"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": "435,98 тис.\nгістограма 4%"
+      }
+    ],
+    "Харківська": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Харківська"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "122\nгістограма 13%"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "15 194\nгістограма 3%"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "1 697\nгістограма 2%"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "838,40 тис.\nгістограма 6%"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": "677,34 тис.\nгістограма 6%"
+      }
+    ],
+    "Херсонська": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Херсонська"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "36\nгістограма 4%"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "227\nгістограма 0%"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "0\nгістограма 0%"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "8,06 тис.\nгістограма 0%"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": "-4,43 тис.\nгістограма -0%"
+      }
+    ],
+    "Хмельницька": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Хмельницька"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "211\nгістограма 22%"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "54 052\nгістограма 12%"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "1 588\nгістограма 2%"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "1 734,44 тис.\nгістограма 13%"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": "1 569,39 тис.\nгістограма 14%"
+      }
+    ],
+    "Черкаська": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Черкаська"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "152\nгістограма 16%"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "42 706\nгістограма 10%"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "699\nгістограма 1%"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "1 554,75 тис.\nгістограма 11%"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": "1 199,22 тис.\nгістограма 11%"
+      }
+    ],
+    "Чернівецька": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Чернівецька"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "154\nгістограма 16%"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "38 821\nгістограма 9%"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "1 233\nгістограма 2%"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "844,07 тис.\nгістограма 6%"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": "933,07 тис.\nгістограма 8%"
+      }
+    ],
+    "Чернігівська": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Чернігівська"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "67\nгістограма 7%"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "12 808\nгістограма 3%"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "1 180\nгістограма 2%"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "0"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "398,40 тис.\nгістограма 3%"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": "403,57 тис.\nгістограма 4%"
+      }
+    ],
+    "Київ": [
+      {
+        "column": 1,
+        "label": null,
+        "text": "Київ"
+      },
+      {
+        "column": 2,
+        "label": null,
+        "text": "343\nгістограма 36%"
+      },
+      {
+        "column": 3,
+        "label": null,
+        "text": "256 342\nгістограма 58%"
+      },
+      {
+        "column": 4,
+        "label": null,
+        "text": "0.004 - 4"
+      },
+      {
+        "column": 5,
+        "label": null,
+        "text": "78 391\nгістограма 100%"
+      },
+      {
+        "column": 6,
+        "label": null,
+        "text": "0.1 - 5"
+      },
+      {
+        "column": 7,
+        "label": null,
+        "text": "13 634,64 тис.\nгістограма 100%"
+      },
+      {
+        "column": 8,
+        "label": null,
+        "text": "10 982,42 тис.\nгістограма 100%"
+      }
+    ]
+  },
+  "pages": [
+    [
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Область"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "Кількість податкових агентів, які подали декларацію"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "Кількість діб, внутнрішній туризм"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "Ставка внутрішній туризм"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "Кількість діб, в'їзний туризм"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "Ставка в'їзний туризм"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "Сума задекларованого збору"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "Сума сплаченого збору"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Вінницька"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "207\nгістограма 22%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "38 861\nгістограма 9%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "587\nгістограма 1%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "1 337,90 тис.\nгістограма 10%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "1 045,49 тис.\nгістограма 10%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Волинська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "179\nгістограма 19%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "36 582\nгістограма 8%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "645\nгістограма 1%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "911,01 тис.\nгістограма 7%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "741,74 тис.\nгістограма 7%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Дніпропетровська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "345\nгістограма 36%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "104 302\nгістограма 23%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "4 674\nгістограма 6%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "3 923,02 тис.\nгістограма 29%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "3 526,97 тис.\nгістограма 32%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Донецька"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "41\nгістограма 4%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "1 119\nгістограма 0%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "212\nгістограма 0%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "97,37 тис.\nгістограма 1%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "73,35 тис.\nгістограма 1%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Житомирська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "109\nгістограма 11%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "28 044\nгістограма 6%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 675\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "940,91 тис.\nгістограма 7%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "751,18 тис.\nгістограма 7%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Закарпатська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "562\nгістограма 59%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "172 240\nгістограма 39%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 275\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "5 441,22 тис.\nгістограма 40%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "4 565,61 тис.\nгістограма 42%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Запорізька"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "96\nгістограма 10%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "20 267\nгістограма 5%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "579\nгістограма 1%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "575,32 тис.\nгістограма 4%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "416,87 тис.\nгістограма 4%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Івано-Франківська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "960\nгістограма 100%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "263 634\nгістограма 59%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "9 582\nгістограма 12%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "7 287,90 тис.\nгістограма 53%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "9 135,03 тис.\nгістограма 83%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Київська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "294\nгістограма 31%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "116 655\nгістограма 26%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0.05 - 0.5"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 009\nгістограма 1%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "3 985,23 тис.\nгістограма 29%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "3 737,80 тис.\nгістограма 34%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Кіровоградська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "76\nгістограма 8%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "15 234\nгістограма 3%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0.1"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "588\nгістограма 1%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "430,38 тис.\nгістограма 3%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "392,44 тис.\nгістограма 4%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Луганська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "1\nгістограма 0%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "0\nгістограма 0%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "0\nгістограма 0%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "0,00 тис.\nгістограма 0%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": " "
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Львівська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "927\nгістограма 97%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "445 522\nгістограма 100%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "35 006\nгістограма 45%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "10 803,87 тис.\nгістограма 79%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "10 766,98 тис.\nгістограма 98%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Миколаївська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "136\nгістограма 14%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "12 093\nгістограма 3%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "668\nгістограма 1%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "362,01 тис.\nгістограма 3%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "358,42 тис.\nгістограма 3%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Одеська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "548\nгістограма 57%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "78 197\nгістограма 18%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 327\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "2 786,31 тис.\nгістограма 20%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "1 762,42 тис.\nгістограма 16%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Полтавська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "191\nгістограма 20%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "56 276\nгістограма 13%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "903\nгістограма 1%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "1 938,06 тис.\nгістограма 14%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "1 610,79 тис.\nгістограма 15%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Рівненська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "120\nгістограма 13%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "28 614\nгістограма 6%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 935\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "600,88 тис.\nгістограма 4%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "571,86 тис.\nгістограма 5%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Сумська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "62\nгістограма 6%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "9 357\nгістограма 2%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "281\nгістограма 0%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "305,33 тис.\nгістограма 2%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "299,29 тис.\nгістограма 3%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Тернопільська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "112\nгістограма 12%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "24 432\nгістограма 5%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "702\nгістограма 1%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "541,48 тис.\nгістограма 4%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "435,98 тис.\nгістограма 4%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Харківська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "122\nгістограма 13%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "15 194\nгістограма 3%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 697\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "838,40 тис.\nгістограма 6%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "677,34 тис.\nгістограма 6%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Херсонська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "36\nгістограма 4%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "227\nгістограма 0%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "0\nгістограма 0%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "8,06 тис.\nгістограма 0%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "-4,43 тис.\nгістограма -0%"
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Область"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "Кількість податкових агентів, які подали декларацію"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "Кількість діб, внутнрішній туризм"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "Ставка внутрішній туризм"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "Кількість діб, в'їзний туризм"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "Ставка в'їзний туризм"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "Сума задекларованого збору"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "Сума сплаченого збору"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Львівська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "927\nгістограма 97%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "445 522\nгістограма 100%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "35 006\nгістограма 45%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "10 803,87 тис.\nгістограма 79%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "10 766,98 тис.\nгістограма 98%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Миколаївська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "136\nгістограма 14%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "12 093\nгістограма 3%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "668\nгістограма 1%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "362,01 тис.\nгістограма 3%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "358,42 тис.\nгістограма 3%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Одеська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "548\nгістограма 57%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "78 197\nгістограма 18%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 327\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "2 786,31 тис.\nгістограма 20%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "1 762,42 тис.\nгістограма 16%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Полтавська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "191\nгістограма 20%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "56 276\nгістограма 13%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "903\nгістограма 1%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "1 938,06 тис.\nгістограма 14%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "1 610,79 тис.\nгістограма 15%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Рівненська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "120\nгістограма 13%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "28 614\nгістограма 6%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 935\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "600,88 тис.\nгістограма 4%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "571,86 тис.\nгістограма 5%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Сумська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "62\nгістограма 6%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "9 357\nгістограма 2%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "281\nгістограма 0%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "305,33 тис.\nгістограма 2%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "299,29 тис.\nгістограма 3%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Тернопільська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "112\nгістограма 12%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "24 432\nгістограма 5%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "702\nгістограма 1%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "541,48 тис.\nгістограма 4%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "435,98 тис.\nгістограма 4%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Харківська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "122\nгістограма 13%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "15 194\nгістограма 3%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 697\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "838,40 тис.\nгістограма 6%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "677,34 тис.\nгістограма 6%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Херсонська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "36\nгістограма 4%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "227\nгістограма 0%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "0\nгістограма 0%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "8,06 тис.\nгістограма 0%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "-4,43 тис.\nгістограма -0%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Хмельницька"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "211\nгістограма 22%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "54 052\nгістограма 12%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 588\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "1 734,44 тис.\nгістограма 13%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "1 569,39 тис.\nгістограма 14%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Черкаська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "152\nгістограма 16%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "42 706\nгістограма 10%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "699\nгістограма 1%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "1 554,75 тис.\nгістограма 11%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "1 199,22 тис.\nгістограма 11%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Чернівецька"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "154\nгістограма 16%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "38 821\nгістограма 9%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 233\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "844,07 тис.\nгістограма 6%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "933,07 тис.\nгістограма 8%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Чернігівська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "67\nгістограма 7%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "12 808\nгістограма 3%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 180\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "398,40 тис.\nгістограма 3%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "403,57 тис.\nгістограма 4%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Київ"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "343\nгістограма 36%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "256 342\nгістограма 58%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0.004 - 4"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "78 391\nгістограма 100%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0.1 - 5"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "13 634,64 тис.\nгістограма 100%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "10 982,42 тис.\nгістограма 100%"
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Область"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "Кількість податкових агентів, які подали декларацію"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "Кількість діб, внутнрішній туризм"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "Ставка внутрішній туризм"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "Кількість діб, в'їзний туризм"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "Ставка в'їзний туризм"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "Сума задекларованого збору"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "Сума сплаченого збору"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Львівська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "927\nгістограма 97%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "445 522\nгістограма 100%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "35 006\nгістограма 45%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "10 803,87 тис.\nгістограма 79%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "10 766,98 тис.\nгістограма 98%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Миколаївська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "136\nгістограма 14%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "12 093\nгістограма 3%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "668\nгістограма 1%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "362,01 тис.\nгістограма 3%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "358,42 тис.\nгістограма 3%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Одеська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "548\nгістограма 57%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "78 197\nгістограма 18%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 327\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "2 786,31 тис.\nгістограма 20%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "1 762,42 тис.\nгістограма 16%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Полтавська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "191\nгістограма 20%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "56 276\nгістограма 13%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "903\nгістограма 1%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "1 938,06 тис.\nгістограма 14%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "1 610,79 тис.\nгістограма 15%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Рівненська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "120\nгістограма 13%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "28 614\nгістограма 6%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 935\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "600,88 тис.\nгістограма 4%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "571,86 тис.\nгістограма 5%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Сумська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "62\nгістограма 6%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "9 357\nгістограма 2%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "281\nгістограма 0%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "305,33 тис.\nгістограма 2%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "299,29 тис.\nгістограма 3%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Тернопільська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "112\nгістограма 12%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "24 432\nгістограма 5%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "702\nгістограма 1%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "541,48 тис.\nгістограма 4%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "435,98 тис.\nгістограма 4%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Харківська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "122\nгістограма 13%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "15 194\nгістограма 3%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 697\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "838,40 тис.\nгістограма 6%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "677,34 тис.\nгістограма 6%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Херсонська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "36\nгістограма 4%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "227\nгістограма 0%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "0\nгістограма 0%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "8,06 тис.\nгістограма 0%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "-4,43 тис.\nгістограма -0%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Хмельницька"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "211\nгістограма 22%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "54 052\nгістограма 12%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 588\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "1 734,44 тис.\nгістограма 13%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "1 569,39 тис.\nгістограма 14%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Черкаська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "152\nгістограма 16%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "42 706\nгістограма 10%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "699\nгістограма 1%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "1 554,75 тис.\nгістограма 11%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "1 199,22 тис.\nгістограма 11%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Чернівецька"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "154\nгістограма 16%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "38 821\nгістограма 9%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 233\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "844,07 тис.\nгістограма 6%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "933,07 тис.\nгістограма 8%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Чернігівська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "67\nгістограма 7%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "12 808\nгістограма 3%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 180\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "398,40 тис.\nгістограма 3%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "403,57 тис.\nгістограма 4%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Київ"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "343\nгістограма 36%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "256 342\nгістограма 58%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0.004 - 4"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "78 391\nгістограма 100%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0.1 - 5"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "13 634,64 тис.\nгістограма 100%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "10 982,42 тис.\nгістограма 100%"
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Область"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "Кількість податкових агентів, які подали декларацію"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "Кількість діб, внутнрішній туризм"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "Ставка внутрішній туризм"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "Кількість діб, в'їзний туризм"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "Ставка в'їзний туризм"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "Сума задекларованого збору"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "Сума сплаченого збору"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Львівська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "927\nгістограма 97%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "445 522\nгістограма 100%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "35 006\nгістограма 45%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "10 803,87 тис.\nгістограма 79%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "10 766,98 тис.\nгістограма 98%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Миколаївська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "136\nгістограма 14%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "12 093\nгістограма 3%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "668\nгістограма 1%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "362,01 тис.\nгістограма 3%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "358,42 тис.\nгістограма 3%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Одеська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "548\nгістограма 57%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "78 197\nгістограма 18%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 327\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "2 786,31 тис.\nгістограма 20%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "1 762,42 тис.\nгістограма 16%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Полтавська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "191\nгістограма 20%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "56 276\nгістограма 13%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "903\nгістограма 1%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "1 938,06 тис.\nгістограма 14%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "1 610,79 тис.\nгістограма 15%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Рівненська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "120\nгістограма 13%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "28 614\nгістограма 6%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 935\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "600,88 тис.\nгістограма 4%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "571,86 тис.\nгістограма 5%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Сумська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "62\nгістограма 6%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "9 357\nгістограма 2%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "281\nгістограма 0%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "305,33 тис.\nгістограма 2%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "299,29 тис.\nгістограма 3%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Тернопільська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "112\nгістограма 12%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "24 432\nгістограма 5%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "702\nгістограма 1%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "541,48 тис.\nгістограма 4%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "435,98 тис.\nгістограма 4%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Харківська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "122\nгістограма 13%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "15 194\nгістограма 3%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 697\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "838,40 тис.\nгістограма 6%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "677,34 тис.\nгістограма 6%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Херсонська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "36\nгістограма 4%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "227\nгістограма 0%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "0\nгістограма 0%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "8,06 тис.\nгістограма 0%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "-4,43 тис.\nгістограма -0%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Хмельницька"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "211\nгістограма 22%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "54 052\nгістограма 12%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 588\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "1 734,44 тис.\nгістограма 13%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "1 569,39 тис.\nгістограма 14%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Черкаська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "152\nгістограма 16%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "42 706\nгістограма 10%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "699\nгістограма 1%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "1 554,75 тис.\nгістограма 11%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "1 199,22 тис.\nгістограма 11%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Чернівецька"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "154\nгістограма 16%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "38 821\nгістограма 9%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 233\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "844,07 тис.\nгістограма 6%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "933,07 тис.\nгістограма 8%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Чернігівська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "67\nгістограма 7%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "12 808\nгістограма 3%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 180\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "398,40 тис.\nгістограма 3%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "403,57 тис.\nгістограма 4%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Київ"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "343\nгістограма 36%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "256 342\nгістограма 58%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0.004 - 4"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "78 391\nгістограма 100%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0.1 - 5"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "13 634,64 тис.\nгістограма 100%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "10 982,42 тис.\nгістограма 100%"
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Область"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "Кількість податкових агентів, які подали декларацію"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "Кількість діб, внутнрішній туризм"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "Ставка внутрішній туризм"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "Кількість діб, в'їзний туризм"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "Ставка в'їзний туризм"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "Сума задекларованого збору"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "Сума сплаченого збору"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Львівська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "927\nгістограма 97%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "445 522\nгістограма 100%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "35 006\nгістограма 45%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "10 803,87 тис.\nгістограма 79%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "10 766,98 тис.\nгістограма 98%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Миколаївська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "136\nгістограма 14%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "12 093\nгістограма 3%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "668\nгістограма 1%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "362,01 тис.\nгістограма 3%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "358,42 тис.\nгістограма 3%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Одеська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "548\nгістограма 57%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "78 197\nгістограма 18%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 327\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "2 786,31 тис.\nгістограма 20%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "1 762,42 тис.\nгістограма 16%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Полтавська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "191\nгістограма 20%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "56 276\nгістограма 13%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "903\nгістограма 1%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "1 938,06 тис.\nгістограма 14%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "1 610,79 тис.\nгістограма 15%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Рівненська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "120\nгістограма 13%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "28 614\nгістограма 6%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 935\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "600,88 тис.\nгістограма 4%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "571,86 тис.\nгістограма 5%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Сумська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "62\nгістограма 6%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "9 357\nгістограма 2%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "281\nгістограма 0%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "305,33 тис.\nгістограма 2%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "299,29 тис.\nгістограма 3%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Тернопільська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "112\nгістограма 12%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "24 432\nгістограма 5%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "702\nгістограма 1%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "541,48 тис.\nгістограма 4%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "435,98 тис.\nгістограма 4%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Харківська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "122\nгістограма 13%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "15 194\nгістограма 3%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 697\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "838,40 тис.\nгістограма 6%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "677,34 тис.\nгістограма 6%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Херсонська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "36\nгістограма 4%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "227\nгістограма 0%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "0\nгістограма 0%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "8,06 тис.\nгістограма 0%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "-4,43 тис.\nгістограма -0%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Хмельницька"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "211\nгістограма 22%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "54 052\nгістограма 12%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 588\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "1 734,44 тис.\nгістограма 13%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "1 569,39 тис.\nгістограма 14%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Черкаська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "152\nгістограма 16%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "42 706\nгістограма 10%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "699\nгістограма 1%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "1 554,75 тис.\nгістограма 11%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "1 199,22 тис.\nгістограма 11%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Чернівецька"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "154\nгістограма 16%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "38 821\nгістограма 9%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 233\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "844,07 тис.\nгістограма 6%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "933,07 тис.\nгістограма 8%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Чернігівська"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "67\nгістограма 7%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "12 808\nгістограма 3%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "1 180\nгістограма 2%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "398,40 тис.\nгістограма 3%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "403,57 тис.\nгістограма 4%"
+        }
+      ],
+      [
+        {
+          "column": 1,
+          "label": null,
+          "text": "Київ"
+        },
+        {
+          "column": 2,
+          "label": null,
+          "text": "343\nгістограма 36%"
+        },
+        {
+          "column": 3,
+          "label": null,
+          "text": "256 342\nгістограма 58%"
+        },
+        {
+          "column": 4,
+          "label": null,
+          "text": "0.004 - 4"
+        },
+        {
+          "column": 5,
+          "label": null,
+          "text": "78 391\nгістограма 100%"
+        },
+        {
+          "column": 6,
+          "label": null,
+          "text": "0.1 - 5"
+        },
+        {
+          "column": 7,
+          "label": null,
+          "text": "13 634,64 тис.\nгістограма 100%"
+        },
+        {
+          "column": 8,
+          "label": null,
+          "text": "10 982,42 тис.\nгістограма 100%"
+        }
+      ]
+    ]
+  ],
+  "integrationStatus": "RESEARCH_ONLY"
+}

@@ -5,6 +5,7 @@ export type Metric =
   | 'bed_places'
   | 'rooms'
   | 'tourism_tax'
+  | 'taxable_accommodation_nights'
 export type Granularity = 'annual' | 'quarterly' | 'monthly'
 export type QualityStatus = 'OBSERVED' | 'ESTIMATED' | 'MISSING' | 'SUPPRESSED' | 'NOT_APPLICABLE'
 export type AnalysisMode = 'historical' | 'forecast' | 'nowcast' | 'scenarios'
@@ -14,6 +15,7 @@ export interface AnalyticsRegion {
   code: string
 }
 export interface DataSource {
+  upstreamLineage?: string
   id: string
   name: string
   url: string
@@ -44,14 +46,17 @@ export interface Observation {
   notes: string
   rawFile: string
   rawRow: number
+  upstreamLineage?: string
+  isCumulative?: boolean
+  qualityFlags?: string[]
 }
 export interface EvaluationMetrics {
-  mae: number
-  rmse: number
+  mae: number | null
+  rmse: number | null
   mase: number | null
   wape: number | null
   smape: number | null
-  bias: number
+  bias: number | null
   intervalCoverage: number | null
   intervalWidth: number | null
 }
@@ -60,7 +65,7 @@ export interface ModelEvaluation {
   horizon: number
   folds: number
   metrics: EvaluationMetrics
-  baselineMAE: number
+  baselineMAE: number | null
   beatsBaseline: boolean
   periods: string[]
   disruptionMetrics: Record<string, EvaluationMetrics>
@@ -74,6 +79,7 @@ export interface Prediction {
   lowerBound: number | null
   upperBound: number | null
   intervalLevel: number | null
+  intervals?: Array<{ level: number; lowerBound: number; upperBound: number }>
   scenarioId: string | null
 }
 export interface ForecastResult {
@@ -98,6 +104,19 @@ export interface ActivityPoint {
   reason: string | null
 }
 export interface AnalysisResponse {
+  intelligence?: {
+    historicalTotal: number | null
+    historicalPeriod: [string, string] | null
+    observedCount: number
+    missingCount: number
+    historicalTotalIsPartial: boolean
+    forecastChangePct: number | null
+    forecastPeak: { periodStart: string; value: number } | null
+    forecastLowest: { periodStart: string; value: number } | null
+    seasonality: Array<{ month: number; value: number; samples: number }>
+    seasonalityLimitation: string | null
+    insights: string[]
+  }
   runId: string
   datasetVersion: string
   region: AnalyticsRegion

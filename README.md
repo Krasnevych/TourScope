@@ -1,10 +1,12 @@
 # TourScope / FlowTrip — verified regional accommodation analytics
 
-NestJS + PostgreSQL + FastAPI + React. Production data comes exclusively from a traceable official SDMX release. No synthetic fallback, monthly disaggregation, war multipliers, frontend forecast scaling, or mixed arrivals/nights.
+NestJS + PostgreSQL + FastAPI + React. Production data comes from traceable official Derzhstat releases and publicly rendered State Tax Service quarterly declarations, with older DART republications preserved separately. No synthetic fallback, monthly disaggregation, war multipliers, frontend forecast scaling, or mixed arrivals/nights.
 
-**Current data:** annual 2015–2025 legal-entity accommodation indicators for Ukraine/regions, preserving suppression and missing records; national-only monthly Jan–Sep 2026. This release does **not** support reliable current numerical forecasts for the six audited regions: post-2022 comparable histories are too short (Donetsk has no published 2022–2025 counts). Historical analysis remains available. Nowcast/scenario modes explain missing validated inputs instead of inventing estimates.
+**TourScope V2:** interactive Ukraine map with all 27 ADM1 entities, compact Ukrainian dashboard, authoritative KPI/seasonality/rankings, regional comparisons and reconciled CSV/PDF reports. Current active release has **1836 records**, including 250 direct DPS quarterly observations (25 regions, 2024Q1–2026Q2) and separate annual/monthly Derzhstat series. Taxable days are not unique tourists. Current numerical future forecasts remain withheld because completed unpublished Q3 2026 has no validated nowcast; historical regional backtests are available.
 
 See [implementation report](IMPLEMENTATION_REPORT.md), [source registry](docs/SOURCE_REGISTRY.md), [architecture](docs/ARCHITECTURE.md), [methodology](docs/METHODOLOGY.md), [data coverage](docs/data-coverage.csv), [model evaluations](docs/model-evaluations.csv), and [regional results](docs/regional-results.json).
+
+V2 documentation: [tasks](TASKS.md), [sources](DATA_SOURCES.md), [coverage](DATA_COVERAGE.md), [forecasting](FORECAST_METHODOLOGY.md), [screenshots](docs/v2/screenshots/), [regional results](docs/v2/regional-results/). The complete original request and 67 independent task prompts are retained under `task/`.
 
 ## Local setup
 
@@ -72,6 +74,25 @@ Runtime verification creates validation accounts and immutable runs **only in th
 
 ## API
 
-All analytics routes require authentication. `/analytics/registry`, `/coverage`, `/health`, `/analysis`, `/compare`; `/runs/:id`, `/runs/:id/csv`, `/runs/:id/pdf`; `/reports` GET/POST and `/reports/:id` DELETE. Run/report ownership is enforced. Query: `regionId`, `metric`, `granularity`, `mode`, `horizon`, optional `from`, `to`, `scenario`. Models use the complete available series; visible date filters do not alter forecasts. Exports reference the same persisted run as the dashboard.
+All analytics routes require authentication. `/analytics/registry`, `/map`, `/coverage`, `/health`, `/analysis`, `/compare`; `/runs/:id`, `/runs/:id/csv`, `/runs/:id/pdf`; `/reports` GET/POST and `/reports/:id` DELETE. Run/report ownership is enforced. Query: `regionId`, `metric`, `granularity`, `mode`, `horizon`, optional `from`, `to`, `scenario`. Models use the complete available series; visible date filters do not alter forecasts. Exports reference the same persisted run as the dashboard.
 
 Old `/regions`, `/forecasts` and client-authored report snapshots are retired. Archived demonstration code is under `legacy/`, excluded from builds and containers. Git history, original stashes and original checkouts remain preserved.
+
+## Reproducing V2
+
+```bash
+python3 scripts/prepare_additional_sources.py   # archived DART publications
+python3 scripts/prepare_tax_dashboard.py        # reviewed exact public DPS snapshots
+npm run build
+.venv/bin/python -m unittest discover -s scripts -p 'test_*.py' -v
+.venv/bin/python scripts/verify_v2_runtime.py    # isolated API on 13001
+python3 scripts/summarize_v2.py
+```
+
+A new public DPS acquisition uses `scripts/capture_tax_dashboard_zen.py` and **Zen only**. It writes a new dated folder and does not automatically replace the reviewed `current.json` source selection. Review all quarter labels, 25-region completeness, checksums, schema and revision differences before choosing the new folder and normalizing it. No private Power BI endpoints or restricted exports are called. Updated source content enters PostgreSQL as a new dataset version on backend restart; prior versions stay intact.
+
+Optional UI verification: install `scripts/requirements-ui.txt` into the development venv, provide an official Mozilla GeckoDriver executable via `GECKODRIVER` and installed Zen via `ZEN_BINARY`, then run `.venv/bin/python scripts/verify_zen.py`. This opens Zen with a fresh temporary profile and creates genuine validation accounts in the isolated local deployment. It never launches Chrome, Chromium or a separate Firefox browser. Screenshots/checks are saved under `docs/v2/screenshots`.
+
+The existing native validation deployment uses frontend **http://127.0.0.1:15174**, backend 13001, Python 18001 and isolated PostgreSQL 55483. Register through the application or use an existing account in this database. For another deployment, use your own private environment values and the local setup above; do not reuse validation secrets as production configuration. Set `ML_MODEL_VERSION=3.1.1` and restart NestJS when deploying a changed numerical engine so cache versions match.
+
+Known engineering limits include the bundled map geometry's large frontend chunk (Vite warning), no automatic source scheduler, and no completed external-factor/pooled-boosting/visitor-conversion validation. See task statuses and implementation report rather than interpreting UI mode availability as proof of numerical model support.

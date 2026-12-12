@@ -1,0 +1,56 @@
+{
+  "observations": 250,
+  "quarters": [
+    {
+      "year": 2024,
+      "quarter": 1,
+      "regions": 25
+    },
+    {
+      "year": 2024,
+      "quarter": 2,
+      "regions": 25
+    },
+    {
+      "year": 2024,
+      "quarter": 3,
+      "regions": 25
+    },
+    {
+      "year": 2024,
+      "quarter": 4,
+      "regions": 25
+    },
+    {
+      "year": 2025,
+      "quarter": 1,
+      "regions": 25
+    },
+    {
+      "year": 2025,
+      "quarter": 2,
+      "regions": 25
+    },
+    {
+      "year": 2025,
+      "quarter": 3,
+      "regions": 25
+    },
+    {
+      "year": 2025,
+      "quarter": 4,
+      "regions": 25
+    },
+    {
+      "year": 2026,
+      "quarter": 1,
+      "regions": 25
+    },
+    {
+      "year": 2026,
+      "quarter": 2,
+      "regions": 25
+    }
+  ],
+  "revisionDifferences": 19
+}

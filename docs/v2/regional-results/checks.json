@@ -1,0 +1,22 @@
+[
+  "lviv/arrivals: CSV equals backend observations, status, summary and intelligence; PDF exported",
+  "lviv/overnight_stays: CSV equals backend observations, status, summary and intelligence; PDF exported",
+  "lviv/taxable_accommodation_nights: CSV equals backend observations, status, summary and intelligence; PDF exported",
+  "odesa/arrivals: CSV equals backend observations, status, summary and intelligence; PDF exported",
+  "odesa/overnight_stays: CSV equals backend observations, status, summary and intelligence; PDF exported",
+  "odesa/taxable_accommodation_nights: CSV equals backend observations, status, summary and intelligence; PDF exported",
+  "donetsk/arrivals: CSV equals backend observations, status, summary and intelligence; PDF exported",
+  "donetsk/overnight_stays: CSV equals backend observations, status, summary and intelligence; PDF exported",
+  "donetsk/taxable_accommodation_nights: CSV equals backend observations, status, summary and intelligence; PDF exported",
+  "dnipro/arrivals: CSV equals backend observations, status, summary and intelligence; PDF exported",
+  "dnipro/overnight_stays: CSV equals backend observations, status, summary and intelligence; PDF exported",
+  "dnipro/taxable_accommodation_nights: CSV equals backend observations, status, summary and intelligence; PDF exported",
+  "vinnytsia/arrivals: CSV equals backend observations, status, summary and intelligence; PDF exported",
+  "vinnytsia/overnight_stays: CSV equals backend observations, status, summary and intelligence; PDF exported",
+  "vinnytsia/taxable_accommodation_nights: CSV equals backend observations, status, summary and intelligence; PDF exported",
+  "volyn/arrivals: CSV equals backend observations, status, summary and intelligence; PDF exported",
+  "volyn/overnight_stays: CSV equals backend observations, status, summary and intelligence; PDF exported",
+  "volyn/taxable_accommodation_nights: CSV equals backend observations, status, summary and intelligence; PDF exported",
+  "Comparison latest cards use one common backend period and preserve unavailable Donetsk as null",
+  "Common-period map retains all 27 ADM1 entities, Donetsk missing legal-entity annual demand and 28 directly reported Q2 taxable days remain separate"
+]

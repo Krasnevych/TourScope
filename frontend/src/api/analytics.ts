@@ -18,6 +18,17 @@ export interface AnalysisOptions {
   scenario?: string
 }
 export interface Registry {
+  sourceCoverage?: Array<{
+    sourceId: string
+    periodStart: string | null
+    latestObservedPeriod: string | null
+    records: number
+    observed: number
+    geographicSeries: number
+    metrics: Metric[]
+    granularities: Granularity[]
+  }>
+  capabilities?: Array<{ regionId: string; metric: Metric; granularities: Granularity[] }>
   regions: AnalyticsRegion[]
   sources: DataSource[]
   datasetVersion: string
@@ -27,10 +38,14 @@ export interface Registry {
 export async function getRegistry(): Promise<Registry> {
   return (await apiClient.get<Registry>('/analytics/registry')).data
 }
-export async function analyze(options: AnalysisOptions): Promise<AnalysisResponse> {
+export async function analyze(
+  options: AnalysisOptions,
+  signal?: AbortSignal,
+): Promise<AnalysisResponse> {
   return (
     await apiClient.get<AnalysisResponse>('/analytics/analysis', {
       params: options,
+      signal,
       timeout: 90000,
     })
   ).data
@@ -63,6 +78,7 @@ export async function deleteReport(id: string) {
 }
 export const metricLabels: Record<Metric, string> = {
   overnight_stays: 'Ночівлі',
+  taxable_accommodation_nights: 'Доби зі сплатою турзбору',
   arrivals: 'Випадки прибуття',
   establishments: 'Заклади розміщення',
   bed_places: 'Ліжко-місця',

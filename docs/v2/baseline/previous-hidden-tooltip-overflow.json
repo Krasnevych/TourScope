@@ -1,0 +1,74 @@
+[
+  {
+    "cls": "recharts-tooltip-wrapper recharts-tooltip-wrapper-left recharts-tooltip-wrapper-bottom",
+    "tag": "DIV",
+    "text": "",
+    "width": 105.5
+  },
+  {
+    "cls": "recharts-default-tooltip",
+    "tag": "DIV",
+    "text": "",
+    "width": 105.5
+  },
+  {
+    "cls": "recharts-tooltip-label",
+    "tag": "P",
+    "text": "",
+    "width": 83.5
+  },
+  {
+    "cls": "w-full text-left text-sm",
+    "tag": "TABLE",
+    "text": "",
+    "width": 398.2833251953125
+  },
+  {
+    "cls": "",
+    "tag": "THEAD",
+    "text": "",
+    "width": 398.2833251953125
+  },
+  {
+    "cls": "",
+    "tag": "TR",
+    "text": "",
+    "width": 398.2833251953125
+  },
+  {
+    "cls": "",
+    "tag": "TH",
+    "text": "",
+    "width": 76.35000610351562
+  },
+  {
+    "cls": "",
+    "tag": "TBODY",
+    "text": "",
+    "width": 398.2833251953125
+  },
+  {
+    "cls": "",
+    "tag": "TR",
+    "text": "",
+    "width": 398.2833251953125
+  },
+  {
+    "cls": "",
+    "tag": "TD",
+    "text": "",
+    "width": 76.35000610351562
+  },
+  {
+    "cls": "",
+    "tag": "TR",
+    "text": "",
+    "width": 398.2833251953125
+  },
+  {
+    "cls": "",
+    "tag": "TD",
+    "text": "",
+    "width": 76.35000610351562
+  }
+]

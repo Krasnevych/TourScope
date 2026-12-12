@@ -1,0 +1,19 @@
+
+> flowtrip@1.0.0 test:backend
+> npm run test -w backend -- --runInBand
+
+
+> @flowtrip/backend@1.0.0 test
+> jest --runInBand
+
+PASS src/analytics/tax-dashboard-source.spec.ts
+[Nest] 31  - 12/12/2026, 2:34:49 AM     LOG [AnalyticsService] Verified dataset f7c284e326794d75faf0ff35a7c6ba0a6de0ac042f88c431b900b152f909e023: 1585 records; imported=false
+[Nest] 31  - 12/12/2026, 2:34:49 AM     LOG [AnalyticsService] Verified dataset f7c284e326794d75faf0ff35a7c6ba0a6de0ac042f88c431b900b152f909e023: 1585 records; imported=false
+PASS src/analytics/analytics.spec.ts
+PASS src/analytics/intelligence.spec.ts
+
+Test Suites: 3 passed, 3 total
+Tests:       30 passed, 30 total
+Snapshots:   0 total
+Time:        5.309 s
+Ran all test suites.
