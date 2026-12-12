@@ -1,156 +1,158 @@
-# TourScope / FlowTrip — Implementation report
+# IMPLEMENTATION_REPORT — TourScope V2
 
-Date: 2026-12-11. Branch: `modernization/data-integrity`. Worktree: `/home/user/Projects/flowtrip-modernization`. Canonical Git repository: `/home/user/Projects/Sofia'sDiploma/FlowTrip`. Base: `aa352cb`.
+Дата: 12.12.2026. Робочий checkout: `/home/user/Projects/flowtrip-modernization`, гілка `modernization/tourscope-v2`.
 
-## 1. Executive summary
+## 1. Підсумок і фактичний обсяг
 
-Implemented a verified-data analytics path across ingestion, PostgreSQL, NestJS, the existing Python service, React, comparisons and CSV/PDF reports. Removed the original synthetic generator, gap interpolation, arbitrary wartime coefficients and browser forecast scaling from the active application. They remain audit-only archives in `legacy/` and the unchanged original Git history.
+Реалізовано робоче ядро V2: український аналітичний дашборд, інтерактивна карта 27 адміністративних одиниць, реальні квартальні регіональні дані ДПС, узгоджені показники/порівняння/сезонність/рейтинги, перевірки моделей і авторитетні CSV/PDF. Початковий V2 prompt та 67 окремих завдань збережені у `task/`; статуси, залежності й докази — у [TASKS.md](TASKS.md).
 
-Acquired current official State Statistics Service data directly from the documented SDMX API: annual 2015–2025 and national monthly Jan–Sep 2026. Imported 1,585 provenance-bearing legal-entity records with explicit missing/confidential statuses. The six requested regions now show real annual observations and **no fabricated numerical forecasts**. Recent comparable annual histories are too short to meet model/interval eligibility; Donetsk's 2022–2025 values are confidential or unavailable. Forecast/nowcast/scenario insufficiency is an expected scientific result, not a bypassed test.
+**Повна специфікація всіх 67 завдань ще не закрита.** Відкриті інтеграції й неперевірені числові режими не видаються за завершені. Поточні майбутні прогнози для шести цільових областей не генеруються: останній квартал ДПС — Q2 2026, а для завершеного неопублікованого Q3 немає валідованого nowcast. Історія, ретроспективне оцінювання та експорт працюють незалежно від цього обмеження.
 
-**The original data-integrity defects have been addressed and the verified-data application runs. This is not a claim that all requested advanced capabilities are available:** no validated external-factor panel, numerical nowcasts, numerical conditional scenarios, pooled/boosted ML or prospective accuracy result has been established from the acquired data. Their prerequisites and explicit limitations remain documented.
+## 2. Початкові проблеми і базова версія
 
-## 2. Original problems and verified root causes
+Попередній аудит установив синтетичне походження 576/576 історичних і 210/210 прогнозних значень, змішування прибуттів із ночівлями, frontend-масштабування, довільні воєнні коефіцієнти, видалення 2021–2022 та непрацюючий зв’язок dashboard–Python. Це висновки збереженого аудиту, а не нові виміри V2.
 
-The existing audit and artifacts were read before changes. Original diagnostic code was rerun against the unchanged demo source: 576/576 non-missing historical values and 210/210 forecast values matched. Original reports were therefore demonstrations of generator formulas, not regional measurements. Historical nights were mixed with predicted arrivals, scaled by 2.415–2.654 in React. Shared seasonal templates and arbitrary wartime recovery settings explained high forecast correlations. A blanket 2021–2022 mask and interpolation hid structural changes. The UI displayed inaccurate attribution and old training data behind a fresh generation timestamp.
+Канонічний Git-репозиторій — `/home/user/Projects/Sofia'sDiploma/FlowTrip`; модернізація ведеться в окремому worktree. Попередня заміна синтетичного шляху вже була в комітах `41b142d`, `1340bf3`; її не перезаписано. Попередній звіт, знімки та результати збережені в [docs/v2/baseline](docs/v2/baseline/). Основний checkout, demo, сторонні зміни та stash не застосовувались/не видалялись.
 
-Evidence: `docs/evidence/original-reproduction.json`, original audit `/home/user/Downloads/TourScope-audit-2026-12-11/REPORT.md`, original CSV hashes in `docs/evidence/original-input-sha256.txt`. Base commit `7365869` introduced frontend scaling; `161cb20` added Trends ingestion; `aa352cb` added the disconnected synthetic Python service. Alternative official annual ingestion was inspected in `backup/stash-0^3` without applying/pop/dropping the stash.
+## 3. Архітектура і авторитет чисел
 
-## 3. Implemented architectural changes
+Офіційні сирі файли / видимі публічні таблиці → строгі нормалізатори → перевірка сирих клітинок NestJS → версійований PostgreSQL → існуючий Python/FastAPI → NestJS → React і звіти.
 
-See `docs/ARCHITECTURE.md` for diagram and ADRs. NestJS imports only auth/users and the new analytics module; no legacy synthetic or alternative forecast endpoints remain active. Python receives the exact verified observation series from NestJS, rather than generating data or mapping cities to the same regional profile. React displays backend values and backend summaries; no scaling/anchoring/metric conversion occurs. Historical range selection changes only visible history, not model inputs or forecast levels.
+Backend обчислює підсумки, порівнянні зміни, сезонні середні, піки відповідного майбутнього вікна, спільний період карти/порівняння та рейтинги. Frontend передає поля в графіки й форматує їх; числові прогнози не масштабує і не прив’язує першу точку до останнього спостереження. Регресійні перевірки — `AnalyticsDashboard.spec.tsx`.
 
-PostgreSQL stores immutable releases, observations, forecast runs, forecast points, evaluations and owner-scoped saved reports. Forecast service timeouts/errors are explicit; history works independently. Bounded numerical-result caching includes dataset version, region, metric, resolution, mode, horizon and current as-of date. Source refresh is explicit and failures are reported; there is no synthetic fallback. Old databases/checkouts/stashes are preserved. Existing authentication, settings, themes and report-saving workflows remain, using authoritative new reports. Default/demo account creation and embedded JWT fallback secrets were removed.
+`/analytics/map` повертає один спільний період і всі 28 географічних рядів (27 ADM1 + незалежний національний агрегат). Порівняльні картки використовують той самий backend snapshot; старі значення Донеччини за 2021 не показуються як значення за 2025. Область без спостереження має null, не нуль. Кеш ключується версіями набору/моделі та параметрами; швидкі перемикання ізольовані query keys та скасуванням запитів.
 
-## 4. Integrated sources and verified coverage
+## 4. Джерела та підтверджене покриття
 
-The [official catalogue](https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya) and [SDMX API instructions](https://stat.gov.ua/uk/development-api/) were checked online. Exact successful requests, HTTP statuses, retrieval times and SHA256 hashes are in `data/raw/*.metadata.json`.
+Детальний каталог: [DATA_SOURCES.md](DATA_SOURCES.md). Матриця: [DATA_COVERAGE.md](DATA_COVERAGE.md), [кожний запис CSV](docs/v2/data-coverage.csv).
 
-Selected source: `SSSU:DF_COLLECTIVE_ACCOM_FACILITIES(8.0.0)`, `_LEGAL` indicators, total `_T/_T` breakdown, numeric unit 1750. Metrics: overnight stays, guest arrival events, establishments, bed places and rooms. All are distinct count series; none is labelled unique tourists. No tourism-tax-to-tourist conversion.
+| Поточне джерело | Фактичні дані | Записи |
+|---|---|---:|
+| Держстат, `DF_COLLECTIVE_ACCOM_FACILITIES(8.0.0)` | 2015–2025 річні показники юросіб, Україна/ADM1, збережені пропуски; п’ять метрик | 1540 |
+| Держстат | Національні місячні п’ять метрик, січень–вересень 2026 | 45 |
+| Прямий публічний дашборд ДПС | 24 області + м. Київ, окремі 10 кварталів 2024Q1–2026Q2 | 250 |
+| ДАРТ / декларації ДПС | Незалежно опублікований національний Q1 2026 | 1 |
 
-- Annual: 2015–2025, 28 geographic entries (Ukraine total plus 27 administrative regions), 5 metrics, 1,540 rows including unavailable/confidential cells.
-- Monthly: 2026 Jan–Sep, national total only, 5 metrics, 45 rows.
-- Quarterly: no observations retrieved; no annual-to-quarterly/monthly manufacturing.
-- Dataset update date: 2026-11-25. Retrieval: 2026-12-11. These are different from observation periods.
+Активний набір: **1836 записів; 1665 OBSERVED, 155 MISSING, 16 SUPPRESSED**. Версія: `84efeff8c8aa798560b9f0e51ea6ba18ca785b9a0bc634c401d2df7c24cab002`.
 
-Evidence: `data/verified-dataset.json`, `docs/data-coverage.csv`, `docs/SOURCE_REGISTRY.md`. The raw structure response is preserved as `data/raw/flow.xml.gz`; its metadata checksum refers to the decompressed original bytes. An older official quality DOCX is retained and its former publication-suspension statement is distinguished from the newer available release. Dataset-specific redistribution licensing has not been independently confirmed; attribution is retained.
+ДПС отримано через **Zen Browser**, публічні UI-квартали й видимі точні клітинки, без приватних API та обходу доступу. Перевірені quarter leaf, заголовок періоду, всі 25 рядків із прокручуванням, SHA256 та PNG. Відтворення: `capture_tax_dashboard_zen.py`, `prepare_tax_dashboard.py`; первинні дані — `data/raw/v2/tax-public/2026-12-12-reviewed/`. Майбутній capture створює нову датовану папку; обраний випуск змінюється явно через `current.json`.
 
-DART survey/tax publications, State Tax Service regional material, NBU documentation, archives and potential commercial/search/transport/environmental factors were investigated. They were not misrepresented as continuous regional tourist-count datasets. Availability, units, limitations and integration decisions are in the source registry.
+Оподатковувані доби = точні клітинки внутрішнього + в’їзного туризму, не податок / довільний коефіцієнт і не унікальні туристи. Фізична регіональна популяція всіх рекреаційних поїздок не підтверджена. Для ДПС оригінальні publication vintages невідомі (`publicationDate=null`); retrieval не підміняє публікацію. Ліцензію конкретного набору ДПС не підтверджено.
 
-## 5. Data quality findings
+Looker Міністерства відкритий у Zen, таблиці видимі, але їхній часовий зріз/КВЕД/популяції ще не нормалізовано. Open Budget: доступні Swagger і національний CSV, регіональний фіскальний ряд не інтегрований без перевірки кодів/консолідації/кумулятивності. NBU JSON і weather docs доступні, але не стали вигаданими регресорами. Trends alpha, мобільні й комерційні готельні дані не інтегровані без доступу. Докази доступності/помилок — `data/raw/v2/supporting/manifest.json`.
 
-2021 and 2022 are no longer automatically missing. Source values remain intact. Suppression flag `c` becomes `SUPPRESSED`/null; unavailable cells remain `MISSING`/null; explicit zero remains observed zero. Unknown flags/regions/units, duplicate identities, invalid counts and mismatches against raw files fail validation. Territorial coverage and the 2018 methodology change are recorded. From 2022 the source excludes occupied territories and some combat-affected areas; absence of measurement does not mean no accommodation activity.
+## 5. Якість, ревізії і пропуски
 
-Legal-entity regional totals are not mixed with national sole-proprietor/overall totals. Overnight stays include purposes other than recreation and do not measure unique tourists. Raw-source publication vintages are unavailable, so retrospective experiments are explicitly revised-data hindcasts. Mapped official CSV/XLS/XLSX adapter and provenance sidecars are provided; unstructured publication layouts and unrelated sources require a reviewed mapping/adapter, not automatic guessing.
+44 старі регіональні квартальні записи ДАРТ не додаються до 250 новіших прямих ДПС тієї самої upstream lineage. Залишено старі 45 записів у нормалізованому архіві, raw HTML, 19 різниць випусків і попередні версії PostgreSQL. Перший імпорт ДАРТ позначав неврегульовані Q1, не підсумовував їх із Q2 і не навчав на них; прямий узгоджений вінтаж ДПС замінив ці перекриття без усереднення.
 
-## 6. Forecasting methodology
+Приклад: Львів Q1 — ранній ДАРТ 525942, поточний ДПС 523819; Q2 — 576178 в обох. Усі зміни відтворювані з клітинок і `revisionDifferences`. Кумулятивні H1 не додаються до незалежних кварталів. Округлені грошові клітинки не імпортуються як точна сума. Missing, suppressed та опублікований нуль залишаються різними станами.
 
-Implemented interchangeable last-value/naive, historical mean, drift, damped trend, seasonal naive, ETS/Holt-Winters, SARIMA and regularized lag regression candidates, with explicit minimum samples. No LSTM/Transformer/boosting added merely to claim AI. Every rolling-origin fit reconstructs its comparable contiguous training tail independently. No interpolation, global preprocessing, future realized factors or random splits.
+## 6. Прогнозна методологія
 
-Production eligibility requires sufficient latest-regime history, at least six common chronological validation origins for model comparison, horizon-specific recent calibration residuals, supported dates/horizon and valid nonnegative outputs. Models must beat the last-value baseline on identical windows or the baseline is retained. Current data do not satisfy the full conditions for the six regions. Requirements are conservative engineering rules, not a proof of universal forecast reliability.
+Двигун **3.1.1**. [FORECAST_METHODOLOGY.md](FORECAST_METHODOLOGY.md) описує реалізацію й обмеження. Кандидати: last value/naive, історичне середнє, drift, damped trend, seasonal naive, ETS/Holt–Winters, SARIMA, ridge lags — лише за відповідних вимог до навчальної історії.
 
-Nominal 80% prediction intervals use a finite-sample absolute residual quantile from earlier comparable-regime hindcasts. Sequential evaluation does not calibrate on its own future error. Coverage under structural change is not guaranteed. No numeric interval is issued without sufficient calibration. See `docs/METHODOLOGY.md` and `ml-service/engine.py`.
+Навчання — лише хронологічний префікс і останній порівнянний неперервний режим; жодної інтерполяції через війну/COVID, змішування джерельних популяцій чи реалізованих майбутніх факторів. Ідентифікованість/калібрація залежать від моделі й горизонту. 80% скінченний емпіричний квантиль вимагає 4 попередніх похибок, 95% — 19. Це не гарантія покриття під час структурної зміни.
 
-## 7. Evaluation and baseline comparisons
+MASE має суворий навчальний лаг 1/4/12 відповідно до річних/квартальних/місячних даних; без сезонного масштабу або при нульовому масштабі повертається null. Немає підміни лагом 1 для короткої сезонної історії. Нуль eligible folds означає null похибки, не ідеальну точність. WAPE при нульовій сумі actual також null.
 
-`docs/model-evaluations.csv` and each saved regional API JSON contain exact test periods, MAE, RMSE, training-window MASE, WAPE, sMAPE, bias and per-disruption results. Undefined zero-denominator metrics remain null. Interval coverage/width are null where no defensible calibration exists. Zero-fold candidates are not shown as perfect models.
+Nowcast/сценарії збережені як окремі режими з поясненнями недостатності. Немає числових припущень про завершення війни, ймовірностей військових сценаріїв чи довільних множників. Конверсія ночівель у туристів і місячна регіональна дизагрегація не виконуються без сумісних валідаційних даних.
 
-Illustrative one-year-ahead revised-data hindcasts (overnight-stay units):
+## 7. Реальні експерименти та базові порівняння
 
-| Region | Origins | Last-value MAE | Lowest candidate MAE | Candidate |
-|---|---:|---:|---:|---|
-| Dnipropetrovsk | 6 | 205,709.33 | 189,066.67 | damped_trend |
-| Donetsk | 3 | 201,813.33 | 181,483.83 | historical_mean |
-| Lviv | 6 | 559,641.00 | 522,992.33 | damped_trend |
-| Odesa | 6 | 504,379.33 | 500,404.53 | historical_mean |
-| Vinnytsia | 6 | 179,085.17 | 172,630.92 | historical_mean |
-| Volyn | 6 | 66,775.17 | 59,562.83 | drift |
+На **однакових шести квартальних тестових періодах 2025Q1–2026Q2**, горизонт один квартал:
 
-These sparse windows include disruptions and methodology changes. A lowest retrospective MAE is **not** a selected deployable model or a current accuracy claim. Recent-regime eligibility fails for every listed region. ETS/SARIMA/ridge have insufficient comparable training windows in these annual series; their lack of valid fits is recorded, not replaced with invented experiments. No independent prospective test or validated gain from external regressors is claimed.
+| Область | Кращий ретроспективний кандидат | MAE, оподатковувані доби | MAE last value на тих самих періодах | Вікна |
+|---|---|---:|---:|---:|
+| Львівська | seasonal_naive | 48678.00 | 113345.67 | 6 |
+| Одеська | seasonal_naive | 31455.17 | 111014.00 | 6 |
+| Донецька | drift | 383.03 | 413.83 | 6 |
+| Дніпропетровська | seasonal_naive | 7091.67 | 26870.17 | 6 |
+| Вінницька | seasonal_naive | 5208.33 | 14118.17 | 6 |
+| Волинська | seasonal_naive | 1329.50 | 21774.50 | 6 |
 
-## 8. Regional analysis
+Це revised-data hindcasts з невідомими історичними вінтажами, не prospective accuracy і не вибір поточної майбутньої моделі. Для всіх шести current model ID залишається null через publication gap. Повні actual/predicted/periods, інші горизонти й метрики — у [common-window-comparisons.json](docs/v2/common-window-comparisons.json), [model-evaluations.csv](docs/v2/model-evaluations.csv), індивідуальних JSON.
 
-All six share the same official legal-entity source and annual metric coverage for five distinct metrics. Their values and availability differ naturally.
+Експеримент pooled ridge на 25 регіонах: 150 прогнозів на шести часових origins; лише **5/25** регіонів мають нижчу MAE, ніж обидві naive та seasonal naive. Зміна всіх поточних/майбутніх actual не змінює прогноз із навчального префікса — виконана перевірка leakage. Це exploratory experiment без незалежного фінального тесту; він не інтегрований у production selection. Не додавались CatBoost/LightGBM/глибокі мережі лише заради AI. Доказ: [pooled-regional-evaluation.json](docs/v2/pooled-regional-evaluation.json), скрипт `evaluate_pooled_regions.py`.
 
-| Region | Verified numeric annual periods | Missing/suppressed overnight stays | Latest observed overnight stays | Current numerical forecast |
-|---|---|---|---:|---|
-| Lviv | 2015–2025 | none in this series | 1,408,108 (2025) | Insufficient comparable recent history/calibration |
-| Odesa | 2015–2025 | none in this series | 201,211 (2025) | Insufficient comparable recent history/calibration |
-| Donetsk | 2015–2021 | 2022–2023 suppressed; 2024–2025 missing | 306,081 (2021) | Withheld; no published current targets |
-| Dnipropetrovsk | 2015–2025 | none in this series | 311,829 (2025) | Insufficient comparable recent history/calibration |
-| Vinnytsia | 2015–2025 | none in this series | 69,114 (2025) | Insufficient comparable recent history/calibration |
-| Volyn | 2015–2025 | none in this series | 134,847 (2025) | Insufficient comparable recent history/calibration |
+## 8. Шість регіонів і попередні звіти
 
-No regional monthly observations were available in the acquired release. COVID, methodology and territorial exclusions affect comparability, particularly before/after 2018 and 2022. No scenario assumes eastern regions share identical conditions. Detailed source statuses for all metrics/regions are in the coverage CSV; regional summaries/evaluations are in `docs/regional-results.json`.
+| Область | Останні річні ночівлі юросіб / дата | Поточний спостережений ДПС / квартал | Старе синтетичне середнє за місяць |
+|---|---|---|---|
+| Львівська | 1408108 / 2025-12-31 | 576178 / 2026Q2 | 92 780 |
+| Одеська | 201211 / 2025-12-31 | 155782 / 2026Q2 | 55 222 |
+| Донецька | 306081 / 2021-12-31 | 28 / 2026Q2 | 25 008 |
+| Дніпропетровська | 311829 / 2025-12-31 | 125355 / 2026Q2 | 31 010 |
+| Вінницька | 69114 / 2025-12-31 | 51208 / 2026Q2 | 25 200 |
+| Волинська | 134847 / 2025-12-31 | 41900 / 2026Q2 | 34 653 |
 
-## 9. Structural changes and wartime methodology
 
-Preserved real observations, source coverage, known dated context and regime-specific training, without arbitrary regional coefficients or assumptions about the end of war/recovery. Donetsk confidential/missing records block a forecast rather than imitating a normal seasonal year. Models do not predict military developments. Regional occupation/accessibility/displacement/transport/air-raid panels were not acquired with adequate validated timing/coverage and are not silently inserted as factors.
+Останній стовпець має іншу природу, метрику та частотність. Між ним і новими квартальними спостереженнями не обчислюється «покращення точності» або процент падіння. Перед/після, SHA оригінальних CSV та джерела різниць: [before-after.json](docs/v2/before-after.json).
 
-Nowcast and baseline/optimistic/pessimistic scenario modes return explicit limitations until validated timely inputs/sensitivity exist. Assumptions and observed data are separate; no scenario probabilities or output multipliers are used. A numeric nowcast or causal wartime model is **not implemented/validated** by those states.
+Для кожної області: річна історія 2015–2025 та окремо 10 кварталів ДПС. Донеччина має конфіденційні річні 2022–2023 і відсутні 2024–2025; 28 оподатковуваних діб Q2 не замінюють ці пропуски й не означають усіх туристів. Поточний числовий майбутній прогноз — **недостатньо даних** для кожної з шести областей. Інтервали майбутнього прогнозу не вигадуються. Нові 18 CSV, 18 PDF та 18 API JSON — [regional-results](docs/v2/regional-results/).
 
-## 10. Dashboard and reporting changes
+## 9. Війна і структурні зміни
 
-Four analysis modes, separate metric/resolution selectors, actual latest observation and source-update dates, source panel and limitations, solid observed lines, gaps, distinct estimate/forecast styles and interval fields. No connection to fictional forecast anchors. Top summary explicitly carries the observation period so a 2021 number cannot look like current 2026 demand.
+Враховано контекст 2014, методологію 2018, COVID 2020–2021 та повномасштабне вторгнення 24.02.2022 через документовані межі порівнянності й source coverage у кожному training fold. Для річного 2022 позначка року не переносить дату вторгнення на 1 січня.
 
-Regional comparisons support 2–6 regions, common target/resolution, absolute values, observed comparable activity indices (2019=100), historical/forecast/scenario modes and availability warnings. Indexes are null across incompatible territorial/methodological universes or zero/missing baselines. No forced difference between curves.
+Немає причинної оцінки впливу війни чи моделі контролю територій. Історичний офіційний перелік громад, транспортні обмеження, ВПО й доступність інфраструктури ще не зведені у валідовані часові регресори. Декларації про проживання можуть включати ділові, гуманітарні, релокаційні цілі. Карта не є гарантією безпеки чи картою військового контролю.
 
-CSV exports unrounded authoritative values, status, units, dates, source/provenance, model version, run ID, interval level, limitations and a separate report-metadata row with backend summaries/evaluations. Real PDF embeds a Unicode font and contains the same persisted result. Old fake TXT-as-PDF and CSV-as-XLSX workflows are retired. Saved reports reference immutable server runs with owner checks. Existing unverified report rows are retained but not relabelled verified.
+## 10. Dashboard, карта, порівняння та звіти
 
-## 11. Database migrations
+Компактні фільтри з URL, чотири картки, карта + панель області, великий графік, спостережена сезонність, детерміновані висновки й компактний рейтинг. Сирі таблиці/технічні дані перенесено в secondary disclosure та сторінку джерел. Показники запасу не підсумовуються як потоки. Сезонні квартальні стовпці підписані кварталами, не вигаданими місяцями.
 
-`backend/src/database/migrations/1700000000000-VerifiedAnalytics.ts` is additive. Creates sources, immutable dataset versions/observations, regional factor storage, runs, points, evaluations and new saved-report references; bootstraps auth tables if absent. Existing tourism seed tables and old reports are not deleted. Indexes support series and owner/time lookups. Constraints enforce dates, statuses, nonnegative finite counts and valid intervals. Automatic TypeORM synchronize is disabled. Destructive automatic rollback is intentionally refused. Source revisions never overwrite historic releases/runs.
+Карта geoBoundaries/OSM/Wambacher (ODbL 1.0): 27 одиниць, міжнародно визнані кордони, Крим/Севастополь, окремі Київ місто й область. Виправлено winding кілець для d3 без зміни координат/топології. Джерельний та локальний SHA відокремлені в `frontend/public/maps/source.json`.
 
-Actual PostgreSQL migration/import executed against a newly created isolated `flowtrip-modernization-postgres` container (local port 55483), not unrelated databases. Six database integration checks passed in separate database `flowtrip_analytics_tests`: idempotent reimport, immutable revisions, concurrent serialization, invalid count rejection, atomic rollback and repeat migration no-op. Evidence: `docs/evidence/database-tests.json`.
+Hover, touch/click, focus/Enter/Space; missing hatching; синхронні dropdown/map/URL. Порівняння: кілька регіонів, абсолютні/2019-index/YoY показники, спільний актуальний період, порівнянна resolution, джерельні обмеження. Числових сценаріїв чи прогнозних ліній без actual model output немає.
 
-## 12. Automated test results
+Звіти містять metric/unit/status/provenance, періоди, генерацію, run/dataset/model IDs, інтервали й рівні за наявності, lineage, quality flags і причини недостатності. CSV містить неокруглені значення та metadata з backend summary/intelligence; PDF — справжній PDF з українським шрифтом. Реальне завантаження CSV браузером звірено зі збереженим API run і карткою 28 для Донеччини.
 
-- Backend: 17 tests passed, including official raw verification, preservation of 2021/2022 and suppression, no monthly invention, invalid imports, metric/index consistency, exact unscaled export, real PDF, DTO validation, service failure behavior and range-independent model inputs/cache.
-- Frontend: 5 tests passed, including exact raw forecast/bounds projection, missing gaps, index/comparison values, source/date display and region/metric/mode switching.
-- Python: 27 tests passed, covering baselines, date boundaries, zeros, regimes/gaps, chronological training prefixes, leakage prevention, reproducibility, intervals, adequate-fixture forecasting, real-data insufficiency, modes, API validation, strict source parsing and mapped XLSX.
-- Actual HTTP runtime verification passed for all six regions, authenticated ownership, invalid requests, retired endpoints, missing monthly regional data, national monthly observations, saved reports, real PDF and CSV numeric roundtrips.
+Знімки: [desktop 1440](docs/v2/screenshots/dashboard-1440.png), [mobile 390](docs/v2/screenshots/dashboard-390.png), [Львів повністю](docs/v2/screenshots/lviv-taxable-full.png), [Донеччина повністю](docs/v2/screenshots/donetsk-taxable-full.png), [порівняння](docs/v2/screenshots/comparison.png). Baseline збережений окремо. Оригінальний owner screenshot у поточному контексті недоступний як файл; використано описані власником візуальні орієнтири, не заявляється pixel comparison.
 
-Logs: `docs/evidence/backend-tests.log`, `frontend-tests.log`, `python-tests.log`, `runtime-verification.log`; original baseline logs are in `docs/evidence/baseline/`. Original 47 backend/3 frontend tests passed after dependency installation; the old suites are archived with the retired implementations rather than used to enforce broken behavior.
+## 11. База даних і міграції
 
-## 13. Build and runtime verification
+Адитивна `1700000000001-TaxableNights` розширює metric CHECK; попередня `VerifiedAnalytics` зберігається. `synchronize=false`. Спостереження прив’язані до immutable dataset version; provenance JSON зберігає додаткові прапорці/lineage. Git-index перевірка підтвердила контрольні суми 14 сирих джерельних файлів і локального map asset (`staged-raw-integrity.json`). Повторний імпорт — no-op, ревізії й попередні runs не видаляються, одночасні імпорти серіалізуються. Старт завантажує **явно обрану перевірену версію**, а не довільну останню версію в БД.
 
-Type checking, lint and shared/backend/frontend production builds were run. A repeated clean backend build exposed the prior tracked incremental build-cache issue; backend incremental compilation was disabled so Nest's clean output directory reliably receives executable JavaScript. Native PostgreSQL/Nest/Python/Vite application ran; migrations and raw import completed, with repeated startup reporting `imported=false`. Python API health and actual forecasting requests worked. `pdftotext` successfully extracted Ukrainian text and metadata from the Donetsk PDF.
+## 12. Автоматизовані перевірки
 
-Zen Browser only was used for manual UI verification in an isolated profile/desktop: login, real historical graph, missing Donetsk tail and forecast insufficiency inspected. No Chrome/Chromium launched. UI screenshots are under `docs/evidence/ui/`. Remote CI configuration was updated but not executed remotely. Full Docker image builds/production deployment and automated browser-wide end-to-end coverage are not claimed. Vite reports a bundle-size advisory; existing dependency security findings remain documented separately.
+Перевірка поточного checkpoint фіксується в `docs/v2/evidence/`:
 
-## 14. Before/after six reports
+| Перевірка | Доказ |
+|---|---|
+| Backend — 30 тестів | backend-tests.log, full-test-suite.log |
+| Frontend — 8 тестів | frontend-tests.log, full-test-suite.log |
+| Python — 37 тестів | python-tests.log, full-test-suite.log |
+| Нормалізація джерел — 14 тестів | ingestion-tests.log |
+| PostgreSQL, ізольована test DB | database-tests.json, database-tests.log |
+| 6 областей × 3 метрики, CSV/PDF/API | v2-runtime.log, regional-results/checks.json |
+| Zen: карта, dropdown, клавіатура, CSV, comparison, mobile | zen-e2e.log, screenshots/checks.json |
+| Exploratory pooled ridge + prefix leakage assertion | pooled-evaluation.log |
 
-Original reports showed 35 fabricated monthly forecast points through November 2027 and misleading tourism counts. New reports use actual annual 2015–2025 source periods with 11 rows per region, preserve suppressed/missing cells, and include explicit forecast refusal. Files: `docs/evidence/runtime/tourscope-{region}-overnight_stays-annual.csv` and `.pdf`, plus exact JSON responses.
+Покриваються raw-value/hash/schema/period checks, duplicate/lineage/revision, кумулятивність, mixed metrics, nonnegative counts, contiguous dates, model eligibility, 80/95% quantiles, missing gaps, no browser scaling, ownership та error states. Віддалений CI не заявляється виконаним.
 
-| Region | Original advertised monthly average | New current output |
-|---|---:|---|
-| Lviv | 92,780 «tourists» | Real annual observations; latest 1,408,108 overnight stays (2025); no defensible current forecast |
-| Odesa | 55,222 «tourists» | Real annual observations; latest 201,211 overnight stays (2025); no defensible current forecast |
-| Donetsk | 25,008 «tourists» | Last published count 306,081 overnight stays (2021); 2022–2025 withheld/missing; no fabricated recent history |
-| Dnipropetrovsk | 31,010 «tourists» | Real annual observations; latest 311,829 overnight stays (2025); no defensible current forecast |
-| Vinnytsia | 25,200 «tourists» | Real annual observations; latest 69,114 overnight stays (2025); no defensible current forecast |
-| Volyn | 34,653 «tourists» | Real annual observations; latest 134,847 overnight stays (2025); no defensible current forecast |
+## 13. Build і runtime
 
-The columns are different periods/definitions and must not be compared as percentage forecast corrections. The difference is traceable to official rows, removal of synthetic seeds, removal of metric mixing and browser scaling, and explicit forecast eligibility. No new forecast correlations can be reported because forecasts are withheld. Exploratory correlations on the four shared comparable observed annual years 2018–2021 are in `docs/evidence/historical-correlations.json`; common COVID disruption and tiny samples preclude interpreting similarity as a bug or stable predictive relationship.
+`npm run lint`, `npm run typecheck`, `npm run build` — докази в однойменних журналах. Vite попереджає про великий frontend chunk (~1.48 MB до gzip; карта включена в bundle) та застарілу Browserslist database; це попередження, не приховані падіння build. Python TestClient повідомляє dependency deprecation warning.
 
-## 15. Remaining limitations and blockers
+Реальний runtime: локальні NestJS 13001 → PostgreSQL 55483 → Python 18001; frontend 15174. Браузерні перевірки виконані **тільки в Zen** через GeckoDriver, без Chrome/Chromium. Візуально переглянуті desktop/tablet/mobile; перевірені viewport 1920/1440/1280/1024/768/390/360. Переповнення comparison filters виправлено, secondary pages також перевірено на mobile.
 
-- Monthly regional demand, validated timely factor panels, stable comparable recent histories and historical publication vintages are unavailable in this implementation. No fake values substitute for them.
-- Numerical nowcasts/scenarios, causal war sensitivities, boosting/pooled models, calibrated current regional forecasts and prospective accuracy are not claimed. Their interfaces/limitations exist; substantive models await evidence.
-- Manual XLS/XLSX mapping is supported; arbitrary document extraction and sources beyond the registered official adapter require review. Automated source scheduling/admin ingestion UI are not implemented.
-- Current-source licensing and prospective performance need further verification before redistribution/deployment claims.
-- Dependency audit findings are in `docs/evidence/npm-audit.json`. Existing stack/toolchain vulnerabilities were not resolved via unreviewed breaking upgrades; this work is not a production security certification. Only local validation endpoints were exposed.
-- Some technical methodology/reason strings remain English in the otherwise Ukrainian interface. Complete localization and broad browser/mobile automation remain further product work.
-- Existing main/demo working trees were deliberately not replaced, merged or deployed. Run the isolated modernization worktree to see the new application.
+## 14. Подібність регіональних кривих
 
-## 16. Changed files and Git history
+Числових current forecasts немає, тому не створюється фіктивна нова кореляція прогнозів. Для 10 прямо спостережених податкових кварталів шести областей descriptive Pearson correlation лежить у межах **0.2444–0.9618**. Доказ: `regional-correlations.json`; відтворення: `summarize_v2.py`. Висока подібність окремих областей не є автоматично помилкою: всі їхні точки перевірені незалежно за регіональними клітинками джерела; універсальної сезонної форми чи регіональних множників немає. 10 кварталів не дають причинного висновку.
 
-Major additions: `backend/src/analytics/`, additive migration, `shared/src/analytics.ts`, rewritten `ml-service/engine.py`/`main.py`, verified data/raw metadata, source/import/verification scripts, new analytics/comparison/source/report UI, source/methodology/architecture docs and evidence. Original synthetic modules, obsolete shared contracts, Prisma seed/schema, old chart and report code are quarantined in `legacy/`. Original branches/stashes remain intact. The demo's pre-existing auth/Compose edits remain untouched; audit-generated TypeScript build metadata was restored.
+## 15. Незавершене та блокери
 
-Implementation commit: `41b142d` (verified-data pipeline, tests, reports and evidence). A follow-up documentation/CSV-attributes commit records final delivery metadata. The branch is based on `aa352cb`; final local commits and complete changed-file inventory can be reproduced with `git log --oneline aa352cb..HEAD` and `git diff --stat aa352cb..HEAD`. Nothing was pushed or merged into main. This report is committed with the implementation/evidence; its own commit ID is available from Git rather than embedded recursively.
+Повний перелік — [TASKS.md](TASKS.md). Не заявляються завершеними: повний архівний аудит кожної області/міського tourism office; нормалізований імпорт Looker й регіонального Open Budget; ліцензовані mobility/hotel series; офіційний Trends API access; валідовані transport/economic/weather/territory/displacement regressors; конверсія в visitor trips; production pooled boosting; current nowcast та числові сценарії; feature explanations для невикористаних факторів.
 
-## 17. Running and reproducing
+Відсутність джерела не зупинила незалежні UI, map, ingestion, baseline, comparison, report і QA задачі. Дані не вигадувались для закриття checklist. У `TASKS.md` є BLOCKED та IN_PROGRESS; цей звіт не є твердженням, що всі acceptance criteria повного V2 виконані. Повної незалежної WCAG 2.2 AA сертифікації не проводилось; базові keyboard/focus/labels/reduced-motion реалізовані й перевірені в описаному обсязі.
 
-See README for locked dependency installation, environment variables, separate Python/Nest/Vite processes and Docker Compose instructions. Register a new account; no demo admin seeding. For a reviewed new source release: `npm run data:refresh`, inspect coverage/source-method changes, restart backend for immutable idempotent import. For offline normalization: `npm run data:prepare`.
+## 16. Файли та Git
 
-Verification: `npm test`, `npm run lint`, `npm run typecheck`, `npm run build`. For live verification against the isolated deployment: `.venv/bin/python scripts/verify_runtime.py`; database integration: `DATABASE_URL=... node scripts/verify_database.cjs`; experiment tables: `python3 scripts/summarize_experiment.py`. Do not point validation scripts at an unrelated or production database.
+Попередні коміти модернізації: `41b142d`, `1340bf3`. V2 implementation commit: `99a8ebd`. Повний список змін — `docs/v2/CHANGED_FILES.txt`. Основні групи: analytics source adapters/contracts/store/report/controller; FastAPI engine/tests; React dashboard/map/comparison/sources/styles; raw/normalized releases; source/coverage/model docs; task prompts та reproduction scripts. Зміни збережені локально; push і публікація в remote не виконувались; локальний Git history не переписувався.
+
+## 17. Запуск і відтворення
+
+Відкрити **http://127.0.0.1:15174** у Zen. Використати наявний обліковий запис цього ізольованого deployment або зареєструватись. Паролів користувача не змінено.
+
+Нове розгортання: [README.md](README.md), приватні environment values, `npm ci --ignore-scripts`, Python locked requirements, `npm run build`, окремі PostgreSQL/Nest/Python/frontend процеси або наявний Docker Compose із новим volume. Не застосовувати validation secrets до production.
+
+Відтворення даних: `prepare_additional_sources.py`, `prepare_tax_dashboard.py`. Перевірка: `npm test`, `npm run lint`, `npm run typecheck`, `npm run build`; ingestion unittest; `verify_database.cjs` тільки в ізольованій test DB; `verify_v2_runtime.py`; `verify_zen.py`. Підсумки/експерименти: `summarize_v2.py`, `evaluate_pooled_regions.py`. UI prerequisites — `scripts/requirements-ui.txt`, офіційний GeckoDriver і встановлений Zen, шляхи через `GECKODRIVER`/`ZEN_BINARY`.
