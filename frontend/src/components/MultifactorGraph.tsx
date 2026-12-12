@@ -1,3 +1,4 @@
+import { demandPresentation, gapPeriod, type DemandRow } from '../lib/demandChart'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import {
@@ -5,6 +6,8 @@ import {
   ErrorBar,
   ComposedChart,
   Legend,
+  ReferenceLine,
+  ReferenceArea,
   Line,
   ResponsiveContainer,
   Tooltip,
@@ -111,6 +114,7 @@ export function MultifactorGraph({ analysis: a }: { analysis: AnalysisResponse }
   const rows = [...points.values()]
     .filter((p) => String(p.period) >= first && String(p.period) <= lastModel)
     .sort((x, y) => String(x.period).localeCompare(String(y.period)))
+  const presentation = demandPresentation(rows as unknown as DemandRow[])
   async function download() {
     if (!result) return
     const response = await apiClient.get(`/analytics/multifactor-runs/${result.runId}/csv`, {
@@ -216,6 +220,28 @@ export function MultifactorGraph({ analysis: a }: { analysis: AnalysisResponse }
                   name,
                 ]}
               />
+              {presentation.gaps.map((g) => (
+                <ReferenceArea
+                  yAxisId="demand"
+                  key={g.start}
+                  x1={g.left}
+                  x2={g.right}
+                  fill="#94a3b8"
+                  fillOpacity={0.09}
+                  stroke="#cbd5e1"
+                  strokeDasharray="3 4"
+                />
+              ))}
+              {presentation.connectors.map((c) => (
+                <ReferenceLine
+                  yAxisId="demand"
+                  key={c.to.x}
+                  segment={[c.from, c.to]}
+                  stroke={c.kind === 'forecast' ? '#d97706' : '#64748b'}
+                  strokeWidth={2}
+                  strokeDasharray="6 5"
+                />
+              ))}
               <Legend />
               <Line
                 yAxisId="demand"
@@ -267,6 +293,19 @@ export function MultifactorGraph({ analysis: a }: { analysis: AnalysisResponse }
       {result && (
         <p className="mb-3 text-xs text-slate-600">
           Вертикальні межі — 80% емпіричні діапазони; це не гарантія майбутніх значень.
+        </p>
+      )}
+      {presentation.gaps.length > 0 && (
+        <p className="mb-3 text-xs text-slate-600">
+          Сірі ділянки — без спостережень:{' '}
+          {presentation.gaps
+            .map(
+              (g) =>
+                gapPeriod(g.start, a.granularity) +
+                (g.start === g.end ? '' : `–${gapPeriod(g.end, a.granularity)}`),
+            )
+            .join('; ')}
+          . Пунктир з’єднує відомі точки, не додаючи проміжних оцінок.
         </p>
       )}
       <div className="grid gap-3 md:grid-cols-2">

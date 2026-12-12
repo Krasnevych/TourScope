@@ -1,0 +1,17 @@
+[
+  "Default modern series excludes sparse archive; publication gap shaded and prediction endpoints visually linked",
+  "Entire archive is explicit opt-in with source-coverage warning and actual gaps preserved",
+  "arrivals: backend forecast KPI unchanged",
+  "overnight_stays: backend forecast KPI unchanged",
+  "establishments: backend forecast KPI unchanged",
+  "bed_places: backend forecast KPI unchanged",
+  "rooms: backend forecast KPI unchanged",
+  "taxable_accommodation_nights: backend forecast KPI unchanged",
+  "No overflow at 1440px",
+  "No overflow at 1024px",
+  "No overflow at 768px",
+  "No overflow at 390px",
+  "No overflow at 360px",
+  "Multifactor observed/estimate/forecast points connected with distinct dashed transitions",
+  "Comparison opens with modern data; archive has separate opt-in"
+]

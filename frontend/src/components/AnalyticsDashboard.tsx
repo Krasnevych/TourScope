@@ -1,3 +1,4 @@
+import { demandPresentation, gapPeriod } from '../lib/demandChart'
 import { MultifactorGraph } from './MultifactorGraph'
 import { useSearchParams, Link } from 'react-router-dom'
 import apiClient from '../api/client'
@@ -12,6 +13,7 @@ import {
   Legend,
   Line,
   ReferenceLine,
+  ReferenceArea,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -221,6 +223,7 @@ export function AnalyticsDashboard() {
     (params.get('mode') ?? 'historical') as AnalysisMode,
   )
   const [horizon, setHorizon] = useState(Number(params.get('horizon') ?? 1))
+  const [includeArchive, setIncludeArchive] = useState(params.get('archive') === '1')
   const [from, setFrom] = useState(params.get('from') ?? '')
   const [to, setTo] = useState(params.get('to') ?? '')
   const [scenario, setScenario] = useState('baseline')
@@ -229,6 +232,17 @@ export function AnalyticsDashboard() {
   const [message, setMessage] = useState('')
   const [expanded, setExpanded] = useState(false)
   const registry = useQuery({ queryKey: ['analytics-registry'], queryFn: getRegistry })
+  const modernFrom = registry.data?.sourceCoverage
+    ?.filter(
+      (c) =>
+        !c.sourceId.includes('hotels-2000') &&
+        c.metrics.includes(metric) &&
+        c.granularities.includes(granularity),
+    )
+    .map((c) => c.periodStart)
+    .filter((p): p is string => !!p)
+    .sort()[0]
+  const effectiveFrom = from || (!includeArchive ? modernFrom : undefined)
   useEffect(() => {
     if (registry.data && !registry.data.regions.some((r) => r.id === regionId))
       setRegion(registry.data.regions[0]?.id ?? 'ukraine-total')
@@ -242,11 +256,12 @@ export function AnalyticsDashboard() {
         mode,
         horizon: String(horizon),
         ...(from ? { from } : {}),
+        ...(includeArchive ? { archive: '1' } : {}),
         ...(to ? { to } : {}),
       },
       { replace: true },
     )
-  }, [regionId, metric, granularity, mode, horizon, from, to, setParams])
+  }, [regionId, metric, granularity, mode, horizon, from, to, includeArchive, setParams])
   const options = {
     regionId,
     metric,
@@ -254,7 +269,7 @@ export function AnalyticsDashboard() {
     mode,
     horizon,
     ...(mode === 'scenarios' ? { scenario } : {}),
-    ...(from ? { from } : {}),
+    ...(effectiveFrom ? { from: effectiveFrom } : {}),
     ...(to ? { to } : {}),
   }
   const query = useQuery({
@@ -278,6 +293,8 @@ export function AnalyticsDashboard() {
     staleTime: 300000,
   })
   const a = query.data
+  const chartData = a ? chartRows(a) : []
+  const presentation = demandPresentation(chartData)
   const intelligence = (a as (AnalysisResponse & { intelligence?: Intelligence }) | undefined)
     ?.intelligence
   const available = (
@@ -318,6 +335,7 @@ export function AnalyticsDashboard() {
     setHorizon(1)
     setFrom('')
     setTo('')
+    setIncludeArchive(false)
   }
   const period = a ? displayPeriod(a.summary.latestValuePeriod, a.granularity) : 'Завантаження…'
   const stockMetric = ['establishments', 'bed_places', 'rooms'].includes(metric)
@@ -408,9 +426,10 @@ export function AnalyticsDashboard() {
                 Період
                 <select
                   aria-label="Швидкий період"
-                  value={from ? 'custom' : 'all'}
+                  value={from ? 'custom' : includeArchive ? 'all' : 'modern'}
                   onChange={(e) => {
-                    if (e.target.value === 'all') {
+                    if (e.target.value === 'all' || e.target.value === 'modern') {
+                      setIncludeArchive(e.target.value === 'all')
                       setFrom('')
                       setTo('')
                     } else if (e.target.value === '3years') {
@@ -424,7 +443,8 @@ export function AnalyticsDashboard() {
                     } else setFrom(`${new Date().getFullYear() - 3}-01-01`)
                   }}
                 >
-                  <option value="all">Уся історія</option>
+                  <option value="modern">Сучасний ряд</option>
+                  <option value="all">Уся історія з архівом</option>
                   <option value="3years">Останні 3 роки</option>
                   <option value="12months">Останні 12 місяців</option>
                   <option value="custom">Власний період</option>
@@ -754,7 +774,7 @@ export function AnalyticsDashboard() {
                   >
                     <ResponsiveContainer width="100%" height="100%">
                       <ComposedChart
-                        data={chartRows(a)}
+                        data={chartData}
                         margin={{ top: 15, right: 12, bottom: 10, left: 0 }}
                       >
                         <CartesianGrid vertical={false} stroke="#e8edf4" />
@@ -763,6 +783,7 @@ export function AnalyticsDashboard() {
                           axisLine={false}
                           tickLine={false}
                           minTickGap={36}
+                          padding={{ left: 10, right: 18 }}
                           tickFormatter={(d) => displayPeriod(d, granularity)}
                         />
                         <YAxis
@@ -784,6 +805,26 @@ export function AnalyticsDashboard() {
                               : formatNumber(Number(v))
                           }
                         />
+                        {presentation.gaps.map((g) => (
+                          <ReferenceArea
+                            key={g.start}
+                            x1={g.left}
+                            x2={g.right}
+                            fill="#94a3b8"
+                            fillOpacity={0.09}
+                            stroke="#cbd5e1"
+                            strokeDasharray="3 4"
+                          />
+                        ))}
+                        {presentation.connectors.map((c) => (
+                          <ReferenceLine
+                            key={c.to.x}
+                            segment={[c.from, c.to]}
+                            stroke={c.kind === 'forecast' ? '#d97706' : '#64748b'}
+                            strokeWidth={2}
+                            strokeDasharray="6 5"
+                          />
+                        ))}
                         <Legend />
                         {a.forecast.points.some((p) => p.intervalLevel !== null) && (
                           <Area
@@ -860,6 +901,19 @@ export function AnalyticsDashboard() {
                       Показати доступну історію
                     </button>
                   </div>
+                )}
+                {a && presentation.gaps.length > 0 && (
+                  <p className="px-5 pb-2 text-xs text-app-muted">
+                    Сірі ділянки — без спостережень:{' '}
+                    {presentation.gaps
+                      .map((g) =>
+                        g.start === g.end
+                          ? gapPeriod(g.start, a.granularity)
+                          : `${gapPeriod(g.start, a.granularity)}–${gapPeriod(g.end, a.granularity)}`,
+                      )
+                      .join('; ')}
+                    . Пунктир до прогнозу — візуальний перехід між відомими точками.
+                  </p>
                 )}
                 <div className="ts-chart-footer">
                   <span>

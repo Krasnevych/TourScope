@@ -1,0 +1,25 @@
+
+> flowtrip@1.0.0 test:frontend
+> npm run test -w frontend
+
+
+> @flowtrip/frontend@1.0.0 test
+> vitest run
+
+
+ RUN  v1.6.1 /home/user/Projects/flowtrip-modernization/frontend
+
+ ✓ src/lib/demandChart.spec.ts  (4 tests) 4ms
+ ✓ src/components/MultifactorGraph.spec.tsx  (2 tests) 156ms
+ ✓ src/components/UkraineMap.spec.tsx  (3 tests) 196ms
+stderr | src/components/AnalyticsDashboard.spec.tsx > No browser-side numerical distortions > renders backend summaries, dates and provenance
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/components/AnalyticsDashboard.spec.tsx  (7 tests) 470ms
+
+ Test Files  4 passed (4)
+      Tests  16 passed (16)
+   Start at  14:48:15
+   Duration  2.14s (transform 1.38s, setup 175ms, collect 2.72s, tests 826ms, environment 1.05s, prepare 395ms)
+

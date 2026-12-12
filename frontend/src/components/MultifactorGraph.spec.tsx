@@ -12,6 +12,8 @@ vi.mock('recharts', () => ({
   ),
   Area: () => null,
   ErrorBar: () => null,
+  ReferenceLine: () => null,
+  ReferenceArea: () => null,
   CartesianGrid: () => null,
   Legend: () => null,
   Line: () => null,

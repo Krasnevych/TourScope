@@ -1,9 +1,11 @@
+import { demandPresentation, gapPeriod } from '../lib/demandChart'
 import { useState, useMemo, useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import {
   CartesianGrid,
   Legend,
+  ReferenceLine,
   Line,
   LineChart,
   ResponsiveContainer,
@@ -36,6 +38,18 @@ export function comparisonRows(analyses: AnalysisResponse[], normalized: boolean
         map.set(p.periodStart, row)
       }
   }
+  if (map.size && analyses[0]) {
+    const periods = [...map.keys()].sort()
+    const span = { annual: 12, quarterly: 3, monthly: 1 }[analyses[0].granularity]
+    for (
+      const d = new Date(periods[0] + 'T00:00:00Z');
+      d.toISOString().slice(0, 10) < periods.at(-1)!;
+      d.setUTCMonth(d.getUTCMonth() + span)
+    ) {
+      const period = d.toISOString().slice(0, 10)
+      if (!map.has(period)) map.set(period, { period })
+    }
+  }
   return [...map.values()].sort((a, b) => String(a.period).localeCompare(String(b.period)))
 }
 export default function ComparisonPage() {
@@ -50,8 +64,19 @@ export default function ComparisonPage() {
   const [granularity, setGranularity] = useState<Granularity>('annual')
   const [view, setView] = useState('absolute')
   const normalized = view === 'index'
+  const [includeArchive, setIncludeArchive] = useState(false)
   const [mode, setMode] = useState<AnalysisMode>('historical')
   const registry = useQuery({ queryKey: ['analytics-registry'], queryFn: getRegistry })
+  const modernFrom = registry.data?.sourceCoverage
+    ?.filter(
+      (c) =>
+        !c.sourceId.includes('hotels-2000') &&
+        c.metrics.includes(metric) &&
+        c.granularities.includes(granularity),
+    )
+    .map((c) => c.periodStart)
+    .filter((p): p is string => !!p)
+    .sort()[0]
   const supported = useMemo(
     () =>
       registry.data?.capabilities
@@ -76,6 +101,8 @@ export default function ComparisonPage() {
       ids,
       metric,
       granularity,
+      includeArchive,
+      modernFrom,
       mode,
     ],
     queryFn: async ({ signal }) =>
@@ -93,7 +120,14 @@ export default function ComparisonPage() {
             }>
           }
         }>('/analytics/compare', {
-          params: { ids: ids.join(','), metric, granularity, mode, horizon: 1 },
+          params: {
+            ids: ids.join(','),
+            metric,
+            granularity,
+            mode,
+            horizon: 1,
+            ...(!includeArchive && modernFrom ? { from: modernFrom } : {}),
+          },
           timeout: 120000,
           signal,
         })
@@ -158,11 +192,20 @@ export default function ComparisonPage() {
                 onChange={(e) => setMode(e.target.value as AnalysisMode)}
               >
                 <option value="historical">Історія</option>
-                <option value="forecast">Прогноз</option>
+                <option value="projection">Орієнтовний прогноз</option>
+                <option value="forecast">Прогноз із перевіркою</option>
                 <option value="scenarios">Сценарії</option>
               </select>
             </label>
           </div>
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={includeArchive}
+              onChange={(e) => setIncludeArchive(e.target.checked)}
+            />{' '}
+            Показати старий готельний архів (інше охоплення)
+          </label>
           <details className="rounded-lg border border-app-border p-3">
             <summary className="cursor-pointer text-sm font-semibold">
               Регіони ({ids.length}/6):{' '}
@@ -256,9 +299,36 @@ export default function ComparisonPage() {
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={comparisonRows(result.data.analyses, normalized)}>
                       <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="period" />
+                      <XAxis
+                        dataKey="period"
+                        tickFormatter={(p) => gapPeriod(String(p), granularity)}
+                        minTickGap={28}
+                        padding={{ left: 10, right: 18 }}
+                      />
                       <YAxis width={85} />
                       <Tooltip />
+                      {!normalized &&
+                        result.data.analyses.flatMap((a, i) =>
+                          demandPresentation(
+                            comparisonRows([a], false).map((r) => ({
+                              period: String(r.period),
+                              observed:
+                                typeof r[a.region.id] === 'number' ? Number(r[a.region.id]) : null,
+                              forecast:
+                                typeof r[`${a.region.id}-forecast`] === 'number'
+                                  ? Number(r[`${a.region.id}-forecast`])
+                                  : null,
+                            })),
+                          ).connectors.map((c) => (
+                            <ReferenceLine
+                              key={`${a.region.id}-${c.to.x}`}
+                              segment={[c.from, c.to]}
+                              stroke={colors[i]}
+                              strokeDasharray="6 5"
+                              strokeOpacity={0.65}
+                            />
+                          )),
+                        )}
                       <Legend />
                       {result.data.analyses.flatMap((a, i) => [
                         <Line

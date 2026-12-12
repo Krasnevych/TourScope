@@ -32,6 +32,7 @@ vi.mock('recharts', () => {
     Legend: C,
     Line: C,
     ReferenceLine: C,
+    ReferenceArea: C,
     ResponsiveContainer: C,
     Tooltip: C,
     XAxis: C,
