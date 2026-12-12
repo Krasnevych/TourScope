@@ -40,3 +40,5 @@ Raw/PDF/DOM tables, джерельні URL і hashes: `data/raw/history-expansio
 **http://127.0.0.1:15174/dashboard?region=lviv&metric=arrivals&resolution=annual&mode=projection&horizon=2**
 
 Nest 13002, Python 18002, PostgreSQL 55483. Параметр `ML_MODEL_VERSION=3.2.0`; наявні облікові записи збережені. Відтворення: README, `prepare_historical_archive.py`, `verify_all_metrics.py`, `verify_all_metrics_zen.py`, `npm test`, `npm run lint`, `npm run typecheck`, `npm run build`.
+
+Коміт доповнення всіх показників та архіву: `db2cc74` (локально, без push).
