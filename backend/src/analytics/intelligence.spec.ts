@@ -1,4 +1,6 @@
 import { resolve } from 'path'
+import type { DatasetBundle, ForecastResult, Observation } from '@flowtrip/shared'
+import { dataRanges, summarize } from './analytics.service'
 import { mapValues, intelligence } from './intelligence'
 import { loadVerifiedBundle } from './dataset'
 import { mergeAdditional } from './additional-source'
@@ -112,5 +114,37 @@ describe('Unresolved publication revisions', () => {
     } as unknown as import('@flowtrip/shared').ForecastResult
     expect(intelligence(rows, f).historicalTotal).toBeNull()
     expect(intelligence(rows.slice(1), f).historicalTotal).toBe(576178)
+  })
+})
+describe('visible period', () => {
+  const row = (year: number, value: number): Observation =>
+    ({
+      regionId: 'lviv',
+      metric: 'arrivals',
+      unit: 'count',
+      granularity: 'annual',
+      periodStart: `${year}-01-01`,
+      periodEnd: `${year}-12-31`,
+      value,
+      status: 'OBSERVED',
+      sourceId: 's',
+      coverage: 'c',
+      methodologicalVersion: 'm',
+    }) as Observation
+  it('keeps the yearly change when the period shows only the latest year', () => {
+    const all = [row(2024, 100), row(2025, 110)]
+    const none = { status: 'UNSUPPORTED', points: [] } as unknown as ForecastResult
+    expect(summarize([all[1]], none, all).yoyChangePct).toBeCloseTo(10)
+    expect(intelligence([all[1]], none, all).insights.join()).toContain('10%')
+    const bundle = { version: 'v', regions: [{ id: 'lviv' }], observations: all }
+    const map = mapValues(bundle as DatasetBundle, 'arrivals', 'annual', '2025-01-01')
+    expect(map.regions[0].yoyChangePct).toBeCloseTo(10)
+  })
+  it('separates the current series from the archive', () => {
+    const archive = { ...row(2000, 5), sourceId: 'lviv-hotels-2000-2010' }
+    expect(dataRanges([archive, row(2024, 1), row(2025, 2)])).toEqual({
+      annual: { first: '2024-01-01', last: '2025-01-01', archive: '2000-01-01' },
+    })
+    expect(dataRanges([archive])).toEqual({})
   })
 })

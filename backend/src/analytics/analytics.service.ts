@@ -5,7 +5,8 @@ import { overview } from './overview'
 import type { FactorBundle, MultifactorResult } from '@flowtrip/shared'
 import { mergeTaxDashboard } from './tax-dashboard-source'
 import { mergeAdditional } from './additional-source'
-import { intelligence, mapValues, MapResponse } from './intelligence'
+import { mergeTourismIndex } from './tourism-index'
+import { intelligence, mapValues, MapResponse, stockMetrics } from './intelligence'
 import {
   Injectable,
   OnModuleInit,
@@ -18,10 +19,13 @@ import {
 import { randomUUID, createHash } from 'crypto'
 import { resolve } from 'path'
 import axios from 'axios'
+import { Agent } from 'http'
 import type { AnalysisResponse, DatasetBundle, ForecastResult, Observation } from '@flowtrip/shared'
 import { AnalyticsStore } from './analytics.store'
 import { AnalysisQueryDto } from './analysis.dto'
 import { activityIndex, loadVerifiedBundle } from './dataset'
+// uvicorn closes idle connections after 5 s; reusing one at that moment fails with ECONNRESET.
+const httpAgent = new Agent({ keepAlive: false })
 const eventSource = 'https://stat.gov.ua/uk/datasets/kolektyvni-zasoby-rozmishchennya'
 const events = [
   {
@@ -44,21 +48,21 @@ const events = [
 export function summarize(
   observations: Observation[],
   forecast: ForecastResult,
+  all = observations,
 ): AnalysisResponse['summary'] {
   const observed = observations.filter((o) => o.status === 'OBSERVED' && o.value !== null)
   const latest = observed.at(-1)
   const prior = latest
-    ? observed.find(
+    ? all.find(
         (o) =>
+          o.status === 'OBSERVED' &&
           o.periodStart ===
             `${Number(latest.periodStart.slice(0, 4)) - 1}${latest.periodStart.slice(4)}` &&
           o.coverage === latest.coverage &&
           o.methodologicalVersion === latest.methodologicalVersion,
       )
     : undefined
-  const additive = !['establishments', 'bed_places', 'rooms'].includes(
-    observations[0]?.metric ?? '',
-  )
+  const additive = !observations[0] || !stockMetrics.includes(observations[0].metric)
   const total =
     forecast.points.length && additive ? forecast.points.reduce((s, p) => s + p.value, 0) : null
   return {
@@ -73,6 +77,35 @@ export function summarize(
     forecastLevel: forecast.points.at(-1)?.value ?? null,
     forecastLevelPeriod: forecast.points.at(-1)?.periodStart ?? null,
   }
+}
+const isArchive = (o: Observation): boolean =>
+  o.sourceId.includes('hotels-2000') || o.sourceId.startsWith('archive-')
+/** Bounds of the current series per resolution, plus where an older archive series begins. */
+export function dataRanges(
+  rows: Observation[],
+): Record<string, { first: string; last: string; archive?: string }> {
+  return Object.fromEntries(
+    [...new Set(rows.map((o) => o.granularity))].flatMap((granularity) => {
+      const periods = (archive: boolean): string[] =>
+        rows
+          .filter(
+            (o) =>
+              o.granularity === granularity && o.status === 'OBSERVED' && isArchive(o) === archive,
+          )
+          .map((o) => o.periodStart)
+          .sort()
+      const current = periods(false)
+      const archive = periods(true)[0]
+      return current.length
+        ? [
+            [
+              granularity,
+              { first: current[0], last: current.at(-1)!, ...(archive ? { archive } : {}) },
+            ],
+          ]
+        : []
+    }),
+  )
 }
 export function validateForecast(
   f: ForecastResult,
@@ -182,20 +215,30 @@ export class AnalyticsService implements OnModuleInit {
       root,
       mergeTaxDashboard(root, mergeAdditional(root, loadVerifiedBundle(root))),
     )
-    const verified = mergeCollectiveArchive(root, historical)
+    let factors: FactorBundle | undefined
+    try {
+      factors = loadFactors(root)
+    } catch (error) {
+      this.factorsUnavailable(error)
+    }
+    const collected = mergeCollectiveArchive(root, historical)
+    const verified = factors ? mergeTourismIndex(collected, factors) : collected
     const imported = await this.store.importBundle(verified)
     this.bundle = await this.store.loadBundle(verified.version)
-    try {
-      const factors = loadFactors(root)
-      await this.store.importFactors(factors)
-      this.factors = factors
-    } catch (error) {
-      this.logger.error(
-        `Factor import unavailable; verified tourism history remains active: ${error instanceof Error ? error.message : 'unknown error'}`,
-      )
-    }
+    if (factors)
+      try {
+        await this.store.importFactors(factors)
+        this.factors = factors
+      } catch (error) {
+        this.factorsUnavailable(error)
+      }
     this.logger.log(
       `Verified dataset ${this.bundle.version}: ${this.bundle.observations.length} records; imported=${imported}`,
+    )
+  }
+  private factorsUnavailable(error: unknown): void {
+    this.logger.error(
+      `Factor import unavailable; verified tourism history remains active: ${error instanceof Error ? error.message : 'unknown error'}`,
     )
   }
   private requireFactors(): FactorBundle {
@@ -243,7 +286,7 @@ export class AnalyticsService implements OnModuleInit {
         await axios.post<MultifactorResult>(
           `${process.env.ML_SERVICE_URL ?? 'http://127.0.0.1:8001'}/multifactor`,
           request,
-          { timeout: 60000 },
+          { timeout: 60000, httpAgent },
         )
       ).data
     } catch {
@@ -321,7 +364,12 @@ export class AnalyticsService implements OnModuleInit {
       metrics: string[]
       granularities: string[]
     }>
-    capabilities: Array<{ regionId: string; metric: string; granularities: string[] }>
+    capabilities: Array<{
+      regionId: string
+      metric: string
+      granularities: string[]
+      ranges: Record<string, { first: string; last: string; archive?: string }>
+    }>
     metrics: string[]
     granularities: string[]
   } {
@@ -372,17 +420,17 @@ export class AnalyticsService implements OnModuleInit {
         }
       }),
       capabilities: this.bundle.regions.flatMap((region) =>
-        [...new Set(this.bundle.observations.map((o) => o.metric))].map((metric) => ({
-          regionId: region.id,
-          metric,
-          granularities: [
-            ...new Set(
-              this.bundle.observations
-                .filter((o) => o.regionId === region.id && o.metric === metric)
-                .map((o) => o.granularity),
-            ),
-          ],
-        })),
+        [...new Set(this.bundle.observations.map((o) => o.metric))].map((metric) => {
+          const rows = this.bundle.observations.filter(
+            (o) => o.regionId === region.id && o.metric === metric,
+          )
+          return {
+            regionId: region.id,
+            metric,
+            granularities: [...new Set(rows.map((o) => o.granularity))],
+            ranges: dataRanges(rows),
+          }
+        }),
       ),
       datasetVersion: this.bundle.version,
       modelVersion: process.env.ML_MODEL_VERSION ?? '3.4.0',
@@ -393,6 +441,9 @@ export class AnalyticsService implements OnModuleInit {
         'establishments',
         'bed_places',
         'rooms',
+        ...(this.bundle.observations.some((o) => o.metric === 'tourism_index')
+          ? ['tourism_index']
+          : []),
       ],
       granularities: ['annual', 'monthly', 'quarterly'],
     }
@@ -438,7 +489,7 @@ export class AnalyticsService implements OnModuleInit {
     try {
       const response = await axios.get(
         `${process.env.ML_SERVICE_URL ?? 'http://127.0.0.1:8001'}/health`,
-        { timeout: 2500 },
+        { timeout: 2500, httpAgent },
       )
       return {
         status: this.factors ? 'ok' : 'degraded',
@@ -528,6 +579,7 @@ export class AnalyticsService implements OnModuleInit {
             scenarioAssumptions: q.mode === 'scenarios' ? { type: q.scenario ?? 'baseline' } : null,
           },
           {
+            httpAgent,
             timeout: Number(process.env.ML_SERVICE_TIMEOUT_MS ?? 60000),
             maxBodyLength: 8 * 1024 * 1024,
           },
@@ -545,13 +597,13 @@ export class AnalyticsService implements OnModuleInit {
     }
     const latest = all.filter((o) => o.status === 'OBSERVED').at(-1)
     const result: AnalysisResponse = {
-      intelligence: intelligence(observations, forecast),
+      intelligence: intelligence(observations, forecast, all),
       overview: overview(observations, forecast, this.factors, q.to),
       runId: randomUUID(),
       datasetVersion: this.bundle.version,
       region,
       metric: q.metric,
-      unit: 'count',
+      unit: q.metric === 'tourism_index' ? 'index' : 'count',
       granularity: q.granularity,
       mode: q.mode,
       observations,
@@ -559,7 +611,7 @@ export class AnalyticsService implements OnModuleInit {
       latestObservedPeriod: latest?.periodEnd ?? null,
       latestPublicationDate: latest?.publicationDate ?? null,
       forecast,
-      summary: summarize(observations, forecast),
+      summary: summarize(observations, forecast, all),
       activityIndex: activityIndex(observations),
       events,
       limitations: this.bundle.sources

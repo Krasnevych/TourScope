@@ -1,4 +1,6 @@
 import { statusLabel } from '../lib/coverage'
+import { resolvePeriod, type PeriodChoice, type PeriodPreset } from '../lib/period'
+import { GranularitySelect } from './GranularitySelect'
 import { resolveGranularity, clampHorizon, HORIZONS, resolutionNames } from '../lib/resolution'
 import { demandPresentation, gapPeriod } from '../lib/demandChart'
 import { MultifactorGraph } from './MultifactorGraph'
@@ -300,24 +302,22 @@ export function AnalyticsDashboard() {
   const [preferredGranularity, setGranularity] = useState<Granularity>(
     (params.get('resolution') ?? 'annual') as Granularity,
   )
-  const [mode, setMode] = useState<AnalysisMode>(
+  const [preferredMode, setMode] = useState<AnalysisMode>(
     (params.get('mode') ?? 'projection') as AnalysisMode,
   )
   const [preferredHorizon, setHorizon] = useState(Number(params.get('horizon') ?? 1))
-  const [includeArchive, setIncludeArchive] = useState(params.get('archive') === '1')
-  const [from, setFrom] = useState(params.get('from') ?? '')
-  const [to, setTo] = useState(params.get('to') ?? '')
+  const [choice, setChoice] = useState<PeriodChoice>({
+    preset: (params.get('period') ?? (params.get('from') ? 'custom' : 'modern')) as PeriodPreset,
+    fromYear: params.get('from')?.slice(0, 4) ?? '',
+    toYear: params.get('to')?.slice(0, 4) ?? '',
+  })
   const [scenario, setScenario] = useState('baseline')
-  const [mapMode, setMapMode] = useState<MapMode>('observed')
+  const [preferredMapMode, setMapMode] = useState<MapMode>('observed')
   const [rankingOrder, setRankingOrder] = useState<'highest' | 'lowest'>('highest')
   const [message, setMessage] = useState('')
   const [expanded, setExpanded] = useState(false)
   const registry = useQuery({ queryKey: ['analytics-registry'], queryFn: getRegistry })
-  const available = (
-    registry.data as typeof registry.data & {
-      capabilities?: Array<{ regionId: string; metric: Metric; granularities: Granularity[] }>
-    }
-  )?.capabilities
+  const available = registry.data?.capabilities
   const supportedResolutions = useMemo(
     () =>
       available
@@ -334,18 +334,18 @@ export function AnalyticsDashboard() {
   const resolved = resolveGranularity(preferredGranularity, supportedResolutions)
   const granularity = resolved ?? preferredGranularity
   const horizon = clampHorizon(preferredHorizon, granularity)
-  const modernFrom = registry.data?.sourceCoverage
-    ?.filter(
-      (c) =>
-        !c.sourceId.includes('hotels-2000') &&
-        !c.sourceId.startsWith('archive-') &&
-        c.metrics.includes(metric) &&
-        c.granularities.includes(granularity),
-    )
-    .map((c) => c.periodStart)
-    .filter((p): p is string => !!p)
-    .sort()[0]
-  const effectiveFrom = from || (!includeArchive ? modernFrom : undefined)
+  const range = available?.find((c) => c.regionId === regionId && c.metric === metric)?.ranges?.[
+    granularity
+  ]
+  const {
+    preset,
+    presets,
+    years,
+    from: effectiveFrom,
+    to,
+  } = resolvePeriod(choice, range, granularity)
+  // A forecast continues the latest data, so it cannot follow a period that ends earlier.
+  const mode = to ? 'historical' : preferredMode
   useEffect(() => {
     if (registry.data && !registry.data.regions.some((r) => r.id === regionId))
       setRegion(registry.data.regions[0]?.id ?? 'ukraine-total')
@@ -356,25 +356,15 @@ export function AnalyticsDashboard() {
         region: regionId,
         metric,
         resolution: preferredGranularity,
-        mode,
+        mode: preferredMode,
         horizon: String(preferredHorizon),
-        ...(from ? { from } : {}),
-        ...(includeArchive ? { archive: '1' } : {}),
-        ...(to ? { to } : {}),
+        ...(choice.preset === 'modern' ? {} : { period: choice.preset }),
+        ...(choice.preset === 'custom' && choice.fromYear ? { from: choice.fromYear } : {}),
+        ...(choice.preset === 'custom' && choice.toYear ? { to: choice.toYear } : {}),
       },
       { replace: true },
     )
-  }, [
-    regionId,
-    metric,
-    preferredGranularity,
-    mode,
-    preferredHorizon,
-    from,
-    to,
-    includeArchive,
-    setParams,
-  ])
+  }, [regionId, metric, preferredGranularity, preferredMode, preferredHorizon, choice, setParams])
   const options = {
     regionId,
     metric,
@@ -402,11 +392,11 @@ export function AnalyticsDashboard() {
   })
   const loading = query.isFetching && !query.isPlaceholderData
   const map = useQuery({
-    queryKey: ['analytics-map', registry.data?.datasetVersion, metric, granularity, from, to],
+    queryKey: ['analytics-map', registry.data?.datasetVersion, metric, granularity, to],
     queryFn: async ({ signal }) =>
       (
         await apiClient.get<MapResponse>('/analytics/map', {
-          params: { metric, granularity, ...(from ? { from } : {}), ...(to ? { to } : {}) },
+          params: { metric, granularity, ...(to ? { to } : {}) },
           signal,
         })
       ).data,
@@ -414,6 +404,13 @@ export function AnalyticsDashboard() {
     retry: false,
     staleTime: 300000,
   })
+  // After 2022 the activity index has no comparable 2019 base, so the mode would show an empty map.
+  const mapIndexAvailable = map.data?.regions.some((r) => r.activityIndex != null)
+  const mapMode =
+    (preferredMapMode === 'index' && !mapIndexAvailable) ||
+    (preferredMapMode === 'forecast' && !query.data?.forecast.regionalForecast)
+      ? 'observed'
+      : preferredMapMode
   const a = query.data
   const chartData = a ? chartRows(a) : []
   const trajectories = a?.forecast.trajectories
@@ -440,14 +437,16 @@ export function AnalyticsDashboard() {
     setRegion('ukraine-total')
     setMetric('arrivals')
     setGranularity('annual')
-    setMode('historical')
+    setMode('projection')
     setHorizon(1)
-    setFrom('')
-    setTo('')
-    setIncludeArchive(false)
+    setChoice({ preset: 'modern', fromYear: '', toYear: '' })
+    setMapMode('observed')
+    setScenario('baseline')
   }
   const period = a ? displayPeriod(a.summary.latestValuePeriod, a.granularity) : 'Завантаження…'
-  const stockMetric = ['establishments', 'bed_places', 'rooms'].includes(metric)
+  const indexMetric = metric === 'tourism_index'
+  const stockMetric = indexMetric || ['establishments', 'bed_places', 'rooms'].includes(metric)
+  const valueDigits = indexMetric ? 1 : 0
   const cards = [
     {
       label:
@@ -460,13 +459,13 @@ export function AnalyticsDashboard() {
       period:
         intelligence?.historicalPeriod?.map((p) => displayPeriod(p, granularity)).join(' — ') ??
         'Обраний період',
-      tag: 'Офіційні дані',
+      tag: indexMetric ? 'Розрахунок' : 'Офіційні дані',
     },
     {
       label: stockMetric ? 'Останній показник' : 'Останній відомий попит',
       value: a?.summary.latestValue,
       period,
-      tag: 'Спостереження',
+      tag: indexMetric ? 'Розрахунок' : 'Спостереження',
     },
     {
       label: stockMetric ? 'Прогноз показника' : 'Очікуваний попит',
@@ -548,63 +547,38 @@ export function AnalyticsDashboard() {
                 Період
                 <select
                   aria-label="Швидкий період"
-                  value={from ? 'custom' : includeArchive ? 'all' : 'modern'}
-                  onChange={(e) => {
-                    if (e.target.value === 'all' || e.target.value === 'modern') {
-                      setIncludeArchive(e.target.value === 'all')
-                      setFrom('')
-                      setTo('')
-                    } else if (e.target.value === '3years') {
-                      setFrom(`${new Date().getFullYear() - 3}-01-01`)
-                      setTo('')
-                    } else if (e.target.value === '12months') {
-                      const d = new Date()
-                      d.setUTCFullYear(d.getUTCFullYear() - 1)
-                      setFrom(d.toISOString().slice(0, 10))
-                      setTo('')
-                    } else setFrom(`${new Date().getFullYear() - 3}-01-01`)
-                  }}
+                  value={preset}
+                  onChange={(e) => setChoice({ ...choice, preset: e.target.value as PeriodPreset })}
                 >
-                  <option value="modern">Сучасний ряд</option>
-                  <option value="all">Уся історія з архівом</option>
-                  <option value="3years">Останні 3 роки</option>
-                  <option value="12months">Останні 12 місяців</option>
-                  <option value="custom">Власний період</option>
+                  {presets.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.label}
+                    </option>
+                  ))}
                 </select>
               </label>
               <label>
                 Періодичність
-                <select
-                  value={resolved ?? ''}
-                  disabled={!resolved}
-                  onChange={(e) => {
-                    setGranularity(e.target.value as Granularity)
+                <GranularitySelect
+                  value={resolved}
+                  supported={supportedResolutions}
+                  registry={registry.data}
+                  regionIds={[regionId]}
+                  onChange={(g, other) => {
+                    setGranularity(g)
+                    if (other) setMetric(other)
                   }}
-                >
-                  {!resolved && <option value="">Немає даних</option>}
-                  {(['annual', 'quarterly', 'monthly'] as Granularity[])
-                    .filter((g) => supportedResolutions.includes(g))
-                    .map((g) => (
-                      <option key={g} value={g}>
-                        {g === 'annual' ? 'Річна' : g === 'quarterly' ? 'Квартальна' : 'Місячна'}
-                      </option>
-                    ))}
-                </select>
+                />
               </label>
-              {registry.data && !resolved && (
-                <p role="status">
-                  {regionId === 'ukraine-total'
-                    ? 'Для України загалом цього показника немає. Оберіть область.'
-                    : 'Для цієї області цього показника немає.'}
-                </p>
-              )}
-              {resolved && resolved !== preferredGranularity && (
-                <p role="status">Для цього показника є лише {resolutionNames[resolved]} дані.</p>
-              )}
               <label>
                 Горизонт
                 <select
-                  disabled={!resolved}
+                  disabled={!resolved || mode === 'historical' || mode === 'nowcast'}
+                  title={
+                    mode === 'historical' || mode === 'nowcast'
+                      ? 'Горизонт діє на вкладках із прогнозом'
+                      : undefined
+                  }
                   value={horizon}
                   onChange={(e) => setHorizon(Number(e.target.value))}
                 >
@@ -641,18 +615,53 @@ export function AnalyticsDashboard() {
                 ⟳
               </button>
             </section>
-            {from && (
-              <div className="ts-custom-period">
-                <label>
-                  Від
-                  <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
-                </label>
-                <label>
-                  До
-                  <input type="date" value={to} onChange={(e) => setTo(e.target.value)} />
-                </label>
-              </div>
-            )}
+            <div className="ts-filter-notes">
+              {registry.data && !resolved && (
+                <p role="status">
+                  {regionId === 'ukraine-total'
+                    ? 'Для України загалом цього показника немає. Оберіть область.'
+                    : 'Для цієї області цього показника немає.'}
+                </p>
+              )}
+              {resolved && resolved !== preferredGranularity && (
+                <p role="status">Для цього показника є лише {resolutionNames[resolved]} дані.</p>
+              )}
+              {preset === 'custom' && (
+                <div className="ts-custom-period">
+                  <label>
+                    Від
+                    <select
+                      aria-label="Від року"
+                      value={effectiveFrom?.slice(0, 4)}
+                      onChange={(e) => setChoice({ ...choice, fromYear: e.target.value })}
+                    >
+                      {years.map((y) => (
+                        <option key={y}>{y}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    До
+                    <select
+                      aria-label="До року"
+                      value={to?.slice(0, 4) ?? years.at(-1)}
+                      onChange={(e) => setChoice({ ...choice, toYear: e.target.value })}
+                    >
+                      {years
+                        .filter((y) => y >= Number(effectiveFrom?.slice(0, 4)))
+                        .map((y) => (
+                          <option key={y}>{y}</option>
+                        ))}
+                    </select>
+                  </label>
+                  {to && (
+                    <p role="status">
+                      Прогноз показуємо, коли період доходить до {years.at(-1)} року.
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
             <section className="ts-kpis" aria-label="Ключові показники">
               {cards.map((c, i) => (
                 <article className="ts-kpi" key={c.label}>
@@ -663,7 +672,7 @@ export function AnalyticsDashboard() {
                     </span>
                   </div>
                   <strong>
-                    {loading ? '…' : formatNumber(rounded(c.value, c.percent ? 1 : 0))}
+                    {loading ? '…' : formatNumber(rounded(c.value, c.percent ? 1 : valueDigits))}
                     {c.percent && c.value !== null && c.value !== undefined ? '%' : ''}
                   </strong>
                   <p>{c.period}</p>
@@ -717,7 +726,7 @@ export function AnalyticsDashboard() {
                   >
                     <option value="observed">Останні спостереження</option>
                     <option value="change">Зміна за рік</option>
-                    <option value="index">Індекс активності</option>
+                    {mapIndexAvailable && <option value="index">Індекс активності</option>}
                     {a?.forecast.regionalForecast && <option value="forecast">Прогноз</option>}
                     <option value="availability">Наявність даних</option>
                   </select>
@@ -750,12 +759,15 @@ export function AnalyticsDashboard() {
                 <span className="ts-eyebrow">Обраний регіон</span>
                 <h2>{registry.data?.regions.find((r) => r.id === regionId)?.name ?? 'Україна'}</h2>
                 <p>
-                  {metricLabels[metric]} у зареєстрованих закладах розміщення. Це вужчий показник за
-                  всі туристичні поїздки.
+                  {indexMetric
+                    ? 'Одне число з усіх показників і чинників: попит — 40%, розміщення — 20%, чинники — 40%. 100 — рівень 2021 року в цьому ж регіоні.'
+                    : `${metricLabels[metric]} у зареєстрованих закладах розміщення. Це вужчий показник за всі туристичні поїздки.`}
                 </p>
                 <div className="ts-summary-value">
                   <span>Останнє спостереження · {period}</span>
-                  <strong>{loading ? '…' : formatNumber(a?.summary.latestValue)}</strong>
+                  <strong>
+                    {loading ? '…' : formatNumber(rounded(a?.summary.latestValue, valueDigits))}
+                  </strong>
                 </div>
                 <dl>
                   <div>
@@ -777,7 +789,7 @@ export function AnalyticsDashboard() {
                   {next && (
                     <div>
                       <dt>Оцінка на {displayPeriod(next?.periodStart, granularity)}</dt>
-                      <dd>{formatNumber(rounded(next?.value))}</dd>
+                      <dd>{formatNumber(rounded(next?.value, valueDigits))}</dd>
                     </div>
                   )}
                 </dl>
@@ -804,7 +816,15 @@ export function AnalyticsDashboard() {
             </section>
             <div className="ts-segmented flex-wrap" role="tablist" aria-label="Режим аналізу">
               {modes.map(([id, label]) => (
-                <button role="tab" key={id} aria-selected={mode === id} onClick={() => setMode(id)}>
+                <button
+                  role="tab"
+                  key={id}
+                  aria-selected={mode === id}
+                  onClick={() => {
+                    setMode(id)
+                    if (id !== 'historical') setChoice({ ...choice, toYear: '' })
+                  }}
+                >
                   {id === 'nowcast' ? 'Поточна оцінка' : label}
                 </button>
               ))}
@@ -816,9 +836,11 @@ export function AnalyticsDashboard() {
               <div className="ts-panel-heading">
                 <div>
                   <h2>
-                    {stockMetric
-                      ? 'Динаміка інфраструктури розміщення'
-                      : 'Динаміка туристичного попиту'}
+                    {indexMetric
+                      ? 'Індекс туризму: 2021 рік = 100'
+                      : stockMetric
+                        ? 'Динаміка інфраструктури розміщення'
+                        : 'Динаміка туристичного попиту'}
                   </h2>
                   <p>
                     {a?.region.name ?? 'Обраний регіон'} · {metricLabels[metric]}
@@ -852,7 +874,9 @@ export function AnalyticsDashboard() {
                         onClick={() => setScenario(c.id)}
                       >
                         <span>{c.label}</span>
-                        <strong>{formatNumber(rounded(t?.points.at(-1)?.value))}</strong>
+                        <strong>
+                          {formatNumber(rounded(t?.points.at(-1)?.value, valueDigits))}
+                        </strong>
                         <span>
                           {displayPeriod(t?.points.at(-1)?.periodStart, granularity)} ·{' '}
                           {signed(t?.changePct ?? 0)} до останніх даних
@@ -873,7 +897,7 @@ export function AnalyticsDashboard() {
                         : `Прогноз не побудовано: ${a.latestObservedPeriod ? `останні офіційні дані — ${displayPeriod(a.latestObservedPeriod, granularity)}` : 'офіційних даних для цієї території немає'}`
                       : mode === 'forecast' && backtest
                         ? `Перевірено на ${backtest.checks} минулих прогнозах: середня похибка ${formatNumber(rounded(backtest.errorPct, 1))}%, без моделі — ${formatNumber(rounded(backtest.baselineErrorPct, 1))}%.`
-                        : `Модель: ${modelNames[a.forecast.modelId ?? ''] ?? a.forecast.modelId} · дані ${a.forecast.trainingPeriod?.[0].slice(0, 4) ?? ''}–${a.forecast.trainingPeriod?.[1].slice(0, 4) ?? ''}`}
+                        : `Модель: ${modelNames[a.forecast.modelId ?? ''] ?? a.forecast.modelId} · дані ${[...new Set(a.forecast.trainingPeriod?.map((d) => d.slice(0, 4)))].join('–')}`}
                   </span>
                 </div>
               )}
@@ -928,8 +952,10 @@ export function AnalyticsDashboard() {
                             ? [null, null]
                             : [
                                 Array.isArray(v)
-                                  ? v.map((x) => formatNumber(Math.round(Number(x)))).join(' — ')
-                                  : formatNumber(Math.round(Number(v))),
+                                  ? v
+                                      .map((x) => formatNumber(rounded(Number(x), valueDigits)))
+                                      .join(' — ')
+                                  : formatNumber(rounded(Number(v), valueDigits)),
                                 name,
                               ]
                         }
@@ -985,7 +1011,7 @@ export function AnalyticsDashboard() {
                       />
                       <Line
                         dataKey="observed"
-                        name="Спостереження"
+                        name={indexMetric ? 'Розрахунок' : 'Спостереження'}
                         stroke="var(--ts-accent)"
                         strokeWidth={2.7}
                         dot={{ r: 2.7, strokeWidth: 1.8, fill: 'rgb(var(--color-app-surface))' }}
@@ -1093,8 +1119,7 @@ export function AnalyticsDashboard() {
                     <button
                       onClick={() => {
                         if (!a) return void query.refetch()
-                        setFrom('')
-                        setTo('')
+                        setChoice({ preset: 'modern', fromYear: '', toYear: '' })
                         setRegion('ukraine-total')
                       }}
                     >
@@ -1118,7 +1143,8 @@ export function AnalyticsDashboard() {
               )}
               <div className="ts-chart-footer">
                 <span>
-                  Суцільна лінія — офіційні дані, пунктир — прогноз
+                  Суцільна лінія — {indexMetric ? 'розрахунок за даними' : 'офіційні дані'}, пунктир
+                  — прогноз
                   {mode !== 'scenarios' && trajectories ? ', смуга — можливий діапазон' : ''}.
                 </span>
                 <div>
@@ -1167,7 +1193,7 @@ export function AnalyticsDashboard() {
             <section className="ts-context-grid">
               <article className="ts-panel ts-insights">
                 <div className="ts-panel-heading">
-                  <h2>Що варто знати про попит</h2>
+                  <h2>Що варто знати про {indexMetric ? 'індекс' : 'попит'}</h2>
                   <span className="ts-status">За даними джерел</span>
                 </div>
                 {intelligence?.insights?.length ? (
@@ -1238,7 +1264,11 @@ export function AnalyticsDashboard() {
               <section className="ts-panel" aria-label="Рейтинг регіонів">
                 <div className="ts-panel-heading">
                   <div>
-                    <h2>Регіони за зафіксованим попитом</h2>
+                    <h2>
+                      {indexMetric
+                        ? 'Регіони за індексом туризму'
+                        : 'Регіони за зафіксованим попитом'}
+                    </h2>
                     <p>
                       {displayPeriod(map.data.periodLabel, granularity)} · {metricLabels[metric]}
                     </p>
@@ -1259,7 +1289,7 @@ export function AnalyticsDashboard() {
                       <span>
                         {registry.data?.regions.find((region) => region.id === r.regionId)?.name}
                       </span>
-                      <strong>{formatNumber(r.value)}</strong>
+                      <strong>{formatNumber(rounded(r.value, valueDigits))}</strong>
                     </button>
                   ))}
                 </div>
@@ -1317,7 +1347,11 @@ export function AnalyticsDashboard() {
                           <tr key={o.id}>
                             <td>{displayPeriod(o.periodStart, granularity)}</td>
                             <td>{formatNumber(o.value)}</td>
-                            <td>{statusLabel[o.status]}</td>
+                            <td>
+                              {indexMetric && o.status === 'OBSERVED'
+                                ? 'Розрахунок'
+                                : statusLabel[o.status]}
+                            </td>
                           </tr>
                         ))}
                         {a.forecast.points.map((p) => (

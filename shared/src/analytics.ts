@@ -6,6 +6,7 @@ export type Metric =
   | 'rooms'
   | 'tourism_tax'
   | 'taxable_accommodation_nights'
+  | 'tourism_index'
 export type Granularity = 'annual' | 'quarterly' | 'monthly'
 export type QualityStatus = 'OBSERVED' | 'ESTIMATED' | 'MISSING' | 'SUPPRESSED' | 'NOT_APPLICABLE'
 export type AnalysisMode = 'historical' | 'forecast' | 'nowcast' | 'scenarios' | 'projection'

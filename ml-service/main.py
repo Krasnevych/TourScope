@@ -18,7 +18,7 @@ class Observation(BaseModel):
     qualityFlags:list[str]=Field(default_factory=list)
 class Request(BaseModel):
     model_config=ConfigDict(extra='forbid')
-    metric:Literal['overnight_stays','arrivals','establishments','bed_places','rooms','tourism_tax','taxable_accommodation_nights']
+    metric:Literal['overnight_stays','arrivals','establishments','bed_places','rooms','tourism_tax','taxable_accommodation_nights','tourism_index']
     granularity:Literal['annual','quarterly','monthly']
     horizon:int=Field(ge=1,le=12)
     mode:Literal['historical','forecast','nowcast','scenarios','projection']='forecast'

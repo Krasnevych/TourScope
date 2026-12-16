@@ -11,6 +11,7 @@ export class AnalysisQueryDto {
     'rooms',
     'tourism_tax',
     'taxable_accommodation_nights',
+    'tourism_index',
   ])
   metric: Metric = 'overnight_stays'
   @IsIn(['annual', 'quarterly', 'monthly']) granularity: Granularity = 'annual'

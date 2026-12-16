@@ -7,6 +7,8 @@ import type {
   Granularity,
 } from '@flowtrip/shared'
 import { activityIndex } from './dataset'
+/** Levels, not flows: values of different periods are never summed. */
+export const stockMetrics: Metric[] = ['establishments', 'bed_places', 'rooms', 'tourism_index']
 export interface MapValue {
   regionId: string
   value: number | null
@@ -36,14 +38,16 @@ export function mapValues(
   from?: string,
   to?: string,
 ): MapResponse {
+  // Earlier periods stay available for the change on the year before.
   const selected = bundle.observations.filter(
-    (o) =>
-      o.metric === metric &&
-      o.granularity === granularity &&
-      (!from || o.periodStart >= from) &&
-      (!to || o.periodStart <= to),
+    (o) => o.metric === metric && o.granularity === granularity && (!to || o.periodStart <= to),
   )
-  const period = [...selected.map((o) => o.periodStart)].sort().at(-1) ?? null
+  const period =
+    selected
+      .map((o) => o.periodStart)
+      .filter((p) => !from || p >= from)
+      .sort()
+      .at(-1) ?? null
   const response = {
     metric,
     granularity,
@@ -117,6 +121,7 @@ function periodName(o: Observation): string {
 export function intelligence(
   observations: Observation[],
   forecast: ForecastResult,
+  all = observations,
 ): NonNullable<AnalysisResponse['intelligence']> {
   const ordered = [...observations].sort((a, b) => a.periodStart.localeCompare(b.periodStart))
   const observed = ordered.filter((o) => o.status === 'OBSERVED' && o.value !== null)
@@ -132,7 +137,7 @@ export function intelligence(
   const comparable = latest ? observed.filter((o) => same(o, latest)) : []
   const revisionConflict = observed.some((o) => o.qualityFlags?.includes('REVISION_CONFLICT'))
   const homogeneous = comparable.length === observed.length && !revisionConflict
-  const additive = latest && !['bed_places', 'rooms', 'establishments'].includes(latest.metric)
+  const additive = latest && !stockMetrics.includes(latest.metric)
   const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Kyiv' }).format(new Date())
   const future = forecast.points.filter((p) => p.periodStart > today)
   const peak = future.reduce<(typeof future)[number] | null>(
@@ -176,10 +181,12 @@ export function intelligence(
     : []
   const incomplete = observed.length !== ordered.length || !homogeneous
   const priorYear = latest
-    ? comparable.find(
+    ? all.find(
         (o) =>
+          o.status === 'OBSERVED' &&
+          same(o, latest) &&
           o.periodStart ===
-          `${Number(latest.periodStart.slice(0, 4)) - 1}${latest.periodStart.slice(4)}`,
+            `${Number(latest.periodStart.slice(0, 4)) - 1}${latest.periodStart.slice(4)}`,
       )
     : undefined
   const observedPeak = comparable
@@ -202,7 +209,15 @@ export function intelligence(
     forecastLowest: low ? { periodStart: low.periodStart, value: low.value } : null,
     seasonality: seasonal,
     insights: [
-      ...(!additive && latest
+      ...(latest?.metric === 'tourism_index'
+        ? [
+            'Індекс зводить усі показники й чинники: 100 — рівень 2021 року, більше — краще.',
+            ...(latest.notes
+              ? [`Внесок у зміну за останній рік, у відсоткових пунктах: ${latest.notes}.`]
+              : []),
+          ]
+        : []),
+      ...(!additive && latest && latest.metric !== 'tourism_index'
         ? [
             'Заклади, номери та місця — показники запасу. Їх не підсумовують за різні роки чи місяці.',
           ]
@@ -214,7 +229,7 @@ export function intelligence(
         : []),
       ...(observedPeak && comparable.length > 1
         ? [
-            `Найбільше значення від ${periodName(comparable[0]).replace('рік', 'року').replace('квартал', 'кварталу')}, відколи охоплення даних однакове: ${periodName(observedPeak)} — ${observedPeak.value!.toLocaleString('uk-UA')}.`,
+            `Найбільше значення від ${periodName(comparable[0]).replace('рік', 'року').replace('квартал', 'кварталу')}, відколи охоплення даних однакове: ${periodName(observedPeak)} — ${observedPeak.value!.toLocaleString('uk-UA', { maximumFractionDigits: 1 })}.`,
           ]
         : []),
       latest
@@ -223,7 +238,9 @@ export function intelligence(
       revisionConflict
         ? 'Є розбіжності між опублікованими випусками: квартальні значення збережено, але їхній загальний підсумок до узгодження не обчислюється.'
         : !homogeneous
-          ? 'Охоплення або методологія змінювалися: загальний історичний підсумок не обчислюється.'
+          ? latest?.metric === 'tourism_index'
+            ? 'З 2022 року змінилося територіальне охоплення: порівняння з ранішими роками умовне.'
+            : 'Охоплення або методологія змінювалися: загальний історичний підсумок не обчислюється.'
           : incomplete
             ? 'Історія містить неопубліковані або конфіденційні періоди; підсумок частковий.'
             : 'Усі записи вибраного ряду опубліковані.',

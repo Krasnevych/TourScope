@@ -1,3 +1,4 @@
+import { TourismIndex1700000000004 } from './database/migrations/1700000000004-TourismIndex'
 import { FactorQuality1700000000003 } from './database/migrations/1700000000003-FactorQuality'
 import { FactorVersions1700000000002 } from './database/migrations/1700000000002-FactorVersions'
 import { TaxableNights1700000000001 } from './database/migrations/1700000000001-TaxableNights'
@@ -23,6 +24,7 @@ import { AnalyticsModule } from './analytics/analytics.module'
           TaxableNights1700000000001,
           FactorVersions1700000000002,
           FactorQuality1700000000003,
+          TourismIndex1700000000004,
         ],
         migrationsRun: true,
       }),

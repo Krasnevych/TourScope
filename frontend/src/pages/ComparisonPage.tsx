@@ -1,5 +1,6 @@
 import { coverageRanges, coveragePeriod, coverageYears } from '../lib/coverage'
 import { resolveGranularity, resolutionNames } from '../lib/resolution'
+import { GranularitySelect } from '../components/GranularitySelect'
 import { demandPresentation, gapPeriod } from '../lib/demandChart'
 import { useState, useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
@@ -168,19 +169,17 @@ export default function ComparisonPage() {
             </label>
             <label className="flex min-w-0 flex-col gap-2 text-xs text-app-muted">
               Періодичність
-              <select
+              <GranularitySelect
                 className="w-full min-w-0 rounded-lg border border-app-border bg-app-surface px-3 py-2 text-sm text-app-foreground"
-                value={resolved ?? ''}
-                disabled={!resolved}
-                onChange={(e) => setGranularity(e.target.value as Granularity)}
-              >
-                {!resolved && <option value="">Немає даних</option>}
-                {supported.map((g) => (
-                  <option key={g} value={g}>
-                    {g === 'annual' ? 'Річна' : g === 'quarterly' ? 'Квартальна' : 'Місячна'}
-                  </option>
-                ))}
-              </select>
+                value={resolved}
+                supported={supported}
+                registry={registry.data}
+                regionIds={ids}
+                onChange={(g, other) => {
+                  setGranularity(g)
+                  if (other) setMetric(other)
+                }}
+              />
             </label>
             <label className="flex min-w-0 flex-col gap-2 text-xs text-app-muted">
               Відображення{' '}
@@ -306,7 +305,9 @@ export default function ComparisonPage() {
                   ? 'індекс активності, 2019 = 100'
                   : view === 'change'
                     ? 'відсотки'
-                    : `${metricLabels[metric]} · кількість`}
+                    : metric === 'tourism_index'
+                      ? metricLabels[metric]
+                      : `${metricLabels[metric]} · кількість`}
                 . Індекс не порівнює періоди зі зміненим територіальним охопленням.
               </p>
               {result.data.warnings.map((w) => (

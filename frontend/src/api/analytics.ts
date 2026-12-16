@@ -41,7 +41,12 @@ export interface Registry {
     metrics: Metric[]
     granularities: Granularity[]
   }>
-  capabilities?: Array<{ regionId: string; metric: Metric; granularities: Granularity[] }>
+  capabilities?: Array<{
+    regionId: string
+    metric: Metric
+    granularities: Granularity[]
+    ranges?: Partial<Record<Granularity, { first: string; last: string; archive?: string }>>
+  }>
   regions: AnalyticsRegion[]
   sources: DataSource[]
   datasetVersion: string
@@ -97,6 +102,7 @@ export const metricLabels: Record<Metric, string> = {
   bed_places: 'Ліжко-місця',
   rooms: 'Номери',
   tourism_tax: 'Туристичний збір (грн)',
+  tourism_index: 'Індекс туризму',
 }
 export function formatNumber(value: number | null | undefined): string {
   return value === null || value === undefined

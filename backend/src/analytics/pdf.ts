@@ -22,6 +22,7 @@ const metricNames: Record<Metric, string> = {
   bed_places: 'Ліжко-місця',
   rooms: 'Номери',
   tourism_tax: 'Туристичний збір (грн)',
+  tourism_index: 'Індекс туризму',
 }
 const granularityNames: Record<Granularity, string> = {
   annual: 'за роками',
@@ -335,6 +336,8 @@ export async function pdfReport(a: AnalysisResponse): Promise<Buffer> {
   const g = a.granularity
   const f = a.forecast
   const metric = metricNames[a.metric]
+  const index = a.metric === 'tourism_index'
+  const digits = index ? 1 : 0
   const observed = a.observations.filter((o) => o.status === 'OBSERVED' && o.value !== null)
   const last = observed.at(-1)
   const next = f.points[0]
@@ -356,7 +359,7 @@ export async function pdfReport(a: AnalysisResponse): Promise<Buffer> {
   r.cards([
     {
       label: 'Останні дані',
-      value: last ? fmt(last.value!) : 'Немає',
+      value: last ? fmt(last.value!, digits) : 'Немає',
       note: last
         ? `${period(last.periodStart, g)}${a.summary.yoyChangePct === null ? '' : ` · ${signed(a.summary.yoyChangePct)} за рік`}`
         : 'немає спостережень',
@@ -366,7 +369,7 @@ export async function pdfReport(a: AnalysisResponse): Promise<Buffer> {
       ? [
           {
             label: next.status === 'ESTIMATED' ? 'Оцінка' : 'Прогноз',
-            value: fmt(next.value),
+            value: fmt(next.value, digits),
             note: `${period(next.periodStart, g)}${change === null || g !== 'annual' ? '' : ` · ${signed(change)} до останніх`}`,
             color: amber,
           },
@@ -420,7 +423,11 @@ export async function pdfReport(a: AnalysisResponse): Promise<Buffer> {
             { x: lastPoint.x, low: lastPoint.y, high: lastPoint.y },
             ...ranged.map((p) => ({ x: p.periodStart, low: p.lowerBound!, high: p.upperBound! })),
           ]
-    r.heading(f.points.length ? 'Динаміка та прогноз' : 'Динаміка', undefined, 290)
+    r.heading(
+      f.points.length ? `Динаміка та прогноз${index ? ', 2021 = 100' : ''}` : 'Динаміка',
+      undefined,
+      290,
+    )
     r.chart(
       [
         {
@@ -436,14 +443,14 @@ export async function pdfReport(a: AnalysisResponse): Promise<Buffer> {
       200,
       band,
     )
-    r.legend([{ name: 'Офіційні дані', color: accent }, ...future])
+    r.legend([{ name: index ? 'Розрахунок' : 'Офіційні дані', color: accent }, ...future])
     if (band.length)
       r.y +=
         r.text(
           `Смуга — можливий діапазон: ${ranged
             .map(
               (p) =>
-                `${period(p.periodStart, g)} — від ${fmt(p.lowerBound!)} до ${fmt(p.upperBound!)}`,
+                `${period(p.periodStart, g)} — від ${fmt(p.lowerBound!, digits)} до ${fmt(p.upperBound!, digits)}`,
             )
             .slice(0, 3)
             .join('; ')}.`,
@@ -468,7 +475,7 @@ export async function pdfReport(a: AnalysisResponse): Promise<Buffer> {
           ? [
               {
                 label: s.name,
-                value: fmt(p.value),
+                value: fmt(p.value, digits),
                 note: `${signed(t.changePct)}\n${s.hint}`,
                 color: s.color,
               },
@@ -540,7 +547,7 @@ export async function pdfReport(a: AnalysisResponse): Promise<Buffer> {
     )
     r.y +=
       r.text(
-        'Чинники показано для порівняння; прогноз їх не використовує. Схожий рух не доводить впливу. Для інфляції останній стовпець — накопичене зростання цін.',
+        `${index ? 'Чинники входять до індексу з вагою 40%.' : 'Чинники показано для порівняння; прогноз їх не використовує.'} Схожий рух не доводить впливу. Для інфляції останній стовпець — накопичене зростання цін.`,
         LEFT,
         r.y - 8,
         { size: 8, color: muted },
@@ -555,16 +562,16 @@ export async function pdfReport(a: AnalysisResponse): Promise<Buffer> {
     [
       ...a.observations.map((o) => [
         period(o.periodStart, g),
-        o.value === null ? '—' : fmt(o.value),
+        o.value === null ? '—' : fmt(o.value, digits),
         '—',
-        statusNames[o.status],
+        index && o.status === 'OBSERVED' ? 'Розрахунок' : statusNames[o.status],
       ]),
       ...f.points.map((p) => [
         period(p.periodStart, g),
-        fmt(p.value),
+        fmt(p.value, digits),
         p.lowerBound === null || p.upperBound === null
           ? '—'
-          : `${fmt(p.lowerBound)} – ${fmt(p.upperBound)}`,
+          : `${fmt(p.lowerBound, digits)} – ${fmt(p.upperBound, digits)}`,
         statusNames[p.status],
       ]),
     ],
@@ -576,7 +583,7 @@ export async function pdfReport(a: AnalysisResponse): Promise<Buffer> {
   r.bullets([
     ...(f.modelId
       ? [
-          `Метод: ${modelNames[f.modelId] ?? f.modelId}.${f.trainingPeriod ? ` Навчальні дані: ${f.trainingPeriod.map((d) => d.slice(0, 4)).join('–')} роки.` : ''}`,
+          `Метод: ${modelNames[f.modelId] ?? f.modelId}.${f.trainingPeriod ? ` Навчальні дані за роки: ${[...new Set(f.trainingPeriod.map((d) => d.slice(0, 4)))].join('–')}.` : ''}`,
         ]
       : []),
     ...(f.backtest
