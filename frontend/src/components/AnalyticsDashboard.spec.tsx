@@ -199,6 +199,55 @@ describe('No browser-side numerical distortions', () => {
     ).toBe(12.3456789)
     expect(comparisonRows([a], true)[0].lviv).toBeNull()
   })
+  it('restores preferred resolution after switching metrics and blocks unsupported combinations', async () => {
+    const region = { id: 'ukraine-total', name: 'Україна', code: 'UA' }
+    vi.mocked(getRegistry).mockResolvedValue({
+      regions: [region],
+      sources: fixture().sources,
+      datasetVersion: 'resolution-test',
+      metrics: ['arrivals', 'overnight_stays', 'tourism_tax'],
+      granularities: ['annual', 'quarterly'],
+      capabilities: [
+        { regionId: region.id, metric: 'arrivals', granularities: ['annual'] },
+        { regionId: region.id, metric: 'overnight_stays', granularities: ['quarterly'] },
+      ],
+    })
+    vi.mocked(analyze).mockResolvedValue({ ...fixture(), region })
+    mount()
+    await waitFor(() =>
+      expect(analyze).toHaveBeenLastCalledWith(
+        expect.objectContaining({ granularity: 'annual' }),
+        expect.anything(),
+      ),
+    )
+    fireEvent.change(screen.getByLabelText('Показник'), { target: { value: 'overnight_stays' } })
+    await waitFor(() =>
+      expect(analyze).toHaveBeenLastCalledWith(
+        expect.objectContaining({ granularity: 'quarterly' }),
+        expect.anything(),
+      ),
+    )
+    fireEvent.change(screen.getByLabelText('Горизонт'), { target: { value: '4' } })
+    await waitFor(() =>
+      expect(analyze).toHaveBeenLastCalledWith(
+        expect.objectContaining({ horizon: 4 }),
+        expect.anything(),
+      ),
+    )
+    fireEvent.change(screen.getByLabelText('Показник'), { target: { value: 'arrivals' } })
+    await waitFor(() =>
+      expect(analyze).toHaveBeenLastCalledWith(
+        expect.objectContaining({ granularity: 'annual', horizon: 2 }),
+        expect.anything(),
+      ),
+    )
+    const calls = vi.mocked(analyze).mock.calls.length
+    fireEvent.change(screen.getByLabelText('Показник'), { target: { value: 'tourism_tax' } })
+    expect(
+      await screen.findByText('Для України загалом цього показника немає. Оберіть область.'),
+    ).toBeTruthy()
+    expect(analyze).toHaveBeenCalledTimes(calls)
+  })
   it('renders backend summaries, dates and provenance', async () => {
     vi.mocked(getRegistry).mockResolvedValue({
       regions: [fixture().region],
@@ -269,21 +318,34 @@ describe('No browser-side numerical distortions', () => {
     await screen.findByText('Львівська область', { selector: 'option' })
     fireEvent.change(screen.getByLabelText('Регіон'), { target: { value: 'odesa' } })
     fireEvent.change(screen.getByLabelText('Показник'), { target: { value: 'arrivals' } })
-    fireEvent.click(screen.getByRole('tab', { name: 'Прогноз із перевіркою' }))
-    await waitFor(() =>
-      expect(analyze).toHaveBeenLastCalledWith(
-        expect.objectContaining({ regionId: 'odesa', metric: 'arrivals', mode: 'projection' }),
-        expect.anything(),
-      ),
-    )
-    expect(
-      screen.queryByText(
-        'Для цієї області недостатньо актуальних спостережень для надійного прогнозу.',
-      ),
-    ).toBeNull()
-    expect(
-      await screen.findByText('Низька надійність · доступна історія та модельні обмеження нижче'),
-    ).toBeTruthy()
-    expect(screen.getByText('Insufficient verified inputs')).toBeTruthy()
+    const tab = screen.getByRole('tab', { name: 'Прогноз із перевіркою' })
+    fireEvent.click(tab)
+    expect(await screen.findByText(/Прогноз не побудовано: останні офіційні дані/)).toBeTruthy()
+    expect(tab.getAttribute('aria-selected')).toBe('true')
+  })
+  it('shows all three scenario paths at once and starts them from the last observation', () => {
+    const a = fixture()
+    a.observations = [a.observations[0]]
+    a.forecast.trajectories = (['pessimistic', 'baseline', 'optimistic'] as const).map((id, i) => ({
+      id,
+      changePct: i,
+      points: [
+        {
+          ...a.forecast.points[0],
+          periodStart: '2025-01-01',
+          periodEnd: '2025-12-31',
+          value: 90 + i,
+        },
+      ],
+    }))
+    const rows = chartRows(a)
+    expect(rows).toHaveLength(2)
+    expect(rows[0]).toMatchObject({
+      observed: 100,
+      pessimistic: 100,
+      baseline: 100,
+      optimistic: 100,
+    })
+    expect(rows[1]).toMatchObject({ observed: null, pessimistic: 90, baseline: 91, optimistic: 92 })
   })
 })

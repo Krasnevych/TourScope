@@ -3,7 +3,7 @@ No synthetic data, network fetching, war multipliers, interpolation or global pr
 """
 import calendar, datetime as dt, math, statistics, warnings
 from typing import Any
-VERSION = '3.3.0'
+VERSION = '3.4.0'
 SEASONS = {'annual':1,'quarterly':4,'monthly':12}
 EVENTS = [('2014-01-01','Conflict/occupation; source coverage excludes affected areas'),('2018-01-01','Accommodation methodology change'),('2020-01-01','COVID-19 disruption'),('2022-01-01','Full-scale invasion; annual period includes February 24')]
 

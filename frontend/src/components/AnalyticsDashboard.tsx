@@ -1,9 +1,11 @@
+import { statusLabel } from '../lib/coverage'
+import { resolveGranularity, clampHorizon, HORIZONS, resolutionNames } from '../lib/resolution'
 import { demandPresentation, gapPeriod } from '../lib/demandChart'
 import { MultifactorGraph } from './MultifactorGraph'
 import { useSearchParams, Link } from 'react-router-dom'
 import apiClient from '../api/client'
 import { UkraineMap, type MapMode, type MapValue } from './UkraineMap'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type CSSProperties } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import {
   Area,
@@ -19,7 +21,13 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-import type { AnalysisMode, AnalysisResponse, Granularity, Metric } from '@flowtrip/shared'
+import type {
+  AnalysisMode,
+  AnalysisResponse,
+  Granularity,
+  Metric,
+  Trajectory,
+} from '@flowtrip/shared'
 import {
   analyze,
   downloadRun,
@@ -32,22 +40,41 @@ import { AppSidebar, AppBrandLink } from './layout/AppSidebar'
 import { ThemeToggle } from './ui/theme-toggle'
 import { Card } from './ui/card'
 
-export function chartRows(a: AnalysisResponse) {
-  const rows = [
+interface ChartRow {
+  period: string
+  observed: number | null
+  estimate: number | null
+  forecast: number | null
+  interval?: [number, number]
+  forecastInterval?: [number, number]
+  status: string
+  baseline?: number
+  optimistic?: number
+  pessimistic?: number
+  hindcast?: number
+}
+export function chartRows(a: AnalysisResponse): ChartRow[] {
+  const trajectory = (id: Trajectory['id']) =>
+    a.forecast.trajectories?.find((t) => t.id === id)?.points ?? []
+  const paths = a.forecast.trajectories && {
+    baseline: trajectory('baseline'),
+    optimistic: trajectory('optimistic'),
+    pessimistic: trajectory('pessimistic'),
+  }
+  const rows: ChartRow[] = [
     ...a.observations.map((o) => ({
       period: o.periodStart,
       observed: o.status === 'OBSERVED' ? o.value : null,
       estimate: o.status === 'ESTIMATED' ? o.value : null,
-      forecast: null as number | null,
-      interval: undefined as [number, number] | undefined,
-      forecastInterval: undefined as [number, number] | undefined,
+      forecast: null,
       status: o.status,
     })),
-    ...a.forecast.points.map((p) => ({
+    ...(paths ? paths.baseline : a.forecast.points).map((p) => ({
       period: p.periodStart,
       observed: null,
       estimate: p.status === 'ESTIMATED' ? p.value : null,
       forecast: p.status === 'FORECAST' ? p.value : null,
+      baseline: paths ? p.value : undefined,
       forecastInterval: p.intervalOffsets,
       interval:
         p.lowerBound === null || p.upperBound === null
@@ -75,15 +102,56 @@ export function chartRows(a: AnalysisResponse) {
           observed: null,
           estimate: null,
           forecast: null,
-          interval: undefined,
-          forecastInterval: undefined,
           status: 'MISSING',
         })
     }
   }
+  if (paths) {
+    for (const row of rows) {
+      row.optimistic = paths.optimistic.find((p) => p.periodStart === row.period)?.value
+      row.pessimistic = paths.pessimistic.find((p) => p.periodStart === row.period)?.value
+      row.hindcast = a.forecast.backtest?.points.find((p) => p.period === row.period)?.predicted
+    }
+    const last = rows
+      .filter((row) => row.observed !== null)
+      .sort((a, b) => a.period.localeCompare(b.period))
+      .at(-1)
+    // The lines only start here on screen; the tooltip still shows this period as observed.
+    if (last?.observed != null && last.period < paths.baseline[0]?.periodStart) {
+      last.baseline = last.optimistic = last.pessimistic = last.observed
+      last.interval = [last.observed, last.observed]
+    }
+  }
   return rows.sort((a, b) => a.period.localeCompare(b.period))
 }
+const scenarios = [
+  {
+    id: 'pessimistic',
+    label: 'Погіршені умови',
+    color: 'var(--ts-bad)',
+    hint: 'Темп, як у 20% найслабших випадків серед областей',
+    ownHint: 'Спад у межах звичних коливань ряду',
+  },
+  {
+    id: 'baseline',
+    label: 'Базові умови',
+    color: 'var(--ts-amber)',
+    hint: 'Типовий для областей темп змін',
+    ownHint: 'Рівень останніх даних зберігається',
+  },
+  {
+    id: 'optimistic',
+    label: 'Поліпшені умови',
+    color: 'var(--ts-good)',
+    hint: 'Темп, як у 20% найсильніших випадків серед областей',
+    ownHint: 'Зростання в межах звичних коливань ряду',
+  },
+] as const
+const rounded = (v: number | null | undefined, digits = 0) =>
+  v == null ? v : Number(v.toFixed(digits))
+const signed = (v: number) => `${v > 0 ? '+' : ''}${formatNumber(rounded(v, 1))}%`
 const modelNames: Record<string, string> = {
+  panel_growth: 'спільна динаміка областей',
   last_value: 'стабільний рівень',
   historical_mean: 'середній рівень',
   drift: 'тренд',
@@ -137,7 +205,12 @@ export function DataPanel({ a }: { a: AnalysisResponse }) {
       </dl>
       {a.sources.map((s) => (
         <div key={s.id} className="mt-4 text-sm">
-          <a className="text-blue-600 underline" href={s.url} target="_blank" rel="noreferrer">
+          <a
+            className="text-blue-600 dark:text-blue-400 underline"
+            href={s.url}
+            target="_blank"
+            rel="noreferrer"
+          >
             {s.name}
           </a>
           <p>{s.methodology}</p>
@@ -223,13 +296,13 @@ export function AnalyticsDashboard() {
   const [params, setParams] = useSearchParams()
   const [regionId, setRegion] = useState(params.get('region') ?? 'ukraine-total')
   const [metric, setMetric] = useState<Metric>((params.get('metric') ?? 'arrivals') as Metric)
-  const [granularity, setGranularity] = useState<Granularity>(
+  const [preferredGranularity, setGranularity] = useState<Granularity>(
     (params.get('resolution') ?? 'annual') as Granularity,
   )
   const [mode, setMode] = useState<AnalysisMode>(
     (params.get('mode') ?? 'projection') as AnalysisMode,
   )
-  const [horizon, setHorizon] = useState(Number(params.get('horizon') ?? 1))
+  const [preferredHorizon, setHorizon] = useState(Number(params.get('horizon') ?? 1))
   const [includeArchive, setIncludeArchive] = useState(params.get('archive') === '1')
   const [from, setFrom] = useState(params.get('from') ?? '')
   const [to, setTo] = useState(params.get('to') ?? '')
@@ -239,6 +312,27 @@ export function AnalyticsDashboard() {
   const [message, setMessage] = useState('')
   const [expanded, setExpanded] = useState(false)
   const registry = useQuery({ queryKey: ['analytics-registry'], queryFn: getRegistry })
+  const available = (
+    registry.data as typeof registry.data & {
+      capabilities?: Array<{ regionId: string; metric: Metric; granularities: Granularity[] }>
+    }
+  )?.capabilities
+  const supportedResolutions = useMemo(
+    () =>
+      available
+        ? Array.from(
+            new Set(
+              available
+                .filter((r) => r.regionId === regionId && r.metric === metric)
+                .flatMap((r) => r.granularities),
+            ),
+          )
+        : (['annual', 'monthly', 'quarterly'] as Granularity[]),
+    [available, regionId, metric],
+  )
+  const resolved = resolveGranularity(preferredGranularity, supportedResolutions)
+  const granularity = resolved ?? preferredGranularity
+  const horizon = clampHorizon(preferredHorizon, granularity)
   const modernFrom = registry.data?.sourceCoverage
     ?.filter(
       (c) =>
@@ -260,16 +354,26 @@ export function AnalyticsDashboard() {
       {
         region: regionId,
         metric,
-        resolution: granularity,
+        resolution: preferredGranularity,
         mode,
-        horizon: String(horizon),
+        horizon: String(preferredHorizon),
         ...(from ? { from } : {}),
         ...(includeArchive ? { archive: '1' } : {}),
         ...(to ? { to } : {}),
       },
       { replace: true },
     )
-  }, [regionId, metric, granularity, mode, horizon, from, to, includeArchive, setParams])
+  }, [
+    regionId,
+    metric,
+    preferredGranularity,
+    mode,
+    preferredHorizon,
+    from,
+    to,
+    includeArchive,
+    setParams,
+  ])
   const options = {
     regionId,
     metric,
@@ -283,10 +387,19 @@ export function AnalyticsDashboard() {
   const query = useQuery({
     queryKey: ['analytics', registry.data?.datasetVersion, registry.data?.modelVersion, options],
     queryFn: ({ signal }) => analyze(options, signal),
-    enabled: !!registry.data,
+    enabled: !!registry.data && resolved !== null,
     retry: false,
     staleTime: 60000,
+    // Switching the scenario changes only the highlighted path, so keep the chart on screen.
+    placeholderData: (previous, previousQuery) => {
+      const key = previousQuery?.queryKey[3] as typeof options | undefined
+      const same = { ...key, scenario: '' }
+      return key && JSON.stringify(same) === JSON.stringify({ ...options, scenario: '' })
+        ? previous
+        : undefined
+    },
   })
+  const loading = query.isFetching && !query.isPlaceholderData
   const map = useQuery({
     queryKey: ['analytics-map', registry.data?.datasetVersion, metric, granularity, from, to],
     queryFn: async ({ signal }) =>
@@ -296,45 +409,24 @@ export function AnalyticsDashboard() {
           signal,
         })
       ).data,
-    enabled: !!registry.data,
+    enabled: !!registry.data && resolved !== null,
     retry: false,
     staleTime: 300000,
   })
-  useEffect(() => {
-    if (
-      mode === 'forecast' &&
-      !query.isFetching &&
-      query.data?.forecast.status === 'INSUFFICIENT_DATA'
-    )
-      setMode('projection')
-  }, [mode, query.isFetching, query.data])
   const a = query.data
   const chartData = a ? chartRows(a) : []
+  const trajectories = a?.forecast.trajectories
+  const backtest = a?.forecast.backtest
+  const next = trajectories?.find((t) => t.id === 'baseline')?.points[0]
+  const seasonalAvailable = available?.some(
+    (c) =>
+      c.regionId === regionId &&
+      c.metric === 'taxable_accommodation_nights' &&
+      c.granularities.includes('quarterly'),
+  )
   const presentation = demandPresentation(chartData)
   const intelligence = (a as (AnalysisResponse & { intelligence?: Intelligence }) | undefined)
     ?.intelligence
-  const available = (
-    registry.data as typeof registry.data & {
-      capabilities?: Array<{ regionId: string; metric: Metric; granularities: Granularity[] }>
-    }
-  )?.capabilities
-  const supportedResolutions = useMemo(
-    () =>
-      available
-        ? Array.from(
-            new Set(
-              available
-                .filter((r) => r.regionId === regionId && r.metric === metric)
-                .flatMap((r) => r.granularities),
-            ),
-          )
-        : ['annual', 'monthly', 'quarterly'],
-    [available, regionId, metric],
-  )
-  useEffect(() => {
-    if (supportedResolutions.length && !supportedResolutions.includes(granularity))
-      setGranularity(supportedResolutions[0] as Granularity)
-  }, [granularity, supportedResolutions])
   async function action(fn: () => Promise<unknown>) {
     try {
       await fn()
@@ -357,12 +449,17 @@ export function AnalyticsDashboard() {
   const stockMetric = ['establishments', 'bed_places', 'rooms'].includes(metric)
   const cards = [
     {
-      label: stockMetric ? 'Історичні показники' : 'Історичний попит',
-      value: intelligence?.historicalTotal,
+      label:
+        intelligence?.historicalTotal == null
+          ? 'Періодів з даними'
+          : stockMetric
+            ? 'Історичні показники'
+            : 'Історичний попит',
+      value: intelligence?.historicalTotal ?? intelligence?.observedCount,
       period:
         intelligence?.historicalPeriod?.map((p) => displayPeriod(p, granularity)).join(' — ') ??
         'Обраний період',
-      tag: intelligence?.historicalTotalIsPartial ? 'Обмеження даних' : 'Зафіксовано',
+      tag: 'Офіційні дані',
     },
     {
       label: stockMetric ? 'Останній показник' : 'Останній відомий попит',
@@ -376,13 +473,21 @@ export function AnalyticsDashboard() {
       period:
         stockMetric && a?.summary.forecastLevelPeriod
           ? displayPeriod(a.summary.forecastLevelPeriod, granularity)
-          : `Обраний горизонт: ${horizon} ${granularity === 'annual' ? 'р.' : granularity === 'quarterly' ? 'кв.' : 'міс.'}`,
+          : a?.forecast.points.length
+            ? [
+                ...new Set(
+                  [a.forecast.points[0], a.forecast.points.at(-1)!].map((p) =>
+                    displayPeriod(p.periodStart, granularity),
+                  ),
+                ),
+              ].join(' — ')
+            : `Обраний горизонт: ${horizon} ${granularity === 'annual' ? 'р.' : granularity === 'quarterly' ? 'кв.' : 'міс.'}`,
       tag: a?.forecast.kind === 'EXPLORATORY' ? 'Орієнтовний прогноз' : 'Прогноз',
     },
     {
       label: 'Очікувана зміна',
       value: intelligence?.forecastChangePct,
-      period: 'До порівнянного періоду',
+      period: trajectories ? 'До останніх відомих даних' : 'До порівнянного періоду',
       tag: 'Порівняння',
       percent: true,
     },
@@ -469,12 +574,13 @@ export function AnalyticsDashboard() {
               <label>
                 Періодичність
                 <select
-                  value={granularity}
+                  value={resolved ?? ''}
+                  disabled={!resolved}
                   onChange={(e) => {
                     setGranularity(e.target.value as Granularity)
-                    setHorizon(1)
                   }}
                 >
+                  {!resolved && <option value="">Немає даних</option>}
                   {(['annual', 'quarterly', 'monthly'] as Granularity[])
                     .filter((g) => supportedResolutions.includes(g))
                     .map((g) => (
@@ -484,15 +590,24 @@ export function AnalyticsDashboard() {
                     ))}
                 </select>
               </label>
+              {registry.data && !resolved && (
+                <p role="status">
+                  {regionId === 'ukraine-total'
+                    ? 'Для України загалом цього показника немає. Оберіть область.'
+                    : 'Для цієї області цього показника немає.'}
+                </p>
+              )}
+              {resolved && resolved !== preferredGranularity && (
+                <p role="status">Для цього показника є лише {resolutionNames[resolved]} дані.</p>
+              )}
               <label>
                 Горизонт
-                <select value={horizon} onChange={(e) => setHorizon(Number(e.target.value))}>
-                  {(granularity === 'annual'
-                    ? [1, 2]
-                    : granularity === 'quarterly'
-                      ? [1, 2, 4]
-                      : [1, 3, 6, 12]
-                  ).map((h) => (
+                <select
+                  disabled={!resolved}
+                  value={horizon}
+                  onChange={(e) => setHorizon(Number(e.target.value))}
+                >
+                  {HORIZONS[granularity].map((h) => (
                     <option key={h} value={h}>
                       {h}{' '}
                       {granularity === 'annual'
@@ -516,8 +631,8 @@ export function AnalyticsDashboard() {
                 className="ts-icon-button"
                 onClick={() => {
                   void registry.refetch()
-                  void query.refetch()
-                  void map.refetch()
+                  if (resolved) void query.refetch()
+                  if (resolved) void map.refetch()
                 }}
                 aria-label="Оновити дані"
                 title="Оновити дані"
@@ -547,7 +662,7 @@ export function AnalyticsDashboard() {
                     </span>
                   </div>
                   <strong>
-                    {query.isFetching ? '…' : formatNumber(c.value)}
+                    {loading ? '…' : formatNumber(rounded(c.value, c.percent ? 1 : 0))}
                     {c.percent && c.value !== null && c.value !== undefined ? '%' : ''}
                   </strong>
                   <p>{c.period}</p>
@@ -570,7 +685,7 @@ export function AnalyticsDashboard() {
                 <button
                   onClick={() => {
                     setMode('historical')
-                    void query.refetch()
+                    if (resolved) void query.refetch()
                   }}
                 >
                   Спробувати знову
@@ -583,8 +698,14 @@ export function AnalyticsDashboard() {
                   <div>
                     <h2>Туристична активність регіонів</h2>
                     <p>
-                      {map.data?.periodLabel ?? 'Останні доступні спостереження'} ·{' '}
-                      {metricLabels[metric]}
+                      {map.data
+                        ? displayPeriod(
+                            (mapMode === 'forecast' && a?.forecast.points[0]?.periodStart) ||
+                              map.data.periodLabel,
+                            granularity,
+                          )
+                        : 'Останні доступні спостереження'}{' '}
+                      · {metricLabels[metric]}
                     </p>
                   </div>
                   <select
@@ -596,13 +717,22 @@ export function AnalyticsDashboard() {
                     <option value="observed">Останні спостереження</option>
                     <option value="change">Зміна за рік</option>
                     <option value="index">Індекс активності</option>
-                    <option value="forecast">Прогноз</option>
+                    {a?.forecast.regionalForecast && <option value="forecast">Прогноз</option>}
                     <option value="availability">Наявність даних</option>
                   </select>
                 </div>
                 <UkraineMap
                   regions={registry.data?.regions ?? []}
-                  values={map.data?.regions ?? []}
+                  values={(map.data?.regions ?? []).map((r) => ({
+                    ...r,
+                    forecastValue: a?.forecast.regionalForecast?.[r.regionId] ?? null,
+                  }))}
+                  periodName={displayPeriod(
+                    mapMode === 'forecast'
+                      ? a?.forecast.points[0]?.periodStart
+                      : map.data?.periodLabel,
+                    granularity,
+                  )}
                   selected={regionId}
                   onSelect={setRegion}
                   mode={mapMode}
@@ -624,7 +754,7 @@ export function AnalyticsDashboard() {
                 </p>
                 <div className="ts-summary-value">
                   <span>Останнє спостереження · {period}</span>
-                  <strong>{query.isFetching ? '…' : formatNumber(a?.summary.latestValue)}</strong>
+                  <strong>{loading ? '…' : formatNumber(a?.summary.latestValue)}</strong>
                 </div>
                 <dl>
                   <div>
@@ -632,7 +762,7 @@ export function AnalyticsDashboard() {
                     <dd>
                       {a?.summary.yoyChangePct === null || a?.summary.yoyChangePct === undefined
                         ? 'Немає порівняння'
-                        : `${formatNumber(a.summary.yoyChangePct)}%`}
+                        : signed(a.summary.yoyChangePct)}
                     </dd>
                   </div>
                   <div>
@@ -643,20 +773,13 @@ export function AnalyticsDashboard() {
                         : 'Не визначено'}
                     </dd>
                   </div>
-                  <div>
-                    <dt>Поточна оцінка</dt>
-                    <dd>
-                      {a?.forecast.points.some((p) => p.status === 'ESTIMATED')
-                        ? 'Оцінено моделлю'
-                        : 'Не підміняємо факти оцінкою'}
-                    </dd>
-                  </div>
+                  {next && (
+                    <div>
+                      <dt>Оцінка на {displayPeriod(next?.periodStart, granularity)}</dt>
+                      <dd>{formatNumber(rounded(next?.value))}</dd>
+                    </div>
+                  )}
                 </dl>
-                <p className="ts-summary-note">
-                  {a?.forecast.status === 'INSUFFICIENT_DATA'
-                    ? 'Актуальної порівнянної історії недостатньо для надійного прогнозу.'
-                    : 'Дати спостережень і розрахунків можуть відрізнятися. Джерела та охоплення доступні нижче.'}
-                </p>
                 <div className="ts-summary-actions">
                   <button
                     onClick={() =>
@@ -685,292 +808,352 @@ export function AnalyticsDashboard() {
                 </button>
               ))}
             </div>
-            {a &&
-              a.metric === 'taxable_accommodation_nights' &&
-              a.granularity === 'quarterly' &&
-              mode !== 'projection' && <MultifactorGraph key={a.region.id} analysis={a} />}
-            <details
-              open={
-                !(
-                  a &&
-                  a.metric === 'taxable_accommodation_nights' &&
-                  a.granularity === 'quarterly' &&
-                  mode !== 'projection'
-                )
-              }
+            <section
+              className={`ts-panel ts-demand-chart ${expanded ? 'ts-chart-expanded' : ''}`}
+              id="demand-chart"
             >
-              <summary
-                hidden={
-                  !(
-                    a &&
-                    a.metric === 'taxable_accommodation_nights' &&
-                    a.granularity === 'quarterly' &&
-                    mode !== 'projection'
-                  )
-                }
-                className="mb-3 cursor-pointer text-sm font-semibold text-slate-600"
-              >
-                Історичні дані та стандартні CSV / PDF звіти
-              </summary>
-              <section
-                className={`ts-panel ts-demand-chart ${expanded ? 'ts-chart-expanded' : ''}`}
-                id="demand-chart"
-              >
-                <div className="ts-panel-heading">
-                  <div>
-                    <h2>
-                      {stockMetric
-                        ? 'Динаміка інфраструктури розміщення'
-                        : 'Динаміка туристичного попиту'}
-                    </h2>
-                    <p>
-                      {a?.region.name ?? 'Обраний регіон'} · {metricLabels[metric]}
-                    </p>
-                  </div>
-                  <div className="ts-chart-actions">
-                    <button
-                      className="ts-icon-button"
-                      onClick={() => setExpanded(!expanded)}
-                      aria-label={expanded ? 'Згорнути графік' : 'Розгорнути графік'}
-                    >
-                      {expanded ? '×' : '⤢'}
-                    </button>
-                  </div>
-                </div>
-                {a?.observations.some((o) => o.qualityFlags?.includes('ARCHIVAL_SCOPE_CHANGE')) && (
-                  <p className="px-5 pb-2 text-xs text-app-muted">
-                    Архівні роки мають інше охоплення; сучасний ряд юросіб починається з 2015 року.
-                    Охоплення відрізняється; відсутні роки залишено прогалинами.
+              <div className="ts-panel-heading">
+                <div>
+                  <h2>
+                    {stockMetric
+                      ? 'Динаміка інфраструктури розміщення'
+                      : 'Динаміка туристичного попиту'}
+                  </h2>
+                  <p>
+                    {a?.region.name ?? 'Обраний регіон'} · {metricLabels[metric]}
                   </p>
-                )}
-                {mode === 'scenarios' && (
-                  <label className="ts-caption">
-                    Умови сценарію{' '}
-                    <select value={scenario} onChange={(e) => setScenario(e.target.value)}>
-                      <option value="baseline">Базові</option>
-                      <option value="optimistic">Поліпшені</option>
-                      <option value="pessimistic">Погіршені</option>
-                    </select>
-                  </label>
-                )}
-                {a && mode !== 'historical' && (
-                  <div className="ts-forecast-meta" role="status">
-                    <span className="ts-reliability-dot" />
-                    <span>
-                      {a.forecast.status === 'OK'
-                        ? `Орієнтовно · ${modelNames[a.forecast.modelId ?? ''] ?? a.forecast.modelId ?? 'модель'} · дані ${a.forecast.trainingPeriod?.[0].slice(0, 4) ?? ''}–${a.forecast.trainingPeriod?.[1].slice(0, 4) ?? ''} · ${a.forecast.points.every((p) => p.intervalLevel === null) ? 'низька надійність' : 'з емпіричним діапазоном'}`
-                        : 'Низька надійність · доступна історія та модельні обмеження нижче'}
-                    </span>
-                  </div>
-                )}
-                {query.isFetching ? (
-                  <div className="ts-chart-skeleton" role="status">
-                    Завантаження даних обраного регіону…
-                  </div>
-                ) : a && (a.observations.length || a.forecast.points.length) ? (
-                  <div
-                    className="ts-chart-body"
-                    role="img"
-                    aria-label={`${metricLabels[a.metric]}: ${a.region.name}. Історія та прогноз розрізнені; пропуски не заповнюються.`}
+                </div>
+                <div className="ts-chart-actions">
+                  <button
+                    className="ts-icon-button"
+                    onClick={() => setExpanded(!expanded)}
+                    aria-label={expanded ? 'Згорнути графік' : 'Розгорнути графік'}
                   >
-                    <ResponsiveContainer width="100%" height="100%">
-                      <ComposedChart
-                        data={chartData}
-                        margin={{ top: 15, right: 12, bottom: 10, left: 0 }}
+                    {expanded ? '×' : '⤢'}
+                  </button>
+                </div>
+              </div>
+              {a?.observations.some((o) => o.qualityFlags?.includes('ARCHIVAL_SCOPE_CHANGE')) && (
+                <p className="px-5 pb-2 text-xs text-app-muted">
+                  Архівні роки мають інше охоплення; сучасний ряд юросіб починається з 2015 року.
+                  Охоплення відрізняється; відсутні роки залишено прогалинами.
+                </p>
+              )}
+              {mode === 'scenarios' && trajectories && (
+                <div className="ts-scenarios" role="group" aria-label="Умови сценарію">
+                  {scenarios.map((c) => {
+                    const t = trajectories.find((t) => t.id === c.id)
+                    return (
+                      <button
+                        key={c.id}
+                        style={{ '--line': c.color } as CSSProperties}
+                        aria-pressed={scenario === c.id}
+                        onClick={() => setScenario(c.id)}
                       >
-                        <defs>
-                          <linearGradient id="demand-observed-fill" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#2563eb" stopOpacity={0.14} />
-                            <stop offset="100%" stopColor="#2563eb" stopOpacity={0.01} />
-                          </linearGradient>
-                        </defs>
-                        <CartesianGrid vertical={false} stroke="#edf1f7" />
-                        <XAxis
-                          dataKey="period"
-                          axisLine={false}
-                          tickLine={false}
-                          minTickGap={36}
-                          padding={{ left: 10, right: 18 }}
-                          tickFormatter={(d) => displayPeriod(d, granularity)}
+                        <span>{c.label}</span>
+                        <strong>{formatNumber(rounded(t?.points.at(-1)?.value))}</strong>
+                        <span>
+                          {displayPeriod(t?.points.at(-1)?.periodStart, granularity)} ·{' '}
+                          {signed(t?.changePct ?? 0)} до останніх даних
+                        </span>
+                        <span>{backtest ? c.hint : c.ownHint}</span>
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
+              {a && mode !== 'historical' && (
+                <div className="ts-forecast-meta" role="status">
+                  <span className="ts-reliability-dot" />
+                  <span>
+                    {a.forecast.status !== 'OK'
+                      ? mode === 'nowcast' && a.latestObservedPeriod
+                        ? 'Усі завершені періоди вже опубліковано або свіжих даних для оцінки немає.'
+                        : `Прогноз не побудовано: ${a.latestObservedPeriod ? `останні офіційні дані — ${displayPeriod(a.latestObservedPeriod, granularity)}` : 'офіційних даних для цієї території немає'}`
+                      : mode === 'forecast' && backtest
+                        ? `Перевірено на ${backtest.checks} минулих прогнозах: середня похибка ${formatNumber(rounded(backtest.errorPct, 1))}%, без моделі — ${formatNumber(rounded(backtest.baselineErrorPct, 1))}%.`
+                        : `Модель: ${modelNames[a.forecast.modelId ?? ''] ?? a.forecast.modelId} · дані ${a.forecast.trainingPeriod?.[0].slice(0, 4) ?? ''}–${a.forecast.trainingPeriod?.[1].slice(0, 4) ?? ''}`}
+                  </span>
+                </div>
+              )}
+              {loading ? (
+                <div className="ts-chart-skeleton" role="status">
+                  Завантаження даних обраного регіону…
+                </div>
+              ) : a &&
+                (a.observations.some((o) => o.value !== null) || a.forecast.points.length) ? (
+                <div
+                  className="ts-chart-body"
+                  role="img"
+                  aria-label={`${metricLabels[a.metric]}: ${a.region.name}. Історія та прогноз розрізнені; пропуски не заповнюються.`}
+                >
+                  <ResponsiveContainer width="100%" height="100%">
+                    <ComposedChart
+                      data={chartData}
+                      margin={{ top: 15, right: 12, bottom: 10, left: 0 }}
+                    >
+                      <defs>
+                        <linearGradient id="demand-observed-fill" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="var(--ts-accent)" stopOpacity={0.14} />
+                          <stop offset="100%" stopColor="var(--ts-accent)" stopOpacity={0.01} />
+                        </linearGradient>
+                      </defs>
+                      <CartesianGrid vertical={false} stroke="rgb(var(--color-chart-grid))" />
+                      <XAxis
+                        dataKey="period"
+                        axisLine={false}
+                        tickLine={false}
+                        minTickGap={36}
+                        padding={{ left: 10, right: 18 }}
+                        tickFormatter={(d) => displayPeriod(d, granularity)}
+                      />
+                      <YAxis
+                        width={78}
+                        axisLine={false}
+                        tickLine={false}
+                        tickFormatter={(v) =>
+                          new Intl.NumberFormat('uk-UA', {
+                            notation: 'compact',
+                            maximumFractionDigits: 1,
+                          }).format(v)
+                        }
+                      />
+                      <Tooltip
+                        labelFormatter={(d) => displayPeriod(String(d), granularity)}
+                        itemSorter={(item) => -Number([item.value].flat().at(-1))}
+                        formatter={(v, name, item) =>
+                          item.payload.observed !== null &&
+                          !['observed', 'hindcast'].includes(String(item.dataKey))
+                            ? [null, null]
+                            : [
+                                Array.isArray(v)
+                                  ? v.map((x) => formatNumber(Math.round(Number(x)))).join(' — ')
+                                  : formatNumber(Math.round(Number(v))),
+                                name,
+                              ]
+                        }
+                        separator=": "
+                      />
+                      {presentation.gaps.map((g) => (
+                        <ReferenceArea
+                          key={g.start}
+                          x1={g.left}
+                          x2={g.right}
+                          fill="rgb(var(--color-app-subtle))"
+                          fillOpacity={0.09}
+                          stroke="var(--ts-map-hatch)"
+                          strokeDasharray="3 4"
                         />
-                        <YAxis
-                          width={78}
-                          axisLine={false}
-                          tickLine={false}
-                          tickFormatter={(v) =>
-                            new Intl.NumberFormat('uk-UA', {
-                              notation: 'compact',
-                              maximumFractionDigits: 1,
-                            }).format(v)
-                          }
-                        />
-                        <Tooltip
-                          labelFormatter={(d) => displayPeriod(String(d), granularity)}
-                          formatter={(v) =>
-                            Array.isArray(v)
-                              ? v.map((x) => formatNumber(Number(x))).join(' — ')
-                              : formatNumber(Number(v))
-                          }
-                        />
-                        {presentation.gaps.map((g) => (
-                          <ReferenceArea
-                            key={g.start}
-                            x1={g.left}
-                            x2={g.right}
-                            fill="#94a3b8"
-                            fillOpacity={0.09}
-                            stroke="#cbd5e1"
-                            strokeDasharray="3 4"
-                          />
-                        ))}
-                        {presentation.connectors.map((c) => (
+                      ))}
+                      {!trajectories &&
+                        presentation.connectors.map((c) => (
                           <ReferenceLine
                             key={c.to.x}
                             segment={[c.from, c.to]}
-                            stroke={c.kind === 'forecast' ? '#d97706' : '#64748b'}
+                            stroke={
+                              c.kind === 'forecast'
+                                ? 'var(--ts-amber)'
+                                : 'rgb(var(--color-app-muted))'
+                            }
                             strokeWidth={2}
                             strokeDasharray="6 5"
                           />
                         ))}
-                        <Legend />
-                        {a.forecast.points.some((p) => p.intervalLevel !== null) && (
+                      <Legend />
+                      {mode !== 'scenarios' &&
+                        a.forecast.points.some((p) => p.intervalLevel !== null) && (
                           <Area
                             dataKey="interval"
                             name="Інтервал прогнозу"
-                            fill="#fbbf24"
+                            fill="var(--ts-amber)"
                             fillOpacity={0.16}
                             stroke="none"
                             connectNulls={false}
                             isAnimationActive={false}
                           />
                         )}
-                        <Area
-                          dataKey="observed"
-                          name="Історичне тло"
-                          tooltipType="none"
-                          legendType="none"
-                          fill="url(#demand-observed-fill)"
-                          stroke="none"
-                          connectNulls={false}
-                          isAnimationActive={false}
-                        />
+                      <Area
+                        dataKey="observed"
+                        name="Історичне тло"
+                        tooltipType="none"
+                        legendType="none"
+                        fill="url(#demand-observed-fill)"
+                        stroke="none"
+                        connectNulls={false}
+                        isAnimationActive={false}
+                      />
+                      <Line
+                        dataKey="observed"
+                        name="Спостереження"
+                        stroke="var(--ts-accent)"
+                        strokeWidth={2.7}
+                        dot={{ r: 2.7, strokeWidth: 1.8, fill: 'rgb(var(--color-app-surface))' }}
+                        activeDot={{
+                          r: 5,
+                          strokeWidth: 3,
+                          stroke: 'rgb(var(--color-app-surface))',
+                        }}
+                        connectNulls={false}
+                        isAnimationActive={false}
+                      />
+                      {a.observations.some((o) => o.status === 'ESTIMATED') && (
                         <Line
-                          dataKey="observed"
-                          name="Спостереження"
-                          stroke="#2563eb"
-                          strokeWidth={2.7}
-                          dot={{ r: 2.7, strokeWidth: 1.8, fill: '#fff' }}
-                          activeDot={{ r: 5, strokeWidth: 3, stroke: '#fff' }}
+                          dataKey="estimate"
+                          name="Оцінка"
+                          stroke="rgb(var(--color-app-muted))"
+                          strokeDasharray="4 4"
                           connectNulls={false}
                           isAnimationActive={false}
                         />
-                        {a.observations.some((o) => o.status === 'ESTIMATED') && (
-                          <Line
-                            dataKey="estimate"
-                            name="Оцінка"
-                            stroke="#64748b"
-                            strokeDasharray="4 4"
-                            connectNulls={false}
-                            isAnimationActive={false}
-                          />
-                        )}
-                        {a.forecast.points.length > 0 && (
-                          <Line
-                            dataKey="forecast"
-                            name="Прогноз"
-                            stroke="#d97706"
-                            strokeDasharray="6 5"
-                            strokeWidth={2.2}
-                            dot={{ r: 3.5, fill: '#fff', strokeWidth: 2 }}
-                            connectNulls={false}
-                            isAnimationActive={false}
-                          >
-                            <ErrorBar
-                              dataKey="forecastInterval"
-                              width={6}
-                              stroke="#d97706"
-                              strokeWidth={1.5}
+                      )}
+                      {mode === 'forecast' && !!backtest?.points.length && (
+                        <Line
+                          dataKey="hindcast"
+                          name="Прогноз, зроблений раніше"
+                          stroke="var(--ts-violet)"
+                          strokeWidth={2}
+                          strokeDasharray="3 4"
+                          dot={{ r: 4, fill: 'var(--ts-violet)', strokeDasharray: 'none' }}
+                          isAnimationActive={false}
+                        />
+                      )}
+                      {trajectories &&
+                        scenarios
+                          .filter((c) => mode === 'scenarios' || c.id === 'baseline')
+                          .map((c) => (
+                            <Line
+                              key={c.id}
+                              dataKey={c.id}
+                              name={mode === 'scenarios' ? c.label : 'Прогноз'}
+                              stroke={c.color}
+                              strokeWidth={mode !== 'scenarios' || scenario === c.id ? 3 : 2}
+                              strokeDasharray="6 5"
+                              dot={{
+                                r: 3.5,
+                                fill: 'rgb(var(--color-app-surface))',
+                                strokeWidth: 2,
+                                strokeDasharray: 'none',
+                              }}
+                              isAnimationActive={false}
                             />
-                          </Line>
-                        )}
-                        {a.events.map((e) => (
-                          <ReferenceLine
-                            key={e.date}
-                            x={granularity === 'annual' ? `${e.date.slice(0, 4)}-01-01` : e.date}
-                            stroke="#cbd5e1"
-                            strokeDasharray="3 5"
+                          ))}
+                      {!trajectories && a.forecast.points.length > 0 && (
+                        <Line
+                          dataKey="forecast"
+                          name="Прогноз"
+                          stroke="var(--ts-amber)"
+                          strokeDasharray="6 5"
+                          strokeWidth={2.2}
+                          dot={{
+                            r: 3.5,
+                            fill: 'rgb(var(--color-app-surface))',
+                            strokeWidth: 2,
+                            strokeDasharray: 'none',
+                          }}
+                          connectNulls={false}
+                          isAnimationActive={false}
+                        >
+                          <ErrorBar
+                            dataKey="forecastInterval"
+                            width={6}
+                            stroke="var(--ts-amber)"
+                            strokeWidth={1.5}
                           />
-                        ))}
-                      </ComposedChart>
-                    </ResponsiveContainer>
-                  </div>
-                ) : (
-                  <div className="ts-empty">
-                    <strong>Для цього періоду немає перевірених спостережень</strong>
-                    <p>
-                      Спробуйте всю історію або іншу доступну періодичність. Відсутні дані не
-                      означають нульову активність.
-                    </p>
+                        </Line>
+                      )}
+                      {a.events.map((e) => (
+                        <ReferenceLine
+                          key={e.date}
+                          x={granularity === 'annual' ? `${e.date.slice(0, 4)}-01-01` : e.date}
+                          stroke="var(--ts-map-hatch)"
+                          strokeDasharray="3 5"
+                        />
+                      ))}
+                    </ComposedChart>
+                  </ResponsiveContainer>
+                </div>
+              ) : (
+                <div className="ts-empty">
+                  <strong>
+                    {a
+                      ? 'Офіційних даних для цього вибору немає'
+                      : resolved
+                        ? 'Не вдалося завантажити графік'
+                        : 'Оберіть область'}
+                  </strong>
+                  <p>
+                    {a
+                      ? 'Змініть період або відкрийте показники України загалом.'
+                      : resolved
+                        ? 'Сервіс прогнозування не відповів. Спробуйте ще раз.'
+                        : 'Цей показник публікують лише для окремих областей.'}
+                  </p>
+                  {(a || resolved) && (
                     <button
                       onClick={() => {
+                        if (!a) return void query.refetch()
                         setFrom('')
                         setTo('')
-                        setGranularity('annual')
+                        setRegion('ukraine-total')
                       }}
                     >
-                      Показати доступну історію
+                      {a ? 'Показати Україну загалом' : 'Спробувати ще раз'}
                     </button>
-                  </div>
-                )}
-                {a && presentation.gaps.length > 0 && (
-                  <p className="px-5 pb-2 text-xs text-app-muted">
-                    Без спостережень:{' '}
-                    {presentation.gaps
-                      .map((g) =>
-                        g.start === g.end
-                          ? gapPeriod(g.start, a.granularity)
-                          : `${gapPeriod(g.start, a.granularity)}–${gapPeriod(g.end, a.granularity)}`,
-                      )
-                      .join('; ')}
-                    . Пунктир до прогнозу — візуальний перехід між відомими точками.
-                  </p>
-                )}
-                <div className="ts-chart-footer">
-                  <span>
-                    Суцільна лінія — спостереження. Пунктир — оцінка або прогноз. Пропуски
-                    збережено.
-                  </span>
-                  <div>
-                    <button
-                      disabled={!a}
-                      onClick={() => a && void action(() => downloadRun(a.runId, 'csv'))}
-                    >
-                      Експорт CSV
-                    </button>
-                    <button
-                      disabled={!a}
-                      onClick={() => a && void action(() => downloadRun(a.runId, 'pdf'))}
-                    >
-                      PDF
-                    </button>
-                    <button
-                      disabled={!a}
-                      onClick={() =>
-                        a &&
-                        void action(() =>
-                          saveReport(a.runId, `${a.region.name} · ${metricLabels[a.metric]}`),
-                        )
-                      }
-                    >
-                      Зберегти
-                    </button>
-                  </div>
+                  )}
                 </div>
-                <span className="ts-caption" role="status">
-                  {message}
+              )}
+              {a?.latestObservedPeriod && presentation.gaps.length > 0 && (
+                <p className="px-5 pb-2 text-xs text-app-muted">
+                  Без спостережень:{' '}
+                  {presentation.gaps
+                    .map((g) =>
+                      g.start === g.end
+                        ? gapPeriod(g.start, a.granularity)
+                        : `${gapPeriod(g.start, a.granularity)}–${gapPeriod(g.end, a.granularity)}`,
+                    )
+                    .join('; ')}
+                  .
+                </p>
+              )}
+              <div className="ts-chart-footer">
+                <span>
+                  Суцільна лінія — офіційні дані, пунктир — прогноз
+                  {mode !== 'scenarios' && trajectories ? ', смуга — можливий діапазон' : ''}.
                 </span>
-              </section>
-            </details>
+                <div>
+                  <button
+                    disabled={!a}
+                    onClick={() => a && void action(() => downloadRun(a.runId, 'csv'))}
+                  >
+                    Експорт CSV
+                  </button>
+                  <button
+                    disabled={!a}
+                    onClick={() => a && void action(() => downloadRun(a.runId, 'pdf'))}
+                  >
+                    PDF
+                  </button>
+                  <button
+                    disabled={!a}
+                    onClick={() =>
+                      a &&
+                      void action(() =>
+                        saveReport(a.runId, `${a.region.name} · ${metricLabels[a.metric]}`),
+                      )
+                    }
+                  >
+                    Зберегти
+                  </button>
+                </div>
+              </div>
+              <span className="ts-caption" role="status">
+                {message}
+              </span>
+            </section>
+            {a &&
+              a.metric === 'taxable_accommodation_nights' &&
+              a.granularity === 'quarterly' &&
+              mode === 'historical' && <MultifactorGraph key={a.region.id} analysis={a} />}
             <section className="ts-context-grid">
               <article className="ts-panel ts-insights">
                 <div className="ts-panel-heading">
@@ -1006,18 +1189,33 @@ export function AnalyticsDashboard() {
                                 new Date(2020, s.month - 1, 1),
                               )}
                         </span>
-                        <strong>{formatNumber(s.value)}</strong>
-                        <small>{s.samples} спост.</small>
+                        <i
+                          style={{
+                            height:
+                              70 *
+                              (s.value / Math.max(...intelligence.seasonality.map((x) => x.value))),
+                          }}
+                        />
+                        <strong>{formatNumber(rounded(s.value))}</strong>
                       </div>
                     ))}
                   </div>
                 ) : (
                   <div className="ts-seasonal-empty">
-                    <span>Сезонний профіль поки не визначено</span>
+                    <span>Річні дані не показують сезонів</span>
                     <p>
-                      {intelligence?.seasonalityLimitation ??
-                        'Місячні піки не розраховуються з річних підсумків. Оберіть підтверджений місячний чи квартальний ряд, якщо він доступний.'}
+                      {seasonalAvailable && metric !== 'taxable_accommodation_nights'
+                        ? 'Піки й спади року видно в квартальних даних податкової служби.'
+                        : 'Для сезонного профілю потрібні щонайменше два повні роки місячних чи квартальних даних.'}
                     </p>
+                    {seasonalAvailable && metric !== 'taxable_accommodation_nights' && (
+                      <button
+                        className="ts-text-button"
+                        onClick={() => setMetric('taxable_accommodation_nights')}
+                      >
+                        Показати сезонність
+                      </button>
+                    )}
                   </div>
                 )}
                 <p className="ts-caption">
@@ -1037,6 +1235,7 @@ export function AnalyticsDashboard() {
                   </div>
                   <select
                     aria-label="Порядок рейтингу"
+                    className="ts-inline-select"
                     value={rankingOrder}
                     onChange={(e) => setRankingOrder(e.target.value as 'highest' | 'lowest')}
                   >
@@ -1108,14 +1307,14 @@ export function AnalyticsDashboard() {
                           <tr key={o.id}>
                             <td>{displayPeriod(o.periodStart, granularity)}</td>
                             <td>{formatNumber(o.value)}</td>
-                            <td>{o.status}</td>
+                            <td>{statusLabel[o.status]}</td>
                           </tr>
                         ))}
                         {a.forecast.points.map((p) => (
                           <tr key={p.periodStart}>
                             <td>{displayPeriod(p.periodStart, granularity)}</td>
                             <td>{formatNumber(p.value)}</td>
-                            <td>{p.status}</td>
+                            <td>{p.status === 'ESTIMATED' ? 'Оцінка' : 'Прогноз'}</td>
                           </tr>
                         ))}
                       </tbody>

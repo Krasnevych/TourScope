@@ -124,7 +124,7 @@ export default function AuthPage({ mode = 'login' }: AuthPageProps) {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-app-surface-muted px-4 py-8 text-app-foreground sm:px-6 lg:px-8">
+    <main className="flex min-h-screen items-center justify-center bg-[var(--ts-canvas)] px-4 py-8 text-app-foreground sm:px-6 lg:px-8">
       <section className="grid w-full max-w-[1200px] overflow-hidden rounded-[28px] bg-app-surface shadow-[0_26px_80px_rgba(15,23,42,0.14)] md:min-h-[756px] md:grid-cols-2">
         <aside className="relative hidden min-h-[756px] overflow-hidden md:block">
           <div

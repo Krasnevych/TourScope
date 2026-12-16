@@ -174,6 +174,21 @@ describe('Authoritative forecast/report contract', () => {
     g.points[0].lowerBound = 1000
     expect(() => validateForecast(g, q, history)).toThrow()
   })
+  it('accepts the three paths in every forecast mode and rejects an approximate result without them', () => {
+    const f = forecast()
+    f.kind = 'EXPLORATORY'
+    f.points[0] = { ...f.points[0], status: 'ESTIMATED' }
+    const query = Object.assign(new AnalysisQueryDto(), { mode: 'nowcast' })
+    expect(() => validateForecast(f, query, history)).toThrow('Approximate')
+    f.trajectories = (['pessimistic', 'baseline', 'optimistic'] as const).map((id) => ({
+      id,
+      changePct: 1,
+      points: f.points,
+    }))
+    expect(() => validateForecast(f, query, history)).not.toThrow()
+    f.trajectories[0].points = [{ ...f.points[0], value: NaN }]
+    expect(() => validateForecast(f, query, history)).toThrow('trajectory')
+  })
   it('validates explicit approximate projections against full future periods and permits honest null intervals', () => {
     const f = forecast()
     f.kind = 'EXPLORATORY'

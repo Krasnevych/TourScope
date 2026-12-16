@@ -88,20 +88,23 @@ export function validateForecast(
     throw new BadGatewayException('Invalid forecasting response')
   if (f.status !== 'OK' && f.points.length)
     throw new BadGatewayException('Unsupported result must not contain forecasts')
-  if (f.status === 'OK' && (f.points.length !== q.horizon || !f.modelId || !f.trainingPeriod))
+  const exploratory = f.kind === 'EXPLORATORY'
+  const nowcast = exploratory && q.mode === 'nowcast'
+  if (
+    f.status === 'OK' &&
+    ((nowcast ? !f.points.length : f.points.length !== q.horizon) ||
+      !f.modelId ||
+      !f.trainingPeriod)
+  )
     throw new BadGatewayException('Invalid forecast horizon or metadata')
-  if (q.mode !== 'projection' && f.kind === 'EXPLORATORY')
+  if (exploratory && q.mode !== 'projection' && f.trajectories?.length !== 3)
     throw new BadGatewayException(
       'Approximate projection cannot replace the strict forecast contract',
     )
   const last = observations.filter((o) => o.status === 'OBSERVED').at(-1)
   let previous = last?.periodEnd ?? ''
-  if (q.mode === 'projection' && f.status === 'OK') {
-    if (
-      f.kind !== 'EXPLORATORY' ||
-      !f.projectionMetadata ||
-      f.projectionMetadata.inputMetric !== q.metric
-    )
+  if ((q.mode === 'projection' || exploratory) && !nowcast && f.status === 'OK') {
+    if (!exploratory || !f.projectionMetadata || f.projectionMetadata.inputMetric !== q.metric)
       throw new BadGatewayException('Missing approximate-projection metadata')
     const localDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Kyiv' }).format(
       new Date(f.generatedAt),
@@ -121,7 +124,7 @@ export function validateForecast(
       p.value < 0 ||
       p.periodStart <= previous ||
       p.periodEnd < p.periodStart ||
-      p.status !== 'FORECAST'
+      p.status !== (nowcast ? 'ESTIMATED' : 'FORECAST')
     )
       throw new BadGatewayException('Invalid forecast point')
     if (
@@ -157,6 +160,13 @@ export function validateForecast(
       throw new BadGatewayException('Invalid prediction interval')
     previous = p.periodEnd
   }
+  for (const t of f.trajectories ?? [])
+    if (
+      !t.points.length ||
+      !Number.isFinite(t.changePct) ||
+      t.points.some((p) => !Number.isFinite(p.value) || p.value < 0)
+    )
+      throw new BadGatewayException('Invalid forecast trajectory')
 }
 @Injectable()
 export class AnalyticsService implements OnModuleInit {
@@ -374,7 +384,7 @@ export class AnalyticsService implements OnModuleInit {
         })),
       ),
       datasetVersion: this.bundle.version,
-      modelVersion: process.env.ML_MODEL_VERSION ?? '3.3.0',
+      modelVersion: process.env.ML_MODEL_VERSION ?? '3.4.0',
       metrics: [
         'arrivals',
         'overnight_stays',
@@ -464,7 +474,7 @@ export class AnalyticsService implements OnModuleInit {
       .update(
         JSON.stringify([
           this.bundle.version,
-          process.env.ML_MODEL_VERSION ?? '3.3.0',
+          process.env.ML_MODEL_VERSION ?? '3.4.0',
           q.regionId,
           q.metric,
           q.granularity,
@@ -507,21 +517,14 @@ export class AnalyticsService implements OnModuleInit {
             mode: q.mode,
             asOf,
             observations: all,
+            supportingObservations: this.bundle.observations,
             ...(q.mode === 'projection'
               ? {
-                  supportingObservations: this.bundle.observations,
                   supportingFactors: this.factors?.records ?? [],
                   factorVersion: this.factors?.version ?? null,
                 }
               : {}),
-            scenarioAssumptions:
-              q.mode === 'scenarios'
-                ? {
-                    type: q.scenario ?? 'baseline',
-                    limitation:
-                      'No validated regional factor sensitivity; no output multipliers or scenario probabilities.',
-                  }
-                : null,
+            scenarioAssumptions: q.mode === 'scenarios' ? { type: q.scenario ?? 'baseline' } : null,
           },
           {
             timeout: Number(process.env.ML_SERVICE_TIMEOUT_MS ?? 60000),

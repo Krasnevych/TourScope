@@ -3,6 +3,8 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field, ConfigDict
 from typing import Literal, Any
 from engine import forecast, VERSION
+from pooled import enrich
+from projection import project
 app=FastAPI(title='TourScope verified-data forecasting',version=VERSION)
 class Observation(BaseModel):
     model_config=ConfigDict(extra='forbid')
@@ -31,10 +33,8 @@ def health():return {'status':'ok','engineVersion':VERSION,'syntheticData':False
 @app.post('/forecast')
 def run(request:Request):
     try:
-        if request.mode=='projection':
-            from projection import project
-            return project(request.model_dump())
-        return forecast(request.model_dump())
+        payload=request.model_dump()
+        return enrich(payload,project(payload) if request.mode=='projection' else forecast(payload))
     except (ValueError,TypeError,KeyError) as e:raise HTTPException(422,str(e)) from e
 
 class MultifactorRequest(BaseModel):

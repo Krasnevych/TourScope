@@ -15,7 +15,7 @@ export default function ReportsPage() {
     }
   }
   return (
-    <main className="min-h-screen bg-app-surface-muted text-app-foreground lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
+    <main className="min-h-screen bg-[var(--ts-canvas)] text-app-foreground lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
       <AppSidebar />
       <div className="space-y-5 p-6">
         <h1 className="text-2xl font-bold">Збережені аналітичні звіти</h1>

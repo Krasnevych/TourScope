@@ -23,7 +23,7 @@ interface SidebarItem {
 
 const sidebarItems: SidebarItem[] = [
   { label: 'Огляд', icon: ChartBar, to: '/dashboard', end: true },
-  { label: 'Порівняння регіонів', icon: ChartBar, to: '/compare' },
+  { label: 'Порівняння', icon: ChartBar, to: '/compare' },
   { label: 'Джерела даних', icon: ChartPie, to: '/regions' },
   { label: 'Мої звіти', icon: ChartPie, to: '/reports' },
   { label: 'Налаштування', icon: Settings, to: '/settings' },
@@ -69,7 +69,7 @@ export function AppSidebar() {
       </div>
 
       <nav aria-label="Основна навігація" className="flex-1 px-4 py-6">
-        <div className="grid gap-1.5">
+        <div className="grid grid-cols-1 gap-1.5">
           {sidebarItems.map((item) => {
             const Icon = item.icon
 
@@ -92,7 +92,7 @@ export function AppSidebar() {
                     <Icon
                       className={cn(
                         'h-5 w-5 shrink-0',
-                        isActive ? 'text-blue-600' : 'text-slate-500',
+                        isActive ? 'text-blue-600 dark:text-amber-300' : 'text-slate-500',
                       )}
                       strokeWidth={2.25}
                     />

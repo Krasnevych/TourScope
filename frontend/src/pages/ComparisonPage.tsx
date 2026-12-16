@@ -1,5 +1,7 @@
+import { coverageRanges, coveragePeriod, coverageYears } from '../lib/coverage'
+import { resolveGranularity, resolutionNames } from '../lib/resolution'
 import { demandPresentation, gapPeriod } from '../lib/demandChart'
-import { useState, useMemo, useEffect } from 'react'
+import { useState, useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import {
@@ -18,7 +20,14 @@ import { getRegistry, metricLabels, formatNumber } from '../api/analytics'
 import apiClient from '../api/client'
 import { AppSidebar } from '../components/layout/AppSidebar'
 import { Card } from '../components/ui/card'
-const colors = ['#2563eb', '#d97706', '#059669', '#9333ea', '#db2777', '#64748b']
+const colors = [
+  'var(--ts-accent)',
+  'var(--ts-amber)',
+  'var(--ts-good)',
+  'var(--ts-violet)',
+  'var(--ts-pink)',
+  'rgb(var(--color-app-muted))',
+]
 export function comparisonRows(analyses: AnalysisResponse[], normalized: boolean) {
   const map = new Map<string, Record<string, number | string | null>>()
   for (const a of analyses) {
@@ -61,23 +70,12 @@ export default function ComparisonPage() {
       : ['lviv', 'odesa']
   })
   const [metric, setMetric] = useState<Metric>('overnight_stays')
-  const [granularity, setGranularity] = useState<Granularity>('annual')
+  const [preferredGranularity, setGranularity] = useState<Granularity>('annual')
   const [view, setView] = useState('absolute')
   const normalized = view === 'index'
   const [includeArchive, setIncludeArchive] = useState(false)
   const [mode, setMode] = useState<AnalysisMode>('historical')
   const registry = useQuery({ queryKey: ['analytics-registry'], queryFn: getRegistry })
-  const modernFrom = registry.data?.sourceCoverage
-    ?.filter(
-      (c) =>
-        !c.sourceId.includes('hotels-2000') &&
-        !c.sourceId.startsWith('archive-') &&
-        c.metrics.includes(metric) &&
-        c.granularities.includes(granularity),
-    )
-    .map((c) => c.periodStart)
-    .filter((p): p is string => !!p)
-    .sort()[0]
   const supported = useMemo(
     () =>
       registry.data?.capabilities
@@ -91,9 +89,19 @@ export default function ComparisonPage() {
         : (['annual', 'quarterly', 'monthly'] as Granularity[]),
     [registry.data, ids, metric],
   )
-  useEffect(() => {
-    if (supported.length && !supported.includes(granularity)) setGranularity(supported[0])
-  }, [supported, granularity])
+  const resolved = resolveGranularity(preferredGranularity, supported)
+  const granularity = resolved ?? preferredGranularity
+  const modernFrom = registry.data?.sourceCoverage
+    ?.filter(
+      (c) =>
+        !c.sourceId.includes('hotels-2000') &&
+        !c.sourceId.startsWith('archive-') &&
+        c.metrics.includes(metric) &&
+        c.granularities.includes(granularity),
+    )
+    .map((c) => c.periodStart)
+    .filter((p): p is string => !!p)
+    .sort()[0]
   const result = useQuery({
     queryKey: [
       'compare',
@@ -133,11 +141,11 @@ export default function ComparisonPage() {
           signal,
         })
       ).data,
-    enabled: ids.length >= 2 && supported.includes(granularity),
+    enabled: !!registry.data && ids.length >= 2 && resolved !== null,
     retry: false,
   })
   return (
-    <main className="min-h-screen bg-app-surface-muted text-app-foreground lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
+    <main className="min-h-screen bg-[var(--ts-canvas)] text-app-foreground lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
       <AppSidebar />
       <div className="min-w-0 space-y-5 p-6">
         <h1 className="text-2xl font-bold">Порівняння регіонів</h1>
@@ -162,9 +170,11 @@ export default function ComparisonPage() {
               Періодичність
               <select
                 className="w-full min-w-0 rounded-lg border border-app-border bg-app-surface px-3 py-2 text-sm text-app-foreground"
-                value={granularity}
+                value={resolved ?? ''}
+                disabled={!resolved}
                 onChange={(e) => setGranularity(e.target.value as Granularity)}
               >
+                {!resolved && <option value="">Немає даних</option>}
                 {supported.map((g) => (
                   <option key={g} value={g}>
                     {g === 'annual' ? 'Річна' : g === 'quarterly' ? 'Квартальна' : 'Місячна'}
@@ -199,6 +209,12 @@ export default function ComparisonPage() {
               </select>
             </label>
           </div>
+          {registry.data && !resolved && (
+            <p role="status">Для обраних областей немає спільної періодичності.</p>
+          )}
+          {resolved && resolved !== preferredGranularity && (
+            <p role="status">Для цього показника є лише {resolutionNames[resolved]} дані.</p>
+          )}
           <label className="flex items-center gap-2 text-sm">
             <input
               type="checkbox"
@@ -269,7 +285,10 @@ export default function ComparisonPage() {
                       {view === 'change' && value !== null && value !== undefined ? '%' : ''}
                     </p>
                     <p className="text-xs text-app-muted">
-                      {result.data.latestComparison?.period ?? 'Спільний період недоступний'} ·{' '}
+                      {result.data.latestComparison?.period
+                        ? gapPeriod(result.data.latestComparison.period, granularity)
+                        : 'Спільний період недоступний'}{' '}
+                      ·{' '}
                       {view === 'change'
                         ? 'До порівнянного періоду попереднього року'
                         : view === 'index'
@@ -296,18 +315,29 @@ export default function ComparisonPage() {
                 </p>
               ))}
               {view !== 'change' && (
-                <div className="relative mt-5 h-[400px] overflow-hidden">
+                <div className="relative mt-5 h-[400px] overflow-hidden text-xs">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={comparisonRows(result.data.analyses, normalized)}>
-                      <CartesianGrid strokeDasharray="3 3" />
+                      <CartesianGrid vertical={false} />
                       <XAxis
                         dataKey="period"
                         tickFormatter={(p) => gapPeriod(String(p), granularity)}
                         minTickGap={28}
                         padding={{ left: 10, right: 18 }}
                       />
-                      <YAxis width={85} />
-                      <Tooltip />
+                      <YAxis
+                        width={70}
+                        tickFormatter={(v) =>
+                          new Intl.NumberFormat('uk-UA', {
+                            notation: 'compact',
+                            maximumFractionDigits: 1,
+                          }).format(v)
+                        }
+                      />
+                      <Tooltip
+                        labelFormatter={(p) => gapPeriod(String(p), granularity)}
+                        formatter={(v) => formatNumber(Math.round(Number(v)))}
+                      />
                       {!normalized &&
                         result.data.analyses.flatMap((a, i) =>
                           demandPresentation(
@@ -338,6 +368,7 @@ export default function ComparisonPage() {
                           dataKey={a.region.id}
                           name={a.region.name}
                           stroke={colors[i]}
+                          strokeWidth={2.4}
                           connectNulls={false}
                           isAnimationActive={false}
                         />,
@@ -361,34 +392,66 @@ export default function ComparisonPage() {
               )}
             </Card>
             <details className="rounded-xl border border-app-border bg-app-surface p-5">
-              <summary>Покриття, статуси й обмеження</summary>
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
+              <summary>Які дані є по областях</summary>
+              <div className="ts-coverage">
+                <table>
                   <thead>
                     <tr>
-                      <th>Регіон</th>
-                      <th>Останній період</th>
-                      <th>Значення</th>
-                      <th>Прогноз</th>
-                      <th>Покриття</th>
+                      <th>Область</th>
+                      <th className="text-right">{metricLabels[metric]}</th>
+                      <th>Останні дані</th>
+                      {mode !== 'historical' && <th>Прогноз</th>}
+                      <th>Наявність даних за роками</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {result.data.analyses.map((a) => (
-                      <tr key={a.region.id}>
-                        <td>{a.region.name}</td>
-                        <td>{a.latestObservedPeriod ?? '—'}</td>
-                        <td>{formatNumber(a.summary.latestValue)}</td>
-                        <td>
-                          {a.forecast.status}: {a.forecast.reasons.join(' ')}
-                        </td>
-                        <td>
-                          {a.observations
-                            .map((o) => `${o.periodStart.slice(0, 4)}: ${o.status}`)
-                            .join('; ')}
-                        </td>
-                      </tr>
-                    ))}
+                    {result.data.analyses.map((a) => {
+                      const years = coverageYears(a.observations)
+                      return (
+                        <tr key={a.region.id}>
+                          <th scope="row">{a.region.name}</th>
+                          <td className="text-right font-semibold">
+                            {formatNumber(a.summary.latestValue)}
+                          </td>
+                          <td>
+                            <span className={`ts-pill ${years.at(-1)?.observed ? 'is-good' : ''}`}>
+                              {a.latestObservedPeriod
+                                ? coveragePeriod(a.latestObservedPeriod, a.granularity)
+                                : 'Немає даних'}
+                            </span>
+                          </td>
+                          {mode !== 'historical' && (
+                            <td>
+                              <span
+                                className={`ts-pill ${a.forecast.points.length ? 'is-good' : ''}`}
+                              >
+                                {a.forecast.points.length ? 'Є' : 'Немає'}
+                              </span>
+                            </td>
+                          )}
+                          <td>
+                            <div
+                              className="ts-years"
+                              role="img"
+                              aria-label={`Роки з даними: ${coverageRanges(a.observations)}`}
+                            >
+                              {years.map((y) => (
+                                <i
+                                  key={y.year}
+                                  className={y.observed ? 'is-on' : ''}
+                                  title={`${y.year}: ${y.observed ? 'є дані' : 'немає даних'}`}
+                                />
+                              ))}
+                            </div>
+                            <small>
+                              {years.some((y) => y.observed)
+                                ? coverageRanges(a.observations)
+                                : `Немає даних за ${years[0]?.year}–${years.at(-1)?.year}`}
+                            </small>
+                          </td>
+                        </tr>
+                      )
+                    })}
                   </tbody>
                 </table>
               </div>

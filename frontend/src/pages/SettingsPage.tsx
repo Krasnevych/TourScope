@@ -489,7 +489,7 @@ function SettingsContent() {
 
 export default function SettingsPage() {
   return (
-    <main className="min-h-screen bg-app-surface-muted text-app-foreground">
+    <main className="min-h-screen bg-[var(--ts-canvas)] text-app-foreground">
       <div className="min-h-screen lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
         <AppSidebar />
 

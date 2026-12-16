@@ -1,3 +1,5 @@
+import { statusLabel } from '../lib/coverage'
+import type { QualityStatus } from '@flowtrip/shared'
 import { useState } from 'react'
 import { ComposableMap, Geographies, Geography } from 'react-simple-maps'
 import type { AnalyticsRegion } from '@flowtrip/shared'
@@ -24,6 +26,7 @@ interface Props {
   mode: MapMode
   metricLabel: string
   loading?: boolean
+  periodName?: string
 }
 export function mapDisplayValue(row: MapValue | undefined, mode: MapMode): number | null {
   return mode === 'change'
@@ -34,7 +37,7 @@ export function mapDisplayValue(row: MapValue | undefined, mode: MapMode): numbe
         ? (row?.forecastValue ?? null)
         : (row?.value ?? null)
 }
-const blue = ['#eff6ff', '#dbeafe', '#bfdbfe', '#93c5fd', '#60a5fa', '#2563eb']
+const blue = [0, 1, 2, 3, 4, 5].map((i) => `var(--ts-map-${i})`)
 export function UkraineMap({
   regions,
   values,
@@ -43,8 +46,10 @@ export function UkraineMap({
   mode,
   metricLabel,
   loading,
+  periodName,
 }: Props) {
   const [active, setActive] = useState<string | null>(null)
+  const [focused, setFocused] = useState<string | null>(null)
   const rows = new Map(values.map((v) => [v.regionId, v]))
   const names = new Map(regions.map((r) => [r.id, r.name]))
   const finite = values
@@ -56,10 +61,12 @@ export function UkraineMap({
     const row = rows.get(id)
     const v = mapDisplayValue(row, mode)
     if (mode === 'availability')
-      return row?.value === null || !row ? 'url(#missing-region)' : '#93c5fd'
+      return row?.value === null || !row ? 'url(#missing-region)' : 'var(--ts-map-3)'
     if (v === null) return 'url(#missing-region)'
-    if (mode === 'change') return v < 0 ? '#fca5a5' : v === 0 ? '#f1f5f9' : '#86efac'
-    return blue[Math.min(5, Math.floor((v / max) * 5))]
+    if (mode === 'change')
+      return v < 0 ? 'var(--ts-map-down)' : v === 0 ? 'var(--ts-map-missing)' : 'var(--ts-map-up)'
+    // Two regions dominate every metric; the square root keeps the others distinguishable.
+    return blue[Math.min(5, Math.floor(Math.sqrt(v / max) * 5))]
   }
   const current = active ? rows.get(active) : undefined
   return (
@@ -75,52 +82,90 @@ export function UkraineMap({
         >
           <defs>
             <pattern id="missing-region" width="7" height="7" patternUnits="userSpaceOnUse">
-              <rect width="7" height="7" fill="#f1f5f9" />
-              <path d="M0 7L7 0" stroke="#cbd5e1" strokeWidth="1" />
+              <rect width="7" height="7" fill="var(--ts-map-missing)" />
+              <path d="M0 7L7 0" stroke="var(--ts-map-hatch)" strokeWidth="1" />
             </pattern>
           </defs>
           <Geographies geography={geometry}>
-            {({ geographies }) =>
-              geographies.map((geo) => {
-                const id = geo.properties.regionId
-                const name = names.get(id) ?? geo.properties.shapeName
-                const row = rows.get(id)
-                return (
-                  <Geography
-                    key={id}
-                    geography={geo}
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`${name}: ${mapDisplayValue(row, mode) === null ? 'немає даних' : formatNumber(mapDisplayValue(row, mode))}`}
-                    aria-pressed={selected === id}
-                    onClick={() => {
-                      onSelect(id)
-                      setActive(id)
-                    }}
-                    onFocus={() => setActive(id)}
-                    onBlur={() => setActive(null)}
-                    onMouseEnter={() => setActive(id)}
-                    onMouseLeave={() => setActive(null)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault()
+            {({ geographies }) => (
+              <>
+                {geographies.map((geo) => {
+                  const id = geo.properties.regionId
+                  const name = names.get(id) ?? geo.properties.shapeName
+                  const row = rows.get(id)
+                  return (
+                    <Geography
+                      key={id}
+                      geography={geo}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`${name}: ${mapDisplayValue(row, mode) === null ? 'немає даних' : formatNumber(mapDisplayValue(row, mode))}`}
+                      aria-pressed={selected === id}
+                      onClick={() => {
                         onSelect(id)
                         setActive(id)
-                      }
-                    }}
-                    fill={fill(id)}
-                    stroke={selected === id ? '#172033' : '#fff'}
-                    strokeWidth={selected === id ? 2.7 : 1.1}
-                    style={{
-                      default: { outline: 'none' },
-                      hover: { fill: '#60a5fa', cursor: 'pointer', outline: 'none' },
-                      pressed: { outline: 'none' },
-                    }}
-                    className="ts-map-region"
-                  />
-                )
-              })
-            }
+                      }}
+                      onFocus={() => {
+                        setFocused(id)
+                        setActive(id)
+                      }}
+                      onBlur={() => {
+                        setFocused(null)
+                        setActive(null)
+                      }}
+                      onMouseEnter={() => setActive(id)}
+                      onMouseLeave={() => setActive(null)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault()
+                          onSelect(id)
+                          setActive(id)
+                        }
+                      }}
+                      fill={fill(id)}
+                      stroke="var(--ts-map-border)"
+                      strokeWidth={1.1}
+                      style={{
+                        default: { outline: 'none' },
+                        hover: { fill: 'var(--ts-ring)', cursor: 'pointer', outline: 'none' },
+                        pressed: { outline: 'none' },
+                      }}
+                      className="ts-map-region"
+                    />
+                  )
+                })}
+                {geographies
+                  .filter((geo) => geo.properties.regionId === focused)
+                  .map((geo) => (
+                    <Geography
+                      key="focus-outline"
+                      geography={geo}
+                      data-testid="map-focus-outline"
+                      fill="none"
+                      stroke="var(--ts-accent)"
+                      strokeWidth={4.5}
+                      pointerEvents="none"
+                      tabIndex={-1}
+                      aria-hidden="true"
+                    />
+                  ))}
+                {geographies
+                  .filter((geo) => geo.properties.regionId === selected)
+                  .map((geo) => (
+                    <Geography
+                      key="selected-outline"
+                      geography={geo}
+                      data-testid="map-outline"
+                      fill="none"
+                      stroke="var(--ts-map-outline)"
+                      strokeWidth={2.7}
+                      pointerEvents="none"
+                      tabIndex={-1}
+                      aria-hidden="true"
+                    />
+                  ))}
+              </>
+            )}
           </Geographies>
         </ComposableMap>
         {active && (
@@ -131,10 +176,10 @@ export function UkraineMap({
               {mode === 'change' ? '%' : ''}
             </span>
             <small>
-              {current?.periodEnd ?? 'Спостереження відсутні'} ·{' '}
-              {current?.status === 'OBSERVED'
-                ? 'Зафіксовані дані'
-                : (current?.status ?? 'Немає даних')}
+              {periodName ? `${periodName} · ` : ''}
+              {mode === 'forecast' && current?.forecastValue != null
+                ? 'Прогноз'
+                : (statusLabel[current?.status as QualityStatus] ?? 'Немає даних')}
             </small>
           </div>
         )}

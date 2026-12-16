@@ -83,8 +83,22 @@ export interface Prediction {
   intervals?: Array<{ level: number; lowerBound: number; upperBound: number }>
   scenarioId: string | null
 }
+export interface Trajectory {
+  id: 'pessimistic' | 'baseline' | 'optimistic'
+  changePct: number
+  points: Prediction[]
+}
+export interface Backtest {
+  checks: number
+  errorPct: number
+  baselineErrorPct: number
+  points: Array<{ period: string; actual: number; predicted: number }>
+}
 export interface ForecastResult {
   kind?: 'EXPLORATORY'
+  trajectories?: Trajectory[]
+  backtest?: Backtest | null
+  regionalForecast?: Record<string, number>
   projectionMetadata?: {
     firstFuturePeriod: string
     leadFromLastObservation: number

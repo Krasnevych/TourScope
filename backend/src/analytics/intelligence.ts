@@ -106,6 +106,14 @@ export function mapValues(
     rankings: { highest: ranked.slice(0, 5), lowest: [...ranked].reverse().slice(0, 5) },
   }
 }
+function periodName(o: Observation): string {
+  const year = o.periodStart.slice(0, 4)
+  if (o.granularity === 'annual') return `${year} рік`
+  const month = Number(o.periodStart.slice(5, 7))
+  return o.granularity === 'quarterly'
+    ? `${Math.ceil(month / 3)} квартал ${year}`
+    : `${o.periodStart.slice(5, 7)}.${year}`
+}
 export function intelligence(
   observations: Observation[],
   forecast: ForecastResult,
@@ -135,10 +143,14 @@ export function intelligence(
     (a, b) => (!a || b.value < a.value ? b : a),
     null,
   )
+  // Publication lags leave the previous year unobserved, so paths compare with the last known same season.
   const baseline = forecast.points.map((p) =>
-    comparable.find(
-      (o) => o.periodStart === `${Number(p.periodStart.slice(0, 4)) - 1}${p.periodStart.slice(4)}`,
-    ),
+    forecast.trajectories
+      ? comparable.filter((o) => o.periodStart.slice(4) === p.periodStart.slice(4)).at(-1)
+      : comparable.find(
+          (o) =>
+            o.periodStart === `${Number(p.periodStart.slice(0, 4)) - 1}${p.periodStart.slice(4)}`,
+        ),
   )
   const total = forecast.points.reduce((s, p) => s + p.value, 0)
   const base = baseline.reduce((s, o) => s + (o?.value ?? 0), 0)
@@ -202,11 +214,11 @@ export function intelligence(
         : []),
       ...(observedPeak && comparable.length > 1
         ? [
-            `Найбільше значення серед порівнянних опублікованих періодів: ${observedPeak.periodStart} — ${observedPeak.value!.toLocaleString('uk-UA')}.`,
+            `Найбільше значення серед порівнянних опублікованих періодів: ${periodName(observedPeak)} — ${observedPeak.value!.toLocaleString('uk-UA')}.`,
           ]
         : []),
       latest
-        ? `Останнє опубліковане спостереження: ${latest.periodEnd}.`
+        ? `Останні опубліковані дані: ${periodName(latest)}.`
         : 'Перевірених спостережень для вибраних умов немає.',
       revisionConflict
         ? 'Є розбіжності між опублікованими випусками: квартальні значення збережено, але їхній загальний підсумок до узгодження не обчислюється.'
@@ -217,9 +229,13 @@ export function intelligence(
             : 'Усі записи вибраного ряду опубліковані.',
       forecast.status === 'OK'
         ? forecast.kind === 'EXPLORATORY'
-          ? 'Орієнтовна екстраполяція за коротким рядом; довгий горизонт має підвищену невизначеність.'
+          ? forecast.backtest
+            ? `Перевірка на минулих періодах: середня похибка ${forecast.backtest.errorPct.toLocaleString('uk-UA', { maximumFractionDigits: 1 })}% (прогноз без змін помилявся на ${forecast.backtest.baselineErrorPct.toLocaleString('uk-UA', { maximumFractionDigits: 1 })}%).`
+            : 'Прогноз орієнтовний: що далі в майбутнє, то ширший діапазон.'
           : 'Прогноз пройшов перевірку придатності моделі.'
-        : 'Надійний числовий прогноз наразі недоступний. Доступну історію можна переглядати та експортувати.',
+        : forecast.status === 'UNSUPPORTED'
+          ? 'Очікувані значення показано на вкладках «Прогноз» і «Сценарії».'
+          : 'Прогноз не побудовано: немає свіжих офіційних даних. Історію можна переглядати та експортувати.',
     ],
     seasonalityLimitation: seasonal.length
       ? null

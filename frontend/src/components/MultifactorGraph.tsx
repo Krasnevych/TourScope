@@ -132,13 +132,13 @@ export function MultifactorGraph({ analysis: a }: { analysis: AnalysisResponse }
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-bold">Попит і чинники — єдиний графік</h2>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-app-muted">
             {a.region.name} · оподатковувані доби · квартальні дані
           </p>
         </div>
         <span className="ts-status">Експериментальна оцінка</span>
       </div>
-      <p className="my-3 text-sm text-slate-600">
+      <p className="my-3 text-sm text-app-muted">
         Ліва вісь — доби розміщення. Права — один обраний чинник у його власних одиницях. Це окремі
         величини; їх не підсумовано в «кількість туристів».
       </p>
@@ -146,7 +146,7 @@ export function MultifactorGraph({ analysis: a }: { analysis: AnalysisResponse }
         Показати чинник
         <select
           aria-label="Чинник попиту"
-          className="w-full min-w-0 max-w-full rounded border p-2 sm:w-auto"
+          className="w-full min-w-0 max-w-full rounded border border-app-border bg-app-surface p-2 sm:w-auto"
           value={indicator}
           onChange={(e) => setIndicator(e.target.value)}
         >
@@ -163,7 +163,7 @@ export function MultifactorGraph({ analysis: a }: { analysis: AnalysisResponse }
         </p>
       )}
       {(factors.isError || experiment.isError) && (
-        <p role="alert" className="my-3 text-sm text-amber-800">
+        <p role="alert" className="my-3 text-sm text-amber-800 dark:text-amber-300">
           Багатофакторний розрахунок недоступний. Перевірені історичні дані залишаються на основному
           графіку.{' '}
           <button
@@ -178,20 +178,20 @@ export function MultifactorGraph({ analysis: a }: { analysis: AnalysisResponse }
         </p>
       )}
       {result && result.modes.length === 0 && (
-        <p role="status" className="my-4 rounded-lg bg-slate-50 p-4 text-sm">
+        <p role="status" className="my-4 rounded-lg bg-app-surface-muted p-4 text-sm">
           Для цієї території немає перевіреного квартального ряду оподатковуваних діб. Оцінка і
           прогноз недоступні; відсутність даних не означає нульовий попит.
         </p>
       )}
       {f && a.observations.some((o) => o.status === 'OBSERVED' && o.value !== null) && (
         <div
-          className="relative my-4 h-80 overflow-hidden"
+          className="relative my-4 h-80 overflow-hidden text-xs"
           role="img"
           aria-label={`Історичні оподатковувані доби та ${definition?.name}; оцінки й майбутні значення позначені окремо.`}
         >
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={rows} margin={{ top: 12, right: 8, bottom: 8, left: 0 }}>
-              <CartesianGrid vertical={false} stroke="#e2e8f0" />
+              <CartesianGrid vertical={false} stroke="rgb(var(--color-chart-grid))" />
               <XAxis
                 dataKey="period"
                 tickFormatter={periodLabel}
@@ -226,9 +226,9 @@ export function MultifactorGraph({ analysis: a }: { analysis: AnalysisResponse }
                   key={g.start}
                   x1={g.left}
                   x2={g.right}
-                  fill="#94a3b8"
+                  fill="rgb(var(--color-app-subtle))"
                   fillOpacity={0.09}
-                  stroke="#cbd5e1"
+                  stroke="var(--ts-map-hatch)"
                   strokeDasharray="3 4"
                 />
               ))}
@@ -237,7 +237,7 @@ export function MultifactorGraph({ analysis: a }: { analysis: AnalysisResponse }
                   yAxisId="demand"
                   key={c.to.x}
                   segment={[c.from, c.to]}
-                  stroke={c.kind === 'forecast' ? '#d97706' : '#64748b'}
+                  stroke={c.kind === 'forecast' ? 'var(--ts-amber)' : 'rgb(var(--color-app-muted))'}
                   strokeWidth={2}
                   strokeDasharray="6 5"
                 />
@@ -247,7 +247,7 @@ export function MultifactorGraph({ analysis: a }: { analysis: AnalysisResponse }
                 yAxisId="demand"
                 dataKey="observed"
                 name="Спостереження · доби"
-                stroke="#2563eb"
+                stroke="var(--ts-accent)"
                 strokeWidth={2.5}
                 connectNulls={false}
                 isAnimationActive={false}
@@ -256,31 +256,41 @@ export function MultifactorGraph({ analysis: a }: { analysis: AnalysisResponse }
                 yAxisId="demand"
                 dataKey="estimate"
                 name="Оцінка завершеного кварталу"
-                stroke="#64748b"
+                stroke="rgb(var(--color-app-muted))"
                 strokeDasharray="4 4"
-                dot={{ r: 5, fill: '#64748b', strokeWidth: 2 }}
+                dot={{ r: 5, fill: 'rgb(var(--color-app-muted))', strokeWidth: 2 }}
                 connectNulls={false}
                 isAnimationActive={false}
               >
-                <ErrorBar dataKey="estimateInterval" width={9} strokeWidth={2} stroke="#64748b" />
+                <ErrorBar
+                  dataKey="estimateInterval"
+                  width={9}
+                  strokeWidth={2}
+                  stroke="rgb(var(--color-app-muted))"
+                />
               </Line>
               <Line
                 yAxisId="demand"
                 dataKey="forecast"
                 name="Майбутній квартал"
-                stroke="#d97706"
+                stroke="var(--ts-amber)"
                 strokeDasharray="7 4"
-                dot={{ r: 5, fill: '#d97706', strokeWidth: 2 }}
+                dot={{ r: 5, fill: 'var(--ts-amber)', strokeWidth: 2 }}
                 connectNulls={false}
                 isAnimationActive={false}
               >
-                <ErrorBar dataKey="forecastInterval" width={9} strokeWidth={2} stroke="#d97706" />
+                <ErrorBar
+                  dataKey="forecastInterval"
+                  width={9}
+                  strokeWidth={2}
+                  stroke="var(--ts-amber)"
+                />
               </Line>
               <Line
                 yAxisId="factor"
                 dataKey="factor"
                 name={`${definition?.name} · ${unitLabel(definition?.unit)}`}
-                stroke="#7c3aed"
+                stroke="var(--ts-violet)"
                 strokeWidth={1.5}
                 dot={false}
                 connectNulls={false}
@@ -291,12 +301,12 @@ export function MultifactorGraph({ analysis: a }: { analysis: AnalysisResponse }
         </div>
       )}
       {result && (
-        <p className="mb-3 text-xs text-slate-600">
+        <p className="mb-3 text-xs text-app-muted">
           Вертикальні межі — 80% емпіричні діапазони; це не гарантія майбутніх значень.
         </p>
       )}
       {presentation.gaps.length > 0 && (
-        <p className="mb-3 text-xs text-slate-600">
+        <p className="mb-3 text-xs text-app-muted">
           Сірі ділянки — без спостережень:{' '}
           {presentation.gaps
             .map(
@@ -310,7 +320,7 @@ export function MultifactorGraph({ analysis: a }: { analysis: AnalysisResponse }
       )}
       <div className="grid gap-3 md:grid-cols-2">
         {result?.modes.map((m) => (
-          <article key={m.mode} className="rounded-lg border border-slate-200 p-4 text-sm">
+          <article key={m.mode} className="rounded-lg border border-app-border p-4 text-sm">
             <h3 className="font-semibold">
               {m.mode === 'nowcast'
                 ? 'Завершений неопублікований квартал'
@@ -333,7 +343,7 @@ export function MultifactorGraph({ analysis: a }: { analysis: AnalysisResponse }
               <p className="my-2">{m.reasons.join(' ')}</p>
             )}
             <p className="mt-2">Метод: {m.modelId ? modelNames[m.modelId] : 'Недостатньо даних'}</p>
-            <p className="mt-1 text-slate-600">
+            <p className="mt-1 text-app-muted">
               {m.usedFactors.length
                 ? 'Чинники використано в обраній регресії.'
                 : 'Чинники показані для контексту; обраний базовий метод їх не використовує.'}
@@ -351,7 +361,7 @@ export function MultifactorGraph({ analysis: a }: { analysis: AnalysisResponse }
                   </li>
                 ))}
               </ul>
-              <p className="mt-2 text-slate-600">
+              <p className="mt-2 text-app-muted">
                 Порівнюємо лише однакові контрольні періоди. Перевірка на переглянутих даних, а не
                 підтверджена точність у реальному часі.
               </p>
@@ -374,7 +384,7 @@ export function MultifactorGraph({ analysis: a }: { analysis: AnalysisResponse }
           {f?.sources.map((s) => (
             <a
               key={s.id}
-              className="my-2 block break-words text-blue-600 underline"
+              className="my-2 block break-words text-blue-600 dark:text-blue-400 underline"
               href={s.url}
               target="_blank"
               rel="noreferrer"
@@ -389,7 +399,7 @@ export function MultifactorGraph({ analysis: a }: { analysis: AnalysisResponse }
       )}
       <button
         disabled={!result}
-        className="mt-4 rounded border px-3 py-2 text-sm disabled:opacity-50"
+        className="mt-4 rounded border border-app-border px-3 py-2 text-sm disabled:opacity-50"
         onClick={() => void download()}
       >
         CSV цього графіка з чинниками

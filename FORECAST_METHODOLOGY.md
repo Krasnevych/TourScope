@@ -107,3 +107,12 @@ Historical hotel additions (68 values) are independently sourced and hashed. The
 If no identifiable trend/seasonal candidate has at least two direct-lead validation errors, approximate model selection may use identical one-step chronological windows instead. `projectionMetadata.selectionHorizon` records that choice; longer-lead evaluations remain separate. Final interval calibration always uses errors at each actual forecast lead, never shorter-step residuals substituted as if they calibrated the future horizon. Thus Rivne can select drift on the same 2024/2025 one-step targets as its baselines while retaining null future intervals and an explicit low-reliability limitation. This does not force trends in regions whose baseline scores better.
 
 The approximate mode also permits one genuinely observed current level for a last-value projection. It asserts no identified trend/seasonality or calibrated interval. Missing/suppressed histories and prewar-only current targets still do not authorize fabricated present demand. In the UI a failed strict calibration check switches the visibly selected mode to approximate projection; the backend strict contract itself retains its original gates. Detailed limitations remain accessible in secondary methodology, while the large blocking banner is removed.
+
+## Спільна динаміка областей (3.4.0, `ml-service/pooled.py`)
+
+- Одна область має чотири порівнянні роки, тому темп і діапазон беруться зі змін в усіх регіонах після 2022 року.
+- Центральна лінія: останнє значення (для кварталів — той самий квартал торік), помножене на половину медіанного темпу. Половину обрано після порівняння на цих самих даних, тож похибка може бути трохи заниженою.
+- Сценарії: 20-й і 80-й процентилі змін. Це типові слабкі й сильні випадки, а не вплив тривог, цін чи інших чинників.
+- Смуга: 10-й — 90-й процентилі; з горизонтом ширшає пропорційно кореню.
+- Похибка (WAPE, прогноз на один період; у дужках — без зміни): прибуття 14,7% (17,4%), ночівлі 13,5% (15,1%), податкові доби 8,9% (11,9%), місця 16,7% (17,0%), заклади 8,6% (8,6%), номери 14,1% (14,0%).
+- Без свіжих спостережень (Крим, Севастополь, Донецька, Луганська, Херсонська) річний прогноз не будується.

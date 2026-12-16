@@ -19,6 +19,44 @@ describe('Ukraine administrative map', () => {
     expect(mapDisplayValue(undefined, 'observed')).toBeNull()
     expect(mapDisplayValue({ regionId: 'lviv', value: 0 }, 'observed')).toBe(0)
   })
+  it('draws the selected outline above every region', () => {
+    const { container } = render(
+      <UkraineMap
+        regions={regions}
+        values={[]}
+        selected="rivne"
+        onSelect={vi.fn()}
+        mode="observed"
+        metricLabel="Прибуття"
+      />,
+    )
+    const paths = [...container.querySelectorAll('svg path')]
+    const outline = screen.getByTestId('map-outline')
+    expect(paths.at(-1)).toBe(outline)
+    expect(outline).toHaveAttribute('fill', 'none')
+    expect(outline).toHaveAttribute('aria-hidden', 'true')
+  })
+  it('preserves keyboard focus and draws both outlines without adding buttons', () => {
+    const select = vi.fn()
+    const props = {
+      regions,
+      values: [],
+      onSelect: select,
+      mode: 'observed' as const,
+      metricLabel: 'Прибуття',
+    }
+    const { rerender } = render(<UkraineMap {...props} selected="rivne" />)
+    const kyiv = screen.getByRole('button', { name: 'Київська область: немає даних' })
+    kyiv.focus()
+    fireEvent.focus(kyiv)
+    expect(screen.getByTestId('map-focus-outline')).toHaveAttribute('pointer-events', 'none')
+    fireEvent.keyDown(kyiv, { key: 'Enter' })
+    rerender(<UkraineMap {...props} selected="kyiv-oblast" />)
+    expect(document.activeElement).toBe(kyiv)
+    expect(select).toHaveBeenCalledWith('kyiv-oblast')
+    expect(screen.getByTestId('map-outline')).toHaveAttribute('d', kyiv.getAttribute('d'))
+    expect(screen.getAllByRole('button')).toHaveLength(30)
+  })
   it('supports click, keyboard and controlled selection with unavailable regions retained', () => {
     const select = vi.fn()
     const { rerender } = render(

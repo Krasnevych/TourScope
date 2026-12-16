@@ -5,7 +5,7 @@ import { Card } from '../components/ui/card'
 export default function SourcesPage() {
   const r = useQuery({ queryKey: ['analytics-registry'], queryFn: getRegistry })
   return (
-    <main className="min-h-screen bg-app-surface-muted text-app-foreground lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
+    <main className="min-h-screen bg-[var(--ts-canvas)] text-app-foreground lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
       <AppSidebar />
       <div className="min-w-0 space-y-5 p-6 pb-20">
         <h1 className="text-2xl font-bold">Джерела даних</h1>
@@ -79,7 +79,7 @@ export default function SourcesPage() {
               return (
                 <Card key={s.id} className="space-y-3 p-5">
                   <a
-                    className="font-semibold text-blue-600 underline"
+                    className="font-semibold text-blue-600 dark:text-blue-400 underline"
                     href={s.url}
                     target="_blank"
                     rel="noreferrer"
