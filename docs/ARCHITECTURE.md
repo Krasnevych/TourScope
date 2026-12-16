@@ -1,33 +1,79 @@
-# Verified analytics architecture
+# Архітектура
+
+## Компоненти
 
 ```mermaid
 flowchart LR
-    S[Official SDMX / mapped official tables] --> R[Immutable raw files and hashes]
-    R --> I[Strict normalization and NestJS raw verification]
-    I --> DB[(PostgreSQL versioned observations)]
-    DB --> N[NestJS orchestration / auth / persistence]
-    N --> P[Existing Python service: baselines and statistical validation]
-    P --> N
-    N --> U[React: display authoritative values]
-    N --> E[CSV / real PDF / immutable saved runs]
+    SRC[Держстат, ДПС, НБУ, Open-Meteo, тривоги] -->|scripts/| RAW[data/: первинні файли + SHA-256]
+    RAW --> NEST[NestJS: перевірка, API, індекс, звіти]
+    NEST <--> DB[(PostgreSQL)]
+    NEST <-->|/forecast, /multifactor| ML[FastAPI: моделі та перевірка]
+    UI[React] <-->|/api, JWT| NEST
+    NEST --> OUT[PDF, CSV]
 ```
 
-## ADR-001: Preserve stack, quarantine synthetic pipeline
+| Компонент | Відповідає за | Не робить |
+|---|---|---|
+| `frontend` | фільтри, графіки, карта, вхід | не обчислює показників |
+| `backend` | автентифікація, перевірка й імпорт даних, індекс туризму, зведення, кеш, збереження розрахунків, PDF і CSV | не будує прогнозів |
+| `ml-service` | прогноз, діапазони, сценарії, хронологічна перевірка | не має доступу до бази |
+| `shared` | типи відповідей для `frontend` і `backend` | — |
 
-Status: implemented, awaiting user review. Keep NestJS/TypeORM/PostgreSQL, React/Recharts and existing FastAPI service. Legacy generators, MLR and Prophet/XGBoost seed service are retained under `legacy/`, outside active imports, compilation and Docker contexts. They are not fallback engines. Remove unused active Prisma/Redis job dependencies from AppModule. Existing DB seed tables and old saved reports remain untouched and are not read by analytics. Alternative: adapting every legacy algorithm would retain invalid assumptions and duplicated numerical authority.
+## Шлях запиту `/analytics/analysis`
 
-## ADR-002: Immutable releases and server authority
+1. `JwtAuthGuard` перевіряє токен, `ValidationPipe` — параметри. Зайві параметри відхиляються.
+2. Сервер бере повний ряд показника. Період `from`–`to` звужує лише показ, модель завжди бачить усю історію.
+3. Ключ кешу: версія даних, версія моделі, область, показник, періодичність, горизонт, режим, сценарій, дата. Запис живе одну годину.
+4. Якщо в кеші порожньо, дані йдуть у Python. `validateForecast` перевіряє відповідь до того, як її показати.
+5. До прогнозу додаються зведення, висновки й огляд чинників.
+6. Розрахунок записується в `forecast_runs` із власним `runId`. PDF, CSV і збережені звіти читають саме цей запис, тому числа скрізь однакові.
 
-Each reviewed release is a versioned set of observations with raw file hash/row provenance. Startup validates raw bytes and values before an idempotent transaction imports a new version. Old releases, forecast runs and saved snapshots remain immutable. Source revisions create new releases, not destructive updates. Advisory locking prevents concurrent double imports. Source outages cause explicit refresh failure; a previously acquired, labelled release remains available with its actual dates. Production schema synchronization is disabled; migrations are additive. No destructive automatic rollback.
+Якщо Python недоступний, сервер повертає 503, а режим «Історія» працює далі.
 
-## ADR-003: Conservative eligibility and comparable regimes
+## Запуск сервера
 
-Use source methodology/coverage and known structural dates to delimit contiguous training regimes inside each chronological fold. Do not interpolate gaps or suppress 2021/2022 unconditionally. Event dates are documented context, not military forecasts or arbitrary regional coefficients. Require minimum comparable history and model-specific fit requirements and at least four common chronological calibration errors for finite 80% empirical intervals plus horizon-specific interval calibration before issuing forecasts. National monthly data have fewer than two full seasonal cycles. Current regional annual post-2022 history has at most four points. Both may legitimately be insufficient. Do not weaken gates just to display curves.
+Міграції застосовуються автоматично. Потім сервер звіряє первинні файли з контрольними сумами, додає архівні та податкові ряди, рахує індекс туризму й імпортує набір однією транзакцією під advisory lock. Якщо така версія вже є, імпорт пропускається. Якщо файл не збігається з контрольною сумою, сервер не стартує.
 
-## ADR-004: Advanced modes report unsupported sensitivity honestly
+Версія набору — SHA-256 від його складників. Будь-яка зміна даних дає нову версію, а старі версії та розрахунки лишаються.
 
-Nowcasting/scenario modes exist in API/UI and return explanatory insufficiency states when no validated timely factor model exists. Baseline/optimistic/pessimistic selections are recorded assumptions, not arbitrary output multipliers. No probabilities are assigned. Activity indices are calculated only for the same metric, methodology and territorial coverage as the nonzero annual 2019 baseline. Post-2022 coverage differs, so incompatible indices are withheld. External-factor and pooled ML work is conditional on acquiring enough comparable aligned observations.
+## База даних
 
-## Operation and risks
+```mermaid
+erDiagram
+    users ||--o{ forecast_runs : створює
+    users ||--o{ analysis_reports : зберігає
+    dataset_versions ||--o{ tourism_observations : містить
+    data_sources ||--o{ tourism_observations : походження
+    data_sources ||--o{ regional_factors : походження
+    factor_dataset_versions ||--o{ regional_factors : містить
+    dataset_versions ||--o{ forecast_runs : "основа"
+    forecast_runs ||--o{ forecast_points : точки
+    forecast_runs ||--o{ model_evaluations : перевірка
+    forecast_runs ||--o{ analysis_reports : знімок
+    dataset_versions ||--o{ multifactor_runs : "основа"
+    factor_dataset_versions ||--o{ multifactor_runs : "основа"
+```
 
-Single Nest instance and one numerical Python service; no extra microservices. Python receives data, not SQL credentials. Bounded request timeouts and bounded forecast cache keyed by release, target, region, resolution, origin date and mode. Numerical service failure leaves historical mode usable. Every run is persisted with owner; CSV/PDF and saved reports reference that immutable run, never client-authored values. Forecast errors return 503 rather than synthetic fallback. Large requests and imports are bounded. Dataset and release files must be reviewed as scientific inputs. Monitoring/source scheduling beyond explicit refresh is not implemented.
+| Таблиця | Зміст |
+|---|---|
+| `users` | облікові записи; пароль і refresh-токен зберігаються як bcrypt-хеші |
+| `dataset_versions`, `data_sources` | версії набору та опис джерел |
+| `tourism_observations` | спостереження: область, показник, період, значення, статус, файл і рядок джерела |
+| `factor_dataset_versions`, `regional_factors` | чинники та їхні версії |
+| `forecast_runs`, `forecast_points`, `model_evaluations` | кожен розрахунок, його точки та перевірка |
+| `multifactor_runs` | багатофакторні експерименти |
+| `analysis_reports` | збережені користувачем звіти |
+| `saved_reports` | таблиця старої версії; аналітика її не читає |
+
+Обмеження бази: значення може бути порожнім лише зі статусом `MISSING`, `SUPPRESSED` або `NOT_APPLICABLE`; межі діапазону охоплюють прогноз; перелік показників закритий. `synchronize` вимкнено, схема змінюється лише міграціями в `backend/src/database/migrations`.
+
+## Прийняті рішення
+
+| Рішення | Причина | Ціна |
+|---|---|---|
+| Прибрати згенеровані дані старої версії (тепер у `legacy/`) | їх не можна було захистити як результат | менше показників, є пропуски |
+| Незмінні версії даних | кожне число можна відтворити | база росте з кожним випуском |
+| Числа лише на сервері | екран, PDF і CSV не розходяться | більша відповідь API |
+| Спільна модель для всіх областей | на одну область є чотири порівнянні роки | темп однаковий для областей |
+| Індекс із фіксованими вагами | просто пояснити й відтворити | ваги експертні |
+| Нове з'єднання на кожен запит до Python | повторне використання простроченого з'єднання давало випадкові 503 | додаткове TCP-з'єднання |
