@@ -214,7 +214,7 @@ export function intelligence(
         : []),
       ...(observedPeak && comparable.length > 1
         ? [
-            `Найбільше значення серед порівнянних опублікованих періодів: ${periodName(observedPeak)} — ${observedPeak.value!.toLocaleString('uk-UA')}.`,
+            `Найбільше значення від ${periodName(comparable[0]).replace('рік', 'року').replace('квартал', 'кварталу')}, відколи охоплення даних однакове: ${periodName(observedPeak)} — ${observedPeak.value!.toLocaleString('uk-UA')}.`,
           ]
         : []),
       latest

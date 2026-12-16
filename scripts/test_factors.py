@@ -17,7 +17,7 @@ class FactorSourceTests(unittest.TestCase):
   missing=json.loads((ROOT/'data/raw/factor-probe/weather-example.json').read_text());complete=json.loads((ROOT/'data/raw/factor-probe/weather-era5-example.json').read_text())
   self.assertTrue(all(v is None for v in missing['daily']['precipitation_sum']));self.assertTrue(all(v is not None for v in complete['daily']['precipitation_sum']))
  def test_normalized_factors_are_separate_from_tourism_and_reanalysis_is_labelled(self):
-  data=json.loads((ROOT/'data/factors-dataset.json').read_text());self.assertEqual(len(data['records']),3266)
+  data=json.loads((ROOT/'data/factors-dataset.json').read_text());from context_factors import DEFINITIONS;self.assertEqual(sum(r['indicator'] not in DEFINITIONS for r in data['records']),3266)
   self.assertTrue(all(r['indicator'] not in ['arrivals','overnight_stays','taxable_accommodation_nights'] for r in data['records']))
   weather=[r for r in data['records'] if r['indicator']=='temperature_mean'];self.assertTrue(all(r['status']=='ESTIMATED' and r['metadata']['reanalysis'] for r in weather));self.assertTrue(any(r['value']<0 for r in weather))
   self.assertFalse(any(r['indicator']=='reporting_tax_agents' and r['granularity']=='annual' for r in data['records']))

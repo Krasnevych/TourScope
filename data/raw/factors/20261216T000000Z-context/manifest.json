@@ -1,0 +1,53 @@
+{
+  "status": "ACQUIRED_REQUIRES_VALIDATION",
+  "entries": [
+    {
+      "kind": "sirens",
+      "file": "sirens.csv.gz",
+      "url": "https://raw.githubusercontent.com/Vadimkin/ukrainian-air-raid-sirens-dataset/main/datasets/official_data_uk.csv",
+      "sha256": "ef7db7ab31c545f44ac7f0e04c1a510e8c925c79ddb73d419325a92c4bc34941",
+      "upstreamSha256": "10c9d9534fac087b9b5a089f0c9c28abfdaf2ce269a0371acd6e6a3b68546bba",
+      "retrievedAt": "2026-12-16T21:19:45.090118+00:00"
+    },
+    {
+      "kind": "labor",
+      "file": "labor.csv.gz",
+      "url": "https://stat.gov.ua/sdmx/workspaces/default:integration/registry/sdmx/3.0/data/dataflow/SSSU/DF_ENTERPRISE_LABOR_STATISTICS/~/AVG_MTH_SALARY_UAH.*._Z._T.SEX._T.M?attributes=obs",
+      "sha256": "cf1db403463066f9f97e802b822a52cbc5f6c0234fbdab9ecc87bc0df83a1118",
+      "upstreamSha256": "2424641b394afcc23a2be1282490492a1b4f2602feea01dd6d1eeef6ec702e12",
+      "retrievedAt": "2026-12-16T21:21:32.971900+00:00"
+    },
+    {
+      "kind": "hospitality-wages",
+      "file": "hospitality-wages.csv.gz",
+      "url": "https://stat.gov.ua/sdmx/workspaces/default:integration/registry/sdmx/3.0/data/dataflow/SSSU/DF_ENTERPRISE_LABOR_STATISTICS/~/AVG_MTH_SALARY_UAH+EARN_EMP_REG_NR_END.*._Z.I+55+56.SEX._T.*?attributes=obs",
+      "sha256": "c9513ef8ee2bd4979676fb860e2b9afa479eff0a7e596085c765cb7511352d04",
+      "upstreamSha256": "cf924e4843f15060fa03c259ebd7b81ef94828e837f5d366f7c92a6b39be6a9b",
+      "retrievedAt": "2026-12-16T21:24:54.781949+00:00"
+    },
+    {
+      "kind": "retail",
+      "file": "retail.csv.gz",
+      "url": "https://stat.gov.ua/sdmx/workspaces/default:integration/registry/sdmx/3.0/data/dataflow/SSSU/DF_SALE_AND_STOCKS_OF_GOODS_RETAIL_M/~/TRNVR_RTL_TRADE.*.*.M?attributes=obs",
+      "sha256": "5b7cc173047b3554d49f575c3464d25e2fd2eaa538dcbf6af9020d8af5a6f214",
+      "upstreamSha256": "6310445a067846bf6c0b1f78f1fdef932950354552c07aca581a6058b140b7f4",
+      "retrievedAt": "2026-12-16T21:21:34.025505+00:00"
+    },
+    {
+      "kind": "fuel",
+      "file": "fuel.csv.gz",
+      "url": "https://stat.gov.ua/sdmx/workspaces/default:integration/registry/sdmx/3.0/data/dataflow/SSSU/DF_PRICE_CHANGE_CONSUMER_GOODS_SERVICE/~/AVG_CONS_PRCS._Z.*.07_2_2_268+07_2_2_269+07_2_2_270+07_2_2_271+07_3_2_281.M?attributes=obs",
+      "sha256": "b7da3c03357f85323035bd5f3fed04d254a68be447eb6c89397076003f69d85e",
+      "upstreamSha256": "e73eb50fb994dec294fe64999ed1b387ccf71e71ddedfa741025d1814f0b24f3",
+      "retrievedAt": "2026-12-16T21:21:34.730894+00:00"
+    },
+    {
+      "kind": "landM",
+      "file": "landM.csv.gz",
+      "url": "https://stat.gov.ua/sdmx/workspaces/default:integration/registry/sdmx/3.0/data/dataflow/SSSU/DF_GROUND_TRANSPORT_M/~/PASS_TRANSP.*.*.*.*.*.*.*.*.*.*.*.M?attributes=obs",
+      "sha256": "057299ff03ba330f0bcff6810945bce3fbf99b23b31bb817aa3ceffed2def3da",
+      "upstreamSha256": "0658dca1491dde2c6c976760dabb6b4b92bfe4a10bb2fb395e6dc9420467070a",
+      "retrievedAt": "2026-12-16T21:21:33.101912+00:00"
+    }
+  ]
+}

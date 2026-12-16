@@ -147,6 +147,7 @@ export interface ActivityPoint {
   reason: string | null
 }
 export interface AnalysisResponse {
+  overview?: Overview
   intelligence?: {
     historicalTotal: number | null
     historicalPeriod: [string, string] | null
@@ -217,6 +218,16 @@ export interface FactorBundle {
   records: RegionalFactor[]
   limitations: string[]
 }
+export interface OverviewSeries {
+  id: string
+  name: string
+  unit: string
+  scope: 'region' | 'country'
+  points: Array<{ periodStart: string; value: number; changePct: number | null; forecast: boolean }>
+  latest: { periodStart: string; value: number; change: number | null; changeUnit: '%' | 'unit' }
+}
+/** Demand first, then context factors; `changePct` counts from the first shown period of the line. */
+export type Overview = OverviewSeries[]
 export interface MultifactorResult {
   version: string
   asOf: string

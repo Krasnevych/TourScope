@@ -1,7 +1,17 @@
 import { readFileSync } from 'fs'
 import { resolve, relative } from 'path'
 import { createHash } from 'crypto'
-import type { FactorBundle } from '@flowtrip/shared'
+import type { FactorBundle, RegionalFactor } from '@flowtrip/shared'
+
+const modelInputs = new Set([
+  'usd_uah',
+  'cpi_growth',
+  'temperature_mean',
+  'precipitation_sum',
+  'reporting_tax_agents',
+])
+/** Context factors are only displayed; the models were evaluated on these inputs. */
+export const isModelInput = (r: RegionalFactor): boolean => modelInputs.has(r.indicator)
 
 export function loadFactors(root: string): FactorBundle {
   const file = readFileSync(resolve(root, 'data/factors-dataset.json'))
@@ -46,7 +56,7 @@ export function loadFactors(root: string): FactorBundle {
       !Number.isFinite(Date.parse(r.availableAt)) ||
       (r.value !== null && !Number.isFinite(r.value)) ||
       (r.value !== null &&
-        ['precipitation_sum', 'reporting_tax_agents', 'usd_uah'].includes(r.indicator) &&
+        !['temperature_mean', 'cpi_growth'].includes(r.indicator) &&
         r.value < 0) ||
       (r.value === null
         ? !['MISSING', 'SUPPRESSED', 'NOT_APPLICABLE'].includes(r.status)

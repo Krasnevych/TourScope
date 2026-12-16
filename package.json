@@ -29,7 +29,7 @@
     "db:migrate": "npm run build -w shared && npm run build -w backend && node scripts/migrate.cjs",
     "test:backend": "npm run test -w backend -- --runInBand",
     "test:frontend": "npm run test -w frontend",
-    "test:python": ".venv/bin/python -m unittest discover -s ml-service/tests -v",
+    "test:python": ".venv/bin/python -m unittest discover -s ml-service/tests -v && .venv/bin/python -m unittest discover -s scripts -p \"test_*factors.py\"",
     "data:prepare": "python3 scripts/prepare_data.py",
     "data:refresh": "python3 scripts/fetch_sources.py && python3 scripts/prepare_data.py"
   },

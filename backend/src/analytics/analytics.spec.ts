@@ -3,7 +3,8 @@ import { plainToInstance } from 'class-transformer'
 import { validate } from 'class-validator'
 import { loadVerifiedBundle, validateBundle, parseCsv, activityIndex } from './dataset'
 import { summarize, validateForecast } from './analytics.service'
-import { csvReport, pdfReport } from './report'
+import { csvReport } from './report'
+import { pdfReport, ticks } from './pdf'
 import { AnalysisQueryDto } from './analysis.dto'
 import type { AnalysisResponse, ForecastResult } from '@flowtrip/shared'
 const root = resolve(__dirname, '../../..')
@@ -153,6 +154,10 @@ describe('Authoritative forecast/report contract', () => {
     const b = await pdfReport(analysis())
     expect(b.subarray(0, 5).toString()).toBe('%PDF-')
     expect(b.length).toBeGreaterThan(1000)
+  })
+  it('uses round chart axis steps that cover the data', () => {
+    expect(ticks(0, 842989)).toEqual([0, 200000, 400000, 600000, 800000, 1000000])
+    expect(ticks(-97, 120)).toEqual([-100, -50, 0, 50, 100, 150])
   })
   it('does not compare mismatched year-over-year coverage', () => {
     expect(

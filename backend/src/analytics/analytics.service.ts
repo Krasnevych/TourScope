@@ -1,6 +1,7 @@
 import { mergeCollectiveArchive } from './collective-archive'
 import { mergeHistorical } from './historical-source'
-import { loadFactors } from './factors'
+import { loadFactors, isModelInput } from './factors'
+import { overview } from './overview'
 import type { FactorBundle, MultifactorResult } from '@flowtrip/shared'
 import { mergeTaxDashboard } from './tax-dashboard-source'
 import { mergeAdditional } from './additional-source'
@@ -234,7 +235,7 @@ export class AnalyticsService implements OnModuleInit {
       asOf: new Date().toISOString().slice(0, 10),
       factorVersion: factors.version,
       observations: this.bundle.observations.filter((r) => r.sourceId === 'dps-public-dashboard'),
-      factors: factors.records,
+      factors: factors.records.filter(isModelInput),
     }
     let result: MultifactorResult
     try {
@@ -520,7 +521,7 @@ export class AnalyticsService implements OnModuleInit {
             supportingObservations: this.bundle.observations,
             ...(q.mode === 'projection'
               ? {
-                  supportingFactors: this.factors?.records ?? [],
+                  supportingFactors: this.factors?.records.filter(isModelInput) ?? [],
                   factorVersion: this.factors?.version ?? null,
                 }
               : {}),
@@ -545,6 +546,7 @@ export class AnalyticsService implements OnModuleInit {
     const latest = all.filter((o) => o.status === 'OBSERVED').at(-1)
     const result: AnalysisResponse = {
       intelligence: intelligence(observations, forecast),
+      overview: overview(observations, forecast, this.factors, q.to),
       runId: randomUUID(),
       datasetVersion: this.bundle.version,
       region,

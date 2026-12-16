@@ -1,7 +1,7 @@
 """Strict normalization of real explanatory variables, kept apart from tourism targets."""
 import argparse,calendar,collections,csv,datetime as dt,hashlib,io,json,math,pathlib,re,urllib.parse
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-VERSION='1.0.0'
+VERSION='1.1.0'
 def iso_day(value):return dt.datetime.strptime(value,'%d.%m.%Y').date().isoformat()
 def periods(day):
  d=dt.date.fromisoformat(day);q=(d.month-1)//3+1
@@ -14,7 +14,7 @@ def usd_per_unit(row):
  if not math.isclose(rate/units,value,rel_tol=1e-10,abs_tol=1e-9):raise ValueError('Official per-unit FX quote disagrees with rate/units')
  return value
 
-def main(manifest_path):
+def main(manifest_path,context=None):
  manifest_path=pathlib.Path(manifest_path).resolve();manifest=json.loads(manifest_path.read_text());start,end=manifest['dates']['start'],manifest['dates']['end']
  if manifest['status']!='ACQUIRED_REQUIRES_VALIDATION':raise ValueError('Incomplete factor acquisition')
  entries=manifest['entries'];records=[];sources={};findings=[]
@@ -87,6 +87,9 @@ def main(manifest_path):
   text=next(c['text'] for c in snapshot['rows'][label] if c['column']==2).split('\n')[0]
   if not re.fullmatch(r'[\d\s]+',text):raise ValueError('Rounded/missing tax-agent count')
   value=int(re.sub(r'\s','',text));add(row['regionId'],'reporting_tax_agents','quarterly',row['periodStart'],row['periodEnd'],value,'OBSERVED',source['id'],raw,{'url':snapshot['url'],'retrievedAt':snapshot['retrievedAt']},'Direct published tax-reporting agent count; lagged reporting coverage, not accommodation capacity.',dict(method='direct_column_2',upstreamLineage=row['upstreamLineage']))
+ if context:
+  from context_factors import build
+  extra,origins,rows=build(context,ROOT,json.loads((ROOT/'data/verified-dataset.json').read_text())['regions']);definitions.update(extra);sources.update((x['id'],x) for x in origins);records+=rows
  keys=[(r['regionId'],r['indicator'],r['granularity'],r['periodStart']) for r in records]
  if len(keys)!=len(set(keys)):raise ValueError('Duplicate factor period')
  records.sort(key=lambda r:(r['regionId'],r['indicator'],r['granularity'],r['periodStart']))
@@ -98,4 +101,4 @@ def main(manifest_path):
  path.write_text(raw);(ROOT/'data/factors-dataset.json').write_text(raw)
  summary={'version':version,'records':len(records),'statusCounts':dict(collections.Counter(r['status'] for r in records)),'indicatorCounts':dict(collections.Counter(r['indicator'] for r in records)),'sources':len(sources),'manifest':str(manifest_path.relative_to(ROOT))};(ROOT/'docs/v2/factor-coverage.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2));print(json.dumps(summary,indent=2))
 if __name__=='__main__':
- parser=argparse.ArgumentParser();parser.add_argument('--manifest',required=True);args=parser.parse_args();main(args.manifest)
+ parser=argparse.ArgumentParser();parser.add_argument('--manifest',required=True);parser.add_argument('--context');args=parser.parse_args();main(args.manifest,args.context)

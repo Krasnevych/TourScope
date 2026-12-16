@@ -1,17 +1,24 @@
 {
-  "version": "b229052b56c43c12219666dfb9aee6ddbec367c73faf5f69e5bf54c9a5746234",
-  "records": 3266,
+  "version": "d7a7bce370426141278a639b23ba153ee793e5e9c41250ae3bfa98a1cef10b8f",
+  "records": 7263,
   "statusCounts": {
-    "ESTIMATED": 3016,
-    "OBSERVED": 250
+    "ESTIMATED": 5803,
+    "OBSERVED": 1460
   },
   "indicatorCounts": {
+    "air_alert_hours": 500,
+    "average_wage": 598,
+    "bus_passengers": 675,
+    "fuel_price": 1195,
+    "hospitality_wage": 466,
     "precipitation_sum": 1450,
     "reporting_tax_agents": 250,
+    "retail_turnover": 520,
     "temperature_mean": 1450,
     "cpi_growth": 58,
+    "rail_passengers": 43,
     "usd_uah": 58
   },
-  "sources": 4,
+  "sources": 10,
   "manifest": "data/raw/factors/20261212T012500Z/manifest.json"
 }

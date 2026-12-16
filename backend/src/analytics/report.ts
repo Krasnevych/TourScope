@@ -1,6 +1,4 @@
 import type { AnalysisResponse } from '@flowtrip/shared'
-import PDFDocument from 'pdfkit'
-import { resolve } from 'path'
 export function reportRows(a: AnalysisResponse): Record<string, unknown>[] {
   const common = {
     region_id: a.region.id,
@@ -128,62 +126,4 @@ export function csvReport(a: AnalysisResponse): string {
     [fields.join(','), ...rows.map((r) => fields.map((f) => cell(r[f])).join(','))].join('\r\n') +
     '\r\n'
   )
-}
-export async function pdfReport(a: AnalysisResponse): Promise<Buffer> {
-  return new Promise((resolveBuffer, reject) => {
-    const doc = new PDFDocument({ margin: 40, size: 'A4' })
-    const chunks: Buffer[] = []
-    doc.on('data', (b: Buffer) => chunks.push(b))
-    doc.on('end', () => resolveBuffer(Buffer.concat(chunks)))
-    doc.on('error', reject)
-    doc.font(
-      resolve(
-        process.env.FLOWTRIP_ROOT ?? resolve(__dirname, '../../..'),
-        'backend/assets/DejaVuSans.ttf',
-      ),
-    )
-    doc.fontSize(17).text(`TourScope — ${a.region.name}`)
-    doc
-      .fontSize(9)
-      .text(`Показник: ${a.metric}; одиниці: ${a.unit}; ${a.granularity}; режим: ${a.mode}`)
-    doc.text(
-      `Останнє спостереження: ${a.latestObservedPeriod ?? 'unavailable'}; публікація: ${a.latestPublicationDate ?? 'unknown'}`,
-    )
-    doc.text(`Розраховано: ${a.forecast.generatedAt}; запуск: ${a.runId}`)
-    doc.text(`Версія даних: ${a.datasetVersion}`)
-    doc.text(`Модель: ${a.forecast.modelId ?? 'none'}; версія: ${a.forecast.modelVersion}`)
-    doc.text(
-      `Навчальний період: ${JSON.stringify(a.forecast.trainingPeriod)}; горизонт: ${a.forecast.horizon}`,
-    )
-    doc.text(
-      `Прогнозний період: ${a.forecast.points[0]?.periodStart ?? 'none'} — ${a.forecast.points.at(-1)?.periodEnd ?? 'none'}`,
-    )
-    doc.text(`Підсумки без округлення: ${JSON.stringify(a.summary)}`)
-    doc.text(
-      `Історичний період: ${a.intelligence?.historicalPeriod?.join(' — ') ?? 'немає'}; дата походження прогнозу: ${a.forecast.origin ?? 'немає'}`,
-    )
-    doc.moveDown().text(`Статус: ${a.forecast.status}. ${a.forecast.reasons.join(' ')}`)
-    for (const s of a.sources) doc.moveDown().text(`${s.name}: ${s.url}\n${s.methodology}`)
-    doc.moveDown().text([...a.limitations, ...a.forecast.limitations].join('\n'))
-    doc
-      .moveDown()
-      .text(
-        `Метод інтервалів: ${a.forecast.intervalMethod ?? 'not available'}; сценарні припущення: ${JSON.stringify(a.forecast.scenarioAssumptions)}`,
-      )
-    doc.moveDown().fontSize(10).text('Спостереження та прогнози без округлення')
-    for (const r of reportRows(a).filter((r) => r.record_type !== 'report_metadata'))
-      doc
-        .fontSize(8)
-        .text(
-          `${r.period_start} — ${r.period_end}: ${r.value ?? '—'}; ${r.status}; ${r.lower_bound ?? '—'} .. ${r.upper_bound ?? '—'}; level ${r.interval_level ?? '—'}; ${r.source_id ?? ''}; ${r.coverage ?? ''}; published ${r.publication_date ?? ''}`,
-        )
-    doc.moveDown().text('Chronological model evaluation (not real-time accuracy)')
-    for (const e of a.forecast.evaluations)
-      doc
-        .fontSize(8)
-        .text(
-          `${e.modelId}, h=${e.horizon}, folds=${e.folds}: ${e.folds ? JSON.stringify(e.metrics) : 'insufficient folds'}; baseline MAE ${e.folds ? e.baselineMAE : 'unavailable'}. ${e.errors.join('; ')}`,
-        )
-    doc.end()
-  })
 }

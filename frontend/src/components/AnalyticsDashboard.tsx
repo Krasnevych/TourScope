@@ -2,6 +2,7 @@ import { statusLabel } from '../lib/coverage'
 import { resolveGranularity, clampHorizon, HORIZONS, resolutionNames } from '../lib/resolution'
 import { demandPresentation, gapPeriod } from '../lib/demandChart'
 import { MultifactorGraph } from './MultifactorGraph'
+import { FactorOverview } from './FactorOverview'
 import { useSearchParams, Link } from 'react-router-dom'
 import apiClient from '../api/client'
 import { UkraineMap, type MapMode, type MapValue } from './UkraineMap'
@@ -1150,6 +1151,15 @@ export function AnalyticsDashboard() {
                 {message}
               </span>
             </section>
+            {!!a?.overview?.length && (
+              <FactorOverview
+                key={a.granularity}
+                series={a.overview}
+                granularity={a.granularity}
+                demandName={metricLabels[a.metric]}
+                regionName={a.region.name}
+              />
+            )}
             {a &&
               a.metric === 'taxable_accommodation_nights' &&
               a.granularity === 'quarterly' &&

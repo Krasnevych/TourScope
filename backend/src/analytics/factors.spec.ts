@@ -1,11 +1,12 @@
-import { loadFactors } from './factors'
+import { isModelInput, loadFactors } from './factors'
 import { resolve } from 'path'
 
 describe('Reviewed factor snapshot', () => {
   const root = resolve(__dirname, '../../..')
   it('validates raw checksums and separates derived weather from target counts', () => {
     const f = loadFactors(root)
-    expect(f.records).toHaveLength(3266)
+    expect(f.records.filter(isModelInput)).toHaveLength(3266)
+    expect(new Set(f.records.map((r) => r.indicator)).size).toBe(12)
     expect(
       f.records
         .filter((r) => r.indicator === 'temperature_mean')

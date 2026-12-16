@@ -20,7 +20,8 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard'
 import { AnalyticsService } from './analytics.service'
 import { AnalyticsStore } from './analytics.store'
 import { AnalysisQueryDto, ComparisonQueryDto, SaveAnalysisDto } from './analysis.dto'
-import { csvReport, pdfReport } from './report'
+import { csvReport } from './report'
+import { pdfReport } from './pdf'
 interface AuthRequest {
   user: { userId: string }
 }

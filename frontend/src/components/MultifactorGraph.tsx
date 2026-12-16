@@ -131,7 +131,7 @@ export function MultifactorGraph({ analysis: a }: { analysis: AnalysisResponse }
     <section className="ts-panel p-5" aria-label="Багатофакторний аналіз">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold">Попит і чинники — єдиний графік</h2>
+          <h2 className="text-lg font-bold">Експеримент: модель із чинниками</h2>
           <p className="text-sm text-app-muted">
             {a.region.name} · оподатковувані доби · квартальні дані
           </p>
